@@ -44,6 +44,12 @@ const curatedTools: Array<{
   date: string;
 }> = [
   {
+    path: '/tools/commercial-immersion-circulator-modeler/',
+    title: 'Immersion Circulator Water Bath Biofilm & Thermal Stratification Modeler',
+    description: 'Simulate sous vide water bath Reynolds turbulence (Re > 4000), 54.4°C (130°F) Clostridium perfringens and Listeria boundaries, CaCO₃ coil limescale decoupling, and pouch dead zones under FDA Food Code 2022 § 3-502.12.',
+    date: '2026-11-29'
+  },
+  {
     path: '/tools/toaster-element-acrylamide-safety-simulator/',
     title: 'Toaster & Convection Oven Nichrome Element Hexavalent Chromium & Acrylamide Risk Simulator',
     description: 'Assess Nichrome 80/20 Cr₂O₃ passivation vs. oxide scale flaking, compare toast acrylamide levels against Regulation (EU) 2017/2158 benchmarks (50/100/350 ppb), and model sourdough fermentation reductions.',

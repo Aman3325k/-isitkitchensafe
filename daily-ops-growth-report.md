@@ -1,61 +1,65 @@
-# IsItKitchenSafe Autonomous Growth & Ops Report — Wave 97 (`TOOL-CONSUMER-124` Completed)
+# IsItKitchenSafe Autonomous Growth & Ops Report — Wave 98 (`TOOL-CONSUMER-125` Completed)
 
-**Timestamp:** 2026-11-27T15:55:00+05:30 (`Asia/Kolkata`)
+**Timestamp:** 2026-11-29T11:02:00+05:30 (`Asia/Kolkata`)
 **Target Domain:** `https://isitkitchensafe.com`
 **Workspace:** `E:\Desktop\isitkitchensafe.com\safecheck`
 **Workflow Execution Policy:** Strict Single-Task Focus (`WIP = 1`) & Zero-Defect Gate
-**Wave Status:** **Wave 97 (`TOOL-CONSUMER-124`) — COMPLETED & PUSHED TO `origin/main`**
+**Wave Status:** **Wave 98 (`TOOL-CONSUMER-125`) — COMPLETED**
 
 ---
 
 ## Track 1: Live Site Health, Security Headers, Automation & Dependency Audit
 
-- **Live HTTP Endpoint (`https://isitkitchensafe.com`):** Verified `HTTP 200`, SSL valid (`ssl_verify_result = 0`), fast edge response (`TTFB = 0.538s`, `Total = 0.538s`) via Cloudflare CDN (`CF-RAY: a610533abfa39d02-SIN`, `alt-svc: h3=":443"` HTTP/3, `cf-cache-status: DYNAMIC`).
+- **Live HTTP Endpoint (`https://isitkitchensafe.com`):** Verified `HTTP 200`, SSL valid (`ssl_verify_result = 0`), fast edge response (`TTFB = 0.483s`, `Total = 0.618s`) via Cloudflare CDN (`CF-RAY: a61f168639cc54f7-SIN`, `alt-svc: h3=":443"; ma=86400`, `cf-cache-status: DYNAMIC`).
 - **Security Headers Verified Live:**
   - `strict-transport-security: max-age=31536000; includeSubDomains; preload`
   - `x-content-type-options: nosniff`
   - `referrer-policy: strict-origin-when-cross-origin`
   - `permissions-policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), display-capture=()`
-  - `x-xss-protection: 0` (explicitly disabled per modern CSP best practice)
+  - `x-xss-protection: 0`
 - **Production Dependency Audit (`npm audit --omit=dev --json`):** `0 critical`, `7 high`, `2 moderate`, `0 low` (`9` total advisories; zero new packages introduced).
 
 ---
 
-## Track 2–5: Wave 97 Delivery Scope (`TOOL-CONSUMER-124` Closed at 100%)
+## Track 2–5: Wave 98 Delivery Scope (`TOOL-CONSUMER-125` Closed at 100%)
 
-1. **5 High-Intent Material & Appliance Comparisons Published Across All 5 Languages (`253 -> 258`, +25 localized pages = 1,290 comparison pages total):**
-   - [`sourdough-bread-vs-yeast-bread-toasting-acrylamide`](src/data/comparisons.json) (`cooking-method`): Contrasts 12–24h lactic acid fermentation (free-asparagine depletion & pH < 4.5 cutting Maillard acrylamide by 40%–75% against Regulation (EU) 2017/2158 50/100/350 µg/kg benchmarks) vs. commercial added-sugar bread, RS3 freeze-toast resistant starch (EJCN), and USDA FSIS whole-loaf mold discard rules.
-   - [`ceramic-nonstick-vs-ptfe-waffle-maker`](src/data/comparisons.json) (`appliance-safety`): Evaluates 215°C–245°C waffle-grid thermal gradients, >260°C–300°C PTFE fluoropolymer avian pulmonary toxicosis (AVMA / FDA 21 CFR § 177.1550) vs. 12–24 month sol-gel ceramic micro-cracking, >175°C aerosol lecithin varnish fouling, and exposed ADC12 cast-aluminum reactivity.
-   - [`air-fryer-vs-shallow-pan-frying-lipid-oxidation`](src/data/comparisons.json) (`cooking-method`): Breaks down the air-fryer biochemical paradox (3 m/s 21% O₂ convection oxidizing thin 30–50 µm oil films 2.5–3× faster per gram vs. 70%–85% lower total absorbed dietary fat and 4-HNE/acrolein dose), EU 24%–25% TPM oil-reuse discard limits, and 500 µg/kg fries acrylamide caps.
-   - [`tin-can-storage-vs-glass-container-opened-leftovers`](src/data/comparisons.json) (`food-storage`): Explains oxygen-accelerated electrochemical tin/iron corrosion in pH < 4.5 tomatoes/fruit against Codex CXS 193-1995 & Regulation (EU) 2023/915 (200 mg/kg canned food / 100 mg/kg beverage tin limits), Commission Regulation (EU) 2024/3190 BPA epoxy bans, and USDA 3–4 day ≤4°C borosilicate glass storage.
-   - [`raw-cast-iron-vs-stainless-steel-acidic-tomato-sauce`](src/data/comparisons.json) (`container-material`): Contrasts pH < 4.5 seasoning ester hydrolysis and ferrous iron leaching (hemochromatosis risk) against passivated Cr₂O₃ 304/316Ti stainless steel (CoE Resolution CM/Res(2013)9 SRLs: 0.14 mg/kg Ni, 0.25 mg/kg Cr), UC Davis Kamerud et al. (2013) first-3-cook initial spikes, and boiling-salt chloride pitting prevention.
-2. **E-E-A-T Technical Specifications & Multilingual Data Parity:**
-   - Updated [`src/data/comparisons.json`](src/data/comparisons.json), [`src/data/comparisons.es.json`](src/data/comparisons.es.json), [`src/data/comparisons.pt.json`](src/data/comparisons.pt.json), [`src/data/comparisons.zh-cn.json`](src/data/comparisons.zh-cn.json), and [`src/data/comparisons.ja.json`](src/data/comparisons.ja.json) (`253 -> 258`, 100% slug parity, zero raw LaTeX).
-   - Updated [`src/data/specs/compare.cjs`](src/data/specs/compare.cjs) (`253 -> 258` structured E-E-A-T technical specifications).
-3. **Contextual Interactive Tool Routing, Discovery & Schema Validation:**
-   - Wired 5 additional consumer calculators into [`src/pages/compare/[slug].astro`](src/pages/compare/[slug].astro) and [`src/pages/[lang]/compare/[slug].astro`](src/pages/[lang]/compare/[slug].astro) across all 5 languages (`toasterElementAcrylamide`, `panScratch`, `airFryerLipidOxidation`, `cannedFoodBpa`, `stainlessHeavyMetal`) without disturbing any Wave 1–96 routes.
-   - Synchronized [`public/llms.txt`](public/llms.txt) and [`README.md`](README.md), and created/ran [`scripts/test-wave97-schema.cjs`](scripts/test-wave97-schema.cjs) across source and built `dist/` HTML.
+1. **Consumer Tool #93 Elevated Across All 5 Languages ([`src/data/consumer-tools-allowlist.json`](src/data/consumer-tools-allowlist.json), `92 -> 93`):**
+   - Elevated [`commercial-immersion-circulator-modeler`](src/components/CommercialImmersionCirculatorModeler.astro) (`src/pages/tools/commercial-immersion-circulator-modeler.astro` and `src/pages/[lang]/tools/commercial-immersion-circulator-modeler.astro`) into the Google-indexed Consumer Kitchen Safety allowlist across `en`, `es`, `pt`, `zh-cn`, and `ja`.
+   - Upgraded interactive component with complete 5-language `ITEM_I18N`, `JS_STATUS_I18N`, and `localizedData`, localized science cards/table/protocol rules, `cycleSelect` synchronization, dynamic SVG annotation updates, zero raw LaTeX delimiters, and 4 cross-links (`sous-vide-pouch-delamination-modeler`, `sous-vide-plastic-microbial-modeler`, `appliance-descaling-calculator`, `internal-cooking-temp-chart`).
+   - Added explicit `WebApplication`, `FAQPage` (6 FAQs per locale), and `BreadcrumbList` JSON-LD schemas (with `excludeArticleSchema={true}`, `excludeFaqSchema={true}`, `excludeBreadcrumbSchema={true}`) across all 5 localized routes.
+   - Scientific Fact-Check Fix: Replaced stale FDA citation `§ 3-501.13` (Thawing) and `BAM Chapter 10` across tool data, component, standalone pages, and EN/`[lang]` Tools Hubs with accurate **FDA Food Code 2022 § 3-502.12** (Reduced Oxygen Packaging / Sous Vide), **§ 3-501.14** (Two-Stage Rapid Cooling: `57°C/135°F → 21°C/70°F in ≤2h`, `→ ≤5°C/41°F in ≤6h total`, `≤5°C max 7 days` or `≤1°C/34°F within 48h max 30 days`), **§ 3-401.11**, and **FDA BAM Chapter 17** (*Clostridium botulinum*).
+
+2. **3 Authoritative Fact-Checked Safety Guides Published Across All 5 Languages (`146 -> 149`, 745 localized articles total):**
+   - [`sous-vide-water-bath-circulation-limescale-clostridium-safety`](src/data/blog.json): Covers `54.4°C (130°F)` pathogen limits (`Clostridium perfringens` & non-proteolytic `C. botulinum`), crowded vacuum-bag `3.5°C` cold corners, `CaCO3` thermistor decoupling (`+2.0°C` to `+3.8°C`), weekly `5%` citric acid descaling (NSF/ANSI 8), and FDA `§ 3-502.12` / `§ 3-501.14` cook-chill rapid cooling rules.
+   - [`expert-grill-wire-bristle-brush-cpsc-recall-2026-safety-guide`](src/data/blog.json): Details the October 2026 CPSC recall of ~4.48 million Walmart Expert Grill metal wire brushes (`EX5607031616002`, `EX5607031616003`, `XG1310700206`, `XG1136178597003`, `XG1410700124`), hairline wire ingestion GI perforation risks, radiographic missed-detection traps, and wood/coil/steam cleaner swaps.
+   - [`microwave-superheated-water-coffee-explosion-fda-safety-guide`](src/data/blog.json): Explains `2.45 GHz` dielectric bulk heating above `100°C` in smooth ceramic/glass mugs, heterogeneous nucleation suppression, violent eruptive boiling triggered by instant coffee granules or metal spoons, and the FDA wooden-stirrer nucleation prevention rule.
+   - Written across [`src/data/blog.json`](src/data/blog.json), [`src/data/blog.es.json`](src/data/blog.es.json), [`src/data/blog.pt.json`](src/data/blog.pt.json), [`src/data/blog.zh-cn.json`](src/data/blog.zh-cn.json), and [`src/data/blog.ja.json`](src/data/blog.ja.json) via [`scripts/build-wave98-guides.cjs`](scripts/build-wave98-guides.cjs) with 100% 5-language slug parity (`5` sections + `5` FAQs each, zero raw LaTeX).
+
+3. **Contextual Routing, Tools Hubs, Feeds, Docs & Validation:**
+   - Wired `commercialImmersionCirculator` (`sous-vide-water-bath-circulation` + `stainless-steel-vs-plastic-sous-vide-container` compare slug), `microwaveSteam` (`microwave-superheated-water-coffee-explosion`), and `recallsScanner` (`expert-grill-wire-bristle-brush-cpsc-recall`) across [`src/pages/blog/[slug].astro`](src/pages/blog/[slug].astro), [`src/pages/[lang]/blog/[slug].astro`](src/pages/[lang]/blog/[slug].astro), [`src/pages/compare/[slug].astro`](src/pages/compare/[slug].astro), and [`src/pages/[lang]/compare/[slug].astro`](src/pages/[lang]/compare/[slug].astro) while preserving Wave 94/95 `pa-pe-vacuum-pouch-vs-ldpe-zipper-bag-sous-vide` pouch routing.
+   - Updated [`src/pages/tools/index.astro`](src/pages/tools/index.astro), [`src/pages/[lang]/tools/index.astro`](src/pages/[lang]/tools/index.astro) (`es`, `zh-cn`, `ja` `SPOTLIGHT_HUB_UI` hero arrays), [`src/pages/rss.xml.ts`](src/pages/rss.xml.ts), [`public/llms.txt`](public/llms.txt), and [`README.md`](README.md).
+   - Created and ran [`scripts/test-wave98-schema.cjs`](scripts/test-wave98-schema.cjs) across static sources (`166/166`) and built `dist/` HTML (`361/361`).
 
 ---
 
-## Verified Final Build & QA Metrics (Wave 97)
+## Verified Final Build & QA Metrics (Wave 98)
 
 | Check / Metric | Observed Result | Scope & Notes |
 | --- | --- | --- |
-| **Astro Static Production Build** | **0 errors** | **12,572** pages compiled (`dist/`) in `2m 30s` |
-| **Link Integrity Audit (`check-broken-links.js`)** | **0 broken links** | **1,521,516** hrefs across **12,572** HTML files |
-| **Slug Parity Audit (all 11 verticals)** | **100% symmetric** | **1,907** items/lang (`2,271 × 3 = 6,813` + full parity) |
-| **Wave 97 Schema Suite (`test-wave97-schema.cjs --dist`)** | **623 PASSED, 0 FAILED** | 258 comparisons × 5 langs, `ItemList`, `BreadcrumbList`, `WebPage`, `Article`, `FAQPage` & contextual tool CTAs |
-| **Wave 96 Regression Suite (`test-wave96-schema.cjs --dist`)** | **PASS (0 failures)** | Tool #92 × 5 langs, 146 × 5 guides, CTAs, Hubs, RSS |
-| **i18n Health Harness (`test-i18n-health.mjs --all --allow-legacy-2-faqs`)** | **203,698 PASSED, 0 FAILED** | 5 locales, hreflang, canonical, FAQPage & UI checks (764 legacy warnings) |
-| **Ops Quick Audit (`npm run ops:quick`)** | **PASS** | 210/210 tools (`1,050/1,050`), 214/214 datasets, 10,799 sitemap URLs |
+| **Astro Static Production Build** | **0 errors** | **12,587** pages compiled (`dist/`) in `2m 15s` |
+| **Link Integrity Audit (`check-broken-links.js`)** | **0 broken links** | **1,523,546** hrefs across **12,587** HTML files |
+| **Slug Parity Audit (all 11 verticals)** | **100% symmetric** | **1,907** items/lang (`2,274 × 3 = 6,822`) |
+| **Wave 98 Schema Suite (`test-wave98-schema.cjs --dist`)** | **361 PASSED, 0 FAILED** | Tool #93 × 5 langs (`WebApplication`/`FAQPage` ×6/`BreadcrumbList`), 3 guides × 5 langs (`BlogPosting`/`FAQPage` ×5/`BreadcrumbList`), CTAs, compare routing, Hubs, RSS, `llms.txt`, `README.md`, 0 stale `§ 3-501.13` |
+| **Wave 97 Regression Suite (`test-wave97-schema.cjs --dist`)** | **623 PASSED, 0 FAILED** | All 258 comparisons × 5 langs & schemas intact |
+| **Wave 96 Schema Suite (`test-wave96-schema.cjs --dist`)** | **Expected count delta at L53** | Fails only on hardcoded `allowlist.length === 92` (now intentionally `93` in Wave 98) |
+| **i18n Health Harness (`test-i18n-health.mjs --all --allow-legacy-2-faqs`)** | **203,707 PASSED, 0 FAILED** | 5 locales, hreflang, canonical, FAQPage & UI checks (`764` pre-existing legacy warnings) |
+| **Ops Quick Audit (`npm run ops:quick`)** | **PASS** | `210/210` tools (`1,050/1,050`), `214/214` datasets valid, `10,819` sitemap URLs, `1,980/2,000` redirect lines (`1,427` edge map entries) |
 | **SEO / Schema Audit (`npm run ops:seo`)** | **810 / 1,050 compliant (77.1%)** | Automated JSON-LD & canonical/hreflang scan |
-| **IndexNow Dry-Run (`npm run ops:indexnow -- --dry-run`)** | **10,887 URLs ready (exit 0)** | **3,182** consumer URLs (`92/92` tools, `258` comparisons), 11 batches, `0` HTTP sent |
-| **Comparisons Indexed (`/compare/`)** | **258 per lang (1,290 pages)** | Across `en`, `es`, `pt`, `zh-cn`, `ja` |
-| **Git Commit Hash (Wave 97)** | **`bffb8d4`** | Primary Wave 97 commit on `main`, pushed to `origin/main` |
+| **IndexNow Dry-Run (`npm run ops:indexnow -- --dry-run`)** | **10,907 URLs ready (exit 0)** | `3,202` consumer URLs (`14/14` hubs, `93/93` tools, `149 × 5` blogs, `258` comparisons), `10,819` sitemap URLs, `11` batches (`672.9 KB`), `0` HTTP requests |
+| **Git Commit Hash (Wave 98)** | *pending commit* | Updated immediately upon `git commit` & `git push origin main` |
 
 ---
 
-## Next Objective: Wave 98 (`TOOL-CONSUMER-125` — QUEUED)
+## Next Objective: Wave 99 (`TOOL-CONSUMER-126` — QUEUED)
 
-- **Target Task:** `TOOL-CONSUMER-125` (`Wave 98: Consumer Tool #93 Elevation (commercial-immersion-circulator-modeler) & High-Impact Safety Guides (146->149 / 5 langs)`) queued in [`logs/autonomous-growth-history.json`](logs/autonomous-growth-history.json) & [`logs/website_growth_roadmap.json`](logs/website_growth_roadmap.json).
+- **Target Task:** `TOOL-CONSUMER-126` (`Wave 99: 5 High-Intent Material & Appliance Comparisons (258->263 / 5 langs)`) queued in [`logs/autonomous-growth-history.json`](logs/autonomous-growth-history.json) & [`logs/website_growth_roadmap.json`](logs/website_growth_roadmap.json).
