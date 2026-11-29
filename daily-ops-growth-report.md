@@ -55,7 +55,7 @@
 | **Ops Quick Audit (`npm run ops:quick`)** | **PASS** | `210/210` tools (`1,050/1,050`), `PERFECT_MATCH` parity, `10,864` sitemap URLs, `1,980/2,000` redirect lines (`1,427` edge map entries), `85%` CWV readiness |
 | **SEO / Schema Audit (`npm run ops:seo`)** | **810 / 1,050 compliant (77.1%)** | Automated JSON-LD & canonical/hreflang scan |
 | **IndexNow Dry-Run (`npm run ops:indexnow -- --dry-run`)** | **10,952 URLs ready (exit 0)** | `3,227` consumer URLs (`14/14` hubs, `94/94` tools, `152 × 5` blogs, `263` comparisons), `10,864` sitemap URLs, `11` batches (`676.9 KB`), `0` HTTP requests |
-| **Git Commit Hash (Wave 100)** | **`TBD`** | Primary Wave 100 commit on `main`, pushed to `origin/main` |
+| **Git Commit Hash (Wave 100)** | **`e93549f`** | Primary Wave 100 commit on `main`, pushed to `origin/main` |
 
 ---
 
