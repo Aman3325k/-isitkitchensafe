@@ -4126,5 +4126,85 @@ module.exports = {
       "parameter": "Acidic Simmer Material Selection, Pre-Passivation & Boiling-Salt Rule",
       "guideline": "Reserve raw cast iron for low-acid searing (≤15 min brief pan sauces); boil 304/316 stainless for long tomato/wine sauces, salt only at a boil, and store leftovers in glass."
     }
+  },
+  "microwave-vs-electric-kettle-boiling-water": {
+    "materialThermal": {
+      "property": "Metastable Superheating (2.45 GHz Dielectric Heating) vs. Heterogeneous Nucleate Boiling",
+      "threshold": "Superheat Metastable Zone: 103°C–110°C (1,600× Flash Steam Expansion) | Kettle Boiling: Steady 100°C Nucleation",
+      "details": "Smooth ceramic glazes and borosilicate vessels lack micro-cavities for bubble nucleation under volumetric heating, whereas electric kettle heater plates nucleate vapor bubbles stably at 100°C."
+    },
+    "safetyStandard": {
+      "organization": "US FDA / UL / IEC / WHO",
+      "standard": "FDA Microwave Superheated Water Advisory & UL 1082 / IEC 60335-2-15 & WHO 20 µg/L Nickel Guideline",
+      "citation": "Prescribes wooden-stirrer nucleation and 30–60s stand time in microwaves alongside automatic boil-dry kettle shutoff and post-descaling flush limits."
+    },
+    "applianceSpecs": {
+      "parameter": "Pre-Heat Wooden Stirrer Nucleation vs. Plastic-Free Kettle Maintenance",
+      "guideline": "Boil plain water in a concealed-element stainless/glass kettle whenever possible; if microwaving water, insert a wooden stirrer beforehand, stand 60s, and never microwave sealed bottles."
+    }
+  },
+  "sous-vide-ice-bath-chilling-vs-fridge-cooling": {
+    "materialThermal": {
+      "property": "Ice-Slurry Forced Liquid Convection vs. Stagnant Refrigerator Air Cooling",
+      "threshold": "Ice-Water Slurry: h ≈ 500–1,000 W/m²·K | Home Fridge Air: h ≈ 5–15 W/m²·K | Non-Proteolytic C. botulinum Min Growth: 3.3°C (38°F)",
+      "details": "Sealed multi-layer PA/PE pouches prevent evaporative cooling, meaning stagnant air leaves cores in the 20°C–52°C anaerobic spore germination band far beyond FDA 2-hour/6-hour ceilings."
+    },
+    "safetyStandard": {
+      "organization": "US FDA Food Code / BAM",
+      "standard": "FDA Food Code 2022 § 3-502.12 (ROP / Sous Vide), § 3-501.14 (Two-Stage Cooling) & BAM Chapter 17",
+      "citation": "Mandates cooling 57°C→21°C in ≤2h and →≤5°C in ≤6h total inside sealed packages, limiting storage to ≤7 days at 5°C or ≤30 days at ≤1°C."
+    },
+    "applianceSpecs": {
+      "parameter": "50/50 Agitated Ice-Water Slurry & Post-Chill Refrigerator Shelf Control",
+      "guideline": "Submerge finished pouches in equal ice and cold water with ≥15 mm spacing immediately; transfer to ≤4°C interior shelves only once cooled ≤5°C, or freeze."
+    }
+  },
+  "bottle-warmer-water-bath-vs-microwave-baby-bottle": {
+    "materialThermal": {
+      "property": "Dielectric Hotspot Formation & PP Polymer Shedding vs. Isothermal Water-Bath Conduction",
+      "threshold": "Breast Milk IgA Denaturation: >60°C–70°C | PP Microplastic Surge (Nature Food 2020): 1.3M–16.2M particles/L at ≥70°C",
+      "details": "Water-bath warming maintains external bath temperatures at 37°C–45°C, ensuring smooth radial heat transfer without localized boiling nodes or polypropylene chain degradation."
+    },
+    "safetyStandard": {
+      "organization": "US FDA / AAP / CDC",
+      "standard": "FDA Infant Formula Warming Guidance, AAP HealthyChildren Safe Feeding & CDC Cronobacter Prevention Protocol",
+      "citation": "Prohibits microwave bottle heating, mandates inner-wrist thermal verification, and sets hygienic sanitization and 70°C powder-mixing cooling protocols."
+    },
+    "applianceSpecs": {
+      "parameter": "Daily Reservoir Drainage, Gentle Swirl & Inner-Wrist Drop Test",
+      "guideline": "Drain and dry bottle warmer basins daily; use borosilicate glass pitchers for ≥70°C formula reconstitution before cooling to 37°C; never place sealed milk bottles inside microwaves."
+    }
+  },
+  "fridge-door-shelf-vs-interior-shelf-milk-eggs": {
+    "materialThermal": {
+      "property": "Convective Door-Swing Thermal Cycling vs. Rear-Vent Evaporator Steady Cooling",
+      "threshold": "USDA Cold-Chain Limit: ≤4.0°C (40°F) | Door Bin Swing Zone: 5°C–10°C+ | Rear Interior Shelf: Steady 2.0°C–3.5°C",
+      "details": "Frequent door openings exchange chilled dense air with warm humid kitchen air, causing transient dewpoint condensation on eggshells and accelerating dairy psychrotroph growth."
+    },
+    "safetyStandard": {
+      "organization": "USDA FSIS / FDA Food Code",
+      "standard": "USDA FSIS Shell Eggs From Farm to Table & FDA Food Code § 3-501.16 (TCS Cold Holding ≤5°C / 41°F)",
+      "citation": "Mandates maintaining potentially hazardous dairy and shell eggs strictly ≤4°C–5°C on interior shelves and storing eggs inside original cartons."
+    },
+    "applianceSpecs": {
+      "parameter": "Interior Rear Shelf Placement & Appliance Thermometer Calibration",
+      "guideline": "Place milk, breast milk, and cartoned eggs on middle/lower interior shelves; restrict door bins to acidic/salty condiments; verify ≤4°C via a standing shelf thermometer."
+    }
+  },
+  "microwave-whole-egg-vs-stovetop-egg-poaching": {
+    "materialThermal": {
+      "property": "Yolk Dielectric Loss Heating & Vitelline Membrane Hoop Stress vs. Atmospheric Simmering",
+      "threshold": "Superheated Yolk Core: 105°C–120°C | Flash Steam Expansion: 1,600× | ASA 2017 Peak Blast: 86–133 dB SPL at 30 cm",
+      "details": "Emulsified lipids and dissolved Na⁺/K⁺/phosphate ions give egg yolk a higher 2.45 GHz dielectric loss factor than outer albumen, superheating trapped water until mechanical puncture triggers explosive flash cavitation."
+    },
+    "safetyStandard": {
+      "organization": "Acoustical Society of America / Clinical Ophthalmology / FDA",
+      "standard": "ASA 174th Meeting Acoustic Egg Ballistics Study (2017) & Clinical Burn/Ophthalmology Trauma Warnings",
+      "citation": "Documents 86–133 dB blast pressures, 20–45 m/s boiling yolk ejecta, delayed fork-puncture detonations, and mandatory yolk-venting / slicing precautions."
+    },
+    "applianceSpecs": {
+      "parameter": "Stovetop Atmospheric Simmering vs. Pierced / Scrambled 50%-Power Adaptation",
+      "guideline": "Boil or poach whole eggs on a stovetop; never microwave whole raw or whole peeled hard-boiled eggs; pierce yolks 3–4× or whisk thoroughly before any microwave cooking."
+    }
   }
 };
