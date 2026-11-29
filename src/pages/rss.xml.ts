@@ -44,6 +44,12 @@ const curatedTools: Array<{
   date: string;
 }> = [
   {
+    path: '/tools/commercial-ice-machine-biofilm-modeler/',
+    title: 'Commercial & Countertop Ice Machine Biofilm, Mold & Legionella Modeler',
+    description: 'Model evaporator psychrophilic biofilm growth (Cladosporium black mold, Serratia/Methylobacterium pink slime), 500 CFU/mL EPA limits, 0.2 µm silver filtration, and Legionella pneumophila bio-aerosols under FDA Food Code § 4-602.11, NSF/ANSI 12 & ASHRAE 188.',
+    date: '2026-11-29'
+  },
+  {
     path: '/tools/commercial-immersion-circulator-modeler/',
     title: 'Immersion Circulator Water Bath Biofilm & Thermal Stratification Modeler',
     description: 'Simulate sous vide water bath Reynolds turbulence (Re > 4000), 54.4°C (130°F) Clostridium perfringens and Listeria boundaries, CaCO₃ coil limescale decoupling, and pouch dead zones under FDA Food Code 2022 § 3-502.12.',
