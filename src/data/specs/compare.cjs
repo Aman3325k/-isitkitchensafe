@@ -4206,5 +4206,85 @@ module.exports = {
       "parameter": "Stovetop Atmospheric Simmering vs. Pierced / Scrambled 50%-Power Adaptation",
       "guideline": "Boil or poach whole eggs on a stovetop; never microwave whole raw or whole peeled hard-boiled eggs; pierce yolks 3–4× or whisk thoroughly before any microwave cooking."
     }
+  },
+  "countertop-nugget-ice-maker-vs-freezer-ice-maker": {
+    "materialThermal": {
+      "property": "Recirculating Ambient Sump Biofilm vs. -18°C Cryostatic Mold Storage",
+      "threshold": "EPA Drinking Water Limit: ≤500 CFU/mL HPC | Legionella Growth Window: 20°C–45°C | Freezer Hold: -18°C (0°F)",
+      "details": "Portable countertop reservoirs recycle skin flakes, airborne yeast, and meltwater through damp silicone tubes at ambient warmth, whereas enclosed freezer molds freeze water directly from pressurized cold lines."
+    },
+    "safetyStandard": {
+      "organization": "US FDA / NSF International / US EPA / ASHRAE",
+      "standard": "FDA Food Code § 1-201.10 & § 4-602.11(E)(4), NSF/ANSI 12, EPA 500 CFU/mL & ASHRAE Standard 188",
+      "citation": "Classifies ice as food requiring potable ≤500 CFU/mL water quality, acid-before-biocide evaporator decontamination, and stagnant warm-water biofilm prevention."
+    },
+    "applianceSpecs": {
+      "parameter": "Daily Sump Drainage, Acid-First Descaling & 0.2 µm Filtration",
+      "guideline": "Prefer built-in freezer ice makers or dishwasher-safe trays; if operating a countertop nugget unit, feed filtered water, empty meltwater daily, descale first with citric/sulfamic acid, rinse, and sanitize with 200 ppm biocide."
+    }
+  },
+  "washing-raw-chicken-vs-patting-dry-paper-towels": {
+    "materialThermal": {
+      "property": "Faucet Bio-Aerosol Splatter Radius vs. Thermal Pathogen Lethality",
+      "threshold": "Splatter Radius: ~3 ft (0.9–1.0 m) | USDA Safe Poultry Core Temp: 165°F (73.9°C) | Study Sink Rate: 60% Contaminated",
+      "details": "Faucet impingement aerosolizes surface poultry fluids containing Campylobacter and Salmonella without detaching embedded microbes, whereas direct dry-patting keeps liquids localized until 165°F cooking."
+    },
+    "safetyStandard": {
+      "organization": "USDA FSIS / US CDC / US EPA",
+      "standard": "USDA FSIS Food Safety Discovery Chicken-Washing Study, 165°F Poultry Rule & 200 ppm NaOCl Disinfection",
+      "citation": "Federal consumer guidance strictly advising against poultry rinsing, verifying 165°F (73.9°C) thermal kill, and prescribing soap + 200 ppm bleach sanitization."
+    },
+    "applianceSpecs": {
+      "parameter": "Produce-First Prep, Dedicated Meat Board & Digital Thermometer Check",
+      "guideline": "Prepare raw salads first, pat raw poultry dry with disposable paper towels on a dedicated bottom-zone board, wash hands ≥20s, and verify 165°F (73.9°C) core temperature."
+    }
+  },
+  "rinsing-raw-rice-vs-boiling-excess-water-arsenic": {
+    "materialThermal": {
+      "property": "Inorganic Arsenic (iAs) Endosperm/Bran Extraction vs. B-Vitamin Wash-Out",
+      "threshold": "FDA Infant Cereal Cap: 100 ppb | EU 2023/465: 150 µg/kg White / 250 µg/kg Brown | PBA iAs Drop: 54%–73%",
+      "details": "Thermal gelatinization during a 5-minute pre-boil releases water-soluble arsenite/arsenate from bran and outer endosperm layers far more efficiently than cold water rinsing."
+    },
+    "safetyStandard": {
+      "organization": "US FDA / European Commission / USDA FSIS",
+      "standard": "FDA Arsenic in Rice Research, Commission Regulation (EU) 2023/465 & USDA 2-Hour Bacillus cereus Rule",
+      "citation": "Quantifies 40%–60% arsenic drop via 6:1–10:1 excess water vs. 50%–70% enriched vitamin loss, sets EU infant/grain limits, and enforces ≤2h shallow cooling."
+    },
+    "applianceSpecs": {
+      "parameter": "5-Min PBA Water Refresh, Filtered Water & Uncoated Stainless Inner Pot",
+      "guideline": "Cook in filtered low-arsenic water using 304 stainless steel pots; use the 5-min PBA drain-and-absorb method for brown/daily rice and chill leftovers shallowly within 2 hours."
+    }
+  },
+  "refrigerator-thawing-vs-cold-water-thawing-meat": {
+    "materialThermal": {
+      "property": "Iso-Thermal Cold-Chain Thawing (≤4°C) vs. Convective Cold-Water Thawing",
+      "threshold": "Danger Zone: 40°F–140°F (4°C–60°C) | Fridge Thaw: ~24h / 4–5 lb | Cold Water: ~30 min/lb (30-min swaps)",
+      "details": "Refrigerator air maintains exterior meat boundaries strictly ≤4°C throughout latent ice-melt phase change, whereas submerged cold water increases heat-transfer coefficients at the cost of active timing and immediate cook mandates."
+    },
+    "safetyStandard": {
+      "organization": "USDA FSIS / US FDA Seafood HACCP",
+      "standard": "USDA Safe Thawing Rules (Fridge / Cold Water / Microwave), 2-Hour Rule & FDA 38°F Vacuum Fish Rule",
+      "citation": "Defines approved thawing methods, post-thaw 1–2 day / 3–5 day hold times, refreezing prohibitions, and vacuum fish slit-pouch mandates."
+    },
+    "applianceSpecs": {
+      "parameter": "Bottom-Shelf Rimmed Tray & 30-Minute Cold-Water Timer",
+      "guideline": "Thaw in fridge on a bottom-shelf rimmed tray (slitting fish pouches); use cold-water bag swaps every 30 min only when cooking immediately afterward; never thaw on the counter or in hot water."
+    }
+  },
+  "butcher-paper-vs-aluminum-foil-smoking-meat": {
+    "materialThermal": {
+      "property": "Kraft Cellulose Breathability vs. Polymer/Wax Melt & Acidic Aluminum Chelation",
+      "threshold": "Uncoated Pink Butcher: ~350°F–400°F indirect | Freezer Paper LDPE Melt: 220°F–250°F | Wax Paper Melt: 130°F–150°F | Foil Acid <pH 4.5 Al3+ Chelation",
+      "details": "Virgin food-grade kraft vents excess moisture cleanly without polymeric melts or acid-salt aluminum dissolution, whereas poly-coated and waxed papers fail rapidly inside standard 225°F–275°F smokers."
+    },
+    "safetyStandard": {
+      "organization": "US FDA / EFSA / USDA FSIS",
+      "standard": "FDA 21 CFR § 176.170 & § 176.180 (Paper Food Contact), EFSA 1 mg/kg bw/week Al TWI & USDA Safe BBQ Temps",
+      "citation": "Mandates uncoated food-contact paper purity, restricts acidic aluminum dietary migration, and defines 145°F pork / 165°F poultry safety."
+    },
+    "applianceSpecs": {
+      "parameter": "Dual-Layer Foil+Parchment Protocol & Zero Hardware/Freezer Paper Rule",
+      "guideline": "Wrap briskets in verified uncoated FDA food-grade pink butcher paper; line aluminum foil with PFAS-free parchment whenever adding vinegar spritzes or BBQ sauce; keep paper clear of direct flame."
+    }
   }
 };
