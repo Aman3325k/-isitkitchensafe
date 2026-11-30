@@ -44,6 +44,12 @@ const curatedTools: Array<{
   date: string;
 }> = [
   {
+    path: '/tools/commercial-heated-holding-cabinet-modeler/',
+    title: 'Commercial Heated Food Holding Cabinet Relative Humidity & Bacterial Enterotoxin Desiccation Modeler',
+    description: 'Model commercial insulated hot holding cabinet water pan depletion, psychrometric vapor pressure deficit (VPD), door gasket chimney thermal inversions, Staphylococcus aureus enterotoxin heat stability, and NSF/ANSI Standard 4 compliance.',
+    date: '2026-11-30'
+  },
+  {
     path: '/tools/commercial-steam-table-spore-modeler/',
     title: 'Commercial Steam Table & Chafing Dish Spore Outgrowth Modeler',
     description: 'Model Fourier cold-spot conduction lag (40°C to 140°F), Clostridium perfringens anaerobic spore outgrowth, heat-stable Bacillus cereus cereulide toxin kinetics, and FDA Food Code § 3-501.16 (≥135°F) vs USDA (≥140°F) compliance.',
