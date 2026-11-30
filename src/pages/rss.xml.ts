@@ -44,6 +44,12 @@ const curatedTools: Array<{
   date: string;
 }> = [
   {
+    path: '/tools/commercial-blast-chiller-spore-modeler/',
+    title: 'Commercial Blast Chiller Evaporator Coil Psychrotrophic Spore & Airflow Defrost Modeler',
+    description: 'Model 90-minute hot food pull-down boundary layer air velocity (70°C to 3°C), >2 mm evaporator coil frost choking, hot-gas defrost Listeria bio-aerosol cross-contamination, and Clostridium perfringens spore germination under FDA Food Code § 3-501.14 and UK ECFA criteria.',
+    date: '2026-11-30'
+  },
+  {
     path: '/tools/commercial-soft-serve-listeria-modeler/',
     title: 'Commercial Soft-Serve Ice Cream Machine Heat-Treatment Cycle & Listeria Persistence Modeler',
     description: 'Model overnight pasteurization failure kinetics, psychrotolerant Listeria monocytogenes biofilm recalcitrance in stainless freeze cylinders, Delrin scraper micro-grooves, and FDA Food Code 2022 § 4-402.12 compliance.',
