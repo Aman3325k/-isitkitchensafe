@@ -4286,5 +4286,85 @@ module.exports = {
       "parameter": "Dual-Layer Foil+Parchment Protocol & Zero Hardware/Freezer Paper Rule",
       "guideline": "Wrap briskets in verified uncoated FDA food-grade pink butcher paper; line aluminum foil with PFAS-free parchment whenever adding vinegar spritzes or BBQ sauce; keep paper clear of direct flame."
     }
+  },
+  "heat-treatment-soft-serve-machine-vs-daily-disassembly": {
+    "materialThermal": {
+      "property": "Pasteurization Thermal Hold vs. Dead-Leg Cold Zone & Cooling Pull-Down",
+      "threshold": "Heat Hold: ≥150°F (65.6°C) for ≥30 min | Cool-Down: ≤120 min to ≤41°F (5°C) | Listeria Replication: 32°F–39°F (0°C–4°C)",
+      "details": "Insulated hoppers and cylinders achieve 150°F thermal lethality, while external draw valves, air tubes, and milkstone-insulated scraper grooves act as cold dead-leg biofilm reservoirs."
+    },
+    "safetyStandard": {
+      "organization": "US FDA / NSF International",
+      "standard": "FDA Food Code 2022 § 4-402.12 & § 4-602.11, NSF/ANSI Standard 6 (Dispensing Freezers)",
+      "citation": "Governs automatic heat-treatment time/temp lockouts, mandatory 14–28 day full disassembly intervals, daily 24-hour standard machine tear-downs, and scraper blade sanitation."
+    },
+    "applianceSpecs": {
+      "parameter": "Daily Spigot Brush Sanitizing, 90–120 Day Blade Swap & Condenser Maintenance",
+      "guideline": "Brush-sanitize draw valves and nozzles daily, clean condenser air filters monthly to guarantee ≤120-min cool-down, replace Delrin scraper blades every 90–120 days, and complete full tear-downs on schedule."
+    }
+  },
+  "straight-sided-mason-jar-vs-shouldered-glass-jar-freezing": {
+    "materialThermal": {
+      "property": "Water-to-Ice 9% Volumetric Expansion vs. Soda-Lime Tensile Thermal Shock",
+      "threshold": "Ice Expansion: +9% vol. | Straight Pint Headspace: ≥1/2 in. (1.3 cm) | Quart: ≥1 in. (2.5 cm) | Soda-Lime ΔT Limit: ~40°C–50°C",
+      "details": "Straight-sided tempered jars relieve upward ice expansion freely, whereas shouldered necks create circumferential hoop stress and sudden hot/cold ΔT gradients fracture annealed or soda-lime glass."
+    },
+    "safetyStandard": {
+      "organization": "USDA NCHFP / UC ANR / ASTM",
+      "standard": "National Center for Home Food Preservation (NCHFP) Freezing in Glass Guidelines & ASTM C149 Thermal Shock",
+      "citation": "Specifies straight-sided wide-mouth freezer jars, mandatory 1/2–1 inch liquid headspace, pre-chilling before freezing, and discarding cracked-glass food."
+    },
+    "applianceSpecs": {
+      "parameter": "Pre-Chill to ≤4°C, Loose-Lid Freezing & Refrigerator-Only Defrost",
+      "guideline": "Cool liquids in fridge before jarring, leave ≥1/2–1 in. headspace in wide-mouth straight jars, tighten caps only after freezing solid, and thaw solely inside the refrigerator."
+    }
+  },
+  "frozen-vacuum-sealed-fish-vs-slit-pouch-thawing": {
+    "materialThermal": {
+      "property": "Reduced Oxygen Packaging (ROP) vs. Non-Proteolytic C. botulinum Type E Threshold",
+      "threshold": "C. botulinum Type E Min Growth: 38°F (3.3°C) | Safe Cooked Fish Core: 145°F (62.8°C) | Toxin Inactivation: ≥185°F (85°C) 5 min",
+      "details": "Because standard 145°F seafood cooking cannot destroy preformed botulinum neurotoxin and home fridges often exceed 38°F, exposing frozen vacuum fish to ambient oxygen prior to thawing is mandatory."
+    },
+    "safetyStandard": {
+      "organization": "US FDA / USDA FSIS",
+      "standard": "FDA Fish & Fishery Products Hazards & Controls Guidance (Ch. 13) & FDA Food Code § 3-502.12 ROP Fish Thawing",
+      "citation": "Requires breaking or removing reduced-oxygen vacuum packaging prior to refrigerated thawing (or immediately upon rapid cold-water thaw) to inhibit Type E botulinum."
+    },
+    "applianceSpecs": {
+      "parameter": "Unwrap Before Fridge Thaw, Bottom-Shelf Catch Tray & 1–2 Day Use Window",
+      "guideline": "Remove frozen fish from vacuum pouch into a covered glass dish on the bottom ≤38°F–40°F shelf, cook within 1–2 days to 145°F (62.8°C), and never thaw ROP fish on the counter."
+    }
+  },
+  "boiling-kitchen-sponge-vs-microwaving-wet-sponge": {
+    "materialThermal": {
+      "property": "100°C Submerged Boil / Dishwasher Sanitize vs. 2.45 GHz Sponge Ignition & Moraxella Rebound",
+      "threshold": "USDA ARS Thermal Kill: >99.999% (5-log) | Bleach Soak: 37%–87% | Sponge Biofilm Density: ≤5.4 × 10^10 cells/cm³ | Lifespan: 7–14 Days",
+      "details": "Submerged boiling (100°C) and ≥150°F (65.6°C) NSF dishwasher sanitize cycles deliver uniform convective lethality without microwave dry-spot ignition, yet porous matrices require 7–14 day disposal."
+    },
+    "safetyStandard": {
+      "organization": "USDA ARS / NSF International / Scientific Reports (2017)",
+      "standard": "USDA ARS Sharma et al. (2007), NSF/ANSI 184 Thermal Sanitization & Egert et al. (2017) Microbiome Study",
+      "citation": "Compares >5-log thermal inactivation against poor bleach pore penetration and documents post-sanitization Moraxella osloensis biofilm recolonization."
+    },
+    "applianceSpecs": {
+      "parameter": "5-Min Boil / Heated Dishwasher Sanitize + 7–14 Day Replacement",
+      "guideline": "Run sponges in the top dishwasher rack with heated dry or boil 5 min, dry upright between uses, use paper towels for raw meat, and discard every 7–14 days."
+    }
+  },
+  "black-plastic-takeout-container-vs-clear-pp-microwave": {
+    "materialThermal": {
+      "property": "Carbon-Black NIR Sorting Failure & Microwave Polymer Shedding Kinetics",
+      "threshold": "Corrected BDE-209 Intake: ~7,900 ng/day vs. EPA RfD: 420,000 ng/day | #5 PP Melt: ~160°C | #6 PS Softening: ~95°C",
+      "details": "Carbon-black dye obscures resin ID during automated recycling, introducing e-waste BDE-209 and OPFRs into black trays, while microwave thermal gradients trigger polymer microplastic release from #5 PP."
+    },
+    "safetyStandard": {
+      "organization": "Chemosphere (Liu et al. 2024 + Dec 2024 Erratum) / ACS Nano (2023) / US FDA",
+      "standard": "21 CFR § 177.1520 (Olefin Polymers), Chemosphere Dec 2024 Corrigendum & Hussain et al. (2023) Microwave Microplastics",
+      "citation": "Documents brominated flame retardants in recycled black foodware, corrects EPA RfD exposure math, and quantifies #5 PP microwave microplastic release."
+    },
+    "applianceSpecs": {
+      "parameter": "Plate Takeout Before Reheating & Prefer Type 3.3 Borosilicate Glass",
+      "guideline": "Transfer hot or oily food out of black takeout containers into glass or ceramic dishes before microwaving; limit #5 PP to cold storage and discard any #6 PS trays."
+    }
   }
 };
