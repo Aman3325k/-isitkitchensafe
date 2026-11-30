@@ -44,6 +44,12 @@ const curatedTools: Array<{
   date: string;
 }> = [
   {
+    path: '/tools/commercial-steam-table-spore-modeler/',
+    title: 'Commercial Steam Table & Chafing Dish Spore Outgrowth Modeler',
+    description: 'Model Fourier cold-spot conduction lag (40°C to 140°F), Clostridium perfringens anaerobic spore outgrowth, heat-stable Bacillus cereus cereulide toxin kinetics, and FDA Food Code § 3-501.16 (≥135°F) vs USDA (≥140°F) compliance.',
+    date: '2026-11-30'
+  },
+  {
     path: '/tools/commercial-blast-chiller-spore-modeler/',
     title: 'Commercial Blast Chiller Evaporator Coil Psychrotrophic Spore & Airflow Defrost Modeler',
     description: 'Model 90-minute hot food pull-down boundary layer air velocity (70°C to 3°C), >2 mm evaporator coil frost choking, hot-gas defrost Listeria bio-aerosol cross-contamination, and Clostridium perfringens spore germination under FDA Food Code § 3-501.14 and UK ECFA criteria.',

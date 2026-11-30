@@ -4,7 +4,7 @@ A static kitchen safety reference platform and interactive consumer tool suite a
 
 ## Overview
 
-IsItKitchenSafe delivers **12732+ static pages** across **11 verticals** and **5 languages** (**EN, ES, PT, ZH-CN, JA**), pairing fast appliance-safety verdicts with **210 interactive tools** (**1,050 localized tool pages**, including **96 Google-indexed Everyday Consumer Kitchen Safety Tools**), **158 evergreen guides × 5 languages = 790 localized articles**, **278 comparisons × 5 languages = 1,390 localized pages**, **1,307 item pages per language (6,535 localized reference pages)**, **WCAG 2.1 AA accessibility**, and transparent E-E-A-T verification standards.
+IsItKitchenSafe delivers **12747+ static pages** across **11 verticals** and **5 languages** (**EN, ES, PT, ZH-CN, JA**), pairing fast appliance-safety verdicts with **210 interactive tools** (**1,050 localized tool pages**, including **97 Google-indexed Everyday Consumer Kitchen Safety Tools**), **161 evergreen guides × 5 languages = 805 localized articles**, **278 comparisons × 5 languages = 1,390 localized pages**, **1,307 item pages per language (6,535 localized reference pages)**, **WCAG 2.1 AA accessibility**, and transparent E-E-A-T verification standards.
 
 ## Tech Stack
 - **Framework**: Astro.js (MPA static generation)
@@ -14,8 +14,9 @@ IsItKitchenSafe delivers **12732+ static pages** across **11 verticals** and **5
 
 ## Consumer Growth, E-E-A-T & Retention Architecture
 
-### Everyday Consumer Kitchen Safety Tools (96 Google-Indexed Tools)
-All 210 interactive tools are split cleanly between everyday consumer utilities and specialized commercial/lab simulators (**96 Home Kitchen Safety** + **114 Commercial & Industrial Engineering Lab** = **1,050 localized tool pages** across 5 languages). **96 high-utility consumer tools** are explicitly allowlisted for search indexing in [`src/data/consumer-tools-allowlist.json`](src/data/consumer-tools-allowlist.json) across all 5 languages, including:
+### Everyday Consumer Kitchen Safety Tools (97 Google-Indexed Tools)
+All 210 interactive tools are split cleanly between everyday consumer utilities and specialized commercial/lab simulators (**97 Home Kitchen Safety** + **113 Commercial & Industrial Engineering Lab** = **1,050 localized tool pages** across 5 languages). **97 high-utility consumer tools** are explicitly allowlisted for search indexing in [`src/data/consumer-tools-allowlist.json`](src/data/consumer-tools-allowlist.json) across all 5 languages, including:
+- **Commercial Steam Table & Chafing Dish Spore Outgrowth Modeler** (`commercial-steam-table-spore-modeler`)
 - **Commercial Blast Chiller Evaporator Coil Psychrotrophic Spore & Airflow Defrost Modeler** (`commercial-blast-chiller-spore-modeler`)
 - **Commercial Soft-Serve Ice Cream Machine Heat-Treatment Cycle & Listeria Persistence Modeler** (`commercial-soft-serve-listeria-modeler`)
 - **Commercial & Countertop Ice Machine Biofilm, Mold & Legionella Modeler** (`commercial-ice-machine-biofilm-modeler`)
@@ -69,7 +70,7 @@ All 210 interactive tools are split cleanly between everyday consumer utilities 
 - Plus recall scanning, thermal shock, culinary oil smoke point, cookware brand transparency, and hazard triage tools.
 
 ### Content & Comparison Verticals
-- **158 Evergreen Multilingual Blog Guides** (**158 evergreen guides × 5 languages = 790 localized articles**) with **100% 5-language slug parity** across EN, ES, PT, ZH-CN, and JA.
+- **158 Evergreen Multilingual Blog Guides** (**161 evergreen guides × 5 languages = 805 localized articles**) with **100% 5-language slug parity** across EN, ES, PT, ZH-CN, and JA.
 - **278 High-Intent Brand & Material Comparisons** (`/compare/`, **278 comparisons × 5 languages = 1,390 localized pages**), covering popular cookware, drinkware, and kitchen material matchups across 5 languages.
 - **Original SVG Visual Safety Diagrams** embedded across all **7 appliance hubs** (Dishwasher, Microwave, Freezer, Oven, Dryer, Air Fryer, Refrigerator).
 
@@ -137,9 +138,9 @@ npm run ops:engine
 ```
 
 ## Scale & Metrics
-- **12,732+ Static Pages** across 11 verticals and 5 languages (EN, ES, PT, ZH-CN, JA)
-- **210 Interactive Tools** across 5 languages (**1,050 Localized Tool Pages**; 100% 5-language parity: **96 Home Kitchen Safety** + **114 Commercial Engineering**), including **96 Google-indexed Consumer Utilities** (`src/data/consumer-tools-allowlist.json`)
-- **158 Evergreen Guides × 5 Languages = 790 Articles** with 100% slug parity + **278 Comparisons × 5 Languages = 1,390 Pages**
+- **12,747+ Static Pages** across 11 verticals and 5 languages (EN, ES, PT, ZH-CN, JA)
+- **210 Interactive Tools** across 5 languages (**1,050 Localized Tool Pages**; 100% 5-language parity: **97 Home Kitchen Safety** + **113 Commercial Engineering**), including **97 Google-indexed Consumer Utilities** (`src/data/consumer-tools-allowlist.json`)
+- **161 Evergreen Guides × 5 Languages = 805 Articles** with 100% slug parity + **278 Comparisons × 5 Languages = 1,390 Pages**
 - **1,307 Items per Language (6,535 Localized Reference Pages)** with 100% slug parity including modern kitchenware (Le Creuset, Yeti Rambler, HexClad, Caraway, Owala FreeSip, Ninja Creami, Always Pan, Stasher, Instant Pot)
 - **WCAG 2.1 AA Accessibility** (`:focus-visible`, `prefers-reduced-motion`, ARIA landmarks) + **Live Instant Search** across `/tools/`, `/blog/`, `/how-long/`, `/refreeze/`, `/compare/`, `/material/`, and `/what-happens/`
 - **1,542,000+ Audited Links / 0 Broken Links** (100% internal href resolution verified)
