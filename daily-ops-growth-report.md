@@ -54,7 +54,7 @@
 | **Consumer Tools Indexed** | **96 allowlisted tools** | Full 5-language localization, schemas, interactive engines |
 | **Total Blog Safety Guides** | **158 guides (790 pages)** | 100% slug parity across `en`, `es`, `pt`, `zh-cn`, `ja` |
 | **Total Appliance/Material Comparisons** | **278 comparisons (1,390 pages)** | 100% slug parity across `en`, `es`, `pt`, `zh-cn`, `ja` |
-| **Git Commit Hash (Wave 105)** | *Pending commit* | Recorded immediately upon Wave 105 `main` commit & push |
+| **Git Commit Hash (Wave 105)** | **`eef6cdc`** | Primary Wave 105 commit on `main`, pushed to `origin/main` |
 
 ---
 
