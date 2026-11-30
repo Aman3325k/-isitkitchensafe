@@ -44,6 +44,12 @@ const curatedTools: Array<{
   date: string;
 }> = [
   {
+    path: '/tools/commercial-soft-serve-listeria-modeler/',
+    title: 'Commercial Soft-Serve Ice Cream Machine Heat-Treatment Cycle & Listeria Persistence Modeler',
+    description: 'Model overnight pasteurization failure kinetics, psychrotolerant Listeria monocytogenes biofilm recalcitrance in stainless freeze cylinders, Delrin scraper micro-grooves, and FDA Food Code 2022 § 4-402.12 compliance.',
+    date: '2026-11-29'
+  },
+  {
     path: '/tools/commercial-ice-machine-biofilm-modeler/',
     title: 'Commercial & Countertop Ice Machine Biofilm, Mold & Legionella Modeler',
     description: 'Model evaporator psychrophilic biofilm growth (Cladosporium black mold, Serratia/Methylobacterium pink slime), 500 CFU/mL EPA limits, 0.2 µm silver filtration, and Legionella pneumophila bio-aerosols under FDA Food Code § 4-602.11, NSF/ANSI 12 & ASHRAE 188.',
