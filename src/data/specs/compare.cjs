@@ -4526,5 +4526,85 @@ module.exports = {
       "parameter": "Covered Glass/Stainless Dish on Lowest Fridge Shelf (≤4°C)",
       "guideline": "Marinate in covered Type 3.3 borosilicate glass or 304/316L stainless on a bottom fridge tray to catch drips; sanitize at ≥150°F after use."
     }
+  },
+  "commercial-holding-cabinet-vs-home-warming-drawer-food-safety": {
+    "materialThermal": {
+      "property": "NSF/ANSI 4 Cavity Recovery, Chimney Inversion & S. aureus Enterotoxin D-Value",
+      "threshold": "NSF 4 Air: ≥150°F (65.6°C) | FDA Food Core: ≥135°F (USDA ≥140°F) | RH Sweet Spot: 65%–75% (VPD <1.0 kPa) | SEB D_99°C: 52.3–64.5 min",
+      "details": "Intact gaskets prevent 8°C–14°C chimney cold-spot inversions while keeping VPD <1.0 kPa; low residential drawer presets (85°F–120°F) trigger rapid C. perfringens & Staph toxin formation."
+    },
+    "safetyStandard": {
+      "organization": "US FDA / NSF International / Applied Microbiology",
+      "standard": "FDA Food Code 2022 § 3-501.16 & § 3-501.14, NSF/ANSI Standard 4 § 5.2.1 & Read & Bradshaw SEB Kinetics",
+      "citation": "Establishes ≥150°F cabinet air vs. ≥135°F/140°F food-core floors, ≤15-min door recovery, and heat-stable staphylococcal enterotoxin persistence."
+    },
+    "applianceSpecs": {
+      "parameter": "Probe Bottom Rack Food Core ≥140°F + Dollar-Bill Gasket Check",
+      "guideline": "Hold moist meats at 65%–75% RH ≥150°F cabinet air, verify bottom pans with a digital probe, and carve leftovers ≤2 in. deep within 2h."
+    }
+  },
+  "platinum-silicone-vs-color-changing-plastic-baby-spoons": {
+    "materialThermal": {
+      "property": "Thermochromic Leuco-Dye Bisphenol Migration vs. BfR XV Platinum PDMS",
+      "threshold": "RASFF 2026.9592 Alert: Unauthorized BPAF | EFSA BPA TDI: 0.2 ng/kg bw/day | Color Switch Temp: 40°C–45°C | Silicone Cure: BfR XV / 200°C 4h",
+      "details": "Thermochromic microcapsules release bisphenol color developers (including fluorinated BPAF) when gouged or dishwashed; uncolored platinum silicone & 304 steel remain bisphenol-free."
+    },
+    "safetyStandard": {
+      "organization": "EU RASFF / European Commission / EFSA / German BfR",
+      "standard": "RASFF Notification 2026.9592, Reg. (EU) 2024/3190 & 2026/250 (Bisphenol Ban) & BfR Recommendation XV",
+      "citation": "Bans BPA and unauthorized alternative bisphenols (BPAF/BPS) in food contact materials and establishes pure addition-cured silicone safety criteria."
+    },
+    "applianceSpecs": {
+      "parameter": "Uncolored BfR XV Silicone / 304 Stainless + Inner-Wrist Drop Test (~37°C)",
+      "guideline": "Avoid thermochromic plastic spoons, pinch-test silicone for zero white fillers, hand-wash soft tips or sanitize 304 steel, and test stirred food on wrist."
+    }
+  },
+  "multi-ply-stainless-steel-vs-coated-aluminum-cookware": {
+    "materialThermal": {
+      "property": "Amphoteric Al₂O₃ Acid+Chloride Pitting vs. Encapsulated 304/316L Cr₂O₃",
+      "threshold": "CoE Al Limit: 5 mg/kg food | EFSA Al TWI: 1 mg/kg bw/wk | Acid Trigger: pH <4.5 + NaCl | Stainless Max Temp: 500°F–600°F+",
+      "details": "Low-pH foods and dishwasher alkalis dissolve bare/scratched Al₂O₃ oxide films, whereas encapsulated 304/316L stainless steel blocks aluminum food contact indefinitely."
+    },
+    "safetyStandard": {
+      "organization": "EU RASFF / Council of Europe / EFSA / US FDA",
+      "standard": "EU RASFF 2026.5909, CoE Resolution CM/Res(2013)9 (5 mg/kg), EFSA 1 mg/kg bw/wk TWI & FDA 2025–2026 Cookware Lead Alerts",
+      "citation": "Enforces strict aluminum specific release ceilings, documents coated-aluminum cookware recalls, and flags lead-leaching imported aluminum alloys."
+    },
+    "applianceSpecs": {
+      "parameter": "Sealed-Rim Tri-Ply 304/316L Stainless + Hand-Wash Nonstick Exceptions",
+      "guideline": "Use clad stainless for all acidic, salty, or long simmers; check sealed rims before dishwashing and discard scratched coated aluminum or uncertified imports."
+    }
+  },
+  "chainmail-scrubber-vs-steel-wool-cast-iron-cleaning": {
+    "materialThermal": {
+      "property": "316L Welded Ring Shear vs. Abrasive Wire Fragmentation & Polymerized Lipid Film",
+      "threshold": "Chainmail Alloy: 316L Surgical Stainless | Safe Rinse Temp: <60°C Warm Pan (Avoid ΔT Crack) | Re-Season Smoke Temp: 450°F–480°F",
+      "details": "Smooth closed 316L rings prevent wire-fragment GI injury hazards and retain cross-linked triglyceride patina while bare steel wool shreds seasoning and rusts rapidly."
+    },
+    "safetyStandard": {
+      "organization": "Lodge Cast Iron Care / US CPSC / CDC Metal-Fragment Guidance",
+      "standard": "Polymerized Seasoning Mechanical Care & Metal-Wire Fragment Ingestion Prevention Protocols",
+      "citation": "Distinguishes gentle circular ring mechanical fond removal from abrasive wire-shedding hazards and thermal-shock cold-water quenching limits."
+    },
+    "applianceSpecs": {
+      "parameter": "Cool-to-Warm Pan + Welded 316L Chainmail + Heat-Dry & Micro-Oil",
+      "guideline": "Let skillet cool to warm, scrub with chainmail (never on enamel/nonstick), dry thoroughly on stove, and wipe excess oil off before storing."
+    }
+  },
+  "digital-instant-read-thermometer-vs-pop-up-turkey-timer": {
+    "materialThermal": {
+      "property": "Thermocouple 3-Spot Lethality vs. Single-Point Eutectic Solder Trigger",
+      "threshold": "USDA Poultry Floor: 165°F (73.9°C) | Ground Meat: 160°F | Whole Cuts: 145°F + 3m Rest | Pop-Up Trigger: ~180°F–185°F (Single Spot)",
+      "details": "7-log₁₀ Salmonella inactivation requires accurate center-mass measurements across breast, thigh, wing, and stuffing rather than single-point plastic eutectic timers or color guesses."
+    },
+    "safetyStandard": {
+      "organization": "US USDA FSIS / FDA Food Code",
+      "standard": "USDA FSIS Safe Minimum Internal Temperature Chart & Poultry Appendix A Lethality",
+      "citation": "Mandates calibrated thermometer verification across multiple cold spots without bone contact and probe sanitation between raw-to-cooked checks."
+    },
+    "applianceSpecs": {
+      "parameter": "Ice-Bath Calibrated 1.5 mm Thermocouple Probe + Hot-Soap Stem Wash",
+      "guideline": "Calibrate in 32°F ice slurry, insert into thickest muscle off the bone, confirm ≥165°F across all three poultry zones, and wash stem between checks."
+    }
   }
 };
