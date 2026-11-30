@@ -4366,5 +4366,85 @@ module.exports = {
       "parameter": "Plate Takeout Before Reheating & Prefer Type 3.3 Borosilicate Glass",
       "guideline": "Transfer hot or oily food out of black takeout containers into glass or ceramic dishes before microwaving; limit #5 PP to cold storage and discard any #6 PS trays."
     }
+  },
+  "thermoelectric-mini-fridge-vs-compressor-mini-fridge": {
+    "materialThermal": {
+      "property": "Peltier Ambient-Relative ΔT Drop vs. Regulated R600a Vapor-Compression",
+      "threshold": "Peltier ΔT: ~18°C–20°C below room air (42°F–48°F in 75°F–80°F room) | USDA / CDC Perishable Limit: ≤40°F (4°C)",
+      "details": "Because Peltier modules lack a vapor-compression loop and closed-loop thermostat, ambient room heat pushes interior food zones directly into the 40°F–140°F bacterial danger zone."
+    },
+    "safetyStandard": {
+      "organization": "US CPSC / USDA FSIS / CDC",
+      "standard": "CPSC Recall No. 26-685 (Cooluli 10L/15L, Aug 13, 2026) & USDA FSIS ≤40°F Cold-Chain Standard",
+      "citation": "Governs ~250,000 dual AC/DC Cooluli switch-fire recalls and mandates ≤40°F (4°C) steady storage for perishable dairy, cooked food, and pumped breastmilk."
+    },
+    "applianceSpecs": {
+      "parameter": "Compressor Thermostat Verification & Recall Inspection",
+      "guideline": "Use a compressor mini-fridge verified at 35°F–38°F with a water-glass thermometer for perishables; inspect any Cooluli 10L/15L unit for dual rear AC/DC ports under CPSC #26-685."
+    }
+  },
+  "blast-chiller-vs-standard-refrigerator-cooling": {
+    "materialThermal": {
+      "property": "Fourier Conduction Scaling (t ∝ L²) & Two-Stage Danger Zone Kinetics",
+      "threshold": "FDA Stage 1: 135°F→70°F ≤2h | Stage 2: 70°F→≤41°F ≤4h (6h total) | UK Pull-Down: +70°C→+3°C ≤90 min | C. perfringens Doubling: 10–12 min",
+      "details": "Splitting deep stockpots into ≤2-inch (50 mm) metal pans cuts thermal path length 4×–5× and boosts cooling velocity ~16×–25×, clearing Clostridium perfringens spore outgrowth thresholds."
+    },
+    "safetyStandard": {
+      "organization": "US FDA / CDC / UK FSA",
+      "standard": "FDA Food Code 2022 § 3-501.14 & § 3-501.15, § 4-602.11, and UK ECFA 90-Minute Cook-Chill Standard",
+      "citation": "Mandates two-stage cooling time/temperature curves, shallow pan/ice-bath methods, and evaporator/drain hygiene."
+    },
+    "applianceSpecs": {
+      "parameter": "≤2-Inch Metal Pans, Ice-Bath Pre-Chill & Frost-Free Airflow",
+      "guideline": "Divide hot batches into ≤2-in stainless pans, chill via blast chiller or ice-water bath before sealing lids, and defrost blast chiller coils before frost exceeds 2 mm."
+    }
+  },
+  "scratched-ptfe-nonstick-vs-intact-ceramic-skillet": {
+    "materialThermal": {
+      "property": "Damaged Fluoropolymer Particle Shedding vs. Sol-Gel Silica & Pyrolysis Ceilings",
+      "threshold": "Single PTFE Crack: ~9,100 particles | Broken Coating: ≤2.3M particles (Luo 2022) | PTFE Pyrolysis: >260°C (500°F) | EFSA Al TWI: 1 mg/kg bw/wk",
+      "details": "Physical scratches fracture PTFE films into millions of micro/nanoplastics and expose reactive aluminum cores, whereas intact PFAS-free sol-gel ceramic or uncoated steel eliminates fluoropolymer breakdown."
+    },
+    "safetyStandard": {
+      "organization": "Flinders Univ. / Sci. Total Environ. (2022) / EFSA / AVMA",
+      "standard": "Luo et al. (2022) Raman Microplastics Study, FDA 21 CFR § 177.1550, EFSA Aluminum TWI & AVMA Avian PTFE Guidance",
+      "citation": "Quantifies scratched nonstick particle shedding, governs fluoropolymer thermal ceilings, protects pet birds from polymer fumes, and caps aluminum exposure."
+    },
+    "applianceSpecs": {
+      "parameter": "Low–Medium Heat, Silicone/Wood Tools & Prompt Scratch Retirement",
+      "guideline": "Discard peeling/gouged PTFE or ceramic pans; cook on intact ceramic, carbon steel, or stainless steel using soft utensils and pure liquid oil instead of aerosol lecithin sprays."
+    }
+  },
+  "homemade-garlic-in-oil-vs-commercial-acidified-garlic-oil": {
+    "materialThermal": {
+      "property": "Anaerobic Oil Barrier, Water Activity (aw) & Equilibrium pH 4.6 Threshold",
+      "threshold": "Botulism Growth Ceiling: pH >4.6 & aw >0.85 | Homemade Fridge Max: 4 Days at ≤40°F (4°C) | Spore Kill: 250°F (121°C) Pressure",
+      "details": "Submerging high-moisture garlic cloves in oxygen-excluding oil creates ideal anaerobic conditions for soil-borne C. botulinum spores unless inhibited by FDA Part 114 acidification (pH <4.6) or strict 4-day ≤4°C / frozen storage."
+    },
+    "safetyStandard": {
+      "organization": "US FDA / CDC / NCHFP / Food Protection Trends (2011)",
+      "standard": "FDA 21 CFR Part 114 (Acidified Foods), CDC Garlic-in-Oil Advisory & Nummer et al. (2011)",
+      "citation": "Establishes the 4-day ≤40°F discard rule for homemade oil infusions, prohibits unacidified room-temp storage, and governs commercial pH <4.6 controls."
+    },
+    "applianceSpecs": {
+      "parameter": "Immediate ≤40°F Chilling, 4-Day Clock or Instant Freezing",
+      "guideline": "Refrigerate homemade garlic/herb oil immediately and discard after 4 days (or freeze in portions), or choose commercially acidified FDA Part 114 products."
+    }
+  },
+  "baking-soda-produce-wash-vs-plain-tap-water-rinsing": {
+    "materialThermal": {
+      "property": "Mild Alkaline Pesticide Hydrolysis (NaHCO₃) vs. Mechanical Running-Water Shear",
+      "threshold": "UMass Baking Soda Ratio: 10 mg/mL (1% = ~1 tsp / 2 cups) for 12–15 min (80%–96% surface drop) | FDA Running Rinse: ≥20 sec",
+      "details": "Weak sodium bicarbonate alkalinity accelerates surface degradation of non-systemic pesticides on firm fruit skins, whereas running water plus gentle friction provides essential FDA microbial pathogen removal without chemical absorption."
+    },
+    "safetyStandard": {
+      "organization": "US FDA / CDC / Journal of Agricultural & Food Chemistry (2017)",
+      "standard": "FDA Produce Safety Guidance (No Soap/Detergent/Bleach) & Yang et al. (2017) UMass Amherst Study",
+      "citation": "Balances peer-reviewed pesticide removal kinetics with FDA microbial cross-contamination, pre-cut rind brushing, and bagged-salad sink rules."
+    },
+    "applianceSpecs": {
+      "parameter": "Clean Sink Basin, 1% NaHCO₃ Firm-Skin Soak & Final Running Tap Rinse",
+      "guideline": "Sanitize sink/colander first, soak firm produce 12–15 min in 1% baking soda when targeting surface pesticides, always finish with cool running water and dry with clean paper towels."
+    }
   }
 };
