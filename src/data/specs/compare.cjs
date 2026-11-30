@@ -4446,5 +4446,85 @@ module.exports = {
       "parameter": "Clean Sink Basin, 1% NaHCO₃ Firm-Skin Soak & Final Running Tap Rinse",
       "guideline": "Sanitize sink/colander first, soak firm produce 12–15 min in 1% baking soda when targeting surface pesticides, always finish with cool running water and dry with clean paper towels."
     }
+  },
+  "electric-steam-table-vs-sterno-chafing-dish-hot-holding": {
+    "materialThermal": {
+      "property": "Wet-Well Conductive Heat Transfer vs. Evaporative Surface Cooling (2,260 kJ/kg)",
+      "threshold": "FDA § 3-501.16: ≥135°F (57.2°C) | USDA Buffet: ≥140°F (60°C) | TPHC Limit: ≤4 Hours | C. perfringens Doubling: 7.5–10 min",
+      "details": "Uncovered deep pans lose 2,260 kJ/kg via surface evaporation, causing 15°C–22°C vertical stratification unless held over 80°C wet wells with fitted lids and 30-min stirring."
+    },
+    "safetyStandard": {
+      "organization": "US FDA / USDA FSIS / Int. J. Food Microbiol. (2002)",
+      "standard": "FDA Food Code 2022 § 3-501.16 & § 3-501.19 (TPHC), USDA FSIS Buffet Rules & Agata et al. (2002)",
+      "citation": "Establishes ≥135°F/140°F hot-holding floors, 4-hour discard controls, and proves B. cereus cereulide survives 121°C reheating."
+    },
+    "applianceSpecs": {
+      "parameter": "80°C Wet Bath, ≤4-In. Stainless Pans, Fitted Lids & Digital Probe",
+      "guideline": "Pre-heat food to ≥165°F before loading shallow covered pans over a steaming wet bath, stir viscous dishes every 30 min, and probe the top center."
+    }
+  },
+  "rice-cooker-keep-warm-vs-refrigerating-leftover-rice": {
+    "materialThermal": {
+      "property": "Bacillus cereus Spore Outgrowth & Cereulide Thermal Stability Threshold",
+      "threshold": "Keep Warm Safe Floor: ≥60°C (140°F) | Danger Growth Peak: 28°C–40°C | Cereulide Stability: >121°C / 90 min | Fridge Chill: ≤2h in ≤50 mm tray",
+      "details": "Continuous powered Keep Warm ≥60°C prevents germination for ≤12h, whereas cooling rice inside a turned-off insulated pot breeds heat-resistant cereulide toxin."
+    },
+    "safetyStandard": {
+      "organization": "US FDA / USDA FSIS / NHS / Int. J. Food Microbiol.",
+      "standard": "FDA § 3-501.16 (≥135°F) & § 3-501.14 Cooling, USDA ≤4°C Leftover Rules, Agata et al. (2002) & Luo et al. (2022)",
+      "citation": "Defines safe hot-holding vs. 2h shallow chilling, proves cereulide heat resistance, and documents PTFE abrasion microplastics from scrubbing raw rice in nonstick bowls."
+    },
+    "applianceSpecs": {
+      "parameter": "Closed-Lid Powered ≤12h Hold OR Shallow ≤50 mm Rapid Chill",
+      "guideline": "Wash raw rice in a separate sieve, hold freshly cooked rice ≤12h only while powered ≥60°C, and spread leftover rice ≤2 in. deep into fridge within 1–2h."
+    }
+  },
+  "microwave-defrost-vs-cold-water-thawing-meat": {
+    "materialThermal": {
+      "property": "2.45 GHz Ice-vs-Water Dielectric Runaway vs. Cold-Water Conduction",
+      "threshold": "Water-to-Ice 2.45 GHz Loss Ratio: ~100:1 | Cold-Water Swap: ≤30 min (~30 min/lb) | Danger Zone: 40°F–140°F | ROP Fish Limit: <38°F (3.3°C)",
+      "details": "Uneven microwave melting creates warm bacterial spots requiring immediate cooking, whereas submerged 30-min cold-water swaps hold exterior temperatures safely cool across large cuts."
+    },
+    "safetyStandard": {
+      "organization": "US USDA FSIS / US FDA Seafood HACCP",
+      "standard": "USDA FSIS Big Thaw Guidelines & FDA Fish and Fishery Products Hazards Ch. 13",
+      "citation": "Mandates immediate cooking after microwave or cold-water thawing, prohibits hot-water/counter thawing, and requires slitting ROP fish pouches prior to thawing."
+    },
+    "applianceSpecs": {
+      "parameter": "Leak-Proof Submersion (30-Min Swaps) vs. 30%-Power Glass Plate",
+      "guideline": "Unwrap foam/ROP film before thawing; change cold water every 30 min or microwave at 30% power on glass and cook straight to USDA internal temp."
+    }
+  },
+  "washed-refrigerated-eggs-vs-unwashed-counter-eggs": {
+    "materialThermal": {
+      "property": "Cuticle (Bloom) Permeability vs. Condensation Sweating & Cold-Chain Limit",
+      "threshold": "US Washed Egg Cold Limit: ≤4°C (40°F) | Max Room Time: ≤2h | Shell Pores: 7,000–17,000 | EU Unwashed Pantry Ceiling: <20°C (68°F)",
+      "details": "Washing removes the protein cuticle covering shell pores; thermal transitions from cold fridge to humid air cause condensation that draws surface Salmonella into the albumen."
+    },
+    "safetyStandard": {
+      "organization": "US FDA / USDA FSIS / EFSA BIOHAZ",
+      "standard": "FDA 21 CFR Part 118 (Egg Safety Rule), USDA FSIS Cold Storage & EU Regulation (EC) No 589/2008",
+      "citation": "Explains mandatory ≤4°C cold-chain control for washed eggs vs. unwashed cuticle preservation and EFSA condensation-ingress warnings."
+    },
+    "applianceSpecs": {
+      "parameter": "Original Carton on Interior Fridge Shelf (2°C–3.5°C) — Zero Door Storage",
+      "guideline": "Refrigerate washed eggs continuously in original carton on a middle interior shelf; wash soiled farm eggs only with warm water immediately before cracking."
+    }
+  },
+  "marinating-meat-in-glass-vs-metal-or-plastic-bowl": {
+    "materialThermal": {
+      "property": "Organic Acid Chelation & Chloride Pitting vs. Inert Borosilicate / 316L Cr₂O₃",
+      "threshold": "Marinade Acidity: pH 2.0–4.5 | EFSA Al TWI: 1 mg/kg bw/wk | Fridge Marinating Ceiling: ≤4°C (40°F) | Sauce Boil Kill: 100°C (212°F)",
+      "details": "Acid chlorides dissolve aluminum oxide and cast-iron seasoning while porous plastic traps raw-meat biofilms; non-reactive glass and passivated 304/316L steel prevent chemical migration."
+    },
+    "safetyStandard": {
+      "organization": "US USDA FSIS / US FDA / EFSA",
+      "standard": "USDA FSIS Marinating Safety Guidelines, FDA CPG 7117.06/07 (Lead/Cadmium) & EFSA Aluminum TWI",
+      "citation": "Mandates ≤4°C refrigerated marinating, boiling raw marinade before reuse, and avoiding reactive metals, leaded pottery glazes, and scratched polymer tubs."
+    },
+    "applianceSpecs": {
+      "parameter": "Covered Glass/Stainless Dish on Lowest Fridge Shelf (≤4°C)",
+      "guideline": "Marinate in covered Type 3.3 borosilicate glass or 304/316L stainless on a bottom fridge tray to catch drips; sanitize at ≥150°F after use."
+    }
   }
 };
