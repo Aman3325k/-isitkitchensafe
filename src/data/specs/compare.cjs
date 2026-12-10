@@ -4606,5 +4606,85 @@ module.exports = {
       "parameter": "Ice-Bath Calibrated 1.5 mm Thermocouple Probe + Hot-Soap Stem Wash",
       "guideline": "Calibrate in 32°F ice slurry, insert into thickest muscle off the bone, confirm ≥165°F across all three poultry zones, and wash stem between checks."
     }
+  },
+  "sulfamic-acid-vs-hydrochloric-acid-combi-oven-descaling": {
+    "materialThermal": {
+      "property": "Sulfamic Thermal Hydrolysis Threshold vs. Chloride SCC & PVC Drain Limit",
+      "threshold": "Safe Sulfamic Bath: ≤55°C (131°F) | Hydrolysis Onset: >60°C (140°F) | OSHA HCl Ceiling: 5 ppm | Mist Benchmark: <1.0 mg/m³ | IPC Drain: <60°C",
+      "details": "Keeping inhibited sulfamic baths ≤55°C prevents (NH₄)HSO₄ aerosol formation and silicone siloxane cleavage, while banning Cl⁻ prevents 304/316L Cr₂O₃ depassivation."
+    },
+    "safetyStandard": {
+      "organization": "OSHA / NIOSH / ICC / NSF International",
+      "standard": "OSHA 29 CFR 1910.1000 Table Z-1, IPC § 701.7 & NSF/ANSI Standard 4",
+      "citation": "Regulates phosphoric (1.0 mg/m³ TWA / 3.0 mg/m³ STEL) and HCl (5 ppm ceiling) vapors, mandates <140°F (60°C) drain tempering, and prohibits corrosive chlorides on 316L boilers."
+    },
+    "applianceSpecs": {
+      "parameter": "Pre-Cool <40°C–55°C + Exhaust Hood + Drain Quench + Neutral pH 6.5–7.5",
+      "guideline": "Cool cavity before dosing OEM sulfamic tabs, keep Type II exhaust running, ensure 2.0–3.5 GPM quench flow, and test post-rinse pH before cooking."
+    }
+  },
+  "platinum-silicone-vs-natural-latex-baby-bottle-nipples": {
+    "materialThermal": {
+      "property": "Steam-Etched O-PTIR Micro(nano)plastic Shedding vs. Nitrosamine Ceilings",
+      "threshold": "Steamed Silicone Year-1: >660k particles (0.6–332 µm) | Platinum Cyclic Oligomers: <0.1% | Latex N-Nitrosamines: ≤0.01 mg/kg (10 ppb)",
+      "details": "Nature Nanotechnology (2021) proved 100°C steam etches PDMS surfaces; BfR XV platinum LSR + borosilicate glass + post-steam cool rinse cuts particle & chemical loads."
+    },
+    "safetyStandard": {
+      "organization": "US FDA / CDC / EU Directive 93/11/EEC / Nature Nanotechnology",
+      "standard": "FDA 21 CFR § 177.2600, BfR XV, EU 93/11/EEC & Su et al. (2021) O-PTIR",
+      "citation": "Governs elastomer food contact purity, ≤10 ppb rubber nitrosamines, CDC infant sanitizing age tiers (<2 mos vs ≥3 mos), and steam microplastic shedding."
+    },
+    "applianceSpecs": {
+      "parameter": "Borosilicate Glass + Platinum LSR + CDC Age-Appropriate Sanitizing",
+      "guideline": "Mix formula in glass, rinse freshly steamed teats with cool filtered water, avoid boiling natural latex excessively, and swap cloudy or sticky teats every 6–8 weeks."
+    }
+  },
+  "tempered-opal-glass-vs-melamine-kids-dinnerware": {
+    "materialThermal": {
+      "property": "Melamine Formaldehyde Hydrolysis vs. Inert Tempered Opal Glass",
+      "threshold": "EU 10/2011 SML: 2.5 mg/kg Melamine, 15 mg/kg Formaldehyde | Melamine Heat Ceiling: <70°C (<158°F) | Microwave Resin Hotspot: >120°C",
+      "details": "Hot acidic foods (≥70°C) and 2.45 GHz microwaves cleave melamine cross-links and blister paint (RASFF 2026.6451/5904), whereas tempered opal glass & 304 steel leach zero resin monomers."
+    },
+    "safetyStandard": {
+      "organization": "European Commission (RASFF / EFSA) / IARC",
+      "standard": "Regulation (EU) No 10/2011, Reg. (EU) 2020/1245 & EU RASFF 2026.6451 / 2026.5904",
+      "citation": "Enforces 2.5 mg/kg melamine & 15 mg/kg formaldehyde limits, bans increasing migration across 3 sequential cycles, and classifies formaldehyde as IARC Group 1."
+    },
+    "applianceSpecs": {
+      "parameter": "Undecorated Tempered Glass (Microwave/Hot) + 304 Steel (Drop-Proof)",
+      "guideline": "Keep melamine strictly <70°C for cold dry snacks, discard chalky/scratched/peeling pieces immediately, and swap hot kids' meals to opal glass or 304 stainless steel."
+    }
+  },
+  "instant-read-probe-vs-infrared-thermometer-food-safety": {
+    "materialThermal": {
+      "property": "Core Thermocouple Penetration vs. Surface IR Emissivity & Steam Error",
+      "threshold": "Probe Accuracy: ±2°F (±1°C) in 32°F Ice Slurry | Poultry Core: ≥165°F (73.9°C) | Food ε: 0.95–0.98 vs. Polished Steel ε: 0.07–0.25",
+      "details": "IR guns read ~0.1 mm skin and misread low-emissivity steel or steam plumes by >50°F–150°F, whereas stem probes verify true internal pathogen-lethality temperatures."
+    },
+    "safetyStandard": {
+      "organization": "USDA FSIS / US FDA",
+      "standard": "FDA Food Code 2022 § 3-401.11 & § 4-302.12 / USDA FSIS Safe Minimum Internal Temps",
+      "citation": "Mandates internal stem probing for pathogen kill steps (145°F/160°F/165°F), restricts IR thermometers to surface screening only, and requires ±2°F calibration."
+    },
+    "applianceSpecs": {
+      "parameter": "Digital Stem Probe (Core & Oil) + Ice-Slurry Check + Alcohol Wipe",
+      "guideline": "Insert stem into thickest center away from bone, sanitize probe between checks, and reserve IR guns strictly for matte dry surfaces or storage shells."
+    }
+  },
+  "chlorine-bleach-vs-quat-sanitizer-food-surfaces": {
+    "materialThermal": {
+      "property": "FDA § 4-501.114 No-Rinse Sanitizer Chemistry, Contact Time & Metal Safety",
+      "threshold": "Chlorine: 50–100 ppm (≤200 ppm max, ≥10s, 55°F–120°F) | Quat: 150–400 ppm per EPA label (≥30s, ≥75°F, ≤500 mg/L hardness)",
+      "details": "Chlorine tolerates hard water and kills non-enveloped viruses yet corrodes metals & reacts with acids; quat protects 304/316 steel yet fails if soap or >500 ppm hardness is present."
+    },
+    "safetyStandard": {
+      "organization": "US FDA / US EPA",
+      "standard": "FDA Food Code 2022 § 4-501.114(A), § 4-501.114(C) & § 4-501.116",
+      "citation": "Defines legal no-rinse ppm/temperature/pH/hardness thresholds, 10s vs. 30s immersion times, and mandatory matching chemical test strips."
+    },
+    "applianceSpecs": {
+      "parameter": "4-Step Wash → Rinse → Test-Strip Sanitize → Air Dry Protocol",
+      "guideline": "Verify ppm with chlorine or quat test strips, keep bleach away from acids/ammonia, rinse anionic soap before quat, and air-dry completely."
+    }
   }
 };
