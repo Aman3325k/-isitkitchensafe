@@ -44,6 +44,12 @@ const curatedTools: Array<{
   date: string;
 }> = [
   {
+    path: '/tools/commercial-tilting-braising-pan-modeler/',
+    title: 'Commercial Tilting Braising Pan Hydraulic Seal & Thermal Shock Warp Modeler',
+    description: 'Model cold deglazing thermal shock plate warping (350°C to 2°C ΔT), Viton vs. NBR hydraulic cylinder seal breakdown at 140 bar, NSF H1 PAO hydraulic oil compliance, and ≤3.0°/s scald wave containment under NSF/ANSI 4 and OSHA.',
+    date: '2026-12-10'
+  },
+  {
     path: '/tools/commercial-combi-oven-descaling-modeler/',
     title: 'Commercial Combi Oven Boiler Descaling Acid Aerosol & Steam Inversion Modeler',
     description: 'Model automated boiler steam generation descaling cycles with sulfamic acid aerosols, gasket embrittlement under 130°C superheated steam, IPC § 701.7 drain quench tempering, and worker inhalation thresholds under OSHA/NIOSH standards.',
