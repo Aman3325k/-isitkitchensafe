@@ -44,6 +44,12 @@ const curatedTools: Array<{
   date: string;
 }> = [
   {
+    path: '/tools/commercial-cookware-nsf-inspector/',
+    title: 'Commercial Cookware NSF/ANSI Certification & Sanitation Lifecycle Inspector',
+    description: 'Audit cookware, HDPE cutting boards, and food prep plastics against NSF/ANSI Standard 2, Standard 51, NSF 3, and FDA Food Code § 4-101.11 / § 4-501.12 for biofilm risks and sanitizer corrosion.',
+    date: '2026-12-19'
+  },
+  {
     path: '/tools/commercial-steam-jacket-kettle-modeler/',
     title: 'Commercial Steam-Jacketed Kettle Overpressure, SRV & Vacuum Implosion Modeler',
     description: 'Model 2/3 steam jacket MAWP overpressure, ASME Section VIII Div. 1 relief valve fouling, condensate water hammer shock, post-boilout vacuum collapse, and NSF/ANSI 4 scald wave containment.',
