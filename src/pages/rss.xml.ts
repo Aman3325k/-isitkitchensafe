@@ -44,6 +44,12 @@ const curatedTools: Array<{
   date: string;
 }> = [
   {
+    path: '/tools/commercial-dishwasher-rinse-aid-modeler/',
+    title: 'Commercial Dishwasher Rinse Aid Surfactant & Gut Barrier Disruption Modeler',
+    description: 'Model alcohol ethoxylate surfactant carryover against Ogulur et al. (2023, JACI / PMID: 36464527) organoid thresholds, claudin-1/ZO-1 tight junctions, and TEER loss across dishware materials.',
+    date: '2026-12-19'
+  },
+  {
     path: '/tools/commercial-cookware-nsf-inspector/',
     title: 'Commercial Cookware NSF/ANSI Certification & Sanitation Lifecycle Inspector',
     description: 'Audit cookware, HDPE cutting boards, and food prep plastics against NSF/ANSI Standard 2, Standard 51, NSF 3, and FDA Food Code § 4-101.11 / § 4-501.12 for biofilm risks and sanitizer corrosion.',
