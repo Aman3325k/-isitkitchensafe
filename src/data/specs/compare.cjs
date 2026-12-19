@@ -4766,5 +4766,85 @@ module.exports = {
           "parameter": "Countertop Heat & Sealing Protocol",
           "guideline": "Use trivets under hot appliances on quartz, seal granite every 1–2 years with pH-neutral care, and forbid dry-cutting indoors."
       }
+  },
+  "steam-kettle-prv-vs-vacuum-breaker-safety": {
+      "materialThermal": {
+          "property": "Outward Positive-Pressure Relief (15–50 PSI) vs. Inward Negative-Pressure Check (< 0 PSIG)",
+          "threshold": "MAWP 15–50 PSI (250–298°F saturated steam) | Vacuum onset below atmospheric (14.7 PSIA)",
+          "details": "PRVs prevent vessel rupture under overpressure; vacuum breakers admit air during rapid post-cook condensation to prevent 316L bowl implosion."
+      },
+      "safetyStandard": {
+          "organization": "ASME / National Board (NBIC) / NSF International",
+          "standard": "ASME BPVC Section VIII Div 1 (UV/HV Stamp) & NBIC Part 2 Inspection",
+          "citation": "Mandates certified overpressure relief capacity, unobstructed discharge piping, and periodic valve testing on jacketed vessels."
+      },
+      "applianceSpecs": {
+          "parameter": "Dual-Valve Inspection & Lockout Protocol",
+          "guideline": "Verify both PRV and vacuum breaker are installed with zero intermediate shutoff valves; test monthly and tag out weeping valves immediately."
+      }
+  },
+  "pfas-free-pizza-box-vs-greaseproof-lined-cardboard": {
+      "materialThermal": {
+          "property": "Virgin Uncoated Corrugated Kraft vs. PFAS / Recycled Ink-Contaminated Board",
+          "threshold": "Paper ignition >425°F (218°C) | Zero intentional PFAS (FDA 2024–2025 revocation)",
+          "details": "Hot fatty foods (140–185°F) maximize lipophilic migration of fluorotelomers, DBP/DEHP/DIBP phthalates, and residual printing-ink heavy metals."
+      },
+      "safetyStandard": {
+          "organization": "US FDA / EU RASFF / EC 1935/2004",
+          "standard": "FDA 21 CFR 176.170, Jan 2025 FCN Revocation (35 FCNs) & RASFF 2026.11025",
+          "citation": "Documents cessation of U.S. PFAS paper grease-proofers and EU enforcement against lead and phthalate migration in pizza cartons."
+      },
+      "applianceSpecs": {
+          "parameter": "Takeout Box Storage & Reheating Safety Protocol",
+          "guideline": "Transfer slices to glass/steel within 2 hours, never bake or microwave the box, and use unbleached parchment under greasy pies."
+      }
+  },
+  "front-control-gas-range-vs-rear-control-gas-range-safety": {
+      "materialThermal": {
+          "property": "Front Waist-Height Valves vs. Elevated Backguard Valves (Shared Gas Combustion)",
+          "threshold": "WHO NO₂: 25 µg/m³ (24-hr) & 200 µg/m³ (1-hr) | EPA Outdoor NAAQS: 100 ppb (1-hr)",
+          "details": "Rear controls minimize accidental mechanical activation; both layouts require ducted exhaust capture to prevent indoor NO₂ accumulation."
+      },
+      "safetyStandard": {
+          "organization": "ANSI / CSA / US CPSC / WHO",
+          "standard": "ANSI Z21.1 / CSA 1.1, CPSC Recalls #26-606 & #26-756, WHO 2021 IAQ Guidelines",
+          "citation": "Establishes push-and-turn mechanical knob standards, recall benchmarks for fire/leak hazards, and health-based NO₂ limits."
+      },
+      "applianceSpecs": {
+          "parameter": "Cooktop Accidental-Ignition & Ventilation Protocol",
+          "guideline": "Install locking covers on front knobs with kids/pets, verify serial against CPSC recalls, and run exterior-ducted exhaust on every cook."
+      }
+  },
+  "wheat-straw-tableware-vs-stainless-steel-kids-plates": {
+      "materialThermal": {
+          "property": "Plant-Fiber Polymer Composite (PP/MF Resin) vs. Monolithic 304/316L Stainless Steel",
+          "threshold": "EU SML: Melamine 2.5 mg/kg, Formaldehyde 15 mg/kg | CoE 2024 Stainless Ni: 0.14 mg/kg",
+          "details": "Composite plates risk resin hydrolysis and microplastic shedding under heat/acid; stainless steel offers zero organic binder migration."
+      },
+      "safetyStandard": {
+          "organization": "European Commission / German BfR / CoE EDQM / FDA",
+          "standard": "Reg (EU) No 10/2011, RASFF 2026.7922 & CoE CM/Res(2020)9 (2024 Ed.)",
+          "citation": "Restricts unauthorized plant-fiber plastic additives and defines specific release limits for metals in food-contact stainless alloys."
+      },
+      "applianceSpecs": {
+          "parameter": "Kids Tableware Microwave & Sanitation Protocol",
+          "guideline": "Use 304/316L stainless for dishwasher sanitizing, avoid microwaving metal or composite plates, and reheat in borosilicate glass."
+      }
+  },
+  "copper-water-bottle-vs-stainless-steel-water-bottle": {
+      "materialThermal": {
+          "property": "Bare Unlined Copper (pH ≥ 6.0 Only) vs. Passivated 18/8 (304) Stainless Steel",
+          "threshold": "EPA Copper Action Level: 1.3 mg/L | WHO Guideline: 2.0 mg/L | FDA Copper Cutoff: pH < 6.0",
+          "details": "Low-pH drinks (lemon pH 2–3) oxidize bare copper rapidly; Cr₂O₃ passivation on 304 stainless blocks acid corrosion."
+      },
+      "safetyStandard": {
+          "organization": "US FDA / US EPA / WHO / CoE EDQM",
+          "standard": "FDA Food Code § 4-101.14, EPA Lead & Copper Rule (1.3 mg/L), WHO 2.0 mg/L & CoE CM/Res(2020)9",
+          "citation": "Restricts bare copper with acidic beverages below pH 6.0 and sets health-protective drinking-water copper ceilings."
+      },
+      "applianceSpecs": {
+          "parameter": "Safe Hydration Vessel Usage Protocol",
+          "guideline": "Use 304/316 stainless for acidic, hot, or carbonated drinks; restrict bare copper solely to plain neutral-pH cool water."
+      }
   }
 };
