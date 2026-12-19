@@ -316,6 +316,7 @@ function syncReadme() {
   src = src.replace(/\*\*99 high-utility consumer tools\*\*/g, '**100 high-utility consumer tools**');
   src = src.replace(/\*\*99 Home Kitchen Safety\*\* \+ \*\*111 Commercial Engineering\*\*/g, '**100 Home Kitchen Safety** + **110 Commercial Engineering**');
   src = src.replace(/\*\*99 Google-indexed Consumer Utilities\*\*/g, '**100 Google-indexed Consumer Utilities**');
+  src = src.replace(/\*\*167 Evergreen Multilingual Blog Guides\*\*/g, '**170 Evergreen Multilingual Blog Guides**');
   src = src.replace(/\*\*167 evergreen guides × 5 languages = 835 localized articles\*\*/g, '**170 evergreen guides × 5 languages = 850 localized articles**');
   src = src.replace(/\*\*167 Evergreen Multilingual Blog Guides\*\* \(\*\*167 evergreen guides × 5 languages = 835 localized articles\*\*\)/g, '**170 Evergreen Multilingual Blog Guides** (**170 evergreen guides × 5 languages = 850 localized articles**)');
   src = src.replace(/\*\*167 Evergreen Guides × 5 Languages = 835 Articles\*\*/g, '**170 Evergreen Guides × 5 Languages = 850 Articles**');

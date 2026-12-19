@@ -4686,5 +4686,85 @@ module.exports = {
       "parameter": "4-Step Wash → Rinse → Test-Strip Sanitize → Air Dry Protocol",
       "guideline": "Verify ppm with chlorine or quat test strips, keep bleach away from acids/ammonia, rinse anionic soap before quat, and air-dry completely."
     }
+  },
+  "tilting-braising-pan-vs-steam-jacketed-kettle-commercial-safety": {
+      "materialThermal": {
+          "property": "Direct Clad Deck (250–450°F) vs. Saturated Steam Jacket (15–50 PSI / 250–298°F)",
+          "threshold": "Tilt cutoff at 5°–10° tilt | Kettle PRV calibrated to MAWP (15–50 PSI)",
+          "details": "Direct braising decks enable Maillard browning above 300°F; ASME Section VIII steam jackets cap wall temp at saturation for zero-scorch simmering."
+      },
+      "safetyStandard": {
+          "organization": "ASME / NSF International / UL",
+          "standard": "ASME BPVC Section VIII Div 1, NSF/ANSI 4 & UL 197",
+          "citation": "Governs pressure-vessel relief valves, 304/316L food-contact metallurgy, and tilt-interlock thermal shutoffs."
+      },
+      "applianceSpecs": {
+          "parameter": "Batch Transfer & FDA § 3-501.14 Cooling Protocol",
+          "guideline": "Verify tilt-cutoff switch daily, inspect kettle PRV & condensate trap, and cool cooked food 135°F→70°F in ≤2h and →41°F in ≤6h."
+      }
+  },
+  "ro-reverse-osmosis-vs-activated-carbon-pitcher-pfas-lead": {
+      "materialThermal": {
+          "property": "0.0001 µm TFC RO Membrane vs. Granular Activated Carbon / Ion-Exchange Media",
+          "threshold": "EPA PFAS MCL: 4.0 ppt (PFOA/PFOS) | EPA Lead Action Level: 10 ppb",
+          "details": "RO rejects dissolved ions, short-chain PFAS, arsenic V, and microplastics; GAC pitchers rely on adsorption kinetics and saturate rapidly under high TDS."
+      },
+      "safetyStandard": {
+          "organization": "US EPA / NSF International",
+          "standard": "NSF/ANSI 58 (RO), NSF/ANSI 53 (Health Effects) & NSF/ANSI 42 (Aesthetic)",
+          "citation": "Distinguishes true heavy-metal/PFAS reduction (NSF 58 & 53) from taste/odor-only carbon filtration (NSF 42)."
+      },
+      "applianceSpecs": {
+          "parameter": "Filter Replacement & Biofilm Control Schedule",
+          "guideline": "Replace RO pre-filters every 6–12 mo & membrane every 2–3 yr; replace pitcher cartridges every 40 gal / 2 mo and store chilled."
+      }
+  },
+  "carbon-steel-wok-vs-nonstick-wok-high-heat-stir-fry": {
+      "materialThermal": {
+          "property": "1.5–2.0 mm Carbon Steel (750°F+ Safe) vs. PTFE/Sol-Gel Coating (450–500°F Ceiling)",
+          "threshold": "PTFE pyrolysis onset: >500°F (260°C) | Refined avocado oil smoke point: ~520°F (271°C)",
+          "details": "High-BTU stir-frying exceeds fluoropolymer thermal ceilings in <90 seconds dry; bare carbon steel forms an inert polymerized lipid patina."
+      },
+      "safetyStandard": {
+          "organization": "FDA / ACGIH / NSF",
+          "standard": "21 CFR 175.300 (Resinous/Polymeric Coatings) & ASHRAE 62.2 Exhaust Ventilation",
+          "citation": "Establishes thermal stability limits for fluoropolymer coatings and mandatory kitchen exhaust capture for high-heat oil aerosols."
+      },
+      "applianceSpecs": {
+          "parameter": "High-Heat Stir-Fry & Ventilation Protocol",
+          "guideline": "Blue and season bare carbon steel once, cook with ≥450°F smoke-point oil, run vented range hood, and never dry-preheat PTFE >450°F."
+      }
+  },
+  "hard-anodized-aluminum-vs-clad-stainless-steel-cookware": {
+      "materialThermal": {
+          "property": "Sealed 304/316L Stainless Cladding vs. Type III Anodized Al₂O₃ (~25–50 µm)",
+          "threshold": "EFSA Aluminum TWI: 1 mg/kg bw/week | Stainless safe >600°F vs. PTFE-lined anodized ≤500°F",
+          "details": "Clad stainless isolates the conductive aluminum core from acidic foods and alkaline detergents; anodized aluminum fails under high-pH dishwasher cycles."
+      },
+      "safetyStandard": {
+          "organization": "EFSA / Council of Europe / NSF",
+          "standard": "EFSA 2008 Aluminum TWI, CoE Metals & Alloys Resolution CM/Res(2013)9 & NSF/ANSI 51",
+          "citation": "Sets tolerable weekly aluminum intake (1 mg/kg bw) and specific release limits (SRLs) for nickel/chromium in food-contact stainless alloys."
+      },
+      "applianceSpecs": {
+          "parameter": "Acidic Simmer & Cleaning Protocol",
+          "guideline": "Use clad 304/316 stainless for tomato/vinegar reductions and dishwasher cycles; hand-wash hard-anodized aluminum with neutral pH soap."
+      }
+  },
+  "quartz-countertop-vs-granite-countertop-silicosis-radon-safety": {
+      "materialThermal": {
+          "property": "Natural Granite (20–45% Silica, >1,200°F) vs. Engineered Quartz (85–93% Silica, ~300°F Resin Limit)",
+          "threshold": "OSHA Silica PEL: 50 µg/m³ (8-hr TWA) | EPA Radon Action Level: 4.0 pCi/L",
+          "details": "Finished slabs are safe for food contact; high silica dust risk occurs during dry fabrication, while quartz resin yellows/cracks under >300°F radiant heat."
+      },
+      "safetyStandard": {
+          "organization": "OSHA / US EPA / NSF International",
+          "standard": "OSHA 29 CFR 1926.1153 / Cal/OSHA ETS, EPA Radon 4.0 pCi/L & NSF/ANSI 51",
+          "citation": "Regulates respirable crystalline silica exposure during fabrication, indoor radon action thresholds, and non-porous food-zone sanitation."
+      },
+      "applianceSpecs": {
+          "parameter": "Countertop Heat & Sealing Protocol",
+          "guideline": "Use trivets under hot appliances on quartz, seal granite every 1–2 years with pH-neutral care, and forbid dry-cutting indoors."
+      }
   }
 };
