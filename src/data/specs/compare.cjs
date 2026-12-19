@@ -4926,5 +4926,85 @@ module.exports = {
           "parameter": "Cookware-Matched Turner Selection Protocol",
           "guideline": "Use 304 stainless on cast iron/carbon/steel pans; use BfR XV platinum silicone or solid hardwood on coated nonstick; discard melted nylon immediately."
       }
+  },
+  "commercial-rinse-aid-vs-plain-hot-water-rinse": {
+      "materialThermal": {
+          "property": "Alcohol Ethoxylate Surfactant Carryover vs. Pure 180°F (82°C) Thermal Final Rinse",
+          "threshold": "In-Vitro Organoid TEER Disruption: ~1:20,000–1:40,000 | NSF 3 Surface Temp: ≥160°F (71°C)",
+          "details": "Rapid 60–90 s commercial cycles leave trace non-ionic surfactants when dosing pumps drift; plain hot-water final rinsing eliminates surfactant film while achieving 5-log thermal sanitization."
+      },
+      "safetyStandard": {
+          "organization": "JACI / NSF International / US FDA / EU",
+          "standard": "Ogulur et al. (2023, PMID: 36464527), NSF/ANSI 3, FDA 21 CFR § 178.1010 & EC 648/2004",
+          "citation": "Establishes epithelial barrier disruption dilutions for alcohol ethoxylates alongside commercial warewashing sanitation temperature standards."
+      },
+      "applianceSpecs": {
+          "parameter": "Low-Residue Dishwashing Protocol",
+          "guideline": "Use plain hot-water final rinsing for baby gear, silicone, and home plates; in commercial machines calibrate injectors to minimum OEM dose with softened water."
+      }
+  },
+  "bone-china-vs-porcelain-dinnerware-lead-cadmium": {
+      "materialThermal": {
+          "property": "Bone China (~1,250–1,280°C, Bone Ash) vs. Hard-Paste Porcelain (~1,300–1,400°C)",
+          "threshold": "FDA CPG 7117.07/06: Cups/Mugs 0.5 µg/mL Pb/Cd | EU 84/500/EEC Cat 1: 0.8/0.07 mg/dm²",
+          "details": "Heavy-metal migration originates primarily from low-fire decorative overglaze pigments (700–850°C) and rim enamels rather than plain white vitrified bodies."
+      },
+      "safetyStandard": {
+          "organization": "US FDA / European Commission / EU RASFF",
+          "standard": "FDA CPG 7117.06 & 7117.07 (ASTM C738/C927), Dir. 84/500/EEC & 2005/31/EC, RASFF 2026.6316/4680",
+          "citation": "Defines acetic-acid migration action limits for ceramic flatware, hollowware, mugs, and 20 mm drinking rims."
+      },
+      "applianceSpecs": {
+          "parameter": "Low-Lead Dinnerware Selection Rule",
+          "guideline": "Select plain, undecorated white porcelain/bone china with current ASTM C738/Prop 65 testing; exclude metallic-trimmed or crazed vintage pieces from microwaves and acidic foods."
+      }
+  },
+  "hard-anodized-vs-bare-aluminum-cookware": {
+      "materialThermal": {
+          "property": "Sealed Hard-Anodized Al₂O₃ Layer vs. Thin Native Bare Aluminum Oxide (~2–5 nm)",
+          "threshold": "Acidic Al³⁺ Leaching Reduction: ~95%–97% lower | Nonstick Limit (if coated): ≤260°C (500°F)",
+          "details": "Organic acids and chlorides break down bare aluminum’s native film rapidly, whereas electrochemical hard-anodization stabilizes the surface unless deeply scratched or alkaline-etched."
+      },
+      "safetyStandard": {
+          "organization": "US FDA / EFSA / Published Food Chemistry",
+          "standard": "FDA Food Code § 4-101.11, EFSA TWI 1 mg Al/kg bw/week & Dec 2025 FDA Saucepan Lead Recall",
+          "citation": "Benchmarks reactive food-contact aluminum leaching limits and highlights alloy-impurity lead risks in uncertified cookware."
+      },
+      "applianceSpecs": {
+          "parameter": "Cookware Care & Acidic-Cooking Protocol",
+          "guideline": "Hand-wash only with neutral dish soap; avoid long acidic simmers in bare aluminum and verify whether hard-anodized interiors contain PTFE before high-heat searing."
+      }
+  },
+  "cotton-dish-towel-vs-paper-towels-sanitation": {
+      "materialThermal": {
+          "property": "Multi-Use Damp Cotton Fiber Matrix vs. Single-Use Disposable Cellulose",
+          "threshold": "Laundry Thermal Kill Target: ≥60°C (140°F) | Positive Domestic Towels: 49% (n=100)",
+          "details": "Moisture retention and multi-task wiping convert cotton towels into cross-contamination vectors, whereas disposable sheets eliminate microbial carryover for raw-protein cleanup."
+      },
+      "safetyStandard": {
+          "organization": "ASM Microbe (2018) / USDA FSIS",
+          "standard": "Biranjia-Hurdoyal & Moodelly (2018) & USDA Cross-Contamination Guidelines",
+          "citation": "Quantifies household towel coliform, Enterococcus, and S. aureus prevalence linked to dampness and non-vegetarian prep."
+      },
+      "applianceSpecs": {
+          "parameter": "Dual-Zone Kitchen Towel Sanitation Protocol",
+          "guideline": "Dedicate disposable paper towels to raw meat/eggs/allergens; separate hand vs. dish cotton towels, hang fully dry, swap every 24–48 h, and launder at ≥60°C."
+      }
+  },
+  "freezer-paper-vs-parchment-paper-meat-freezing": {
+      "materialThermal": {
+          "property": "One-Sided PE-Coated Kraft Vapor Barrier vs. Silicone-Coated Breathable Parchment",
+          "threshold": "Freezer Target: ≤0°F (-18°C) | PE Melt Risk: ~220°F–240°F | Parchment Max: ~420°F–450°F",
+          "details": "Continuous polyethylene suppresses ice sublimation and lipid oxidation across 6–12 months; breathable parchment cannot prevent freezer burn when used as a standalone outer wrap."
+      },
+      "safetyStandard": {
+          "organization": "USDA FSIS / US FDA",
+          "standard": "USDA FSIS Freezing & Food Safety Guidance, FDA 21 CFR § 176.170",
+          "citation": "Distinguishes moisture-vapor-barrier freezer wraps from heat-resistant silicone baking papers for safe cold storage."
+      },
+      "applianceSpecs": {
+          "parameter": "Optimal Meat Freezing Stack Protocol",
+          "guideline": "Place parchment squares between patties for non-stick separation, then seal tightly in shiny-side-in PE freezer paper or heavy-duty freezer bags at ≤0°F."
+      }
   }
 };
