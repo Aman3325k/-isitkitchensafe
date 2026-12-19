@@ -44,6 +44,12 @@ const curatedTools: Array<{
   date: string;
 }> = [
   {
+    path: '/tools/commercial-steam-jacket-kettle-modeler/',
+    title: 'Commercial Steam-Jacketed Kettle Overpressure, SRV & Vacuum Implosion Modeler',
+    description: 'Model 2/3 steam jacket MAWP overpressure, ASME Section VIII Div. 1 relief valve fouling, condensate water hammer shock, post-boilout vacuum collapse, and NSF/ANSI 4 scald wave containment.',
+    date: '2026-12-19'
+  },
+  {
     path: '/tools/commercial-tilting-braising-pan-modeler/',
     title: 'Commercial Tilting Braising Pan Hydraulic Seal & Thermal Shock Warp Modeler',
     description: 'Model cold deglazing thermal shock plate warping (350°C to 2°C ΔT), Viton vs. NBR hydraulic cylinder seal breakdown at 140 bar, NSF H1 PAO hydraulic oil compliance, and ≤3.0°/s scald wave containment under NSF/ANSI 4 and OSHA.',
