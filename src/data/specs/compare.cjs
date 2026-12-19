@@ -4846,5 +4846,85 @@ module.exports = {
           "parameter": "Safe Hydration Vessel Usage Protocol",
           "guideline": "Use 304/316 stainless for acidic, hot, or carbonated drinks; restrict bare copper solely to plain neutral-pH cool water."
       }
+  },
+  "hdpe-vs-hard-maple-commercial-cutting-board": {
+      "materialThermal": {
+          "property": "Non-Porous NSF 51 HDPE (Heat-Sanitizable) vs. Close-Grained Hard Maple (Hand-Care Only)",
+          "threshold": "HDPE Dishwasher Rinse: up to 180°F (82°C) | Hard Maple: Manual wash, zero immersion",
+          "details": "HDPE tolerates commercial thermal and chemical sanitizing but sheds microplastics when deeply grooved; hard maple eliminates plastic shedding yet cracks if dishwashed."
+      },
+      "safetyStandard": {
+          "organization": "US FDA / NSF International",
+          "standard": "NSF/ANSI 2 & 51, FDA Food Code 2022 § 4-101.17 & § 4-501.12",
+          "citation": "Governs food-zone polymer purity, restricts wood to hard close-grained species, and mandates resurfacing or discarding scored boards."
+      },
+      "applianceSpecs": {
+          "parameter": "Dual-Board Prep & Sanitation Protocol",
+          "guideline": "Use color-coded HDPE for raw proteins (dishwasher sanitize) and hard maple for produce/bread (hand-wash, dry upright, oil with food-grade mineral oil)."
+      }
+  },
+  "commercial-high-temp-vs-chemical-sanitizing-dishwasher": {
+      "materialThermal": {
+          "property": "180°F Manifold / ≥160°F Surface Thermal Rinse vs. ≥120°F Chlorine (50–100 ppm)",
+          "threshold": "High-Temp Surface: ≥160°F (71°C) | Low-Temp Chlorine: 50–100 ppm free Cl₂",
+          "details": "Both achieve 5-log sanitization when calibrated; high-temp eliminates bleach residue while low-temp reduces steam and energy load."
+      },
+      "safetyStandard": {
+          "organization": "NSF International / US FDA",
+          "standard": "NSF/ANSI 3 & FDA Food Code 2022 § 4-703.11(B), § 4-501.114, § 4-501.116",
+          "citation": "Establishes mechanical warewashing surface temperatures, sanitizer concentration bands, and mandatory daily test-strip verification."
+      },
+      "applianceSpecs": {
+          "parameter": "Warewashing Verification & Material Exclusion",
+          "guideline": "Verify with 160°F thermal labels or ppm test strips every shift; strictly exclude cast iron, carbon steel, hardwood, and reactive unlined aluminum."
+      }
+  },
+  "polycarbonate-vs-stainless-steel-hotel-pan": {
+      "materialThermal": {
+          "property": "BPA-Based #7 Polycarbonate (-40°F to 210°F Max) vs. 18-8 / 304 Stainless Steel (500°F+)",
+          "threshold": "PC Hydrolysis / Crazing: >180°F wash or steam | 304 Stainless: ≥16% Cr, NSF 51 compliant",
+          "details": "Stainless steel conducts heat rapidly for blast chilling and eliminates BPA/microplastic migration under hot, fatty, or acidic foods."
+      },
+      "safetyStandard": {
+          "organization": "NSF International / European Commission / US FDA",
+          "standard": "NSF/ANSI 2 & 51, Reg. (EU) 2024/3190 & (EU) 2026/250, FDA 21 CFR § 177.1580",
+          "citation": "Mandates BPA elimination in EU food-contact plastics and ≥16% Cr corrosion-resistant alloys with ≥1/4 in. cleanable corner radii."
+      },
+      "applianceSpecs": {
+          "parameter": "Hot-Hold & Blast-Chill Pan Standard",
+          "guideline": "Mandate 304 stainless hotel pans for hot holding, ovens, acidic sauces, and rapid cooling; discard crazed or cloudy #7 PC pans immediately."
+      }
+  },
+  "nitrile-vs-vinyl-food-handling-gloves": {
+      "materialThermal": {
+          "property": "Plasticizer-Free Acrylonitrile-Butadiene Nitrile vs. 30–40%+ Plasticized PVC Vinyl",
+          "threshold": "Vinyl Fatty Contact: High DEHP/DINP migration | Nitrile: Negligible plasticizer leaching",
+          "details": "Nitrile provides intrinsic elasticity and oil resistance without unbound ortho-phthalates; vinyl readily sheds plasticizers into fatty foods and tears under stress."
+      },
+      "safetyStandard": {
+          "organization": "US FDA / European Commission",
+          "standard": "FDA 21 CFR § 177.2600, FDA Food Code § 2-301.16 & Reg. (EU) No 10/2011",
+          "citation": "Regulates food-contact elastomers, prohibits bare-hand contact with RTE foods, and sets fatty-simulant phthalate SML thresholds."
+      },
+      "applianceSpecs": {
+          "parameter": "Safe Single-Use Glove Selection Protocol",
+          "guideline": "Mandate powder-free food-grade nitrile for oily, acidic, or raw protein tasks; wash hands before donning and change gloves after every task switch."
+      }
+  },
+  "nylon-slotted-turner-vs-stainless-steel-turner": {
+      "materialThermal": {
+          "property": "Polyamide PA66 Nylon (~200–218°C max) vs. 304 Stainless Steel (>538°C+)",
+          "threshold": "EU PAA / MDA SML: ≤0.01 mg/kg (ND) | Nylon Softening: ~200°C | Steel: Zero organic melt",
+          "details": "Hot frying oils and pan rims degrade nylon, accelerating PAA/MDA release and microplastic fragmentation; 304 stainless steel eliminates thermal chemical leaching."
+      },
+      "safetyStandard": {
+          "organization": "European Commission / EU RASFF / CoE EDQM",
+          "standard": "Reg. (EU) No 10/2011, EU RASFF Alert 2026.10256 (MDA) & CoE CM/Res(2020)9",
+          "citation": "Enforces 0.01 mg/kg non-detectable PAA thresholds on nylon kitchenware and defines metal release limits for 304/316L stainless utensils."
+      },
+      "applianceSpecs": {
+          "parameter": "Cookware-Matched Turner Selection Protocol",
+          "guideline": "Use 304 stainless on cast iron/carbon/steel pans; use BfR XV platinum silicone or solid hardwood on coated nonstick; discard melted nylon immediately."
+      }
   }
 };
