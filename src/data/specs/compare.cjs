@@ -5086,5 +5086,85 @@ module.exports = {
           "parameter": "Safe Induction Glass Protection Protocol",
           "guideline": "Use mats solely for low-medium wet induction cooking (≤230°C); lift (never slide) dry clean pots on bare glass for searing, Boost, or warranty compliance."
       }
+  },
+  "infrared-charbroiler-vs-radiant-gas-charbroiler-pah": {
+      "materialThermal": {
+          "property": "Infrared Ceramic/Mesh Emitter vs. Gas Radiant/Lava-Rock Charbroiler",
+          "threshold": "EU 2023/915 Grilled Meat: ≤5.0 µg/kg BaP, ≤30.0 µg/kg PAH4 | Smoked: 2.0 / 12.0 µg/kg",
+          "details": "Infrared systems reduce direct fat-on-flame flare-ups yet still require lipid management and clean emitter shields to limit IARC Group 1 BaP aerosols."
+      },
+      "safetyStandard": {
+          "organization": "IARC / EU / OSHA / NIOSH / NFPA",
+          "standard": "Reg. (EU) 2023/915, OSHA 29 CFR 1910.1000 Table Z-1, NIOSH REL & NFPA 96 / UL 710",
+          "citation": "Benchmarks occupational coal-tar-pitch-volatile equivalents (0.10 mg/m³ NIOSH REL; 0.20 mg/m³ OSHA PEL) and commercial grease exhaust controls."
+      },
+      "applianceSpecs": {
+          "parameter": "Commercial Charbroiler Smoke & PAH Protocol",
+          "guideline": "Operate Type I NFPA 96 exhaust with UL 1046 stainless baffles, trim excess fat, never spray water on flare-ups, and replace grease-soaked lava rocks."
+      }
+  },
+  "bristle-free-helix-grill-brush-vs-nylon-grill-brush": {
+      "materialThermal": {
+          "property": "Continuous 316L Stainless Helix Coil vs. PA6 / PA66 Nylon Bristles",
+          "threshold": "Nylon Melt: ~175°C–220°C (PA6) / ~260°C (PA66) | 316L Safe: >500°C",
+          "details": "Eliminates loose wire-bristle detachment while separating hot-grate stainless cleaning from strictly cold-grate (<90°C) nylon polymer brushing."
+      },
+      "safetyStandard": {
+          "organization": "US CPSC",
+          "standard": "CPSC Recalls #26-339 (Nexgrill, ~10.2M), #26-601 & #26-717 (Cuisinart, ~3.6M)",
+          "citation": "2026 federal recall actions targeting wire-bristle grill brush detachment and GI perforation injuries."
+      },
+      "applianceSpecs": {
+          "parameter": "Safe Grill Grate Cleaning Protocol",
+          "guideline": "Use welded bristle-free stainless coils or wood scrapers for warm grates; reserve bright nylon brushes strictly for completely cold grates and inspect before cooking."
+      }
+  },
+  "stainless-baffle-filter-vs-aluminum-mesh-range-hood-filter": {
+      "materialThermal": {
+          "property": "Heavy-Gauge Stainless Steel Baffle vs. Knitted Bare Aluminum Mesh",
+          "threshold": "UL 1046 Flame Arrestance & Grease Extraction | Commercial pH-Safe Dishwasher Care",
+          "details": "Smooth stainless baffle channels drain liquid grease continuously away from flames; aluminum mesh holds fuel internally and corrodes in alkaline wash."
+      },
+      "safetyStandard": {
+          "organization": "NFPA / UL",
+          "standard": "NFPA 96 (Ventilation Control & Fire Protection) & UL 1046 Grease Filter Standard",
+          "citation": "Mandates listed flame-arresting grease filters in commercial hoods and prohibits standalone primary mesh panels."
+      },
+      "applianceSpecs": {
+          "parameter": "Hood Filter Maintenance & Fire Barrier Rule",
+          "guideline": "Keep UL 1046 stainless baffles snugly installed with zero gaps, empty grease cups regularly, and wash bare aluminum home mesh by hand in mild soap."
+      }
+  },
+  "imported-aluminum-milk-pan-vs-304-stainless-milk-pan-lead": {
+      "materialThermal": {
+          "property": "Uncertified Imported Aluminum / Hindalium Alloy vs. Certified 18/8 (304) Stainless Steel",
+          "threshold": "FDA Lead: Zero Safe Exposure Level | EFSA Al TWI: 1 mg/kg bw/wk | EDQM 2024 Ni: 0.14 mg/kg",
+          "details": "Encapsulated 304 stainless steel eliminates direct alloy contact and scrap-metal lead leaching while resisting acidic milk, tomato, and tamarind simmers."
+      },
+      "safetyStandard": {
+          "organization": "US FDA / EDQM / CoE",
+          "standard": "US FDA 2025–2026 Imported Cookware Lead Alerts & EDQM 2nd Ed. (2024) CM/Res(2020)9",
+          "citation": "Covers FDA safety alerts/recalls involving Sonex, Silver Horse, Chef Brand, IKM, Tiger White, A-Cook, Dolphin, and JK Vallabhdas."
+      },
+      "applianceSpecs": {
+          "parameter": "Cookware Recall Disposal & Replacement Protocol",
+          "guideline": "Stop using flagged aluminum/Hindalium pans immediately, dispose securely (never donate), and replace with certified 304/316L stainless steel or borosilicate glass."
+      }
+  },
+  "lump-charcoal-vs-charcoal-briquettes-pah-safety": {
+      "materialThermal": {
+          "property": "Certified Hardwood Lump Charcoal vs. Binder-Formulated Charcoal Briquettes",
+          "threshold": "EN 1860-2: Lump ≥75% C / ≤8% ash | Briquettes ≥60% C / ≤18% ash | EU BaP ≤5.0 µg/kg",
+          "details": "Pure carbonized wood avoids coal/resin binder contaminants; fat pyrolysis onto hot coals remains the dominant driver of food-surface BaP/PAH4."
+      },
+      "safetyStandard": {
+          "organization": "CEN / EU / PubMed Literature",
+          "standard": "EN 1860-2:2023 & Commission Regulation (EU) 2023/915 (BaP 5.0 / PAH4 30.0 µg/kg)",
+          "citation": "Synthesizes EN 1860-2 charcoal purity limits and comparative PubMed Σ16PAH inhalation/binder impurity audits."
+      },
+      "applianceSpecs": {
+          "parameter": "Low-PAH Outdoor Charcoal Grilling Protocol",
+          "guideline": "Ignite certified lump charcoal in a steel chimney (zero lighter fluid), wait until fully ashed, grill over indirect two-zone heat with a drip pan, and keep strictly outdoors."
+      }
   }
 };

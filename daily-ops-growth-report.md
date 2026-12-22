@@ -2,54 +2,51 @@
 
 **Run Date:** 2026-12-22 (UTC / IST)  
 **Engine Cadence:** Single-Task Focus (WIP=1) & Zero-Defect Protocol  
-**Completed Task:** **Wave 122 (`TOOL-CONSUMER-149`)** — Consumer Tool #105 Elevation (`commercial-charbroiler-pah-modeler`) & 3 High-Impact Safety Guides (`182 -> 185` / 5 languages, `925` localized articles, `+15` pages -> **`13,067` pages**)  
-**Production Release Commit:** `941e5e8`  
+**Completed Task:** **Wave 123 (`TOOL-CONSUMER-150`)** — High-Intent Material & Appliance Comparisons (`318 -> 323` / 5 languages, `1,615` localized pages, `+25` pages -> **`13,092` pages**)  
+**Production Release Commit:** *(recorded in follow-up commit)*  
 
 ---
 
 ## Track 1: Live Health & SRE Audit
-- **Endpoint:** `https://isitkitchensafe.com` -> **HTTP 200 OK**, **SSL Valid** (Issuer: Google Trust Services `WE1`, valid `2026-12-14` through `2027-02-11` IST), **TTFB: `910 ms`**
-- **Cloudflare Edge:** `Server: cloudflare`, `CF-Ray: a6ddf948a870c1fb-MRS`, `CF-Cache-Status: DYNAMIC`
+- **Endpoint:** `https://isitkitchensafe.com` -> **HTTP 200 OK**, **SSL Valid** (Issuer: Google Trust Services `WE1`, valid `2026-12-13 18:56:20 GMT` through `2027-02-11 17:56:13 GMT`), **TTFB: `886 ms`**
+- **Cloudflare Edge:** `Server: cloudflare`, `CF-Ray: a6de511c8b0da26a-MRS`
 - **Security Headers Verified:**
   - `Strict-Transport-Security: max-age=31536000; includeSubDomains; preload`
-  - `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), display-capture=()`
   - `Referrer-Policy: strict-origin-when-cross-origin`
   - `X-Content-Type-Options: nosniff`
   - *(Note: `Content-Security-Policy` and `X-Frame-Options` remain absent at the edge response; flagged for a dedicated security-headers hardening wave.)*
-- **Production Dependency Audit (`npm audit --omit=dev --json`):** `info: 0`, `low: 0`, `moderate: 6`, `high: 7`, `critical: 1`, `total: 14` (unchanged vs. Wave 121 baseline; zero new runtime dependencies introduced).
+- **Production Dependency Audit (`npm audit --omit=dev --json`):** `info: 0`, `low: 0`, `moderate: 6`, `high: 7`, `critical: 1`, `total: 14` (unchanged vs. Wave 122 baseline; zero new runtime dependencies introduced).
 
 ---
 
-## Track 2, 3 & 4: Wave 122 Engineering Deliverables (`13,052 -> 13,067` Pages)
-1. **Elevated Consumer Tool #105 (`commercial-charbroiler-pah-modeler`) Across All 5 Languages (`104 -> 105` allowlisted):**
-   - Added `commercial-charbroiler-pah-modeler` to [`src/data/consumer-tools-allowlist.json`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/data/consumer-tools-allowlist.json) (`SPECIAL_PAGES` already registered in [`src/i18n/utils.ts`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/i18n/utils.ts)).
-   - Upgraded [`src/components/CommercialCharbroilerPahModeler.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/components/CommercialCharbroilerPahModeler.astro) with full 5-language `ITEM_I18N` and `JS_STATUS_I18N` (fixing hardcoded English `<option>` labels, table columns, badges, clipboard report labels, and missing `pt` descriptions), fixed the string-math `calculatedBaP` bug (pure numeric calculations before display formatting), aligned benchmarks with **Commission Regulation (EU) 2023/915** (replacing EC 1881/2006 / 835/2011) and **NIOSH REL `0.10 mg/m³`**, and wired 6 allowlisted locale-aware related tool cards (`charcoal-gas-grill-pah-hca-modeler`, `outdoor-grill-bbq-safety-checker`, `range-hood-extraction-efficiency-modeler`, `gas-stove-benzene-no2-calculator`, `kitchen-fire-emergency-guide`, `culinary-oil-smoke-point-simulator`).
-   - Upgraded [`src/pages/tools/commercial-charbroiler-pah-modeler.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/tools/commercial-charbroiler-pah-modeler.astro) and [`src/pages/[lang]/tools/commercial-charbroiler-pah-modeler.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/%5Blang%5D/tools/commercial-charbroiler-pah-modeler.astro) with explicit `WebApplication`, `BreadcrumbList`, and `FAQPage` JSON-LD (excluding duplicate Layout schemas), companion guide cross-links, 3 regulatory metric cards, and visible 6-item `<details>` FAQ accordions across all 5 languages.
-2. **Published 3 Authoritative Fact-Checked Safety Guides Across All 5 Languages (`182 -> 185`, `925` localized articles, `+15` pages via [`scripts/build-wave122-guides.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/build-wave122-guides.cjs)):**
-   - `commercial-charbroiler-pah-nfpa-96-osha-safety-guide` — Companion to Tool #105 covering HACA lipid pyrolysis, **IARC Group 1** BaP, **Commission Regulation (EU) 2023/915** (`2.0/12.0 µg/kg` smoked vs. `5.0/30.0 µg/kg` heat-treated grilled/derogations), **OSHA `29 CFR 1910.1000` Table Z-1** (`0.20 mg/m³` TWA), **NIOSH REL** (`0.10 mg/m³` TWA), **NFPA 96 / UL 710 / IMC** (`400–500+ CFM/ft`, `500 fpm` duct velocity), and the ~1,700× flash-steam water-spray ban.
-   - `nexgrill-cuisinart-wire-grill-brush-cpsc-recall-26-339-26-601-26-717-guide` — Covers ~13.8M recalled metal wire-bristle grill brushes: **Nexgrill Recall `#26-339`** (Mar 26, 2026, ~10.2M units, Home Depot, models `530-0024`–`530-0042`; 68 reports, 5 ingestions) and **Conair / Cuisinart Recalls `#26-601`** (Jul 2, 2026, ~1.7M) + **`#26-717`** (Aug 27, 2026, +~1.9M, ~3.6M total; 54 reports, 3 ingestions), plus bristle-free 316L scraper/helix/chainmail swaps.
-   - `sonex-silver-horse-chef-brand-fda-lead-cookware-recall-guide` — Brand-by-brand FDA lead-leaching recall directory covering **Sonex Cookware** (Gujranwala, Pakistan; Alanwar Food Corp. / Balady Foods, Nov 2025), **Silver Horse** (`Caldero 28`, `Degda 24/20`, `Mathar Kadai 26`, milk pans; Goyal Group Inc.), **Chef Brand** (24-cm milk pans; Shata Traders / Punjab Supermarket), and **IKM / Indian Kitchen Mart / Lotus Mom Corp.** (San Jose, CA, 118 pcs incl. UPC `7023672411878`), plus FDA no-donation disposal and 304/316L swaps.
-3. **Ecosystem Wiring & Discovery ([`scripts/wire-wave122-elevation.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/wire-wave122-elevation.cjs)):**
-   - Added hero spotlight cards on [`src/pages/tools/index.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/tools/index.astro) and [`src/pages/[lang]/tools/index.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/%5Blang%5D/tools/index.astro) (`es`, `zh-cn`, `ja`).
-   - Wired `commercialCharbroilerPah` and `recallsScanner` contextual routing across `blog/[slug].astro`, `[lang]/blog/[slug].astro`, `compare/[slug].astro`, and `[lang]/compare/[slug].astro`.
-   - Updated [`src/pages/rss.xml.ts`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/rss.xml.ts), [`public/llms.txt`](file:///E:/Desktop/isitkitchensafe.com/safecheck/public/llms.txt), and [`README.md`](file:///E:/Desktop/isitkitchensafe.com/safecheck/README.md) (`13,067+` pages, `105` Home + `105` Commercial tools, `185` guides × 5 = `925` articles, and synced `318` comparisons × 5 = `1,590` pages).
+## Track 2, 3 & 4: Wave 123 Engineering Deliverables (`13,067 -> 13,092` Pages)
+1. **Published 5 Peer-Reviewed & Regulatory-Grounded Comparisons Across All 5 Languages (`318 -> 323`, `1,615` localized pages, `+25` pages via [`scripts/generate-wave123-comparisons.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/generate-wave123-comparisons.cjs)):**
+   - `infrared-charbroiler-vs-radiant-gas-charbroiler-pah` — Contrasts ceramic/metal-mesh infrared emitters against radiant/lava-rock gas charbroilers for flare-up lipid pyrolysis, IARC Group 1 BaP aerosols, **Commission Regulation (EU) 2023/915** (`5.0/30.0 µg/kg` grilled meat vs. `2.0/12.0 µg/kg` smoked), **OSHA `29 CFR 1910.1000` Table Z-1** (`0.20 mg/m³` TWA), **NIOSH REL** (`0.10 mg/m³` TWA), and **NFPA 96 / UL 710** exhaust capture.
+   - `bristle-free-helix-grill-brush-vs-nylon-grill-brush` — Synthesizes 2026 **CPSC Recalls `#26-339`** (~10.2M Nexgrill), **`#26-601`** (~1.7M Cuisinart), and **`#26-717`** (+~1.9M Cuisinart expansion, ~3.6M total) wire-bristle ingestion hazards, contrasting hot-grate welded 316L stainless helix coils against cold-grate-only nylon (`<90°C`; PA6 melt `~175°C–220°C`, PA66 `~260°C`).
+   - `stainless-baffle-filter-vs-aluminum-mesh-range-hood-filter` — Details why **NFPA 96** prohibits standalone primary aluminum mesh panels in commercial Type I hoods, **UL 1046** flame arrestance & continuous grease drainage, and dishwasher alkaline detergent corrosion on bare aluminum mesh.
+   - `imported-aluminum-milk-pan-vs-304-stainless-milk-pan-lead` — Contrasts **US FDA 2025–2026** lead-leaching imported cookware alerts & recalls (**Sonex**, **Silver Horse**, **Chef Brand** 24-cm milk pan, **IKM**, **Tiger White**, **A-Cook**, **Dolphin**, **JK Vallabhdas**; Hindalium/Indalium alloys) with zero safe lead exposure and no-donation disposal against certified **18/8 (304) / 316L** stainless steel (**EDQM 2nd Ed. 2024**, **EFSA 1 mg/kg bw/wk** Al TWI).
+   - `lump-charcoal-vs-charcoal-briquettes-pah-safety` — Synthesizes **EN 1860-2:2023** charcoal purity benchmarks (`≥75%` fixed carbon / `≤8%` ash lump vs. `≥60%` / `≤18%` briquettes, `≤8%` moisture), PubMed `Σ16PAH` binder/coal-impurity audits, **EU 2023/915** BaP limits, and two-zone indirect drip-pan grilling.
+2. **Canonical E-E-A-T Technical Specs & Contextual Tool Routing:**
+   - Populated 5 canonical `technicalSpecs` entries in [`src/data/specs/compare.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/data/specs/compare.cjs) (`318 -> 323`).
+   - Wired contextual interactive tool routing in [`src/pages/compare/[slug].astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/compare/%5Bslug%5D.astro) and [`src/pages/[lang]/compare/[slug].astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/%5Blang%5D/compare/%5Bslug%5D.astro) (`commercialCharbroilerPah`, `recallsScanner`, `rangeHood`, `charcoalGasGrillPah`).
+   - Updated [`public/llms.txt`](file:///E:/Desktop/isitkitchensafe.com/safecheck/public/llms.txt) and [`README.md`](file:///E:/Desktop/isitkitchensafe.com/safecheck/README.md) (`13,092+` pages, `323` comparisons × 5 = `1,615` pages).
 
 ---
 
 ## Verified Zero-Defect QA Gates
 | Audit Suite | Verified Result | Status |
 | :--- | :--- | :--- |
-| Static Production Build (`npm run build`) | **13,067** pages built in `2m 5s`, **0 errors** | PASS |
-| Link Integrity (`check-broken-links.js`) | **1,586,203** hrefs audited across **13,067** HTML files, **0 dead links** | PASS |
+| Static Production Build (`npm run build`) | **13,092** pages built in `2m 9s`, **0 errors** | PASS |
+| Link Integrity (`check-broken-links.js`) | **1,589,397** hrefs audited across **13,092** HTML files, **0 dead links** | PASS |
 | Slug Parity Across 11 Verticals | **1,907** items per language (**100% symmetric**) | PASS |
 | Redirects Budget (`generate-redirects.js`) | **1,980 / 2,000** lines (`20` headroom), **1,427** Edge entries | PASS |
-| Wave 122 Schema & Dist ([`test-wave122-schema.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/test-wave122-schema.cjs)) | **403 passed, 0 failed** (source, 5-lang tool `WebApplication`/`FAQPage`/`BreadcrumbList`, 15 guide pages, no raw LaTeX, `sitemap-0.xml`) | PASS |
-| Multilingual i18n Parity (`test:i18n -- --all --allow-legacy-2-faqs`) | **203,995 checks, 0 errors**, 764 legacy warnings | PASS |
-| Sitemap Audit (`npm run ops:sitemaps`) | **11,359 URLs** (`7646.1 KB`), status `OPTIMAL` | PASS |
-| IndexNow Dry-Run (`npm run ops:indexnow -- --dry-run`) | **11,447** deduplicated URLs (**105/105** allowlisted tools, **185** guides, **318** comparisons, 12 batches, `723.1 KB`) | PASS |
+| Wave 123 Schema & Dist ([`test-wave123-schema.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/test-wave123-schema.cjs)) | **635 passed, 0 failed** (5-lang parity, all 323 FAQ `{question, answer}` valid, `compare.cjs`, `FAQPage`/`BreadcrumbList`/`Article`/`WebPage`, 5-lang `hreflang`, zero raw LaTeX, `sitemap-0.xml`) | PASS |
+| Multilingual i18n Parity (`test:i18n -- --all --allow-legacy-2-faqs`) | **204,010 checks, 0 errors**, 764 legacy warnings | PASS |
+| Sitemap Audit (`npm run ops:sitemaps`) | **11,384 URLs** (`7667.6 KB`), status `OPTIMAL` | PASS |
+| IndexNow Dry-Run (`npm run ops:indexnow -- --dry-run`) | **11,472** deduplicated URLs (**105/105** allowlisted tools, **185** guides, **323** comparisons, 12 batches, `725.5 KB`) | PASS |
 | Engine Health (`npm run ops:quick`) | `210/210` tools registered (`1050/1050` locales), `77.6%` (`815/1050`) SEO compliant, 0 orphans | PASS |
 
 ---
 
-## Next Objective (`Wave 123 / TOOL-CONSUMER-150`)
-- Execute **Wave 123**: publish 5 peer-reviewed & regulatory-grounded comparisons across all 5 languages (`318 -> 323`, `1,615` localized pages, `+25` pages -> `13,092+` pages), populate `src/data/specs/compare.cjs`, and wire contextual tool routing.
+## Next Objective (`Wave 124 / TOOL-CONSUMER-151`)
+- Execute **Wave 124**: elevate Consumer Tool #106 (`commercial-conveyor-pizza-oven-modeler`) into the Consumer Tools allowlist across all 5 languages (`105 -> 106`) and publish 3 authoritative safety guides (`185 -> 188`, `940` localized articles, `+15` pages -> `13,107+` pages).
