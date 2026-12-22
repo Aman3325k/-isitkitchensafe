@@ -44,6 +44,12 @@ const curatedTools: Array<{
   date: string;
 }> = [
   {
+    path: '/tools/commercial-conveyor-broiler-catalytic-modeler/',
+    title: 'Commercial Conveyor Broiler Catalytic Converter Thermal Choke & Grease Aerosol Autoignition Modeler',
+    description: 'Model Pt/Pd honeycomb thermal choke (>0.18" w.g. Darcy-Weisbach backpressure), CO & acrolein spikes, >800°C sintering, and NFPA 96 Sec 10.2 grease duct autoignition.',
+    date: '2026-12-22'
+  },
+  {
     path: '/tools/commercial-ventless-hood-esp-modeler/',
     title: 'Commercial Ventless Kitchen Hood ESP, Ozone & Grease Vapor Modeler',
     description: 'Model 2-stage ESP corona wire fouling, Deutsch-Anderson capture (≤5.0 mg/m³ EPA Method 202), MnO2 ozone decomposition vs. OSHA / NIOSH / ACGIH limits, and UL 710B / NFPA 96 Ch. 14 interlocks.',

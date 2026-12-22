@@ -7,6 +7,7 @@ interface Props {
 }
 
 const { lang = 'en' } = Astro.props;
+const toolPrefix = lang === 'en' ? '/tools/' : `/${lang}/tools/`;
 
 interface Dict {
   badge: string;
@@ -34,9 +35,13 @@ interface Dict {
   burnerSliderHelp: string;
   presetsTitle: string;
   presetCompliant: string;
+  presetCompliantSub: string;
   presetChokeWarning: string;
+  presetChokeWarningSub: string;
   presetAutoignitionFlash: string;
+  presetAutoignitionFlashSub: string;
   presetThermalSintering: string;
+  presetThermalSinteringSub: string;
   diagnosticTitle: string;
   diagnosticSub: string;
   coreTempLabel: string;
@@ -49,8 +54,6 @@ interface Dict {
   primaryRiskLabel: string;
   mechanismsLabel: string;
   mitigationLabel: string;
-  scienceTitle: string;
-  scienceSub: string;
   tableTitle: string;
   tableSub: string;
   colModel: string;
@@ -71,7 +74,459 @@ interface Dict {
   rule4Text: string;
   copyReportBtn: string;
   copiedFeedback: string;
+  relatedToolsTitle: string;
+  relatedToolsSub: string;
 }
+
+const ITEM_I18N: Record<SupportedLanguage, {
+  broilers: Record<string, { name: string; short: string }>;
+  patties: Record<string, string>;
+  catalysts: Record<string, string>;
+  airflows: Record<string, string>;
+  metallurgies: Record<string, string>;
+}> = {
+  en: {
+    broilers: {
+      high_volume_fast_food: { name: 'High-Volume QSR Conveyor Charbroiler (125,000 BTU/hr, 900 Patties/hr, Dual-Belt)', short: 'High-Volume QSR Conveyor Charbroiler' },
+      compact_fast_casual: { name: 'Compact Fast-Casual Conveyor Broiler (65,000 BTU/hr, 450 Patties/hr, Single-Belt)', short: 'Compact Fast-Casual Conveyor Broiler' },
+      institutional_flame_broiler: { name: 'Industrial Commissary Mega-Broiler (210,000 BTU/hr, 1,400 Patties/hr, Tri-Belt)', short: 'Industrial Commissary Mega-Broiler' },
+      high_speed_infrared_hybrid: { name: 'High-Speed Gas Infrared Conveyor Broiler (95,000 BTU/hr, 750 Patties/hr, Direct Impingement)', short: 'High-Speed Gas Infrared Conveyor Broiler' },
+      aged_neglected_broiler: { name: 'Legacy 18-Year Commercial Broiler (110,000 BTU/hr, Poor Burner Air Ratio, Warped Frame)', short: 'Legacy 18-Year Commercial Broiler' }
+    },
+    patties: {
+      standard_80_20_beef: 'Standard 80/20 Ground Beef Patty (20% Raw Fat, 115g)',
+      premium_75_25_chuck: 'High-Fat 75/25 Ground Chuck Patty (25% Raw Fat, 150g)',
+      lean_90_10_sirloin: 'Lean 90/10 Sirloin Patty (10% Raw Fat, 115g)',
+      pork_breakfast_sausage: 'Pork Sausage Breakfast Patty (32% Fat, Sugar/Spice, 85g)',
+      plant_based_high_oil: 'Plant-Based Engineered Burger (Canola/Coconut Oil, 18% Fat, 115g)'
+    },
+    catalysts: {
+      factory_clean: 'Factory Clean & Regenerated (0% Honeycomb Occlusion, Active Pt/Pd)',
+      light_soot_accumulation: 'Light Soot & Surface Carbon (15% Channel Occlusion)',
+      moderate_thermal_choke: 'Moderate Thermal Choke (45% Channel Occlusion, Vitreous Tar)',
+      severe_sintered_clog: 'Severe Carbon/Ash Clog & Honeycomb Sintering (75% Occlusion)'
+    },
+    airflows: {
+      high_velocity_dedicated: 'Dedicated Heavy-Duty Type I Canopy Hood (1,200 CFM, Clean Baffles)',
+      code_compliant_nominal: 'Standard Code-Compliant Type I Hood (900 CFM, Nominal Draw)',
+      restricted_grease_coated: 'Restricted Airflow / Grease-Loaded Baffles (600 CFM, Slipping Belt)',
+      severely_choked_exhaust: 'Severely Deficient Exhaust Draft (350 CFM, Blocked Duct / Blower Fail)'
+    },
+    metallurgies: {
+      standard_pt_pd_alumina: 'Dual Pt/Pd on Gamma-Alumina (5:1 Pt/Pd, 35 g/ft³)',
+      high_porosity_zeolite: 'Zeolite-Enhanced Pt/Pd Honeycomb (45 g/ft³, Hydrothermal)',
+      thermally_sintered_degraded: 'Thermally Sintered Degraded Washcoat (>800°C Agglomerated)',
+      poisoned_phosphorus_sulfur: 'Phosphorus/Sulfur Chemically Poisoned Monolith'
+    }
+  },
+  es: {
+    broilers: {
+      high_volume_fast_food: { name: 'Asador Continuo QSR Alto Volumen (125,000 BTU/h, 900 piezas/h, Doble Cinta)', short: 'Asador Continuo QSR Alto Volumen' },
+      compact_fast_casual: { name: 'Asador Continuo Fast-Casual Compacto (65,000 BTU/h, 450 piezas/h, 1 Cinta)', short: 'Asador Continuo Fast-Casual Compacto' },
+      institutional_flame_broiler: { name: 'Mega-Asador Industrial Comisariato (210,000 BTU/h, 1,400 piezas/h, Triple Cinta)', short: 'Mega-Asador Industrial Comisariato' },
+      high_speed_infrared_hybrid: { name: 'Asador Continuo Infrarrojo de Gas (95,000 BTU/h, 750 piezas/h)', short: 'Asador Continuo Infrarrojo de Gas' },
+      aged_neglected_broiler: { name: 'Asador Antiguo de 18 Años (110,000 BTU/h, Mala Mezcla Aire/Gas, Marco Deformado)', short: 'Asador Antiguo de 18 Años' }
+    },
+    patties: {
+      standard_80_20_beef: 'Hamburguesa Estándar Res 80/20 (20% Grasa, 115 g)',
+      premium_75_25_chuck: 'Hamburguesa Alta Grasa 75/25 (25% Grasa, 150 g)',
+      lean_90_10_sirloin: 'Hamburguesa Magra 90/10 (10% Grasa, 115 g)',
+      pork_breakfast_sausage: 'Salchicha de Cerdo Desayuno (32% Grasa + Azúcares, 85 g)',
+      plant_based_high_oil: 'Hamburguesa Vegetal con Aceite de Canola/Coco (18% Grasa, 115 g)'
+    },
+    catalysts: {
+      factory_clean: 'Limpio de Fábrica y Regenerado (0% Oclusión, Pt/Pd Activo)',
+      light_soot_accumulation: 'Hollín Superficial Leve (15% Oclusión de Celdas)',
+      moderate_thermal_choke: 'Ahogo Térmico Moderado (45% Oclusión, Alquitrán Vítreo)',
+      severe_sintered_clog: 'Colmatación Severa y Sinterización (75% Oclusión Crónica)'
+    },
+    airflows: {
+      high_velocity_dedicated: 'Campana Tipo I Dedicada Alta Velocidad (1,200 CFM, Filtros Limpios)',
+      code_compliant_nominal: 'Campana Tipo I Conforme a Norma (900 CFM Nominal)',
+      restricted_grease_coated: 'Flujo Restringido / Filtros Engrasados (600 CFM, Correa Floja)',
+      severely_choked_exhaust: 'Tiro Deficiente Severo (350 CFM, Conducto Obstruido / Falla Extractor)'
+    },
+    metallurgies: {
+      standard_pt_pd_alumina: 'Doble Pt/Pd en Gamma-Alúmina (5:1 Pt/Pd, 35 g/pie³)',
+      high_porosity_zeolite: 'Panal Pt/Pd con Zeolita Hidrotérmica (45 g/pie³)',
+      thermally_sintered_degraded: 'Recubrimiento Sinterizado Degradado (>800°C)',
+      poisoned_phosphorus_sulfur: 'Monolito Envenenado por Fósforo/Azufre'
+    }
+  },
+  pt: {
+    broilers: {
+      high_volume_fast_food: { name: 'Grelhador Contínuo QSR Alto Volume (125.000 BTU/h, 900/h, Dupla Esteira)', short: 'Grelhador Contínuo QSR Alto Volume' },
+      compact_fast_casual: { name: 'Grelhador Contínuo Fast-Casual Compacto (65.000 BTU/h, 450/h, 1 Esteira)', short: 'Grelhador Contínuo Fast-Casual Compacto' },
+      institutional_flame_broiler: { name: 'Mega-Grelhador Industrial (210.000 BTU/h, 1.400/h, Tripla Esteira)', short: 'Mega-Grelhador Industrial' },
+      high_speed_infrared_hybrid: { name: 'Grelhador Contínuo Infravermelho a Gás (95.000 BTU/h, 750/h)', short: 'Grelhador Contínuo Infravermelho a Gás' },
+      aged_neglected_broiler: { name: 'Grelhador Legado 18 Anos (110.000 BTU/h, Combustão Desregulada)', short: 'Grelhador Legado 18 Anos' }
+    },
+    patties: {
+      standard_80_20_beef: 'Hambúrguer Bovino Padrão 80/20 (20% Gordura, 115 g)',
+      premium_75_25_chuck: 'Hambúrguer Alto Teor de Gordura 75/25 (25% Gordura, 150 g)',
+      lean_90_10_sirloin: 'Hambúrguer Magro 90/10 (10% Gordura, 115 g)',
+      pork_breakfast_sausage: 'Hambúrguer de Linguiça Suína (32% Gordura + Açúcares, 85 g)',
+      plant_based_high_oil: 'Hambúrguer Vegetal com Óleo de Canola/Coco (18% Gordura, 115 g)'
+    },
+    catalysts: {
+      factory_clean: 'Limpo de Fábrica e Regenerado (0% Oclusão, Pt/Pd Ativo)',
+      light_soot_accumulation: 'Fuligem Superficial Leve (15% Oclusão)',
+      moderate_thermal_choke: 'Sufocamento Térmico Moderado (45% Oclusão, Alcatrão Vítreo)',
+      severe_sintered_clog: 'Entupimento Severo e Sinterização (75% Oclusão Crônica)'
+    },
+    airflows: {
+      high_velocity_dedicated: 'Coifa Tipo I Dedicada Alta Vazão (1.200 CFM, Chicanas Limpas)',
+      code_compliant_nominal: 'Coifa Tipo I Conforme Norma (900 CFM Nominal)',
+      restricted_grease_coated: 'Fluxo Restrito / Filtros Engordurados (600 CFM)',
+      severely_choked_exhaust: 'Tiragem Deficiente Severa (350 CFM, Duto Bloqueado / Falha Exaustor)'
+    },
+    metallurgies: {
+      standard_pt_pd_alumina: 'Duplo Pt/Pd em Gama-Alumina (5:1 Pt/Pd, 35 g/ft³)',
+      high_porosity_zeolite: 'Favo Pt/Pd com Zeólita Hidrotérmica (45 g/ft³)',
+      thermally_sintered_degraded: 'Revestimento Sinterizado Degradado (>800°C)',
+      poisoned_phosphorus_sulfur: 'Monólito Envenenado por Fósforo/Enxofre'
+    }
+  },
+  'zh-cn': {
+    broilers: {
+      high_volume_fast_food: { name: '快餐高负荷双链烤肉机（125,000 BTU/h，900块/h，双履带）', short: '快餐高负荷双链烤肉机' },
+      compact_fast_casual: { name: '紧凑型单链烤肉机（65,000 BTU/h，450块/h，单履带）', short: '紧凑型单链烤肉机' },
+      institutional_flame_broiler: { name: '中央厨房超大型三链烤炉（210,000 BTU/h，1,400块/h）', short: '中央厨房超大型三链烤炉' },
+      high_speed_infrared_hybrid: { name: '高速燃气红外链式烤炉（95,000 BTU/h，750块/h）', short: '高速燃气红外链式烤炉' },
+      aged_neglected_broiler: { name: '18年老旧失修烤炉（110,000 BTU/h，空燃比失调）', short: '18年老旧失修烤炉' }
+    },
+    patties: {
+      standard_80_20_beef: '标准 80/20 牛肉饼（20%生脂肪，115g）',
+      premium_75_25_chuck: '高脂 75/25 肥牛饼（25%生脂肪，150g）',
+      lean_90_10_sirloin: '瘦肉 90/10 西冷牛肉饼（10%生脂肪，115g）',
+      pork_breakfast_sausage: '早餐猪肉香肠饼（32%脂肪 + 糖/香料，85g）',
+      plant_based_high_oil: '高油植物基肉饼（菜籽/椰子油乳液，18%脂肪，115g）'
+    },
+    catalysts: {
+      factory_clean: '出厂洁净再生状态（0%堵塞，高活性 Pt/Pd）',
+      light_soot_accumulation: '表面轻微浮碳（15%孔道堵塞）',
+      moderate_thermal_choke: '中度热阻塞结焦（45%堵塞，玻璃质焦油）',
+      severe_sintered_clog: '重度碳灰死堵与烧结（75%堵塞，慢性窒息）'
+    },
+    airflows: {
+      high_velocity_dedicated: '专用重型 I 类排烟罩（1,200 CFM，洁净挡板）',
+      code_compliant_nominal: '标准合规 I 类排烟罩（900 CFM，额定风量）',
+      restricted_grease_coated: '气流受限 / 滤网重度积油（600 CFM，皮带打滑）',
+      severely_choked_exhaust: '严重排风不足（350 CFM，烟道堵塞 / 风机故障）'
+    },
+    metallurgies: {
+      standard_pt_pd_alumina: '双金属 Pt/Pd-γ氧化铝涂层（5:1 Pt/Pd，35 g/ft³）',
+      high_porosity_zeolite: '水热稳定沸石改性 Pt/Pd 蜂窝（45 g/ft³）',
+      thermally_sintered_degraded: '超温热烧结退化涂层（>800°C 晶粒团聚）',
+      poisoned_phosphorus_sulfur: '磷/硫化学中毒钝化载体'
+    }
+  },
+  ja: {
+    broilers: {
+      high_volume_fast_food: { name: 'QSR大量処理ダブルベルト焼き機（125,000 BTU/h・900枚/h）', short: 'QSR大量処理ダブルベルト焼き機' },
+      compact_fast_casual: { name: 'コンパクト単ベルト焼き機（65,000 BTU/h・450枚/h）', short: 'コンパクト単ベルト焼き機' },
+      institutional_flame_broiler: { name: 'セントラルキッチン大型3ベルト機（210,000 BTU/h・1,400枚/h）', short: 'セントラルキッチン大型3ベルト機' },
+      high_speed_infrared_hybrid: { name: '高速ガス赤外線コンベア機（95,000 BTU/h・750枚/h）', short: '高速ガス赤外線コンベア機' },
+      aged_neglected_broiler: { name: '18年経過旧型機（110,000 BTU/h・空燃比不良）', short: '18年経過旧型機' }
+    },
+    patties: {
+      standard_80_20_beef: '標準 80/20 ビーフパティ（生脂肪20%、115g）',
+      premium_75_25_chuck: '高脂肪 75/25 チャックパティ（生脂肪25%、150g）',
+      lean_90_10_sirloin: '赤身 90/10 サーロインパティ（生脂肪10%、115g）',
+      pork_breakfast_sausage: '朝食ポークソーセージパティ（脂肪32%＋糖・香辛料、85g）',
+      plant_based_high_oil: '植物性高油分パティ（菜種・ココナッツ油、脂肪18%、115g）'
+    },
+    catalysts: {
+      factory_clean: '工場出荷クリーン・再生済（閉塞0%、活性 Pt/Pd）',
+      light_soot_accumulation: '軽度スス付着（流路閉塞15%）',
+      moderate_thermal_choke: '中度熱チョーク（閉塞45%、ガラス質タール）',
+      severe_sintered_clog: '重度カーボン・灰詰まり＆焼結（閉塞75%）'
+    },
+    airflows: {
+      high_velocity_dedicated: '専用重負荷 Type I フード（1,200 CFM、清浄バッフル）',
+      code_compliant_nominal: '規格適合 Type I フード（900 CFM、定格風量）',
+      restricted_grease_coated: '風量低下 / 油脂詰まりバッフル（600 CFM）',
+      severely_choked_exhaust: '致命的排気不足（350 CFM、ダクト閉塞・ファン故障）'
+    },
+    metallurgies: {
+      standard_pt_pd_alumina: 'Pt/Pd 複合ガンマアルミナ（5:1 Pt/Pd、35 g/ft³）',
+      high_porosity_zeolite: 'ゼオライト改質高耐熱ハニカム（45 g/ft³）',
+      thermally_sintered_degraded: '熱焼結劣化ウォッシュコート（>800°C 凝集）',
+      poisoned_phosphorus_sulfur: 'リン・硫黄化学被毒モノリス'
+    }
+  }
+};
+
+const JS_STATUS_I18N: Record<SupportedLanguage, Record<string, string>> = {
+  en: {
+    pattiesUnit: 'patties/hr',
+    hrsUnit: 'hrs',
+    fireUnit: '% Fire',
+    fluePrefix: 'Flue',
+    ignitePrefix: 'Ignite',
+    marginFlashover: 'AUTOIGNITION FLASHOVER',
+    marginCritical: 'Critical Proximity',
+    marginSafe: 'Safe Margin',
+    coreSintering: 'Thermal Sintering (>800°C)',
+    coreHighStress: 'High Thermal Stress',
+    coreOptimal: 'Optimal Reaction Range',
+    bpSevere: 'Severe Flame Choke',
+    bpAboveMax: 'Above NFPA Max Draft',
+    bpBalanced: 'Draft Balanced',
+    destHigh: 'High Conversion',
+    destDegraded: 'Degraded Oxidation',
+    coClean: 'Clean Combustion (OSHA 50 / ACGIH 25)',
+    coElevated: 'Above ACGIH 25 / NIOSH 35 ppm',
+    coDanger: 'Exceeds OSHA 50 ppm PEL',
+    acroleinSafe: 'Sub-Irritant (<0.10 ppm)',
+    acroleinDanger: 'Exceeds 0.10 ppm OSHA/NIOSH',
+    badgeEmergency: 'EMERGENCY SHUTDOWN REQUIRED',
+    badgeCaution: 'NFPA 96 CAUTION / SERVICE REQUIRED',
+    badgeCompliant: 'NFPA 96 & SCAQMD 1138 COMPLIANT',
+    riskEmergencyTitle: 'Catastrophic Duct Flash Fire & Incomplete Combustion Runaway',
+    riskEmergencyDesc: 'Flue gas temperature ({flue}°C) has reached or exceeded the grease aerosol autoignition threshold ({ait}°C) or critical choke limits. Unburned lipid droplets entering the exhaust duct risk spontaneous ignition under NFPA 96.',
+    mechEmergencyTitle: 'Thermal Choke & Vapor-Phase Deflagration',
+    mechEmergencyDesc: 'Choked honeycomb channels (backpressure: {bp}" w.g.) restrict flue discharge while concentrated lipid vapors undergo rapid adiabatic thermal acceleration, triggering gas-phase deflagration.',
+    mitEmergencyTitle: 'Immediate Burner Lockout & Ansul R-102 Armed',
+    mitEmergencyDesc: 'Immediately shut off primary gas supply. Keep the Type I exhaust hood fan running to purge smoke, verify Ansul R-102 readiness, and do not open broiler access doors.',
+    riskCautionTitle: 'Flue Backpressure Thermal Choke & Soot Glaze',
+    riskCautionDesc: 'Static backpressure ({bp}" w.g.) exceeds the equipment draft limit ({maxBp}" w.g.) or core heat is elevated. Partial honeycomb fouling is starving primary burners, pushing CO to {co} ppm.',
+    mechCautionTitle: 'Darcy-Weisbach Porous Flow Boundary Decoupling',
+    mechCautionDesc: 'Cell occlusion increases channel velocity and pressure drop quadratically, driving turbulent backpressure and reducing primary air entrainment at Venturi burner orifices.',
+    mitCautionTitle: 'Mandatory 20-Min Burnout & Manometer Audit',
+    mitCautionDesc: 'Execute a 20-minute empty-conveyor thermal regeneration burnout at shift close, inspect grease baffles, and verify differential pressure interlock trip thresholds.',
+    riskSafeTitle: 'Normal Catalytic Operation • Low Fire Risk',
+    riskSafeDesc: 'Operating parameters stay within the safe envelope. Autoignition safety margin is +{margin}°C and grease destruction efficiency is {dest}%, meeting EPA Method 5G & SCAQMD 1138.',
+    mechSafeTitle: 'Optimal Heterogeneous Catalytic Oxidation',
+    mechSafeDesc: 'Platinum-palladium crystallite active sites efficiently oxidize vaporized triglycerides, acrolein, and carbon monoxide into CO2 and water vapor.',
+    mitSafeTitle: 'Routine Maintenance Protocol',
+    mitSafeDesc: 'Continue daily 20-minute empty-conveyor thermal regeneration and schedule quarterly ultrasonic alkaline surfactant immersion cleaning.',
+    copiedFeedback: 'Copied Telemetry!'
+  },
+  es: {
+    pattiesUnit: 'piezas/h',
+    hrsUnit: 'h',
+    fireUnit: '% Fuego',
+    fluePrefix: 'Escape',
+    ignitePrefix: 'Autoignición',
+    marginFlashover: 'AUTOIGNICIÓN INMINENTE',
+    marginCritical: 'Proximidad Crítica',
+    marginSafe: 'Margen Seguro',
+    coreSintering: 'Sinterización Térmica (>800°C)',
+    coreHighStress: 'Estrés Térmico Alto',
+    coreOptimal: 'Rango Óptimo de Reacción',
+    bpSevere: 'Ahogo Severo de Llama',
+    bpAboveMax: 'Sobre Tiro Máx NFPA',
+    bpBalanced: 'Tiro Equilibrado',
+    destHigh: 'Alta Conversión',
+    destDegraded: 'Oxidación Degradada',
+    coClean: 'Combustión Limpia (OSHA 50 / ACGIH 25)',
+    coElevated: 'Sobre ACGIH 25 / NIOSH 35 ppm',
+    coDanger: 'Excede PEL OSHA 50 ppm',
+    acroleinSafe: 'Bajo Umbral (<0.10 ppm)',
+    acroleinDanger: 'Excede 0.10 ppm OSHA/NIOSH',
+    badgeEmergency: 'PARADA DE EMERGENCIA REQUERIDA',
+    badgeCaution: 'PRECAUCIÓN NFPA 96 / SERVICIO REQUERIDO',
+    badgeCompliant: 'CONFORME NFPA 96 Y SCAQMD 1138',
+    riskEmergencyTitle: 'Fuego Súbito en Conducto y Combustión Incompleta Crítica',
+    riskEmergencyDesc: 'La temperatura de escape ({flue}°C) alcanzó o superó la autoignición de grasa ({ait}°C) o el límite crítico de ahogo. Las gotículas lipídicas sin quemar pueden inflamarse espontáneamente en el conducto.',
+    mechEmergencyTitle: 'Ahogo Térmico y Deflagración en Fase Vapor',
+    mechEmergencyDesc: 'Los canales colmatados (contrapresión: {bp}" c.a.) restringen el tiro mientras los vapores lipídicos concentrados aceleran adiabáticamente hacia la deflagración.',
+    mitEmergencyTitle: 'Corte Inmediato de Gas y Sistema Ansul R-102 Listo',
+    mitEmergencyDesc: 'Cierre de inmediato el suministro principal de gas. Mantenga la campana Tipo I encendida para purgar humo, verifique el sistema Ansul R-102 y no abra las tapas del asador.',
+    riskCautionTitle: 'Ahogo Térmico por Contrapresión y Barniz de Hollín',
+    riskCautionDesc: 'La contrapresión estática ({bp}" c.a.) supera el límite del equipo ({maxBp}" c.a.) o la temperatura central es elevada. La colmatación parcial eleva el CO a {co} ppm.',
+    mechCautionTitle: 'Desacople de Flujo Poroso Darcy-Weisbach',
+    mechCautionDesc: 'La oclusión celular eleva cuadráticamente la caída de presión y reduce el arrastre de aire primario en los inyectores Venturi del quemador.',
+    mitCautionTitle: 'Regeneración Térmica 20 Min y Auditoría Manométrica',
+    mitCautionDesc: 'Ejecute un ciclo de quemado de 20 minutos con cinta vacía al cierre, limpie filtros deflectores y verifique el presostato diferencial.',
+    riskSafeTitle: 'Operación Catalítica Normal • Bajo Riesgo de Incendio',
+    riskSafeDesc: 'Los parámetros permanecen dentro de la envolvente segura. Margen de autoignición +{margin}°C y destrucción de grasa {dest}%, cumpliendo EPA 5G y SCAQMD 1138.',
+    mechSafeTitle: 'Oxidación Catalítica Heterogénea Óptima',
+    mechSafeDesc: 'Los sitios activos de platino-paladio oxidan eficientemente triglicéridos vaporizados, acroleína y CO en CO2 y vapor de agua.',
+    mitSafeTitle: 'Protocolo de Mantenimiento Rutinario',
+    mitSafeDesc: 'Mantenga la regeneración térmica diaria de 20 minutos y programe limpieza ultrasónica alcalina cada 90 días.',
+    copiedFeedback: '¡Telemetría Copiada!'
+  },
+  pt: {
+    pattiesUnit: 'peças/h',
+    hrsUnit: 'h',
+    fireUnit: '% Chama',
+    fluePrefix: 'Escape',
+    ignitePrefix: 'Autoignição',
+    marginFlashover: 'AUTOIGNIÇÃO IMINENTE',
+    marginCritical: 'Proximidade Crítica',
+    marginSafe: 'Margem Segura',
+    coreSintering: 'Sinterização Térmica (>800°C)',
+    coreHighStress: 'Estresse Térmico Alto',
+    coreOptimal: 'Faixa Ótima de Reação',
+    bpSevere: 'Sufocamento Severo de Chama',
+    bpAboveMax: 'Acima do Tiro Máx NFPA',
+    bpBalanced: 'Tiragem Equilibrada',
+    destHigh: 'Alta Conversão',
+    destDegraded: 'Oxidação Degradada',
+    coClean: 'Combustão Limpa (OSHA 50 / ACGIH 25)',
+    coElevated: 'Acima ACGIH 25 / NIOSH 35 ppm',
+    coDanger: 'Excede PEL OSHA 50 ppm',
+    acroleinSafe: 'Abaixo do Limite (<0.10 ppm)',
+    acroleinDanger: 'Excede 0.10 ppm OSHA/NIOSH',
+    badgeEmergency: 'PARADA DE EMERGÊNCIA OBRIGATÓRIA',
+    badgeCaution: 'ATENÇÃO NFPA 96 / MANUTENÇÃO NECESSÁRIA',
+    badgeCompliant: 'CONFORME NFPA 96 E SCAQMD 1138',
+    riskEmergencyTitle: 'Incêndio Súbito no Duto e Descontrole de Combustão',
+    riskEmergencyDesc: 'A temperatura de exaustão ({flue}°C) atingiu ou excedeu o limite de autoignição da gordura ({ait}°C). Gotículas lipídicas não queimadas podem inflamar espontaneamente no duto.',
+    mechEmergencyTitle: 'Sufocamento Térmico e Deflagração em Fase Vapor',
+    mechEmergencyDesc: 'Canais obstruídos (contrapressão: {bp}" c.a.) bloqueiam a saída dos gases enquanto vapores concentrados aceleram rumo à deflagração.',
+    mitEmergencyTitle: 'Bloqueio Imediato de Gás e Sistema Ansul R-102',
+    mitEmergencyDesc: 'Feche imediatamente o gás principal. Mantenha a coifa Tipo I ligada para purgar fumaça, prepare o sistema Ansul R-102 e não abra as tampas.',
+    riskCautionTitle: 'Sufocamento por Contrapressão e Verniz de Fuligem',
+    riskCautionDesc: 'A contrapressão ({bp}" c.a.) excede o limite do equipamento ({maxBp}" c.a.). A oclusão parcial eleva o CO para {co} ppm.',
+    mechCautionTitle: 'Desacoplamento de Fluxo Poroso Darcy-Weisbach',
+    mechCautionDesc: 'A oclusão eleva quadraticamente a perda de carga e reduz a admissão de ar primário nos queimadores Venturi.',
+    mitCautionTitle: 'Queima Térmica 20 Min e Auditoria com Manômetro',
+    mitCautionDesc: 'Realize ciclo de queima a vazio de 20 minutos ao fim do turno, limpe os filtros chicana e teste o pressostato diferencial.',
+    riskSafeTitle: 'Operação Catalítica Normal • Baixo Risco de Incêndio',
+    riskSafeDesc: 'Parâmetros dentro da faixa segura. Margem de autoignição +{margin}°C e eficiência de destruição {dest}%, atendendo EPA 5G e SCAQMD 1138.',
+    mechSafeTitle: 'Oxidação Catalítica Heterogênea Ótima',
+    mechSafeDesc: 'Os sítios ativos de platina-paládio convertem triglicerídeos, acroleína e CO em CO2 e vapor d’água.',
+    mitSafeTitle: 'Protocolo de Manutenção de Rotina',
+    mitSafeDesc: 'Mantenha o ciclo diário de queima de 20 minutos e realize limpeza ultrassônica alcalina trimestral.',
+    copiedFeedback: 'Telemetria Copiada!'
+  },
+  'zh-cn': {
+    pattiesUnit: '块/小时',
+    hrsUnit: '小时',
+    fireUnit: '% 火力',
+    fluePrefix: '排烟',
+    ignitePrefix: '自燃点',
+    marginFlashover: '自燃闪爆警报',
+    marginCritical: '临界危险温差',
+    marginSafe: '安全温差裕度',
+    coreSintering: '超温热烧结 (>800°C)',
+    coreHighStress: '高热应力负荷',
+    coreOptimal: '最佳催化反应区',
+    bpSevere: '燃烧器严重窒息',
+    bpAboveMax: '超出 NFPA 负压上限',
+    bpBalanced: '排烟抽力平衡',
+    destHigh: '高效催化转化',
+    destDegraded: '氧化效率退化',
+    coClean: '洁净燃烧（OSHA 50 / ACGIH 25）',
+    coElevated: '高于 ACGIH 25 / NIOSH 35 ppm',
+    coDanger: '超出 OSHA 50 ppm PEL',
+    acroleinSafe: '低于刺激限值 (<0.10 ppm)',
+    acroleinDanger: '超出 0.10 ppm OSHA/NIOSH',
+    badgeEmergency: '必须立即紧急停机',
+    badgeCaution: 'NFPA 96 预警 / 须立即维护',
+    badgeCompliant: '符合 NFPA 96 与 SCAQMD 1138',
+    riskEmergencyTitle: '烟道油脂闪爆火灾与不完全燃烧失控',
+    riskEmergencyDesc: '排烟温度（{flue}°C）已逼近或超过油脂气溶胶自燃温度（{ait}°C）。未燃尽的脂质液滴进入烟道后可能在无明火条件下自发爆燃。',
+    mechEmergencyTitle: '热阻塞与气相脂质爆燃动力学',
+    mechEmergencyDesc: '蜂窝堵塞（背压 {bp}" w.g.）限制烟气排出，高浓度油烟蒸汽绝热蓄热触发气相闪燃。',
+    mitEmergencyTitle: '立即切断燃气并确认 Ansul R-102 战备',
+    mitEmergencyDesc: '立即关闭主燃气阀门，保持 I 类排烟罩风机运转排烟，检查 Ansul R-102 灭火装置，切勿掀开烤炉罩门。',
+    riskCautionTitle: '烟道背压热阻塞与焦油积碳预警',
+    riskCautionDesc: '静压背压（{bp}" w.g.）超过设备限值（{maxBp}" w.g.）或核心温度偏高。局部积碳正导致缺氧燃烧，CO 升至 {co} ppm。',
+    mechCautionTitle: '达西-魏斯巴赫多孔介质压降失稳',
+    mechCautionDesc: '孔道堵塞使压降呈平方级增长，显著抑制文丘里燃烧器一次空气吸入。',
+    mitCautionTitle: '执行 20 分钟空烧自洁与微压计核查',
+    mitCautionDesc: '闭店时以空履带高温空烧 20 分钟热解积碳，清洗挡油板并校验 0.18 in. w.g. 压差联锁开关。',
+    riskSafeTitle: '催化运行正常 • 火灾风险极低',
+    riskSafeDesc: '各项参数处于安全窗口。自燃安全裕度 +{margin}°C，油脂破坏率 {dest}%，满足 EPA 5G 与 SCAQMD 1138 要求。',
+    mechSafeTitle: '最佳多相催化无焰氧化',
+    mechSafeDesc: '铂/钯活性位点高效将挥发油脂、丙烯醛与一氧化碳转化为二氧化碳和水蒸气。',
+    mitSafeTitle: '常规预防性维保规范',
+    mitSafeDesc: '坚持每日 20 分钟空烧再生，并每 90 天进行一次弱碱性超声波浸泡清洗。',
+    copiedFeedback: '已复制遥测报告！'
+  },
+  ja: {
+    pattiesUnit: '枚/時',
+    hrsUnit: '時間',
+    fireUnit: '% 火力',
+    fluePrefix: '排煙',
+    ignitePrefix: '自然発火点',
+    marginFlashover: '自然発火フラッシュ警報',
+    marginCritical: '発火危険域接近',
+    marginSafe: '安全温度マージン',
+    coreSintering: '熱焼結領域 (>800°C)',
+    coreHighStress: '高熱ストレス状態',
+    coreOptimal: '最適触媒反応域',
+    bpSevere: '重度火炎チョーク',
+    bpAboveMax: 'NFPA許容背圧超過',
+    bpBalanced: '排気ドラフト正常',
+    destHigh: '高効率酸化分解',
+    destDegraded: '分解効率低下',
+    coClean: '正常燃焼（OSHA 50 / ACGIH 25）',
+    coElevated: 'ACGIH 25 / NIOSH 35 ppm 超過',
+    coDanger: 'OSHA 50 ppm PEL 超過',
+    acroleinSafe: '基準値未満 (<0.10 ppm)',
+    acroleinDanger: '0.10 ppm OSHA/NIOSH 超過',
+    badgeEmergency: '緊急遮断停止が必要',
+    badgeCaution: 'NFPA 96 注意 / 点検整備が必要',
+    badgeCompliant: 'NFPA 96 & SCAQMD 1138 適合',
+    riskEmergencyTitle: 'ダクト内油脂フラッシュ火災＆不完全燃焼暴走',
+    riskEmergencyDesc: '排ガス温度（{flue}°C）が油脂エアロゾル自然発火点（{ait}°C）に達したか重大な閉塞が発生しています。未燃油脂ミストがダクト内で自然発火する危険があります。',
+    mechEmergencyTitle: '熱チョークと気相油脂デフラグレーション',
+    mechEmergencyDesc: '閉塞したハニカム（背圧 {bp}" w.g.）が排気を阻害し、高濃度油脂蒸気が急速蓄熱して気相発火へ至ります。',
+    mitEmergencyTitle: '直ちにガス遮断・Ansul R-102 消火準備',
+    mitEmergencyDesc: '直ちに主ガス供給を停止し、Type I 排気フードを稼働させたまま排煙し、Ansul R-102 消火設備を確認して点検扉は開けないでください。',
+    riskCautionTitle: '排気背圧熱チョーク＆スス・タール固着警報',
+    riskCautionDesc: '静圧背圧（{bp}" w.g.）が機器上限（{maxBp}" w.g.）を超過またはコア高温です。不完全燃焼により CO が {co} ppm へ上昇しています。',
+    mechCautionTitle: 'ダルシー・ワイスバッハ多孔質圧損増大',
+    mechCautionDesc: 'セル閉塞により圧力損失が急増し、ベンチュリバーナーへの一次空気吸入が阻害されています。',
+    mitCautionTitle: '20分空焼き再生＆微差圧計点検を実施',
+    mitCautionDesc: '営業終了時に空ベルトで20分間高温空焼き再生を行い、バッフル清掃と 0.18 in. w.g. 差圧インターロックを点検してください。',
+    riskSafeTitle: '触媒運転正常 • 火災リスク低',
+    riskSafeDesc: '運転パラメーターは安全域内です。自然発火マージン +{margin}°C、油脂分解効率 {dest}% で EPA 5G・SCAQMD 1138 に適合しています。',
+    mechSafeTitle: '最適不均一系触媒酸化反応',
+    mechSafeDesc: '白金・パラジウム活性点が揮発油脂・アクロレイン・CO を無炎で CO2 と水蒸気へ効率的に酸化分解しています。',
+    mitSafeTitle: '定期予防保全プロトコル',
+    mitSafeDesc: '毎日の20分空焼き再生を継続し、90日ごとに弱アルカリ超音波洗浄を実施してください。',
+    copiedFeedback: 'コピー完了！'
+  }
+};
+
+const RELATED_TOOLS_META: Record<SupportedLanguage, Array<{ slug: string; icon: string; title: string; desc: string }>> = {
+  en: [
+    { slug: 'commercial-ventless-hood-esp-modeler', icon: '⚡', title: 'Ventless Hood ESP & Ozone Modeler', desc: 'Compare UL 710B ventless ESP hoods, EPA 202 (≤5.0 mg/m³), and ozone limits.' },
+    { slug: 'commercial-charbroiler-pah-modeler', icon: '🔥', title: 'Commercial Charbroiler PAH Modeler', desc: 'Simulate open gas charbroiler flare-ups, benzo[a]pyrene, and OSHA/NIOSH smoke limits.' },
+    { slug: 'commercial-conveyor-pizza-oven-modeler', icon: '🍕', title: 'Conveyor Pizza Oven CO Modeler', desc: 'Evaluate ANSI Z83.11 (800 ppm air-free CO) and OSHA/NIOSH/ACGIH CO exposure.' },
+    { slug: 'range-hood-extraction-efficiency-modeler', icon: '🌬️', title: 'Range Hood Extraction Efficiency Modeler', desc: 'Calculate CFM capture efficiency, static pressure, and make-up air balance.' },
+    { slug: 'gas-stove-benzene-no2-calculator', icon: '🧪', title: 'Gas Stove NO2 & Benzene Calculator', desc: 'Check indoor combustion gas buildup under active vs. degraded exhaust ventilation.' },
+    { slug: 'kitchen-fire-emergency-guide', icon: '🚒', title: 'Kitchen Fire Emergency Guide', desc: 'NFPA DO vs. NEVER DO response for grease duct flash fires and Ansul suppression.' }
+  ],
+  es: [
+    { slug: 'commercial-ventless-hood-esp-modeler', icon: '⚡', title: 'Campana Sin Ventilación ESP y Ozono', desc: 'Compare campanas UL 710B, EPA 202 (≤5.0 mg/m³) y límites de ozono.' },
+    { slug: 'commercial-charbroiler-pah-modeler', icon: '🔥', title: 'Parrilla Comercial y HAP', desc: 'Modele llamaradas de grasa, benzo[a]pireno y límites OSHA/NIOSH de humo.' },
+    { slug: 'commercial-conveyor-pizza-oven-modeler', icon: '🍕', title: 'Horno de Pizza de Cinta y CO', desc: 'Evalúe CO ANSI Z83.11 (800 ppm) y límites OSHA/NIOSH/ACGIH.' },
+    { slug: 'range-hood-extraction-efficiency-modeler', icon: '🌬️', title: 'Eficiencia de Campana Extractora', desc: 'Calcule CFM, presión estática y equilibrio de aire de reposición.' },
+    { slug: 'gas-stove-benzene-no2-calculator', icon: '🧪', title: 'NO2 y Benceno en Estufas de Gas', desc: 'Verifique acumulación de gases con ventilación activa o restringida.' },
+    { slug: 'kitchen-fire-emergency-guide', icon: '🚒', title: 'Emergencia de Incendios en Cocina', desc: 'Protocolo NFPA para incendios de grasa en conductos y supresión Ansul.' }
+  ],
+  pt: [
+    { slug: 'commercial-ventless-hood-esp-modeler', icon: '⚡', title: 'Coifa Sem Duto ESP e Ozônio', desc: 'Compare coifas UL 710B, EPA 202 (≤5.0 mg/m³) e limites de ozônio.' },
+    { slug: 'commercial-charbroiler-pah-modeler', icon: '🔥', title: 'Charbroiler Comercial e HPAs', desc: 'Simule labaredas de gordura, benzo[a]pireno e limites OSHA/NIOSH.' },
+    { slug: 'commercial-conveyor-pizza-oven-modeler', icon: '🍕', title: 'Forno de Esteira para Pizza e CO', desc: 'Avalie CO ANSI Z83.11 (800 ppm) e limites OSHA/NIOSH/ACGIH.' },
+    { slug: 'range-hood-extraction-efficiency-modeler', icon: '🌬️', title: 'Eficiência de Coifa Exaustora', desc: 'Calcule CFM, pressão estática e equilíbrio de ar de reposição.' },
+    { slug: 'gas-stove-benzene-no2-calculator', icon: '🧪', title: 'NO2 e Benzeno em Fogão a Gás', desc: 'Analise acúmulo de gases sob exaustão ativa ou restringida.' },
+    { slug: 'kitchen-fire-emergency-guide', icon: '🚒', title: 'Emergência de Incêndio na Cozinha', desc: 'Passos NFPA para fogo em dutos de gordura e supressão Ansul.' }
+  ],
+  'zh-cn': [
+    { slug: 'commercial-ventless-hood-esp-modeler', icon: '⚡', title: '无管道油烟罩 ESP 与臭氧模拟器', desc: '对比 UL 710B、EPA 202（≤5.0 mg/m³）与臭氧限值。' },
+    { slug: 'commercial-charbroiler-pah-modeler', icon: '🔥', title: '商用炭烤扒炉 PAH 模拟器', desc: '模拟油脂蹿火、苯并[a]芘与 OSHA/NIOSH 油烟限值。' },
+    { slug: 'commercial-conveyor-pizza-oven-modeler', icon: '🍕', title: '链式披萨烤炉 CO 模拟器', desc: '核查 ANSI Z83.11（800 ppm）与 OSHA/NIOSH/ACGIH 限值。' },
+    { slug: 'range-hood-extraction-efficiency-modeler', icon: '🌬️', title: '抽油烟机排烟效率模拟器', desc: '计算 CFM 排风捕集率、静压与补风平衡。' },
+    { slug: 'gas-stove-benzene-no2-calculator', icon: '🧪', title: '燃气灶 NO2 与苯计算器', desc: '评估排风正常与受限下的室内燃烧废气累积。' },
+    { slug: 'kitchen-fire-emergency-guide', icon: '🚒', title: '厨房火灾应急指南', desc: '烟道油脂闪燃与 Ansul 灭火系统 NFPA 应急处置规范。' }
+  ],
+  ja: [
+    { slug: 'commercial-ventless-hood-esp-modeler', icon: '⚡', title: '無排気フード ESP＆オゾンモデラー', desc: 'UL 710B、EPA 202（≤5.0 mg/m³）とオゾン基準を比較。' },
+    { slug: 'commercial-charbroiler-pah-modeler', icon: '🔥', title: '業務用チャーブロイラー PAH診断', desc: '油煙フレア・ベンゾ[a]ピレンと OSHA/NIOSH 基準を解析。' },
+    { slug: 'commercial-conveyor-pizza-oven-modeler', icon: '🍕', title: 'コンベアピザ炉 CO 診断', desc: 'ANSI Z83.11（800 ppm）と OSHA/NIOSH/ACGIH 基準を検証。' },
+    { slug: 'range-hood-extraction-efficiency-modeler', icon: '🌬️', title: 'レンジフード排気効率モデラー', desc: 'CFM 捕集効率・静圧損失・給気バランスを試算。' },
+    { slug: 'gas-stove-benzene-no2-calculator', icon: '🧪', title: 'ガスコンロ NO2・ベンゼン計算機', desc: '排気健全時と低下時の室内燃焼ガス蓄積を比較。' },
+    { slug: 'kitchen-fire-emergency-guide', icon: '🚒', title: 'キッチン火災 緊急対応ガイド', desc: 'ダクト油脂火災と Ansul 消火装置の NFPA 初動手順。' }
+  ]
+};
 
 const DICTIONARY: Record<SupportedLanguage, Dict> = {
   en: {
@@ -81,325 +536,353 @@ const DICTIONARY: Record<SupportedLanguage, Dict> = {
     controlsTitle: "Conveyor Charbroiler Aerodynamics, Catalytic & Combustion Controls",
     controlsSub: "Configure commercial broiler equipment class, burger patty fat chemistry, catalytic monolith condition, Type I exhaust hood ventilation CFM, washcoat metallurgy, and operational burn rates.",
     broilerLabel: "Commercial Conveyor Charbroiler Architecture & Burner Rating:",
-    broilerHelp: "QSR High-Volume Dual-Belt (125k BTU/hr) vs Compact Fast-Casual (65k BTU/hr) vs Industrial Commissary Mega-Broiler (210k BTU/hr) vs Infrared Hybrid vs Neglected 18-Year Unit.",
+    broilerHelp: "QSR High-Volume Dual-Belt (125k BTU/hr) vs Compact Fast-Casual (65k BTU/hr) vs Industrial Commissary Mega-Broiler (210k BTU/hr) vs Infrared Hybrid vs Legacy 18-Year Unit.",
     pattyLabel: "Meat Patty Lipid Formulation & Grease Aerosol Chemistry:",
-    pattyHelp: "Standard 80/20 Beef (18% aerosolization) vs High-Fat 75/25 Chuck (22.5%) vs Lean 90/10 Sirloin vs Breakfast Pork Sausage (32% fat + sugars) vs High-Oil Plant-Based Patty.",
+    pattyHelp: "Standard 80/20 Beef (18% aerosolization) vs High-Fat 75/25 Chuck (22.5%) vs Lean 90/10 Sirloin vs Pork Sausage (32% fat + sugars) vs Plant-Based Oil Patty.",
     catalystLabel: "Catalytic Monolith Honeycomb Cleanliness & Cell Condition:",
-    catalystHelp: "Factory Clean (0% occlusion) vs Light Surface Soot (15% occlusion) vs Moderate Thermal Choke (45% occlusion) vs Severe Carbon/Ash Sintered Clog (75% occlusion).",
+    catalystHelp: "Factory Clean (0% occlusion) vs Light Surface Soot (15%) vs Moderate Thermal Choke (45%) vs Severe Carbon/Ash Sintered Clog (75%).",
     airflowLabel: "Type I Exhaust Canopy Hood Draft Velocity & Duct CFM:",
-    airflowHelp: "High-Velocity Dedicated 1,200 CFM Hood vs Code-Compliant 900 CFM vs Restricted 600 CFM (Grease-Coated Baffles) vs Severe Exhaust Choke (350 CFM Blower Failure).",
+    airflowHelp: "Dedicated 1,200 CFM Hood vs Code-Compliant 900 CFM vs Restricted 600 CFM (Grease-Coated Baffles) vs Severe Choke (350 CFM Blower Fail).",
     metallurgyLabel: "Catalyst Honeycomb Washcoat Metallurgy & Precious Metal Loading:",
-    metallurgyHelp: "Dual Platinum/Palladium on Gamma-Alumina (5:1 Pt/Pd) vs Hydrothermal Zeolite-Enhanced (45 g/ft³) vs Thermally Sintered Degraded vs Chemically Poisoned.",
-    throughputSliderLabel: "Cooking Production Rate (Patties Broiled per Hour):",
-    throughputSliderHelp: "Continuous throughput across conveyor mesh belt (100 to 1,400 patties/hr; drives continuous grease mass flow rate into catalytic flame zone).",
-    hoursSliderLabel: "Continuous Operating Run Since Last Full Bake-Out / Degrease (Hours):",
-    hoursSliderHelp: "Hours running without high-heat burnout cycle (1 to 24 hours; accelerates soot glazing and flue backpressure accumulation).",
-    backpressureSliderLabel: "Measured Flue Collar Static Differential Pressure (in. w.g.):",
-    backpressureSliderHelp: "Exhaust stack static pressure drop (0.02 to 0.50 in. w.g.; values above 0.18 in. w.g. induce burner flame choking and soot generation).",
-    burnerSliderLabel: "Gas Burner Firing Rate (% of Rated Maximum Thermal Input):",
-    burnerSliderHelp: "Gas manifold modulating rate (50% to 100%; controls primary flame temperature and flue gas velocity through catalyst).",
+    metallurgyHelp: "Dual Pt/Pd on Gamma-Alumina (5:1 Pt/Pd) vs Hydrothermal Zeolite (45 g/ft³) vs Thermally Sintered Degraded vs Chemically Poisoned.",
+    throughputSliderLabel: "Cooking Production Rate (Patties Broiled/hr):",
+    throughputSliderHelp: "Continuous belt throughput (100 to 1,400 patties/hr; drives continuous grease mass flow into catalytic zone).",
+    hoursSliderLabel: "Hours Since Last Bake-Out / Degrease:",
+    hoursSliderHelp: "Hours running without 20-min burnout cycle (1 to 24 hours; accelerates soot glazing and flue backpressure).",
+    backpressureSliderLabel: "Measured Flue Collar Static Pressure (in. w.g.):",
+    backpressureSliderHelp: "Exhaust stack static pressure drop (0.02 to 0.50 in. w.g.; above 0.18 in. w.g. induces burner flame choking and CO spikes).",
+    burnerSliderLabel: "Gas Burner Firing Rate (% Max Thermal Input):",
+    burnerSliderHelp: "Gas manifold modulating rate (50% to 100%; controls primary flame temperature and flue gas velocity).",
     presetsTitle: "Critical Combustion & Fire Safety Presets",
-    presetCompliant: "NFPA 96 & SCAQMD Rule 1138 Gold Standard Compliance",
-    presetChokeWarning: "Catalytic Honeycomb Soot Choke & Flue Backpressure Warning",
-    presetAutoignitionFlash: "Catastrophic Grease Autoignition & Duct Flash Fire Runaway",
-    presetThermalSintering: "Washcoat Thermal Sintering & Metal Deactivation (>800°C)",
+    presetCompliant: "NFPA 96 & SCAQMD Rule 1138 Compliance",
+    presetCompliantSub: "Clean Pt/Pd Honeycomb • 900 CFM • 0.04\" Backpressure",
+    presetChokeWarning: "Honeycomb Soot Choke & Backpressure Warning",
+    presetChokeWarningSub: "45% Honeycomb Soot • High Grease • 0.20\" Backpressure",
+    presetAutoignitionFlash: "Grease Autoignition & Duct Flashover Runaway",
+    presetAutoignitionFlashSub: "75% Clog • 350 CFM Blower Fail • ΔT ≤ 0°C Flashover",
+    presetThermalSintering: "Washcoat Thermal Sintering (>800°C)",
+    presetThermalSinteringSub: "Core Temp > 800°C • Washcoat Nanoparticle Agglomeration",
     diagnosticTitle: "Real-Time Catalytic Combustion Kinetics & Fire Safety Telemetry",
-    diagnosticSub: "Real-time catalyst core temperature, flue backpressure, grease aerosol destruction efficiency, autoignition flash margin, toxic emissions, and code compliance.",
-    coreTempLabel: "Catalyst Honeycomb Core Temperature:",
-    backpressureLabel: "Flue Static Backpressure Differential:",
-    destructionLabel: "Grease Aerosol Destruction Efficiency:",
-    autoignitionMarginLabel: "Grease Autoignition Safety Margin (ΔT to Flash):",
-    coEmissionsLabel: "Flue Gas Carbon Monoxide (CO) Concentration:",
-    acroleinLabel: "Exhaust Acrolein Vapor Concentration:",
+    diagnosticSub: "Live catalyst core temperature, flue backpressure, grease aerosol destruction efficiency, autoignition flash margin, toxic emissions, and code compliance.",
+    coreTempLabel: "Catalyst Core Temp:",
+    backpressureLabel: "Flue Static Backpressure:",
+    destructionLabel: "Grease Destruction Eff.:",
+    autoignitionMarginLabel: "Autoignition Margin (ΔT):",
+    coEmissionsLabel: "Flue Gas CO Concentration:",
+    acroleinLabel: "Exhaust Acrolein Vapor:",
     complianceLabel: "NFPA 96, UL 197 & SCAQMD 1138 Compliance:",
     primaryRiskLabel: "Primary Failure Mode & Forensic Classification:",
     mechanismsLabel: "Combustion Fluid Dynamics & Catalytic Kinetics:",
     mitigationLabel: "Immediate Life-Safety Emergency Action Protocol:",
-    scienceTitle: "Heterogeneous Catalytic Oxidation, Flow Aerodynamics & Autoignition Kinetics",
-    scienceSub: "Scientific breakdown of noble metal exothermic catalysis, Darcy-Weisbach porous media backpressure, and lipid vapor flash fire envelopes.",
     tableTitle: "Commercial Conveyor Broiler & Catalytic Incinerator Specifications",
-    tableSub: "Engineering specifications, heat ratings, exhaust CFM requirements, normal backpressures, and catalyst matrix geometry across commercial broilers.",
+    tableSub: "Engineering specifications, heat ratings, exhaust CFM requirements, max backpressures, and catalyst matrix geometry.",
     colModel: "Commercial Broiler Model",
     colBtu: "Heat Input",
     colThroughput: "Rated Capacity",
     colCfm: "Exhaust CFM",
-    colBackpressure: "Max Flue Backpressure",
+    colBackpressure: "Max Backpressure",
     colCpsi: "Catalyst Matrix",
     rulesTitle: "Mandatory NFPA 96 & Industrial Commercial Broiler Directives",
     rulesSub: "Essential fire prevention codes, maintenance intervals, and catalytic cleaning protocols for commercial conveyor charbroilers.",
     rule1Title: "1. Daily Catalytic Honeycomb Thermal Burnout / Regeneration Cycle",
-    rule1Text: "At the close of daily kitchen operations, run conveyor burners at high firing rate for 20 minutes with conveyor empty to pyrolyze and incinerate surface grease soot before it glazes into vitreous carbon.",
+    rule1Text: "At close of daily kitchen operations, run conveyor burners at high fire for 20 minutes with conveyor empty to pyrolyze surface grease soot before it glazes into vitreous carbon.",
     rule2Title: "2. Differential Pressure Interlock Sensor Mandated (UL 197 / NFPA 96)",
-    rule2Text: "Install an exhaust collar static pressure switch calibrated to 0.18 in. w.g. If catalytic cell occlusion exceeds threshold, the interlock must automatically shut down main gas solenoids to prevent duct fire.",
-    rule3Title: "3. Quarterly Ultrasonic Chemical Cleaning of Platinum/Palladium Monolith",
-    rule3Text: "Remove catalytic converter every 90 days for ultrasonic immersion cleaning in specialized alkaline surfactant baths to dissolve baked phosphorus, sulfur, and mineral ash without stripping precious metals.",
-    rule4Title: "4. Dedicated Ansul R-102 Fire Suppression Nozzle Above Broiler Stack",
-    rule4Text: "Per NFPA 96 Section 10.2, position a dedicated high-flow wet chemical fire suppression discharge nozzle directly into the exhaust collar downstream of the catalytic converter to extinguish duct grease flash fires.",
+    rule2Text: "Install an exhaust collar static pressure switch calibrated to 0.18 in. w.g. If catalytic occlusion exceeds threshold, the interlock shuts down main gas solenoids to prevent duct fire.",
+    rule3Title: "3. Quarterly Ultrasonic Chemical Cleaning of Pt/Pd Monolith",
+    rule3Text: "Remove catalytic converter every 90 days for ultrasonic immersion in non-silicated alkaline surfactant bath to dissolve baked phosphorus, sulfur, and ash without stripping precious metals.",
+    rule4Title: "4. Dedicated Ansul R-102 Suppression Nozzle Above Broiler Stack",
+    rule4Text: "Per NFPA 96 Section 10.2, position a dedicated wet chemical fire suppression nozzle directly above the catalytic converter discharge to suppress duct grease flash fires.",
     copyReportBtn: "Copy Forensic Telemetry Audit",
-    copiedFeedback: "Copied Telemetry to Clipboard!"
+    copiedFeedback: "Copied Telemetry!",
+    relatedToolsTitle: "Related Commercial Ventilation & Fire Safety Tools",
+    relatedToolsSub: "Cross-check ventless hoods, PAH flare-ups, CO dispersion, and emergency grease fire protocols."
   },
   es: {
     badge: "Toxicología de Combustión y Prevención de Incendios",
     title: "Simulador de Ahogo Térmico y Autoignición de Aerosoles Grasos en Catalizadores de Asadores Continuos",
     subtitle: "Modela la colmatación de monolitos catalíticos de platino/paladio (300°C–550°C) en asadores de hamburguesas, contrapresión de escape y umbrales de autoignición según NFPA 96.",
     controlsTitle: "Controles Aerodinámicos, Catalíticos y de Combustión del Asador Continuo",
-    controlsSub: "Configure la clase de asador comercial, formulación lipídica de la carne, estado del panal catalítico, caudal de campana Tipo I, metalurgia del catalizador y tasas de cocción.",
+    controlsSub: "Configure la clase de asador comercial, formulación lipídica, estado del panal catalítico, caudal de campana Tipo I, metalurgia del catalizador y tasas de cocción.",
     broilerLabel: "Arquitectura del Asador Continuo y Potencia del Quemador:",
-    broilerHelp: "Asador Rápido Doble Cinta QSR (125k BTU/h) vs Fast-Casual Compacto (65k BTU/h) vs Mega-Asador Industrial (210k BTU/h) vs Híbrido Infrarrojo vs Unidad Descuidada de 18 Años.",
+    broilerHelp: "Asador Doble Cinta QSR (125k BTU/h) vs Compacto (65k) vs Mega-Asador Industrial (210k) vs Infrarrojo vs Unidad de 18 Años.",
     pattyLabel: "Formulación Lipídica y Química de Aerosoles de Grasa:",
-    pattyHelp: "Carne Estándar 80/20 (18% aerosolización) vs Alta Grasa 75/25 Chuck (22.5%) vs Magra 90/10 vs Salchicha de Cerdo (32% grasa + azúcares) vs Hamburguesa Vegetal Alta en Aceite.",
+    pattyHelp: "Res 80/20 (18% aerosol) vs Alta Grasa 75/25 (22.5%) vs Magra 90/10 vs Salchicha (32% grasa + azúcares) vs Vegetal.",
     catalystLabel: "Limpieza y Estado del Panal Monolítico Catalítico:",
-    catalystHelp: "Limpio de Fábrica (0% oclusión) vs Hollín Superficial Leve (15% oclusión) vs Ahogo Térmico Moderado (45% oclusión) vs Colmatación Severa Sinterizada (75% oclusión).",
+    catalystHelp: "Limpio (0% oclusión) vs Hollín Leve (15%) vs Ahogo Moderado (45%) vs Colmatación Severa Sinterizada (75%).",
     airflowLabel: "Caudal de Extracción de la Campana Tipo I (CFM):",
-    airflowHelp: "Campana Dedicada 1,200 CFM vs Conforme a Norma 900 CFM vs Flujo Restringido 600 CFM (Filtros Grasientos) vs Falla Severa del Extractor (350 CFM).",
+    airflowHelp: "Dedicada 1,200 CFM vs Conforme 900 CFM vs Restringida 600 CFM vs Falla Severa 350 CFM.",
     metallurgyLabel: "Metalurgia del Recubrimiento Catalítico y Carga de Metales Nobles:",
-    metallurgyHelp: "Platino/Paladio sobre Gamma-Alúmina (5:1 Pt/Pd) vs Zeolita Hidrotérmica (45 g/pie³) vs Recubrimiento Sinterizado Degradado vs Envenenado Químicamente.",
-    throughputSliderLabel: "Tasa de Producción (Hamburguesas Cocinadas por Hora):",
-    throughputSliderHelp: "Rendimiento continuo en la cinta transportadora (100 a 1,400 piezas/h; introduce flujo masivo constante de vapor lipídico).",
-    hoursSliderLabel: "Horas de Operación Continua sin Desengrase / Regeneración Térmica:",
-    hoursSliderHelp: "Tiempo continuo de operación sin pirólisis a alta temperatura (1 a 24 horas; acumula barniz de grasa y contrapresión).",
-    backpressureSliderLabel: "Presión Diferencial Estática Medida en la Chimenea (pulg. c.a.):",
-    backpressureSliderHelp: "Pérdida de carga en la salida de humos (0.02 a 0.50 pulg. c.a.; valores mayores a 0.18 provocan llama sucia y hollín).",
-    burnerSliderLabel: "Potencia del Quemador de Gas (% del Máximo Térmico):",
-    burnerSliderHelp: "Modulación del gas (50% a 100%; determina la temperatura de llama y velocidad de gases por el catalizador).",
+    metallurgyHelp: "Pt/Pd en Gamma-Alúmina (5:1) vs Zeolita Hidrotérmica (45 g/pie³) vs Sinterizado vs Envenenado.",
+    throughputSliderLabel: "Producción (Piezas/h):",
+    throughputSliderHelp: "Rendimiento continuo en cinta (100 a 1,400 piezas/h).",
+    hoursSliderLabel: "Horas Sin Desengrase Térmico:",
+    hoursSliderHelp: "Horas continuas sin ciclo de pirólisis de 20 min (1 a 24 h).",
+    backpressureSliderLabel: "Presión Estática en Chimenea (pulg. c.a.):",
+    backpressureSliderHelp: "Pérdida de carga (0.02 a 0.50 pulg. c.a.; >0.18 induce llama sucia y picos de CO).",
+    burnerSliderLabel: "Potencia del Quemador (% Máx):",
+    burnerSliderHelp: "Modulación del gas (50% a 100%).",
     presetsTitle: "Preajustes Críticos de Combustión y Seguridad Contra Incendios",
-    presetCompliant: "Cumplimiento Óptimo NFPA 96 y SCAQMD Norma 1138",
-    presetChokeWarning: "Alerta de Ahogo Catalítico por Hollín y Contrapresión",
-    presetAutoignitionFlash: "Autoignición Catastrófica de Grasa y Llamarada en Conducto",
-    presetThermalSintering: "Sinterización Térmica del Catalizador y Desactivación (>800°C)",
+    presetCompliant: "Cumplimiento Óptimo NFPA 96 y SCAQMD 1138",
+    presetCompliantSub: "Panal Pt/Pd Limpio • 900 CFM • 0.04\" Contrapresión",
+    presetChokeWarning: "Alerta de Ahogo Catalítico y Contrapresión",
+    presetChokeWarningSub: "45% Hollín • Alta Grasa • 0.20\" Contrapresión",
+    presetAutoignitionFlash: "Autoignición de Grasa y Llamarada en Conducto",
+    presetAutoignitionFlashSub: "75% Oclusión • 350 CFM • ΔT ≤ 0°C Flashover",
+    presetThermalSintering: "Sinterización Térmica (>800°C)",
+    presetThermalSinteringSub: "Núcleo > 800°C • Aglomeración de Nanopartículas",
     diagnosticTitle: "Cinética de Combustión Catalítica y Telemetría de Fuego en Tiempo Real",
-    diagnosticSub: "Temperatura del núcleo catalítico, contrapresión de humos, eficiencia de destrucción de grasa, margen de autoignición, emisiones tóxicas y cumplimiento normativo.",
-    coreTempLabel: "Temperatura del Núcleo Catalítico:",
-    backpressureLabel: "Presión Estática Diferencial en Chimenea:",
-    destructionLabel: "Eficiencia de Destrucción de Aerosoles Grasos:",
-    autoignitionMarginLabel: "Margen de Seguridad de Autoignición (ΔT a Ignición):",
-    coEmissionsLabel: "Concentración de Monóxido de Carbono (CO) en Humos:",
-    acroleinLabel: "Concentración de Vapor de Acroleína en Escape:",
-    complianceLabel: "Conformidad con NFPA 96, UL 197 y SCAQMD 1138:",
+    diagnosticSub: "Temperatura del núcleo, contrapresión, eficiencia de destrucción de grasa, margen de autoignición, emisiones tóxicas y cumplimiento normativo.",
+    coreTempLabel: "Temp. Núcleo Catalítico:",
+    backpressureLabel: "Contrapresión Estática:",
+    destructionLabel: "Destrucción de Grasa:",
+    autoignitionMarginLabel: "Margen Autoignición (ΔT):",
+    coEmissionsLabel: "Concentración CO Escape:",
+    acroleinLabel: "Vapor Acroleína Escape:",
+    complianceLabel: "Conformidad NFPA 96, UL 197 y SCAQMD 1138:",
     primaryRiskLabel: "Modo de Falla Primario y Clasificación Forense:",
-    mechanismsLabel: "Dinámica de Fluidos de Combustión y Cinética Catalítica:",
-    mitigationLabel: "Protocolo de Emergencia y Acción Correctiva Inmediata:",
-    scienceTitle: "Oxidación Catalítica Heterogénea, Aerodinámica y Cinética de Autoignición",
-    scienceSub: "Fundamentos científicos de catálisis exotérmica por metales nobles, pérdida de carga Darcy-Weisbach y envolventes de ignición de vapores lipídicos.",
+    mechanismsLabel: "Dinámica de Fluidos y Cinética Catalítica:",
+    mitigationLabel: "Protocolo de Emergencia y Acción Inmediata:",
     tableTitle: "Especificaciones de Asadores Continuos Comerciales e Incineradores",
-    tableSub: "Potencia térmica, requerimientos de extracción CFM, contrapresión máxima admisible y dimensiones del monolito catalítico.",
-    colModel: "Modelo de Asador Continuo",
-    colBtu: "Potencia Térmica",
-    colThroughput: "Capacidad Nominal",
+    tableSub: "Potencia térmica, caudal CFM, contrapresión máxima admisible y matriz catalítica.",
+    colModel: "Modelo de Asador",
+    colBtu: "Potencia",
+    colThroughput: "Capacidad",
     colCfm: "Caudal CFM",
     colBackpressure: "Contrapresión Máx",
     colCpsi: "Matriz Catalítica",
     rulesTitle: "Directivas Obligatorias NFPA 96 y Operación de Asadores Industriales",
-    rulesSub: "Códigos de prevención de incendios, intervalos de mantenimiento y limpieza ultrasónica de catalizadores comerciales.",
+    rulesSub: "Códigos de prevención de incendios, intervalos y limpieza ultrasónica.",
     rule1Title: "1. Ciclo Diario de Quemado Térmico / Regeneración del Panal",
-    rule1Text: "Al finalizar el turno, opere los quemadores a máxima potencia durante 20 minutos con la cinta vacía para pirolizar el hollín superficial antes de que cristalice en carbón vítreo.",
-    rule2Title: "2. Enclavamiento Obligatorio por Presostato Diferencial (UL 197 / NFPA 96)",
-    rule2Text: "Instale un sensor de presión estática en la chimenea calibrado a 0.18 pulg. c.a. Si el panal se obstruye, corte automáticamente el suministro de gas para evitar incendios en el conducto.",
-    rule3Title: "3. Limpieza Química Ultrasónica Trimestral del Monolito de Platino/Paladio",
-    rule3Text: "Desmonte el catalizador cada 90 días para lavado ultrasónico en baño alcalino específico, removiendo fósforo y cenizas minerales sin dañar los metales preciosos.",
-    rule4Title: "4. Boquilla Dedicada de Extinción Ansul R-102 en la Salida del Catalizador",
-    rule4Text: "Según NFPA 96 Sección 10.2, posicione una boquilla de agente químico húmedo directamente sobre la chimenea tras el catalizador para sofocar cualquier llamarada de grasa.",
+    rule1Text: "Al cerrar turno, opere los quemadores al máximo 20 minutos con cinta vacía para pirolizar el hollín superficial antes de que se vitrifique.",
+    rule2Title: "2. Enclavamiento por Presostato Diferencial (UL 197 / NFPA 96)",
+    rule2Text: "Instale sensor de presión estática calibrado a 0.18 pulg. c.a. para cortar automáticamente el suministro de gas si el panal se obstruye.",
+    rule3Title: "3. Limpieza Química Ultrasónica Trimestral del Monolito Pt/Pd",
+    rule3Text: "Desmonte el catalizador cada 90 días para baño alcalino ultrasónico no silicatado que disuelva fósforo y cenizas sin dañar metales nobles.",
+    rule4Title: "4. Boquilla Dedicada Ansul R-102 en la Salida del Catalizador",
+    rule4Text: "Según NFPA 96 Sección 10.2, posicione una boquilla húmeda dedicada directamente sobre la descarga del catalizador para sofocar llamaradas.",
     copyReportBtn: "Copiar Auditoría de Telemetría Forense",
-    copiedFeedback: "¡Telemetría Copiada al Portapapeles!"
+    copiedFeedback: "¡Telemetría Copiada!",
+    relatedToolsTitle: "Herramientas Relacionadas de Ventilación y Seguridad",
+    relatedToolsSub: "Verifique campanas sin ducto, HAP, CO y protocolos contra incendios."
   },
   pt: {
     badge: "Toxicologia de Combustão e Prevenção de Incêndios",
     title: "Simulador de Sufocamento Térmico e Autoignição de Aerossóis de Gordura em Catalisadores de Grelhadores Contínuos",
     subtitle: "Modela a obstrução do favo catalítico de platina/paládio (300°C–550°C) em grelhadores contínuos industriais, contrapressão de exaustão e limites de autoignição da NFPA 96.",
-    controlsTitle: "Controles Aerodinâmicos, Catalíticos e de Combustão do Grelhador Contínuo",
-    controlsSub: "Configure a arquitetura do grelhador, formulação lipídica da carne, estado do favo catalítico, vazão da coifa Tipo I, metalurgia do catalisador e taxas de queima.",
-    broilerLabel: "Arquitetura do Grelhador Contínuo e Potência do Queimador:",
-    broilerHelp: "Grelhador Rápido Dupla Esteira QSR (125k BTU/h) vs Fast-Casual Compacto (65k BTU/h) vs Mega-Grelhador Industrial (210k BTU/h) vs Híbrido Infravermelho vs Unidade Antiga de 18 Anos.",
-    pattyLabel: "Formulação Lipídica do Hambúrguer e Química do Aerossol:",
-    pattyHelp: "Carne Padrão 80/20 (18% aerossolização) vs Alto Teor de Gordura 75/25 Chuck (22.5%) vs Magra 90/10 vs Linguiça Suína (32% gordura + açúcares) vs Hambúrguer Vegetal com Alto Óleo.",
-    catalystLabel: "Limpeza e Condição do Favo Monolítico Catalítico:",
-    catalystHelp: "Limpo de Fábrica (0% oclusão) vs Fuligem Superficial Leve (15% oclusão) vs Sufocamento Térmico Moderado (45% oclusão) vs Colmatação Severa Sinterizada (75% oclusão).",
+    controlsTitle: "Controles Aerodinâmicos, Catalíticos e de Combustão",
+    controlsSub: "Configure o modelo de grelhador, perfil lipídico, condição do catalisador, vazão da coifa Tipo I, metalurgia e operação.",
+    broilerLabel: "Arquitetura do Grelhador Contínuo e Queimador:",
+    broilerHelp: "QSR Dupla Esteira (125k BTU/h) vs Compacto (65k) vs Mega-Grelhador (210k) vs Infravermelho vs Unidade 18 Anos.",
+    pattyLabel: "Formulação Lipídica e Aerossóis de Gordura:",
+    pattyHelp: "Bovina 80/20 vs Alta Gordura 75/25 vs Magra 90/10 vs Linguiça (32%) vs Vegetal.",
+    catalystLabel: "Limpeza e Condição do Favo Catalítico:",
+    catalystHelp: "Limpo (0%) vs Fuligem Leve (15%) vs Sufocamento Moderado (45%) vs Entupimento Severo (75%).",
     airflowLabel: "Vazão de Exaustão da Coifa Tipo I (CFM):",
-    airflowHelp: "Coifa Dedicada 1.200 CFM vs Conforme Norma 900 CFM vs Fluxo Restrito 600 CFM (Filtros Engordurados) vs Falha Grave de Exaustão (350 CFM).",
-    metallurgyLabel: "Metalurgia do Revestimento Catalítico e Carga de Metais Nobres:",
-    metallurgyHelp: "Platina/Paládio em Gama-Alumina (5:1 Pt/Pd) vs Zeólita Hidrotérmica (45 g/ft³) vs Revestimento Sinterizado Degradado vs Envenenado Quimicamente.",
-    throughputSliderLabel: "Taxa de Produção (Hambúrgueres Grelhados por Hora):",
-    throughputSliderHelp: "Rendimento contínuo na esteira (100 a 1.400 peças/h; introduz vazão mássica contínua de vapor lipídico na chama).",
-    hoursSliderLabel: "Horas de Operação Contínua sem Degelo / Queima Térmica:",
-    hoursSliderHelp: "Tempo de operação sem ciclo de pirólise a alta temperatura (1 a 24 horas; acumula verniz de gordura e contrapressão).",
-    backpressureSliderLabel: "Pressão Estática Diferencial Medida na Chaminé (pol. c.a.):",
-    backpressureSliderHelp: "Queda de pressão na exaustão (0.02 a 0.50 pol. c.a.; valores acima de 0.18 provocam queima incompleta e fuligem).",
-    burnerSliderLabel: "Potência dos Queimadores a Gás (% da Potência Máxima):",
-    burnerSliderHelp: "Modulação do gás (50% a 100%; controla temperatura primária da chama e velocidade dos gases pelo catalisador).",
-    presetsTitle: "Predefinições Críticas de Combustão e Segurança Contra Incêndios",
-    presetCompliant: "Conformidade Padrão Ouro NFPA 96 e SCAQMD Regra 1138",
-    presetChokeWarning: "Alerta de Sufocamento Catalítico por Fuligem e Contrapressão",
-    presetAutoignitionFlash: "Autoignição Catastrófica de Gordura e Chamariz em Dutos",
-    presetThermalSintering: "Sinterização Térmica do Catalisador e Desativação (>800°C)",
-    diagnosticTitle: "Cinética de Combustão Catalítica e Telemetria de Fogo em Tempo Real",
-    diagnosticSub: "Temperatura do núcleo catalítico, contrapressão de gases, eficiência de destruição de gordura, margem de autoignição, emissões tóxicas e conformidade técnica.",
-    coreTempLabel: "Temperatura do Núcleo Catalítico:",
-    backpressureLabel: "Pressão Estática Diferencial na Chaminé:",
-    destructionLabel: "Eficiência de Destruição de Aerossóis de Gordura:",
-    autoignitionMarginLabel: "Margem de Segurança para Autoignição (ΔT até Ignição):",
-    coEmissionsLabel: "Concentração de Monóxido de Carbono (CO) na Chaminé:",
-    acroleinLabel: "Concentração de Vapores de Acroleína no Escape:",
-    complianceLabel: "Conformidade com NFPA 96, UL 197 e SCAQMD 1138:",
-    primaryRiskLabel: "Modo Primário de Falha e Classificação Forense:",
-    mechanismsLabel: "Dinâmica dos Fluidos de Combustão e Cinética Catalítica:",
-    mitigationLabel: "Protocolo de Emergência e Ação Corretiva Imediata:",
-    scienceTitle: "Oxidação Catalítica Heterogênea, Aerodinâmica e Cinética de Autoignição",
-    scienceSub: "Fundamentos científicos de catálise exotérmica por metais nobres, perda de carga em meio poroso de Darcy-Weisbach e limites de ignição de lipídios.",
-    tableTitle: "Especificações de Grelhadores Contínuos Comerciais e Incineradores",
-    tableSub: "Potência térmica, vazão de ar CFM necessária, contrapressão máxima permitida e dimensões da matriz catalítica.",
-    colModel: "Modelo do Grelhador Contínuo",
+    airflowHelp: "Dedicada 1.200 CFM vs Conforme 900 CFM vs Restrito 600 CFM vs Falha Grave 350 CFM.",
+    metallurgyLabel: "Metalurgia do Revestimento Catalítico:",
+    metallurgyHelp: "Pt/Pd Gama-Alumina (5:1) vs Zeólita Hidrotérmica (45 g/ft³) vs Sinterizado vs Envenenado.",
+    throughputSliderLabel: "Produção (Hambúrgueres/h):",
+    throughputSliderHelp: "Rendimento contínuo na esteira (100 a 1.400/h).",
+    hoursSliderLabel: "Horas Sem Queima Térmica:",
+    hoursSliderHelp: "Operação contínua sem ciclo de pirólise de 20 min (1 a 24 h).",
+    backpressureSliderLabel: "Pressão Estática na Chaminé (pol. c.a.):",
+    backpressureSliderHelp: "Queda de pressão (0.02 a 0.50 pol. c.a.; >0.18 induz combustão incompleta e CO).",
+    burnerSliderLabel: "Potência dos Queimadores (% Máx):",
+    burnerSliderHelp: "Modulação do gás (50% a 100%).",
+    presetsTitle: "Predefinições Críticas de Combustão e Segurança",
+    presetCompliant: "Conformidade NFPA 96 e SCAQMD 1138",
+    presetCompliantSub: "Favo Pt/Pd Limpo • 900 CFM • 0.04\" Contrapressão",
+    presetChokeWarning: "Alerta de Sufocamento e Contrapressão",
+    presetChokeWarningSub: "45% Fuligem • Alta Gordura • 0.20\" Contrapressão",
+    presetAutoignitionFlash: "Autoignição e Flashover em Dutos",
+    presetAutoignitionFlashSub: "75% Oclusão • 350 CFM • ΔT ≤ 0°C Flashover",
+    presetThermalSintering: "Sinterização Térmica (>800°C)",
+    presetThermalSinteringSub: "Núcleo > 800°C • Aglomeração de Nanopartículas",
+    diagnosticTitle: "Cinética Catalítica e Telemetria de Fogo em Tempo Real",
+    diagnosticSub: "Temperatura do núcleo, contrapressão, destruição de gordura, margem de autoignição, CO, acroleína e conformidade.",
+    coreTempLabel: "Temp. Núcleo Catalítico:",
+    backpressureLabel: "Contrapressão Estática:",
+    destructionLabel: "Destruição de Gordura:",
+    autoignitionMarginLabel: "Margem Autoignição (ΔT):",
+    coEmissionsLabel: "CO na Chaminé:",
+    acroleinLabel: "Vapor Acroleína Escape:",
+    complianceLabel: "Conformidade NFPA 96, UL 197 e SCAQMD 1138:",
+    primaryRiskLabel: "Modo Primário de Falha e Classificação:",
+    mechanismsLabel: "Dinâmica dos Fluidos e Cinética Catalítica:",
+    mitigationLabel: "Protocolo de Emergência e Ação Imediata:",
+    tableTitle: "Especificações de Grelhadores Contínuos e Incineradores",
+    tableSub: "Potência térmica, vazão CFM, contrapressão máxima e matriz catalítica.",
+    colModel: "Modelo do Grelhador",
     colBtu: "Entrada Térmica",
-    colThroughput: "Capacidade Nominal",
+    colThroughput: "Capacidade",
     colCfm: "Vazão CFM",
     colBackpressure: "Contrapressão Máx",
     colCpsi: "Matriz Catalítica",
-    rulesTitle: "Diretrizes Obrigatórias NFPA 96 e Operação de Grelhadores Industriais",
-    rulesSub: "Normas de prevenção contra incêndios, intervalos de manutenção e protocolos de limpeza ultrassônica de catalisadores.",
+    rulesTitle: "Diretrizes Obrigatórias NFPA 96 e Operação Industrial",
+    rulesSub: "Normas de prevenção contra incêndios e manutenção ultrassônica.",
     rule1Title: "1. Ciclo Diário de Queima Térmica / Regeneração do Favo",
-    rule1Text: "No encerramento das atividades diárias, acione os queimadores em potência máxima por 20 minutos com a esteira vazia para pirolisar a fuligem antes que se vitrifique.",
-    rule2Title: "2. Sensor de Bloqueio por Pressostato Diferencial Mandatório (UL 197 / NFPA 96)",
-    rule2Text: "Instale um sensor de pressão estática na chaminé ajustado a 0.18 pol. c.a. Se o favo entupir, corte automaticamente o gás para evitar incêndios no duto.",
-    rule3Title: "3. Limpeza Química Ultrassônica Trimestral do Monólito de Platina/Paládio",
-    rule3Text: "Remova o catalisador a cada 90 dias para imersão ultrassônica em solvente alcalino neutro, removendo fósforo e cinzas sem arrancar os metais nobres.",
-    rule4Title: "4. Bico Dedicado de Extinção Ansul R-102 no Colar do Catalisador",
-    rule4Text: "Conforme a NFPA 96 Seção 10.2, posicione um bico de agente químico úmido diretamente na chaminé após o catalisador para extinguir qualquer deflagração.",
+    rule1Text: "Ao fechar o turno, acione os queimadores em potência máxima por 20 minutos com esteira vazia para pirolisar fuligem antes da vitrificação.",
+    rule2Title: "2. Bloqueio por Pressostato Diferencial (UL 197 / NFPA 96)",
+    rule2Text: "Instale sensor estático calibrado a 0.18 pol. c.a. para cortar automaticamente o gás caso o favo catalítico entupa.",
+    rule3Title: "3. Limpeza Ultrassônica Trimestral do Monólito Pt/Pd",
+    rule3Text: "Remova o catalisador a cada 90 dias para banho ultrassônico alcalino sem silicatos para dissolver fósforo e cinzas sem remover metais nobres.",
+    rule4Title: "4. Bico Dedicado Ansul R-102 Acima do Colar Catalítico",
+    rule4Text: "Conforme NFPA 96 Seção 10.2, instale bico de agente químico úmido diretamente acima da descarga do catalisador.",
     copyReportBtn: "Copiar Auditoria de Telemetria Forense",
-    copiedFeedback: "Telemetria Copiada para a Área de Transferência!"
+    copiedFeedback: "Telemetria Copiada!",
+    relatedToolsTitle: "Ferramentas Relacionadas de Ventilação e Incêndio",
+    relatedToolsSub: "Verifique coifas sem duto, HPAs, CO e protocolos de incêndio."
   },
   'zh-cn': {
     badge: "燃烧毒理学与工业消防安全",
     title: "商用链式汉堡烧烤机催化烟雾净化器热阻塞与油脂气溶胶自燃模拟器",
     subtitle: "模拟快餐连锁大型自动链式烤肉炉铂/钯催化蜂窝烟雾净化器结焦堵塞（300°C–550°C）、排气背压热阻塞与NFPA 96烟道油脂气溶胶自燃失控阈值。",
     controlsTitle: "链式烤肉机空气动力学、催化反应与燃烧控制",
-    controlsSub: "配置商用烤炉型号级别、肉饼脂质配方、催化蜂窝基体清洁度、I类排烟罩抽风量CFM、催化涂层冶金成分及烤制运转速率。",
+    controlsSub: "配置商用烤炉型号、肉饼脂质配方、催化蜂窝清洁度、I类排烟罩CFM风量、涂层冶金与生产负荷。",
     broilerLabel: "商用链式烤肉机架构与燃烧器热负荷：",
-    broilerHelp: "快餐高负荷双链式烤炉 (125k BTU/hr) vs 紧凑型单链式 (65k BTU/hr) vs 工业配餐中央厨房超大型三链式 (210k BTU/hr) vs 红外混合式 vs 18年老旧机组。",
-    pattyLabel: "肉饼油脂配比与气溶胶挥发化学特性：",
-    pattyHelp: "标准80/20牛肉饼 (18%气溶胶化率) vs 高脂75/25肥牛饼 (22.5%) vs 瘦肉90/10西冷饼 vs 早餐猪肉香肠饼 (32%脂肪+焦糖香料) vs 植物基高油脂人造肉饼。",
-    catalystLabel: "催化剂蜂窝孔隙清洁度与积碳阻塞状态：",
-    catalystHelp: "出厂清洁状态 (0%堵塞) vs 表面轻微浮碳 (15%堵塞) vs 中度热阻塞积油结焦 (45%堵塞) vs 重度碳化烧结死堵 (75%堵塞)。",
-    airflowLabel: "I类商用排烟罩抽风风速与烟道风量 (CFM)：",
-    airflowHelp: "专用高风速1,200 CFM排烟罩 vs 符合规范的900 CFM vs 气流受限600 CFM (滤油网重度结油) vs 严重风量不足350 CFM (排风机皮带打滑失效)。",
-    metallurgyLabel: "催化剂蜂窝载体涂层冶金成分与贵金属负载量：",
-    metallurgyHelp: "双金属铂/钯-γ氧化铝涂层 (5:1 Pt/Pd) vs 水热稳定沸石改性蜂窝 (45 g/ft³) vs 热烧结退化涂层 vs 磷/硫化学中毒钝化基体。",
-    throughputSliderLabel: "烤制生产负荷 (每小时烤制肉饼数量)：",
-    throughputSliderHelp: "链网传输带连续产能 (100 至 1,400 块/小时；决定进入燃烧催化区的油脂质量流量)。",
-    hoursSliderLabel: "自上次高温空烧热脱脂以来的连续运转时间 (小时)：",
-    hoursSliderHelp: "未经高温热解自洁运转时间 (1 至 24 小时；加速焦油在蜂窝孔壁上玻璃化硬化)。",
-    backpressureSliderLabel: "烟囱排气颈处实测静压差 (英寸水柱 in. w.g.)：",
-    backpressureSliderHelp: "排烟通道静压阻力 (0.02 至 0.50 in. w.g.；超过0.18 in. w.g. 将导致燃气燃烧器严重缺氧缺风冒黑烟)。",
-    burnerSliderLabel: "燃气燃烧器开度输出 (% 额定最大热负荷)：",
-    burnerSliderHelp: "燃气调节阀开度 (50% 至 100%；决定火焰初级温度与烟气流经催化蜂窝的速度)。",
+    broilerHelp: "高负荷双链 (125k) vs 紧凑单链 (65k) vs 工业三链 (210k) vs 红外混合 vs 18年老旧机组。",
+    pattyLabel: "肉饼油脂配比与气溶胶化学特性：",
+    pattyHelp: "80/20牛肉 (18%) vs 75/25高脂 (22.5%) vs 90/10瘦肉 vs 猪肉香肠 (32%) vs 植物基高油。",
+    catalystLabel: "催化剂蜂窝孔隙清洁度与积碳状态：",
+    catalystHelp: "洁净 (0%) vs 轻度浮碳 (15%) vs 中度热阻塞 (45%) vs 重度烧结死堵 (75%)。",
+    airflowLabel: "I类商用排烟罩风量 (CFM)：",
+    airflowHelp: "高风速 1,200 CFM vs 合规 900 CFM vs 受限 600 CFM vs 严重不足 350 CFM。",
+    metallurgyLabel: "催化剂涂层冶金与贵金属负载：",
+    metallurgyHelp: "Pt/Pd-γ氧化铝 (5:1) vs 沸石改性 (45 g/ft³) vs 热烧结退化 vs 磷硫中毒。",
+    throughputSliderLabel: "生产负荷（块/小时）：",
+    throughputSliderHelp: "链网连续烤制量（100 至 1,400 块/小时）。",
+    hoursSliderLabel: "距上次空烧脱脂工时：",
+    hoursSliderHelp: "未经20分钟高温空烧的连续工时（1 至 24 小时）。",
+    backpressureSliderLabel: "烟道颈静压差（in. w.g.）：",
+    backpressureSliderHelp: "排气阻力（0.02–0.50；超过 0.18 将诱发缺氧发黑烟与 CO 激增）。",
+    burnerSliderLabel: "燃气燃烧器火力开度（%）：",
+    burnerSliderHelp: "调节阀开度（50% 至 100%）。",
     presetsTitle: "核心燃烧与火灾安全预设场景",
-    presetCompliant: "NFPA 96 与 SCAQMD 1138 黄金规范合规状态",
-    presetChokeWarning: "催化蜂窝积碳热阻塞与烟道背压超标预警",
-    presetAutoignitionFlash: "烟道油脂气溶胶灾难性自燃闪爆失控",
-    presetThermalSintering: "催化剂涂层超温烧结失活 (>800°C 贵金属团聚)",
-    diagnosticTitle: "实时催化燃烧动力学与火灾安全遥测分析",
-    diagnosticSub: "实时监测催化蜂窝核心温度、烟道背压阻力、油脂气溶胶净化销毁率、自燃温差安全裕度、有毒气体释放量及消防规范合规评级。",
-    coreTempLabel: "催化剂蜂窝核心反应温度：",
-    backpressureLabel: "烟道颈部静压差阻力：",
-    destructionLabel: "油脂气溶胶催化净化分解率：",
-    autoignitionMarginLabel: "油脂自燃安全温差裕度 (ΔT 至自燃点)：",
-    coEmissionsLabel: "排烟中一氧化碳 (CO) 浓度：",
-    acroleinLabel: "排烟中剧毒丙烯醛气溶胶浓度：",
-    complianceLabel: "NFPA 96、UL 197 与 SCAQMD 1138 合规判定：",
-    primaryRiskLabel: "首要失效模式与司法鉴定分类：",
-    mechanismsLabel: "燃烧流体力学与多相催化氧化动力学：",
-    mitigationLabel: "现场生命安全紧急处置与纠正措施规范：",
-    scienceTitle: "多相催化氧化、孔隙流体动力学与油脂自燃临界理论",
-    scienceSub: "贵金属放热催化反应工程学、Darcy-Weisbach多孔介质压降及高温气相脂质自燃闪爆理论解析。",
-    tableTitle: "商用链式烤炉与催化焚烧净化器工程规格矩阵",
-    tableSub: "各类商用链式烤机热输入功率、排烟风量需求、允许最大背压阻力及催化载体蜂窝几何参数对照。",
-    colModel: "链式烤肉机型号",
-    colBtu: "燃气热负荷",
+    presetCompliant: "NFPA 96 与 SCAQMD 1138 合规",
+    presetCompliantSub: "洁净 Pt/Pd • 900 CFM • 0.04\" 背压",
+    presetChokeWarning: "蜂窝积碳热阻塞与背压预警",
+    presetChokeWarningSub: "45% 积碳 • 高脂 • 0.20\" 背压",
+    presetAutoignitionFlash: "烟道油脂自燃闪爆失控",
+    presetAutoignitionFlashSub: "75% 堵塞 • 350 CFM • ΔT ≤ 0°C 闪爆",
+    presetThermalSintering: "催化涂层超温烧结 (>800°C)",
+    presetThermalSinteringSub: "核心 > 800°C • 纳米颗粒团聚失活",
+    diagnosticTitle: "实时催化燃烧动力学与火灾安全遥测",
+    diagnosticSub: "监测核心温度、烟道背压、油脂销毁率、自燃温差裕度、CO/丙烯醛与合规状态。",
+    coreTempLabel: "催化核心温度：",
+    backpressureLabel: "烟道静压背压：",
+    destructionLabel: "油脂催化分解率：",
+    autoignitionMarginLabel: "自燃安全裕度 (ΔT)：",
+    coEmissionsLabel: "排烟 CO 浓度：",
+    acroleinLabel: "排烟丙烯醛浓度：",
+    complianceLabel: "NFPA 96、UL 197 与 SCAQMD 1138 判定：",
+    primaryRiskLabel: "首要失效模式与分类：",
+    mechanismsLabel: "流体力学与催化动力学机理：",
+    mitigationLabel: "现场紧急处置与整改规范：",
+    tableTitle: "商用链式烤炉与催化净化器规格矩阵",
+    tableSub: "热负荷、排风需求、允许最大背压及蜂窝载体参数。",
+    colModel: "烤肉机型号",
+    colBtu: "热负荷",
     colThroughput: "额定产能",
-    colCfm: "排风风量",
-    colBackpressure: "最大允许背压",
-    colCpsi: "催化剂蜂窝规格",
-    rulesTitle: "NFPA 96 强制性商用链式烤机防火与运行规范",
-    rulesSub: "商用链式汉堡烧烤机核心火灾预防条款、日常维护周期与催化净化器超声波清洗规范。",
-    rule1Title: "1. 每日营业闭店必须执行催化蜂窝高温自洁空烧循环",
-    rule1Text: "每日厨房打烊后，在链网排空状态下以最高火候持续运转20分钟，利用高温彻底热解碳化蜂窝内壁油脂，杜绝形成玻璃质焦油垢。",
-    rule2Title: "2. 烟道排气静压差连锁联锁切断装置 (UL 197 / NFPA 96)",
-    rule2Text: "烟囱排气颈处必须加装校准于0.18 in. w.g.的微压差开关。一旦催化孔隙积碳导致背压超标，联锁机构必须强制切断主燃气电磁阀。",
-    rule3Title: "3. 每季度对铂/钯催化剂总成进行超声波专用化学清洗",
-    rule3Text: "每90天拆下催化模块，浸入专用弱碱性表面活性剂清洗槽进行超声波清洗，洗去沉积的磷、硫及无机矿物灰分，保护贵金属纳米催化位点。",
-    rule4Title: "4. 催化剂排气口正上方必须装设专用安素 Ansul R-102 灭火喷头",
-    rule4Text: "依NFPA 96第10.2条强制要求，在催化净化器出口与烟罩喉管过渡处正上方布置专用湿式化学灭火药剂喷嘴，防止油脂闪燃蔓延至主排烟管道。",
-    copyReportBtn: "复制燃烧动力学法医级遥测报告",
-    copiedFeedback: "遥测数据已复制至剪贴板！"
+    colCfm: "排风量",
+    colBackpressure: "最大背压",
+    colCpsi: "蜂窝规格",
+    rulesTitle: "NFPA 96 强制性防火与维保规范",
+    rulesSub: "核心防火条款、日常空烧周期与超声波清洗规范。",
+    rule1Title: "1. 每日闭店执行 20 分钟高温空烧再生循环",
+    rule1Text: "打烊后空链网高火运转 20 分钟热解碳化表面油脂，避免形成玻璃质焦油垢。",
+    rule2Title: "2. 强制烟道微压差联锁切断装置 (UL 197 / NFPA 96)",
+    rule2Text: "安装校准于 0.18 in. w.g. 的压差开关，堵塞超标时自动切断主燃气电磁阀。",
+    rule3Title: "3. 每季度对 Pt/Pd 载体进行超声波碱性清洗",
+    rule3Text: "每 90 天拆下模块浸入无硅酸盐碱性清洗槽超声清洗，去除磷硫灰分且不伤贵金属。",
+    rule4Title: "4. 催化剂排气口正上方装设 Ansul R-102 灭火喷头",
+    rule4Text: "依 NFPA 96 第 10.2 条在催化模块正上方安装专用湿式化学灭火喷嘴。",
+    copyReportBtn: "复制法医级遥测报告",
+    copiedFeedback: "已复制遥测报告！",
+    relatedToolsTitle: "相关商用排烟与消防安全工具",
+    relatedToolsSub: "联动评估无管道油烟罩、PAH 蹿火、CO 扩散与火灾应急处置。"
   },
   ja: {
     badge: "燃焼毒性学・産業火災予防工学",
     title: "業務用コンベアブロイラー触媒熱閉塞・油脂エアロゾル自然発火シミュレーター",
     subtitle: "大型ファストフードチェーンのコンベア式ハンバーガー焼き機における白金・パラジウム触媒ハニカムのスス閉塞（300°C–550°C）、排気背圧熱チョーク、NFPA 96ダクト油脂自然発火限界を解析。",
     controlsTitle: "コンベアブロイラー流体力学・触媒反応・燃焼制御",
-    controlsSub: "業務用ブロイラーの熱容量、パティの脂質組成、触媒ハニカムの目詰まり度、Type I排気フード排気量CFM、触媒ウォッシュコート冶金、連続焼成稼働率を設定。",
-    broilerLabel: "業務用コンベアブロイラー構造とバーナー熱出力：",
-    broilerHelp: "QSR大量処理ダブルベルト (125k BTU/hr) vs コンパクトファストカジュアル (65k BTU/hr) vs 集中調理メガブロイラー (210k BTU/hr) vs 赤外線ハイブリッド vs 18年旧型機。",
-    pattyLabel: "パティ脂質配合と揮発エアロゾル化学特性：",
-    pattyHelp: "標準80/20ビーフパティ (18%エアロゾル化) vs 高脂肪75/25チャックパティ (22.5%) vs 赤身90/10 vs 朝食ポークソーセージ (32%脂肪+糖分) vs 植物性高油分パティ。",
-    catalystLabel: "触媒ハニカム担体の清浄度とセル目詰まり状態：",
-    catalystHelp: "工場出荷時クリーン (0%閉塞) vs 軽度表面スス付着 (15%閉塞) vs 中度熱チョーク・タール固着 (45%閉塞) vs 重度炭化焼結完全閉塞 (75%閉塞)。",
-    airflowLabel: "Type I排気フード排気風量・ドラフト能力 (CFM)：",
-    airflowHelp: "専用高風速1,200 CFMフード vs 規格適合900 CFM vs 風量低下600 CFM (油脂目詰まりバッフル) vs 致命的排気不良350 CFM (排気ファンベルトスリップ)。",
-    metallurgyLabel: "触媒担体ウォッシュコート冶金・貴金属担持量：",
-    metallurgyHelp: "Pt/Pd複合ガンマアルミナ担体 (5:1 Pt/Pd) vs 耐熱水性ゼオライト改質担体 (45 g/ft³) vs 熱焼結劣化担体 vs リン・硫黄化学被毒失活担体。",
-    throughputSliderLabel: "調理焼成速度 (1時間あたりのハンバーガーパティ枚数)：",
-    throughputSliderHelp: "コンベアメッシュベルト連続焼成量 (100〜1,400枚/時；燃焼室触媒層に流入する油脂蒸気の質量流量を決定)。",
-    hoursSliderLabel: "高温熱焼き・脱脂清掃なしでの連続稼働時間 (時間)：",
-    hoursSliderHelp: "高温熱分解パージなしの稼働時間 (1〜24時間；ハニカム流路壁面へのガラス質タール固着を加速)。",
-    backpressureSliderLabel: "煙道カラー部計測差圧・静圧抵抗 (in. w.g.)：",
-    backpressureSliderHelp: "排気スタック静圧損失 (0.02〜0.50 in. w.g.；0.18 in. w.g.を超えるとバーナーへの一次空気供給が窒息し不完全燃焼が発生)。",
-    burnerSliderLabel: "ガスバーナー燃焼開度比率 (% 最大定格熱量)：",
-    burnerSliderHelp: "ガス供給弁開度 (50%〜100%；バーナー一次火炎温度と触媒通過ガス流速を制御)。",
-    presetsTitle: "燃焼・防火安全性重要プリセット",
-    presetCompliant: "NFPA 96 & SCAQMD 1138 規格完全適合状態",
-    presetChokeWarning: "触媒ハニカムスス閉塞・排気背圧異常警報",
-    presetAutoignitionFlash: "ダクト内油脂エアロゾル破局的自然発火・フラッシュファイヤー",
-    presetThermalSintering: "触媒ウォッシュコート熱焼結失活 (>800°C 貴金属凝集)",
-    diagnosticTitle: "リアルタイム触媒燃焼動力学・防火テレメトリー解析",
-    diagnosticSub: "触媒コア温度、排気背圧差、油脂エアロゾル浄化分解率、自然発火温度マージン、有毒ガス濃度、および防火法規判定を表示。",
-    coreTempLabel: "触媒ハニカムコア反応温度：",
-    backpressureLabel: "煙道静圧差圧抵抗：",
-    destructionLabel: "油脂エアロゾル触媒分解効率：",
-    autoignitionMarginLabel: "油脂自然発火安全温度マージン (ΔT 発火点まで)：",
-    coEmissionsLabel: "排ガス中一酸化炭素 (CO) 濃度：",
-    acroleinLabel: "排ガス中アクロレイン蒸気濃度：",
+    controlsSub: "ブロイラー機種、パティ脂質配合、触媒閉塞度、Type I排気量、ウォッシュコート冶金、稼働条件を設定。",
+    broilerLabel: "業務用コンベアブロイラー構造・熱出力：",
+    broilerHelp: "QSRダブル (125k) vs コンパクト (65k) vs メガ機 (210k) vs 赤外線 vs 18年旧型。",
+    pattyLabel: "パティ脂質配合・エアロゾル特性：",
+    pattyHelp: "80/20牛肉 (18%) vs 75/25高脂肪 (22.5%) vs 90/10赤身 vs ポークソーセージ (32%) vs 植物性。",
+    catalystLabel: "触媒ハニカム清浄度・閉塞状態：",
+    catalystHelp: "クリーン (0%) vs 軽度スス (15%) vs 中度熱チョーク (45%) vs 重度焼結閉塞 (75%)。",
+    airflowLabel: "Type I 排気フード風量 (CFM)：",
+    airflowHelp: "専用 1,200 CFM vs 適合 900 CFM vs 低下 600 CFM vs 故障 350 CFM。",
+    metallurgyLabel: "触媒ウォッシュコート冶金・担持量：",
+    metallurgyHelp: "Pt/Pd ガンマアルミナ (5:1) vs ゼオライト (45 g/ft³) vs 熱焼結劣化 vs 化学被毒。",
+    throughputSliderLabel: "調理処理速度（枚/時）：",
+    throughputSliderHelp: "ベルト連続焼成量（100〜1,400枚/時）。",
+    hoursSliderLabel: "空焼き再生なしの連続稼働時間：",
+    hoursSliderHelp: "20分高温空焼きなしでの稼働時間（1〜24時間）。",
+    backpressureSliderLabel: "煙道カラー静圧差（in. w.g.）：",
+    backpressureSliderHelp: "排気抵抗（0.02〜0.50；0.18超過で不完全燃焼・CO急増）。",
+    burnerSliderLabel: "バーナー燃焼開度（%）：",
+    burnerSliderHelp: "ガス流量調節（50%〜100%）。",
+    presetsTitle: "燃焼・防火安全性プリセット",
+    presetCompliant: "NFPA 96 & SCAQMD 1138 適合",
+    presetCompliantSub: "清浄 Pt/Pd • 900 CFM • 0.04\" 背圧",
+    presetChokeWarning: "スス閉塞・背圧異常警報",
+    presetChokeWarningSub: "45% 閉塞 • 高脂肪 • 0.20\" 背圧",
+    presetAutoignitionFlash: "油脂自然発火＆ダクト火災暴走",
+    presetAutoignitionFlashSub: "75% 閉塞 • 350 CFM • ΔT ≤ 0°C 発火",
+    presetThermalSintering: "触媒熱焼結失活 (>800°C)",
+    presetThermalSinteringSub: "コア > 800°C • 貴金属凝集劣化",
+    diagnosticTitle: "リアルタイム触媒燃焼・防火テレメトリー",
+    diagnosticSub: "触媒コア温度、排気背圧、油脂分解効率、発火マージン、CO/アクロレイン、規格適合を表示。",
+    coreTempLabel: "触媒コア反応温度：",
+    backpressureLabel: "煙道静圧背圧：",
+    destructionLabel: "油脂触媒分解率：",
+    autoignitionMarginLabel: "自然発火マージン (ΔT)：",
+    coEmissionsLabel: "排ガス CO 濃度：",
+    acroleinLabel: "排ガス アクロレイン：",
     complianceLabel: "NFPA 96・UL 197・SCAQMD 1138 適合判定：",
-    primaryRiskLabel: "主要故障モード・火災調査工学分類：",
-    mechanismsLabel: "燃焼流体力学・不均一系触媒酸化メカニズム：",
-    mitigationLabel: "現場人命安全緊急プロトコル・必須是正措置：",
-    scienceTitle: "不均一系触媒酸化、多孔質体流体力学と自然発火限界工学",
-    scienceSub: "貴金属発熱触媒酸化工学、ダルシー・ワイスバッハ多孔質圧損、高温油脂蒸気の気相自然発火エンベロープの理論的考察。",
-    tableTitle: "業務用コンベアブロイラー・触媒排気浄化装置仕様マトリックス",
-    tableSub: "各社業務用コンベアブロイラーのガス燃焼熱量、必要排気量CFM、許容最大背圧、触媒ハニカムセル仕様の比較。",
-    colModel: "コンベアブロイラー機種",
+    primaryRiskLabel: "主要故障モード・分類：",
+    mechanismsLabel: "流体力学・不均一系触媒メカニズム：",
+    mitigationLabel: "現場緊急プロトコル・是正措置：",
+    tableTitle: "業務用コンベアブロイラー＆触媒仕様マトリックス",
+    tableSub: "熱出力、必要排気CFM、許容最大背圧、触媒セル密度一覧。",
+    colModel: "ブロイラー機種",
     colBtu: "燃焼熱量",
-    colThroughput: "定格焼成能力",
+    colThroughput: "定格能力",
     colCfm: "排気風量",
     colBackpressure: "許容最大背圧",
-    colCpsi: "触媒セル密度",
-    rulesTitle: "NFPA 96 義務的業務用コンベアブロイラー運用基準",
-    rulesSub: "商業厨房用コンベア焼き機の火災予防基準、日常保守周期、触媒超音波洗浄プロトコル。",
-    rule1Title: "1. 営業終了時の触媒ハニカム高温空焼き・熱分解再生サイクルの徹底",
-    rule1Text: "毎日の営業終了後、ベルトを空にした状態で20分間バーナーを強火燃焼させ、ハニカム壁面に堆積したススをガラス化する前に熱分解消滅させること。",
-    rule2Title: "2. 煙道排気微差圧スイッチ連動ガス自動遮断装置 (UL 197 / NFPA 96)",
-    rule2Text: "排気カラー部に0.18 in. w.g.で作動する微差圧スイッチを設置すること。触媒閉塞による背圧上昇時はメインガス弁を遮断しダクト火災を防ぐこと。",
-    rule3Title: "3. 90日ごとの白金・パラジウム触媒モジュール超音波化学洗浄",
-    rule3Text: "触媒ユニットを四半期ごとに取り外し、専用アルカリ洗浄液で超音波洗浄し、貴金属を傷つけることなくリン・硫黄・鉱物灰分を除去すること。",
-    rule4Title: "4. 触媒排気スタック直上への専用 Ansul R-102 湿式消火ノズル設置",
-    rule4Text: "NFPA 96第10.2条に従い、触媒浄化装置直上のダクト入口に専用の高流量湿式化学消火ノズルを配管し、万一の油脂フラッシュファイヤーを瞬時に消火すること。",
-    copyReportBtn: "法医燃焼テレメトリー監査レポートをコピー",
-    copiedFeedback: "テレメトリーをクリップボードにコピーしました！"
+    colCpsi: "触媒仕様",
+    rulesTitle: "NFPA 96 義務的運用・防火基準",
+    rulesSub: "火災予防基準、保守周期、超音波洗浄プロトコル。",
+    rule1Title: "1. 毎日の営業終了後 20分間高温空焼き再生サイクル",
+    rule1Text: "閉店後、空ベルトで20分間強火運転し、ススがガラス質タールへ硬化する前に熱分解除去します。",
+    rule2Title: "2. 排気微差圧インターロック連動ガス遮断 (UL 197 / NFPA 96)",
+    rule2Text: "0.18 in. w.g. 設定の差圧スイッチを設置し、触媒閉塞時にメインガス弁を自動遮断します。",
+    rule3Title: "3. 四半期ごとの Pt/Pd モジュール超音波アルカリ洗浄",
+    rule3Text: "90日ごとに非ケイ酸塩系アルカリ洗浄液で超音波洗浄し、貴金属を傷めずリン・硫黄灰分を除去します。",
+    rule4Title: "4. 触媒排気スタック直上の専用 Ansul R-102 消火ノズル",
+    rule4Text: "NFPA 96第10.2条に基づき、触媒出口直上に専用湿式化学消火ノズルを設置します。",
+    copyReportBtn: "診断テレメトリー監査をコピー",
+    copiedFeedback: "コピー完了！",
+    relatedToolsTitle: "関連する厨房換気・火災安全ツール",
+    relatedToolsSub: "無排気フード、PAH、CO拡散、火災初動手順をあわせて診断できます。"
   }
 };
 
 const d = DICTIONARY[lang] || DICTIONARY.en;
+const itemI18n = ITEM_I18N[lang] || ITEM_I18N.en;
+const statusI18n = JS_STATUS_I18N[lang] || JS_STATUS_I18N.en;
+const relatedTools = RELATED_TOOLS_META[lang] || RELATED_TOOLS_META.en;
 ---
 
-<div class="bg-canvas border border-hairline rounded-3xl p-6 md:p-8 my-8 shadow-sm" id="conveyor-broiler-modeler">
+<div
+  class="bg-canvas border border-hairline rounded-3xl p-6 md:p-8 my-8 shadow-sm"
+  id="conveyor-broiler-modeler"
+  data-lang={lang}
+  data-status-i18n={JSON.stringify(statusI18n)}
+>
   <!-- Header Badge -->
   <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-900/10 text-rose-700 dark:text-rose-400 border border-rose-500/20">
@@ -424,8 +907,8 @@ const d = DICTIONARY[lang] || DICTIONARY.en;
       {d.presetsTitle}
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-      <button 
-        type="button" 
+      <button
+        type="button"
         id="preset-btn-compliant"
         class="text-left px-3.5 py-2.5 rounded-xl border border-emerald-500/30 bg-emerald-50/50 dark:bg-emerald-950/20 hover:bg-emerald-100/50 dark:hover:bg-emerald-900/30 transition-all text-xs font-medium text-emerald-900 dark:text-emerald-300 flex flex-col gap-1 cursor-pointer"
       >
@@ -433,11 +916,11 @@ const d = DICTIONARY[lang] || DICTIONARY.en;
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
           {d.presetCompliant}
         </span>
-        <span class="text-[11px] text-muted">Clean Pt/Pd Honeycomb &bull; 900 CFM Hood &bull; 0.04" Backpressure</span>
+        <span class="text-[11px] text-muted">{d.presetCompliantSub}</span>
       </button>
 
-      <button 
-        type="button" 
+      <button
+        type="button"
         id="preset-btn-warning"
         class="text-left px-3.5 py-2.5 rounded-xl border border-amber-500/30 bg-amber-50/50 dark:bg-amber-950/20 hover:bg-amber-100/50 dark:hover:bg-amber-900/30 transition-all text-xs font-medium text-amber-900 dark:text-amber-300 flex flex-col gap-1 cursor-pointer"
       >
@@ -445,11 +928,11 @@ const d = DICTIONARY[lang] || DICTIONARY.en;
           <span class="w-2 h-2 rounded-full bg-amber-500"></span>
           {d.presetChokeWarning}
         </span>
-        <span class="text-[11px] text-muted">45% Honeycomb Soot &bull; High Grease &bull; 0.22" Backpressure</span>
+        <span class="text-[11px] text-muted">{d.presetChokeWarningSub}</span>
       </button>
 
-      <button 
-        type="button" 
+      <button
+        type="button"
         id="preset-btn-flash"
         class="text-left px-3.5 py-2.5 rounded-xl border border-rose-500/40 bg-rose-50/50 dark:bg-rose-950/20 hover:bg-rose-100/50 dark:hover:bg-rose-900/30 transition-all text-xs font-medium text-rose-900 dark:text-rose-300 flex flex-col gap-1 cursor-pointer"
       >
@@ -457,11 +940,11 @@ const d = DICTIONARY[lang] || DICTIONARY.en;
           <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
           {d.presetAutoignitionFlash}
         </span>
-        <span class="text-[11px] text-muted">75% Clog &bull; 350 CFM Blower Fail &bull; ΔT ≤ 0°C Flashover</span>
+        <span class="text-[11px] text-muted">{d.presetAutoignitionFlashSub}</span>
       </button>
 
-      <button 
-        type="button" 
+      <button
+        type="button"
         id="preset-btn-sintering"
         class="text-left px-3.5 py-2.5 rounded-xl border border-purple-500/30 bg-purple-50/50 dark:bg-purple-950/20 hover:bg-purple-100/50 dark:hover:bg-purple-900/30 transition-all text-xs font-medium text-purple-900 dark:text-purple-300 flex flex-col gap-1 cursor-pointer"
       >
@@ -469,7 +952,7 @@ const d = DICTIONARY[lang] || DICTIONARY.en;
           <span class="w-2 h-2 rounded-full bg-purple-500"></span>
           {d.presetThermalSintering}
         </span>
-        <span class="text-[11px] text-muted">Core Temp &gt; 800°C &bull; Washcoat Nanoparticle Agglomeration</span>
+        <span class="text-[11px] text-muted">{d.presetThermalSinteringSub}</span>
       </button>
     </div>
   </div>
@@ -486,81 +969,76 @@ const d = DICTIONARY[lang] || DICTIONARY.en;
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-6">
-      <!-- Broiler Architecture Dropdown -->
       <div>
         <label for="broiler-select" class="block text-xs font-bold text-ink mb-1.5">
           {d.broilerLabel}
         </label>
-        <select 
-          id="broiler-select" 
+        <select
+          id="broiler-select"
           class="w-full bg-canvas border border-hairline rounded-xl px-3 py-2 text-xs text-ink focus:outline-hidden focus:ring-2 focus:ring-rose-500/30 font-medium"
         >
           {broilerData.broilerModels.map((b) => (
-            <option value={b.id}>{b.name}</option>
+            <option value={b.id}>{itemI18n.broilers[b.id]?.name || b.name}</option>
           ))}
         </select>
         <p class="text-[11px] text-muted mt-1 leading-tight">{d.broilerHelp}</p>
       </div>
 
-      <!-- Meat Patty Formulation Dropdown -->
       <div>
         <label for="patty-select" class="block text-xs font-bold text-ink mb-1.5">
           {d.pattyLabel}
         </label>
-        <select 
-          id="patty-select" 
+        <select
+          id="patty-select"
           class="w-full bg-canvas border border-hairline rounded-xl px-3 py-2 text-xs text-ink focus:outline-hidden focus:ring-2 focus:ring-rose-500/30 font-medium"
         >
           {broilerData.pattyGreaseProfiles.map((p) => (
-            <option value={p.id}>{p.name}</option>
+            <option value={p.id}>{itemI18n.patties[p.id] || p.name}</option>
           ))}
         </select>
         <p class="text-[11px] text-muted mt-1 leading-tight">{d.pattyHelp}</p>
       </div>
 
-      <!-- Catalyst Honeycomb Condition Dropdown -->
       <div>
         <label for="catalyst-select" class="block text-xs font-bold text-ink mb-1.5">
           {d.catalystLabel}
         </label>
-        <select 
-          id="catalyst-select" 
+        <select
+          id="catalyst-select"
           class="w-full bg-canvas border border-hairline rounded-xl px-3 py-2 text-xs text-ink focus:outline-hidden focus:ring-2 focus:ring-rose-500/30 font-medium"
         >
           {broilerData.catalystStates.map((c) => (
-            <option value={c.id}>{c.name}</option>
+            <option value={c.id}>{itemI18n.catalysts[c.id] || c.name}</option>
           ))}
         </select>
         <p class="text-[11px] text-muted mt-1 leading-tight">{d.catalystHelp}</p>
       </div>
 
-      <!-- Exhaust Hood Airflow CFM Dropdown -->
       <div>
         <label for="airflow-select" class="block text-xs font-bold text-ink mb-1.5">
           {d.airflowLabel}
         </label>
-        <select 
-          id="airflow-select" 
+        <select
+          id="airflow-select"
           class="w-full bg-canvas border border-hairline rounded-xl px-3 py-2 text-xs text-ink focus:outline-hidden focus:ring-2 focus:ring-rose-500/30 font-medium"
         >
           {broilerData.exhaustAirflowClasses.map((a) => (
-            <option value={a.id}>{a.name}</option>
+            <option value={a.id}>{itemI18n.airflows[a.id] || a.name}</option>
           ))}
         </select>
         <p class="text-[11px] text-muted mt-1 leading-tight">{d.airflowHelp}</p>
       </div>
 
-      <!-- Washcoat Metallurgy Dropdown -->
       <div>
         <label for="metallurgy-select" class="block text-xs font-bold text-ink mb-1.5">
           {d.metallurgyLabel}
         </label>
-        <select 
-          id="metallurgy-select" 
+        <select
+          id="metallurgy-select"
           class="w-full bg-canvas border border-hairline rounded-xl px-3 py-2 text-xs text-ink focus:outline-hidden focus:ring-2 focus:ring-rose-500/30 font-medium"
         >
           {broilerData.catalystWashcoatMetallurgies.map((m) => (
-            <option value={m.id}>{m.name}</option>
+            <option value={m.id}>{itemI18n.metallurgies[m.id] || m.name}</option>
           ))}
         </select>
         <p class="text-[11px] text-muted mt-1 leading-tight">{d.metallurgyHelp}</p>
@@ -569,72 +1047,68 @@ const d = DICTIONARY[lang] || DICTIONARY.en;
 
     <!-- Interactive Sliders -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 pt-3 border-t border-hairline/60">
-      <!-- Throughput Slider -->
       <div>
         <div class="flex items-center justify-between text-xs font-bold text-ink mb-1.5">
           <span>{d.throughputSliderLabel}</span>
-          <span id="throughput-val" class="font-mono text-rose-600 dark:text-rose-400">750 patties/hr</span>
+          <span id="throughput-val" class="font-mono text-rose-600 dark:text-rose-400">750 {statusI18n.pattiesUnit}</span>
         </div>
-        <input 
-          type="range" 
-          id="throughput-slider" 
-          min="100" 
-          max="1400" 
-          step="25" 
+        <input
+          type="range"
+          id="throughput-slider"
+          min="100"
+          max="1400"
+          step="25"
           value="750"
           class="w-full accent-rose-600 cursor-pointer"
         />
         <p class="text-[11px] text-muted mt-1 leading-tight">{d.throughputSliderHelp}</p>
       </div>
 
-      <!-- Hours Slider -->
       <div>
         <div class="flex items-center justify-between text-xs font-bold text-ink mb-1.5">
           <span>{d.hoursSliderLabel}</span>
-          <span id="hours-val" class="font-mono text-rose-600 dark:text-rose-400">8.0 hrs</span>
+          <span id="hours-val" class="font-mono text-rose-600 dark:text-rose-400">8.0 {statusI18n.hrsUnit}</span>
         </div>
-        <input 
-          type="range" 
-          id="hours-slider" 
-          min="1" 
-          max="24" 
-          step="0.5" 
+        <input
+          type="range"
+          id="hours-slider"
+          min="1"
+          max="24"
+          step="0.5"
           value="8.0"
           class="w-full accent-rose-600 cursor-pointer"
         />
         <p class="text-[11px] text-muted mt-1 leading-tight">{d.hoursSliderHelp}</p>
       </div>
 
-      <!-- Backpressure Slider -->
       <div>
         <div class="flex items-center justify-between text-xs font-bold text-ink mb-1.5">
           <span>{d.backpressureSliderLabel}</span>
-          <span id="backpressure-val" class="font-mono text-rose-600 dark:text-rose-400">0.08 in. w.g.</span>
+          <span id="backpressure-val" class="font-mono text-rose-600 dark:text-rose-400">0.08" w.g.</span>
         </div>
-        <input 
-          type="range" 
-          id="backpressure-slider" 
-          min="0.02" 
-          max="0.50" 
-          step="0.01" 
+        <input
+          type="range"
+          id="backpressure-slider"
+          min="0.02"
+          max="0.50"
+          step="0.01"
           value="0.08"
           class="w-full accent-rose-600 cursor-pointer"
         />
         <p class="text-[11px] text-muted mt-1 leading-tight">{d.backpressureSliderHelp}</p>
       </div>
 
-      <!-- Burner Modulation Slider -->
       <div>
         <div class="flex items-center justify-between text-xs font-bold text-ink mb-1.5">
           <span>{d.burnerSliderLabel}</span>
-          <span id="burner-val" class="font-mono text-rose-600 dark:text-rose-400">85% Fire</span>
+          <span id="burner-val" class="font-mono text-rose-600 dark:text-rose-400">85{statusI18n.fireUnit}</span>
         </div>
-        <input 
-          type="range" 
-          id="burner-slider" 
-          min="50" 
-          max="100" 
-          step="5" 
+        <input
+          type="range"
+          id="burner-slider"
+          min="50"
+          max="100"
+          step="5"
           value="85"
           class="w-full accent-rose-600 cursor-pointer"
         />
@@ -655,70 +1129,63 @@ const d = DICTIONARY[lang] || DICTIONARY.en;
         </p>
       </div>
       <div id="compliance-badge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
-        NFPA 96 COMPLIANT
+        {statusI18n.badgeCompliant}
       </div>
     </div>
 
-    <!-- Key Metrics Grid -->
     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5 mb-6">
-      <!-- Core Temperature Card -->
       <div class="bg-canvas border border-hairline rounded-xl p-3 flex flex-col justify-between">
         <span class="text-[11px] font-bold text-muted uppercase tracking-wider leading-tight">{d.coreTempLabel}</span>
         <div class="my-1.5">
           <span id="metric-core-temp" class="text-lg md:text-xl font-mono font-bold text-ink">485°C</span>
           <span id="metric-core-temp-f" class="text-[11px] font-mono text-muted block">905°F</span>
         </div>
-        <span id="metric-core-status" class="text-[10px] font-medium text-emerald-600 dark:text-emerald-400">Normal Reaction</span>
+        <span id="metric-core-status" class="text-[10px] font-medium text-emerald-600 dark:text-emerald-400">{statusI18n.coreOptimal}</span>
       </div>
 
-      <!-- Flue Backpressure Card -->
       <div class="bg-canvas border border-hairline rounded-xl p-3 flex flex-col justify-between">
         <span class="text-[11px] font-bold text-muted uppercase tracking-wider leading-tight">{d.backpressureLabel}</span>
         <div class="my-1.5">
           <span id="metric-backpressure" class="text-lg md:text-xl font-mono font-bold text-ink">0.08"</span>
           <span id="metric-backpressure-pa" class="text-[11px] font-mono text-muted block">20 Pa</span>
         </div>
-        <span id="metric-backpressure-status" class="text-[10px] font-medium text-emerald-600 dark:text-emerald-400">Draft Balanced</span>
+        <span id="metric-backpressure-status" class="text-[10px] font-medium text-emerald-600 dark:text-emerald-400">{statusI18n.bpBalanced}</span>
       </div>
 
-      <!-- Destruction Efficiency Card -->
       <div class="bg-canvas border border-hairline rounded-xl p-3 flex flex-col justify-between">
         <span class="text-[11px] font-bold text-muted uppercase tracking-wider leading-tight">{d.destructionLabel}</span>
         <div class="my-1.5">
           <span id="metric-destruction" class="text-lg md:text-xl font-mono font-bold text-ink">92.4%</span>
           <span class="text-[11px] font-mono text-muted block">EPA 5G &gt;83%</span>
         </div>
-        <span id="metric-destruction-status" class="text-[10px] font-medium text-emerald-600 dark:text-emerald-400">High Conversion</span>
+        <span id="metric-destruction-status" class="text-[10px] font-medium text-emerald-600 dark:text-emerald-400">{statusI18n.destHigh}</span>
       </div>
 
-      <!-- Autoignition Safety Margin Card -->
       <div class="bg-canvas border border-hairline rounded-xl p-3 flex flex-col justify-between">
         <span class="text-[11px] font-bold text-muted uppercase tracking-wider leading-tight">{d.autoignitionMarginLabel}</span>
         <div class="my-1.5">
           <span id="metric-margin" class="text-lg md:text-xl font-mono font-bold text-emerald-600 dark:text-emerald-400">+75°C</span>
-          <span id="metric-flue-temp" class="text-[11px] font-mono text-muted block">Flue: 250°C</span>
+          <span id="metric-flue-temp" class="text-[11px] font-mono text-muted block">{statusI18n.fluePrefix}: 250°C</span>
         </div>
-        <span id="metric-margin-status" class="text-[10px] font-medium text-emerald-600 dark:text-emerald-400">Safe Margin</span>
+        <span id="metric-margin-status" class="text-[10px] font-medium text-emerald-600 dark:text-emerald-400">{statusI18n.marginSafe}</span>
       </div>
 
-      <!-- Carbon Monoxide Card -->
       <div class="bg-canvas border border-hairline rounded-xl p-3 flex flex-col justify-between">
         <span class="text-[11px] font-bold text-muted uppercase tracking-wider leading-tight">{d.coEmissionsLabel}</span>
         <div class="my-1.5">
           <span id="metric-co" class="text-lg md:text-xl font-mono font-bold text-ink">18 ppm</span>
-          <span class="text-[11px] font-mono text-muted block">OSHA PEL: 50</span>
+          <span class="text-[11px] font-mono text-muted block">OSHA 50 / ACGIH 25</span>
         </div>
-        <span id="metric-co-status" class="text-[10px] font-medium text-emerald-600 dark:text-emerald-400">Clean Combustion</span>
+        <span id="metric-co-status" class="text-[10px] font-medium text-emerald-600 dark:text-emerald-400">{statusI18n.coClean}</span>
       </div>
 
-      <!-- Acrolein Card -->
       <div class="bg-canvas border border-hairline rounded-xl p-3 flex flex-col justify-between">
         <span class="text-[11px] font-bold text-muted uppercase tracking-wider leading-tight">{d.acroleinLabel}</span>
         <div class="my-1.5">
           <span id="metric-acrolein" class="text-lg md:text-xl font-mono font-bold text-ink">0.03 ppm</span>
-          <span class="text-[11px] font-mono text-muted block">PEL: 0.10 ppm</span>
+          <span class="text-[11px] font-mono text-muted block">PEL/C: 0.10 ppm</span>
         </div>
-        <span id="metric-acrolein-status" class="text-[10px] font-medium text-emerald-600 dark:text-emerald-400">Sub-Irritant</span>
+        <span id="metric-acrolein-status" class="text-[10px] font-medium text-emerald-600 dark:text-emerald-400">{statusI18n.acroleinSafe}</span>
       </div>
     </div>
 
@@ -727,38 +1194,37 @@ const d = DICTIONARY[lang] || DICTIONARY.en;
       <div class="bg-canvas border border-hairline rounded-xl p-4">
         <span class="text-[11px] font-bold text-muted uppercase tracking-wider block mb-1.5">{d.primaryRiskLabel}</span>
         <div id="diag-primary-risk" class="text-sm font-bold text-ink mb-1">
-          Normal Catalytic Operation &bull; Low Fire Risk
+          {statusI18n.riskSafeTitle}
         </div>
         <p id="diag-primary-desc" class="text-xs text-muted leading-relaxed">
-          Flue gas temperature remains adequately below the grease aerosol autoignition threshold. Monolith channels maintain sufficient open porous cross-section to permit laminar flow draft.
+          {statusI18n.riskSafeDesc}
         </p>
       </div>
 
       <div class="bg-canvas border border-hairline rounded-xl p-4">
         <span class="text-[11px] font-bold text-muted uppercase tracking-wider block mb-1.5">{d.mechanismsLabel}</span>
         <div id="diag-mechanisms-title" class="text-sm font-bold text-ink mb-1">
-          Heterogeneous Catalytic Oxidation Kinetics
+          {statusI18n.mechSafeTitle}
         </div>
         <p id="diag-mechanisms-desc" class="text-xs text-muted leading-relaxed">
-          Platinum-palladium active crystallite sites facilitate the exothermic oxidative breakdown of aerosolized triglycerides and volatile aldehydes into carbon dioxide and water vapor.
+          {statusI18n.mechSafeDesc}
         </p>
       </div>
 
       <div class="bg-canvas border border-hairline rounded-xl p-4">
         <span class="text-[11px] font-bold text-muted uppercase tracking-wider block mb-1.5">{d.mitigationLabel}</span>
         <div id="diag-mitigation-title" class="text-sm font-bold text-ink mb-1">
-          Standard Scheduled Thermal Burnout
+          {statusI18n.mitSafeTitle}
         </div>
         <p id="diag-mitigation-desc" class="text-xs text-muted leading-relaxed">
-          Maintain daily 20-minute empty-conveyor thermal regeneration at closing. Verify exhaust hood static draw weekly using a digital manometer.
+          {statusI18n.mitSafeDesc}
         </p>
       </div>
     </div>
 
-    <!-- Copy Telemetry Button -->
     <div class="mt-5 flex justify-end">
-      <button 
-        type="button" 
+      <button
+        type="button"
         id="copy-telemetry-btn"
         class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ink text-canvas hover:opacity-90 transition-all text-xs font-semibold cursor-pointer shadow-xs"
       >
@@ -796,9 +1262,9 @@ const d = DICTIONARY[lang] || DICTIONARY.en;
       <tbody class="divide-y divide-hairline/40 text-ink font-medium">
         {broilerData.broilerModels.map((b) => (
           <tr class="hover:bg-canvas/50 transition-colors">
-            <td class="py-2.5 px-3 font-semibold">{b.name.split(' (')[0]}</td>
+            <td class="py-2.5 px-3 font-semibold">{itemI18n.broilers[b.id]?.short || b.name.split(' (')[0]}</td>
             <td class="py-2.5 px-3 font-mono">{b.burnerBtuHr.toLocaleString()} BTU/hr</td>
-            <td class="py-2.5 px-3 font-mono">{b.maxPattiesPerHour} patties/hr</td>
+            <td class="py-2.5 px-3 font-mono">{b.maxPattiesPerHour} {statusI18n.pattiesUnit}</td>
             <td class="py-2.5 px-3 font-mono">{b.nominalExhaustCfm} CFM</td>
             <td class="py-2.5 px-3 font-mono text-rose-600 dark:text-rose-400">{b.maxAllowedBackpressureInWg}" w.g.</td>
             <td class="py-2.5 px-3 font-mono">{b.catalystCellsPerSqIn} CPSI ({b.catalystMatrixDimensions})</td>
@@ -809,7 +1275,7 @@ const d = DICTIONARY[lang] || DICTIONARY.en;
   </div>
 
   <!-- Mandatory NFPA 96 & Industrial Directives -->
-  <div class="bg-surface-soft border border-hairline rounded-2xl p-5 md:p-6">
+  <div class="bg-surface-soft border border-hairline rounded-2xl p-5 md:p-6 mb-8">
     <div class="border-b border-hairline/60 pb-3 mb-4">
       <h3 class="text-base font-bold text-ink">
         {d.rulesTitle}
@@ -841,27 +1307,53 @@ const d = DICTIONARY[lang] || DICTIONARY.en;
       </div>
     </div>
   </div>
+
+  <!-- Related Allowlisted Consumer Tools -->
+  <div class="bg-surface-soft border border-hairline rounded-2xl p-5 md:p-6">
+    <div class="mb-4">
+      <h3 class="text-base font-bold text-ink mb-1">{d.relatedToolsTitle}</h3>
+      <p class="text-xs text-muted">{d.relatedToolsSub}</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      {relatedTools.map(tool => (
+        <a
+          href={`${toolPrefix}${tool.slug}/`}
+          class="group p-4 rounded-xl bg-canvas border border-hairline hover:border-rose-500 transition-all shadow-xs flex flex-col gap-1.5"
+        >
+          <div class="flex items-center gap-2 text-xs font-bold text-ink group-hover:text-rose-600 transition-colors">
+            <span class="text-base">{tool.icon}</span>
+            <span>{tool.title}</span>
+          </div>
+          <p class="text-[11px] text-muted leading-relaxed">{tool.desc}</p>
+        </a>
+      ))}
+    </div>
+  </div>
 </div>
 
-<script is:inline define:vars={{ broilerData, lang }}>
-  (function() {
+<script>
+  import broilerData from '../data/conveyor-broiler-catalytic-data.json';
+
+  function initConveyorBroilerModeler() {
     const root = document.getElementById('conveyor-broiler-modeler');
-    if (!root) return;
+    if (!root || root.dataset.initialized === 'true') return;
+    root.dataset.initialized = 'true';
 
-    // Elements
-    const broilerSelect = root.querySelector('#broiler-select');
-    const pattySelect = root.querySelector('#patty-select');
-    const catalystSelect = root.querySelector('#catalyst-select');
-    const airflowSelect = root.querySelector('#airflow-select');
-    const metallurgySelect = root.querySelector('#metallurgy-select');
+    const statusI18n: Record<string, string> = JSON.parse(root.dataset.statusI18n || '{}');
 
-    const throughputSlider = root.querySelector('#throughput-slider');
+    const broilerSelect = root.querySelector('#broiler-select') as HTMLSelectElement | null;
+    const pattySelect = root.querySelector('#patty-select') as HTMLSelectElement | null;
+    const catalystSelect = root.querySelector('#catalyst-select') as HTMLSelectElement | null;
+    const airflowSelect = root.querySelector('#airflow-select') as HTMLSelectElement | null;
+    const metallurgySelect = root.querySelector('#metallurgy-select') as HTMLSelectElement | null;
+
+    const throughputSlider = root.querySelector('#throughput-slider') as HTMLInputElement | null;
     const throughputVal = root.querySelector('#throughput-val');
-    const hoursSlider = root.querySelector('#hours-slider');
+    const hoursSlider = root.querySelector('#hours-slider') as HTMLInputElement | null;
     const hoursVal = root.querySelector('#hours-val');
-    const backpressureSlider = root.querySelector('#backpressure-slider');
+    const backpressureSlider = root.querySelector('#backpressure-slider') as HTMLInputElement | null;
     const backpressureVal = root.querySelector('#backpressure-val');
-    const burnerSlider = root.querySelector('#burner-slider');
+    const burnerSlider = root.querySelector('#burner-slider') as HTMLInputElement | null;
     const burnerVal = root.querySelector('#burner-val');
 
     const presetCompliant = root.querySelector('#preset-btn-compliant');
@@ -896,50 +1388,45 @@ const d = DICTIONARY[lang] || DICTIONARY.en;
     const copyBtn = root.querySelector('#copy-telemetry-btn');
     const copyBtnText = root.querySelector('#copy-btn-text');
 
-    function calculate() {
-      const bId = broilerSelect.value;
-      const pId = pattySelect.value;
-      const cId = catalystSelect.value;
-      const aId = airflowSelect.value;
-      const mId = metallurgySelect.value;
+    function fmt(tpl: string | undefined, vars: Record<string, string | number>): string {
+      let out = tpl || '';
+      for (const [k, v] of Object.entries(vars)) {
+        out = out.replace(new RegExp(`\\{${k}\\}`, 'g'), String(v));
+      }
+      return out;
+    }
 
-      const broiler = broilerData.broilerModels.find(x => x.id === bId) || broilerData.broilerModels[0];
-      const patty = broilerData.pattyGreaseProfiles.find(x => x.id === pId) || broilerData.pattyGreaseProfiles[0];
-      const catalyst = broilerData.catalystStates.find(x => x.id === cId) || broilerData.catalystStates[0];
-      const airflow = broilerData.exhaustAirflowClasses.find(x => x.id === aId) || broilerData.exhaustAirflowClasses[0];
-      const metallurgy = broilerData.catalystWashcoatMetallurgies.find(x => x.id === mId) || broilerData.catalystWashcoatMetallurgies[0];
+    function calculate() {
+      if (!broilerSelect || !pattySelect || !catalystSelect || !airflowSelect || !metallurgySelect) return;
+      if (!throughputSlider || !hoursSlider || !backpressureSlider || !burnerSlider) return;
+
+      const broiler = broilerData.broilerModels.find(x => x.id === broilerSelect.value) || broilerData.broilerModels[0];
+      const patty = broilerData.pattyGreaseProfiles.find(x => x.id === pattySelect.value) || broilerData.pattyGreaseProfiles[0];
+      const catalyst = broilerData.catalystStates.find(x => x.id === catalystSelect.value) || broilerData.catalystStates[0];
+      const airflow = broilerData.exhaustAirflowClasses.find(x => x.id === airflowSelect.value) || broilerData.exhaustAirflowClasses[0];
+      const metallurgy = broilerData.catalystWashcoatMetallurgies.find(x => x.id === metallurgySelect.value) || broilerData.catalystWashcoatMetallurgies[0];
 
       const throughput = parseFloat(throughputSlider.value);
       const hours = parseFloat(hoursSlider.value);
       const measuredBackpressure = parseFloat(backpressureSlider.value);
       const burnerMod = parseFloat(burnerSlider.value);
 
-      // Slider display text
-      throughputVal.textContent = `${throughput} patties/hr`;
-      hoursVal.textContent = `${hours.toFixed(1)} hrs`;
-      backpressureVal.textContent = `${measuredBackpressure.toFixed(2)}" w.g.`;
-      burnerVal.textContent = `${burnerMod}% Fire`;
+      if (throughputVal) throughputVal.textContent = `${throughput} ${statusI18n.pattiesUnit || 'patties/hr'}`;
+      if (hoursVal) hoursVal.textContent = `${hours.toFixed(1)} ${statusI18n.hrsUnit || 'hrs'}`;
+      if (backpressureVal) backpressureVal.textContent = `${measuredBackpressure.toFixed(2)}" w.g.`;
+      if (burnerVal) burnerVal.textContent = `${burnerMod}${statusI18n.fireUnit || '% Fire'}`;
 
-      // Kinetics calculations
-      // 1. Grease mass aerosolization (kg/hr)
       const lipidKgPerHour = throughput * (patty.lipidLossPerPattyG * (patty.aerosolizationRatePercent / 100)) / 1000;
-      
-      // 2. Combustion and catalytic heat release
-      const burnerHeatKw = (broiler.burnerBtuHr * (burnerMod / 100)) * 0.000293071;
       const maxConversion = (metallurgy.vocDestructionRatePercent / 100) * catalyst.conversionEfficiencyFactor;
       const actualConversion = Math.max(0.15, Math.min(0.99, maxConversion * (1 - (hours * 0.012))));
-      
-      // Exothermic temperature rise in core
-      // Lipid heat of combustion ~ 39.5 MJ/kg
+
       const exothermicKw = (lipidKgPerHour / 3600) * 39500 * actualConversion;
-      const airMassFlowKgS = (airflow.effectiveCfm * 0.000471947) * 1.18; // density ~ 1.18 kg/m3
-      const cpFlue = 1.05; // kJ/kg.K
+      const airMassFlowKgS = (airflow.effectiveCfm * 0.000471947) * 1.18;
+      const cpFlue = 1.05;
       const deltaTExothermic = exothermicKw / (airMassFlowKgS * cpFlue);
 
-      // Core Temperature (°C)
       let coreTempC = broiler.cleanCoreTempC * (burnerMod / 100) + deltaTExothermic * 0.65;
       if (catalyst.occlusionPercent > 30) {
-        // heat accumulation due to flow restriction
         coreTempC += (catalyst.occlusionPercent - 30) * 2.2;
       }
       if (airflow.effectiveCfm < 800) {
@@ -948,225 +1435,258 @@ const d = DICTIONARY[lang] || DICTIONARY.en;
       coreTempC = Math.round(coreTempC);
       const coreTempF = Math.round(coreTempC * 9 / 5 + 32);
 
-      // Flue static backpressure (in. w.g.)
       let computedBackpressure = measuredBackpressure * catalyst.backpressureMultiplier * Math.pow(throughput / broiler.maxPattiesPerHour, 1.2) * (1000 / airflow.effectiveCfm);
       computedBackpressure = Math.max(measuredBackpressure, Math.min(0.65, computedBackpressure));
       const backpressurePa = Math.round(computedBackpressure * 249.0889);
 
-      // Flue gas exit temperature (downstream of catalyst)
       const flueGasTempC = Math.round(coreTempC * 0.62 + (1 - (airflow.effectiveCfm / 1600)) * 95);
       const autoignitionMargin = Math.round(patty.autoignitionTempC - flueGasTempC);
-
-      // Destruction efficiency percentage
       const destructionPct = (actualConversion * 100).toFixed(1);
 
-      // Carbon monoxide concentration (PPM)
       let coPpm = Math.round(15 + (1 - (metallurgy.coOxidationRatePercent / 100)) * 120);
       if (computedBackpressure > broiler.maxAllowedBackpressureInWg) {
         coPpm += Math.round((computedBackpressure - broiler.maxAllowedBackpressureInWg) * 600);
       }
       if (burnerMod > 90) coPpm += 20;
 
-      // Acrolein concentration (PPM)
-      let acroleinPpm = (0.02 + (lipidKgPerHour * 0.015) * (1 - actualConversion)).toFixed(2);
+      const acroleinNum = 0.02 + (lipidKgPerHour * 0.015) * (1 - actualConversion);
+      const acroleinPpm = acroleinNum.toFixed(2);
 
-      // Update Diagnostic UI
-      metricCoreTemp.textContent = `${coreTempC}°C`;
-      metricCoreTempF.textContent = `${coreTempF}°F`;
-      metricBackpressure.textContent = `${computedBackpressure.toFixed(2)}"`;
-      metricBackpressurePa.textContent = `${backpressurePa} Pa`;
-      metricDestruction.textContent = `${destructionPct}%`;
-      metricMargin.textContent = autoignitionMargin >= 0 ? `+${autoignitionMargin}°C` : `${autoignitionMargin}°C`;
-      metricFlueTemp.textContent = `Flue: ${flueGasTempC}°C (Ignite: ${patty.autoignitionTempC}°C)`;
-      metricCo.textContent = `${coPpm} ppm`;
-      metricAcrolein.textContent = `${acroleinPpm} ppm`;
+      if (metricCoreTemp) metricCoreTemp.textContent = `${coreTempC}°C`;
+      if (metricCoreTempF) metricCoreTempF.textContent = `${coreTempF}°F`;
+      if (metricBackpressure) metricBackpressure.textContent = `${computedBackpressure.toFixed(2)}"`;
+      if (metricBackpressurePa) metricBackpressurePa.textContent = `${backpressurePa} Pa`;
+      if (metricDestruction) metricDestruction.textContent = `${destructionPct}%`;
+      if (metricMargin) metricMargin.textContent = autoignitionMargin >= 0 ? `+${autoignitionMargin}°C` : `${autoignitionMargin}°C`;
+      if (metricFlueTemp) metricFlueTemp.textContent = `${statusI18n.fluePrefix || 'Flue'}: ${flueGasTempC}°C (${statusI18n.ignitePrefix || 'Ignite'}: ${patty.autoignitionTempC}°C)`;
+      if (metricCo) metricCo.textContent = `${coPpm} ppm`;
+      if (metricAcrolein) metricAcrolein.textContent = `${acroleinPpm} ppm`;
 
-      // Status colors & text
-      // Autoignition margin
-      if (autoignitionMargin <= 0) {
-        metricMargin.className = "text-lg md:text-xl font-mono font-bold text-rose-600 dark:text-rose-400 animate-pulse";
-        metricMarginStatus.textContent = "AUTOIGNITION FLASHOVER";
-        metricMarginStatus.className = "text-[10px] font-bold text-rose-600 dark:text-rose-400";
-      } else if (autoignitionMargin < 35) {
-        metricMargin.className = "text-lg md:text-xl font-mono font-bold text-amber-600 dark:text-amber-400";
-        metricMarginStatus.textContent = "Critical Proximity";
-        metricMarginStatus.className = "text-[10px] font-bold text-amber-600 dark:text-amber-400";
-      } else {
-        metricMargin.className = "text-lg md:text-xl font-mono font-bold text-emerald-600 dark:text-emerald-400";
-        metricMarginStatus.textContent = "Safe Margin";
-        metricMarginStatus.className = "text-[10px] font-medium text-emerald-600 dark:text-emerald-400";
+      if (metricMargin && metricMarginStatus) {
+        if (autoignitionMargin <= 0) {
+          metricMargin.className = 'text-lg md:text-xl font-mono font-bold text-rose-600 dark:text-rose-400 animate-pulse';
+          metricMarginStatus.textContent = statusI18n.marginFlashover || 'AUTOIGNITION FLASHOVER';
+          metricMarginStatus.className = 'text-[10px] font-bold text-rose-600 dark:text-rose-400';
+        } else if (autoignitionMargin < 35) {
+          metricMargin.className = 'text-lg md:text-xl font-mono font-bold text-amber-600 dark:text-amber-400';
+          metricMarginStatus.textContent = statusI18n.marginCritical || 'Critical Proximity';
+          metricMarginStatus.className = 'text-[10px] font-bold text-amber-600 dark:text-amber-400';
+        } else {
+          metricMargin.className = 'text-lg md:text-xl font-mono font-bold text-emerald-600 dark:text-emerald-400';
+          metricMarginStatus.textContent = statusI18n.marginSafe || 'Safe Margin';
+          metricMarginStatus.className = 'text-[10px] font-medium text-emerald-600 dark:text-emerald-400';
+        }
       }
 
-      // Core temp status
-      if (coreTempC >= 800) {
-        metricCoreStatus.textContent = "Thermal Sintering (>800°C)";
-        metricCoreStatus.className = "text-[10px] font-bold text-rose-600 dark:text-rose-400";
-      } else if (coreTempC >= 650) {
-        metricCoreStatus.textContent = "High Thermal Stress";
-        metricCoreStatus.className = "text-[10px] font-bold text-amber-600 dark:text-amber-400";
-      } else {
-        metricCoreStatus.textContent = "Optimal Reaction Range";
-        metricCoreStatus.className = "text-[10px] font-medium text-emerald-600 dark:text-emerald-400";
+      if (metricCoreStatus) {
+        if (coreTempC >= 800) {
+          metricCoreStatus.textContent = statusI18n.coreSintering || 'Thermal Sintering (>800°C)';
+          metricCoreStatus.className = 'text-[10px] font-bold text-rose-600 dark:text-rose-400';
+        } else if (coreTempC >= 650) {
+          metricCoreStatus.textContent = statusI18n.coreHighStress || 'High Thermal Stress';
+          metricCoreStatus.className = 'text-[10px] font-bold text-amber-600 dark:text-amber-400';
+        } else {
+          metricCoreStatus.textContent = statusI18n.coreOptimal || 'Optimal Reaction Range';
+          metricCoreStatus.className = 'text-[10px] font-medium text-emerald-600 dark:text-emerald-400';
+        }
       }
 
-      // Backpressure status
-      if (computedBackpressure > broiler.maxAllowedBackpressureInWg * 1.5) {
-        metricBackpressureStatus.textContent = "Severe Flame Choke";
-        metricBackpressureStatus.className = "text-[10px] font-bold text-rose-600 dark:text-rose-400";
-      } else if (computedBackpressure > broiler.maxAllowedBackpressureInWg) {
-        metricBackpressureStatus.textContent = "Above NFPA Max Draft";
-        metricBackpressureStatus.className = "text-[10px] font-bold text-amber-600 dark:text-amber-400";
-      } else {
-        metricBackpressureStatus.textContent = "Draft Balanced";
-        metricBackpressureStatus.className = "text-[10px] font-medium text-emerald-600 dark:text-emerald-400";
+      if (metricBackpressureStatus) {
+        if (computedBackpressure > broiler.maxAllowedBackpressureInWg * 1.5) {
+          metricBackpressureStatus.textContent = statusI18n.bpSevere || 'Severe Flame Choke';
+          metricBackpressureStatus.className = 'text-[10px] font-bold text-rose-600 dark:text-rose-400';
+        } else if (computedBackpressure > broiler.maxAllowedBackpressureInWg) {
+          metricBackpressureStatus.textContent = statusI18n.bpAboveMax || 'Above NFPA Max Draft';
+          metricBackpressureStatus.className = 'text-[10px] font-bold text-amber-600 dark:text-amber-400';
+        } else {
+          metricBackpressureStatus.textContent = statusI18n.bpBalanced || 'Draft Balanced';
+          metricBackpressureStatus.className = 'text-[10px] font-medium text-emerald-600 dark:text-emerald-400';
+        }
       }
 
-      // Compliance Badge & Diagnosis Texts
+      if (metricDestructionStatus) {
+        if (actualConversion >= 0.83) {
+          metricDestructionStatus.textContent = statusI18n.destHigh || 'High Conversion';
+          metricDestructionStatus.className = 'text-[10px] font-medium text-emerald-600 dark:text-emerald-400';
+        } else {
+          metricDestructionStatus.textContent = statusI18n.destDegraded || 'Degraded Oxidation';
+          metricDestructionStatus.className = 'text-[10px] font-bold text-amber-600 dark:text-amber-400';
+        }
+      }
+
+      if (metricCoStatus) {
+        if (coPpm > 50) {
+          metricCoStatus.textContent = statusI18n.coDanger || 'Exceeds OSHA 50 ppm PEL';
+          metricCoStatus.className = 'text-[10px] font-bold text-rose-600 dark:text-rose-400';
+        } else if (coPpm > 25) {
+          metricCoStatus.textContent = statusI18n.coElevated || 'Above ACGIH 25 / NIOSH 35 ppm';
+          metricCoStatus.className = 'text-[10px] font-bold text-amber-600 dark:text-amber-400';
+        } else {
+          metricCoStatus.textContent = statusI18n.coClean || 'Clean Combustion';
+          metricCoStatus.className = 'text-[10px] font-medium text-emerald-600 dark:text-emerald-400';
+        }
+      }
+
+      if (metricAcroleinStatus) {
+        if (acroleinNum > 0.10) {
+          metricAcroleinStatus.textContent = statusI18n.acroleinDanger || 'Exceeds 0.10 ppm OSHA/NIOSH';
+          metricAcroleinStatus.className = 'text-[10px] font-bold text-rose-600 dark:text-rose-400';
+        } else {
+          metricAcroleinStatus.textContent = statusI18n.acroleinSafe || 'Sub-Irritant';
+          metricAcroleinStatus.className = 'text-[10px] font-medium text-emerald-600 dark:text-emerald-400';
+        }
+      }
+
+      const fmtVars = {
+        flue: flueGasTempC,
+        ait: patty.autoignitionTempC,
+        bp: computedBackpressure.toFixed(2),
+        maxBp: broiler.maxAllowedBackpressureInWg,
+        co: coPpm,
+        margin: autoignitionMargin,
+        dest: destructionPct
+      };
+
       if (autoignitionMargin <= 0 || computedBackpressure >= 0.35 || coreTempC >= 850) {
-        complianceBadge.textContent = "EMERGENCY SHUTDOWN REQUIRED";
-        complianceBadge.className = "px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/40 animate-pulse";
-
-        diagPrimaryRisk.textContent = "Catastrophic Duct Flash Fire & Incomplete Combustion Runaway";
-        diagPrimaryRisk.className = "text-sm font-bold text-rose-600 dark:text-rose-400 mb-1";
-        diagPrimaryDesc.textContent = `Flue gas temperature (${flueGasTempC}°C) has reached or exceeded the grease aerosol autoignition temperature (${patty.autoignitionTempC}°C). Unburned lipid droplets entering the exhaust duct will autoignite spontaneously, creating an immediate fire hazard under NFPA 96.`;
-
-        diagMechanismsTitle.textContent = "Thermal Choke & Vapor-Phase Deflagration";
-        diagMechanismsDesc.textContent = `Choked honeycomb channels (backpressure: ${computedBackpressure.toFixed(2)}" w.g.) restrict flue gas discharge while concentrated lipid vapors undergo rapid adiabatic thermal acceleration, triggering spontaneous gas-phase deflagration.`;
-
-        diagMitigationTitle.textContent = "Immediate Burner Lockout & Ansul Armed";
-        diagMitigationDesc.textContent = "Immediately cut primary gas supply. Ensure kitchen exhaust hood remains running to purge smoke. Prepare Ansul R-102 fire suppression system and do not open broiler hoods.";
+        if (complianceBadge) {
+          complianceBadge.textContent = statusI18n.badgeEmergency || 'EMERGENCY SHUTDOWN REQUIRED';
+          complianceBadge.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/40 animate-pulse';
+        }
+        if (diagPrimaryRisk) {
+          diagPrimaryRisk.textContent = statusI18n.riskEmergencyTitle || '';
+          diagPrimaryRisk.className = 'text-sm font-bold text-rose-600 dark:text-rose-400 mb-1';
+        }
+        if (diagPrimaryDesc) diagPrimaryDesc.textContent = fmt(statusI18n.riskEmergencyDesc, fmtVars);
+        if (diagMechanismsTitle) diagMechanismsTitle.textContent = statusI18n.mechEmergencyTitle || '';
+        if (diagMechanismsDesc) diagMechanismsDesc.textContent = fmt(statusI18n.mechEmergencyDesc, fmtVars);
+        if (diagMitigationTitle) diagMitigationTitle.textContent = statusI18n.mitEmergencyTitle || '';
+        if (diagMitigationDesc) diagMitigationDesc.textContent = fmt(statusI18n.mitEmergencyDesc, fmtVars);
       } else if (computedBackpressure > broiler.maxAllowedBackpressureInWg || coreTempC > 650 || autoignitionMargin < 40) {
-        complianceBadge.textContent = "NFPA 96 CAUTION / SERVICE REQUIRED";
-        complianceBadge.className = "px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/40";
-
-        diagPrimaryRisk.textContent = "Flue Backpressure Thermal Choke & Soot Glaze";
-        diagPrimaryRisk.className = "text-sm font-bold text-amber-600 dark:text-amber-400 mb-1";
-        diagPrimaryDesc.textContent = `Static backpressure (${computedBackpressure.toFixed(2)}" w.g.) exceeds equipment limit (${broiler.maxAllowedBackpressureInWg}" w.g.). Partial honeycomb cell fouling is shifting gas flames rich, elevating CO (${coPpm} ppm) and acrolein.`;
-
-        diagMechanismsTitle.textContent = "Darcy-Weisbach Porous Flow Boundary Decoupling";
-        diagMechanismsDesc.textContent = "Cell occlusion increases channel Reynolds number, driving turbulent backpressure and reducing oxygen entrainment at the primary gas burner inspirator.";
-
-        diagMitigationTitle.textContent = "Mandatory 20-Min Burnout & Manometer Audit";
-        diagMitigationDesc.textContent = "Perform high-temperature burnout cycle at end of shift. Inspect exhaust duct grease buildup and clean baffle filters to restore nominal CFM.";
+        if (complianceBadge) {
+          complianceBadge.textContent = statusI18n.badgeCaution || 'NFPA 96 CAUTION / SERVICE REQUIRED';
+          complianceBadge.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/40';
+        }
+        if (diagPrimaryRisk) {
+          diagPrimaryRisk.textContent = statusI18n.riskCautionTitle || '';
+          diagPrimaryRisk.className = 'text-sm font-bold text-amber-600 dark:text-amber-400 mb-1';
+        }
+        if (diagPrimaryDesc) diagPrimaryDesc.textContent = fmt(statusI18n.riskCautionDesc, fmtVars);
+        if (diagMechanismsTitle) diagMechanismsTitle.textContent = statusI18n.mechCautionTitle || '';
+        if (diagMechanismsDesc) diagMechanismsDesc.textContent = fmt(statusI18n.mechCautionDesc, fmtVars);
+        if (diagMitigationTitle) diagMitigationTitle.textContent = statusI18n.mitCautionTitle || '';
+        if (diagMitigationDesc) diagMitigationDesc.textContent = fmt(statusI18n.mitCautionDesc, fmtVars);
       } else {
-        complianceBadge.textContent = "NFPA 96 & SCAQMD 1138 COMPLIANT";
-        complianceBadge.className = "px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20";
-
-        diagPrimaryRisk.textContent = "Normal Catalytic Operation &bull; Low Fire Risk";
-        diagPrimaryRisk.className = "text-sm font-bold text-ink mb-1";
-        diagPrimaryDesc.textContent = `Operating parameters within safe operating envelope. Autoignition safety margin is +${autoignitionMargin}°C, and destruction efficiency is ${destructionPct}%, meeting EPA Method 5G mandates.`;
-
-        diagMechanismsTitle.textContent = "Optimal Heterogeneous Catalytic Oxidation";
-        diagMechanismsDesc.textContent = "Platinum-palladium active crystallite sites efficiently convert volatile lipid hydrocarbons and carbon monoxide into carbon dioxide and clean steam.";
-
-        diagMitigationTitle.textContent = "Routine Maintenance Protocol";
-        diagMitigationDesc.textContent = "Maintain regular daily burnout cycle and schedule quarterly ultrasonic chemical bath immersion to prevent inorganic ash sintering.";
+        if (complianceBadge) {
+          complianceBadge.textContent = statusI18n.badgeCompliant || 'NFPA 96 & SCAQMD 1138 COMPLIANT';
+          complianceBadge.className = 'px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20';
+        }
+        if (diagPrimaryRisk) {
+          diagPrimaryRisk.textContent = statusI18n.riskSafeTitle || '';
+          diagPrimaryRisk.className = 'text-sm font-bold text-ink mb-1';
+        }
+        if (diagPrimaryDesc) diagPrimaryDesc.textContent = fmt(statusI18n.riskSafeDesc, fmtVars);
+        if (diagMechanismsTitle) diagMechanismsTitle.textContent = statusI18n.mechSafeTitle || '';
+        if (diagMechanismsDesc) diagMechanismsDesc.textContent = fmt(statusI18n.mechSafeDesc, fmtVars);
+        if (diagMitigationTitle) diagMitigationTitle.textContent = statusI18n.mitSafeTitle || '';
+        if (diagMitigationDesc) diagMitigationDesc.textContent = fmt(statusI18n.mitSafeDesc, fmtVars);
       }
     }
 
-    // Event Listeners
     [broilerSelect, pattySelect, catalystSelect, airflowSelect, metallurgySelect].forEach(sel => {
-      sel.addEventListener('change', calculate);
+      sel?.addEventListener('change', calculate);
     });
-
     [throughputSlider, hoursSlider, backpressureSlider, burnerSlider].forEach(sld => {
-      sld.addEventListener('input', calculate);
+      sld?.addEventListener('input', calculate);
     });
 
-    // Presets
-    presetCompliant.addEventListener('click', () => {
-      broilerSelect.value = 'high_volume_fast_food';
-      pattySelect.value = 'standard_80_20_beef';
-      catalystSelect.value = 'factory_clean';
-      airflowSelect.value = 'code_compliant_nominal';
-      metallurgySelect.value = 'standard_pt_pd_alumina';
-      throughputSlider.value = '650';
-      hoursSlider.value = '4';
-      backpressureSlider.value = '0.04';
-      burnerSlider.value = '80';
+    presetCompliant?.addEventListener('click', () => {
+      if (broilerSelect) broilerSelect.value = 'high_volume_fast_food';
+      if (pattySelect) pattySelect.value = 'standard_80_20_beef';
+      if (catalystSelect) catalystSelect.value = 'factory_clean';
+      if (airflowSelect) airflowSelect.value = 'code_compliant_nominal';
+      if (metallurgySelect) metallurgySelect.value = 'standard_pt_pd_alumina';
+      if (throughputSlider) throughputSlider.value = '650';
+      if (hoursSlider) hoursSlider.value = '4';
+      if (backpressureSlider) backpressureSlider.value = '0.04';
+      if (burnerSlider) burnerSlider.value = '80';
       calculate();
     });
 
-    presetWarning.addEventListener('click', () => {
-      broilerSelect.value = 'high_volume_fast_food';
-      pattySelect.value = 'premium_75_25_chuck';
-      catalystSelect.value = 'moderate_thermal_choke';
-      airflowSelect.value = 'restricted_grease_coated';
-      metallurgySelect.value = 'standard_pt_pd_alumina';
-      throughputSlider.value = '950';
-      hoursSlider.value = '14';
-      backpressureSlider.value = '0.20';
-      burnerSlider.value = '90';
+    presetWarning?.addEventListener('click', () => {
+      if (broilerSelect) broilerSelect.value = 'high_volume_fast_food';
+      if (pattySelect) pattySelect.value = 'premium_75_25_chuck';
+      if (catalystSelect) catalystSelect.value = 'moderate_thermal_choke';
+      if (airflowSelect) airflowSelect.value = 'restricted_grease_coated';
+      if (metallurgySelect) metallurgySelect.value = 'standard_pt_pd_alumina';
+      if (throughputSlider) throughputSlider.value = '950';
+      if (hoursSlider) hoursSlider.value = '14';
+      if (backpressureSlider) backpressureSlider.value = '0.20';
+      if (burnerSlider) burnerSlider.value = '90';
       calculate();
     });
 
-    presetFlash.addEventListener('click', () => {
-      broilerSelect.value = 'institutional_flame_broiler';
-      pattySelect.value = 'premium_75_25_chuck';
-      catalystSelect.value = 'severe_sintered_clog';
-      airflowSelect.value = 'severely_choked_exhaust';
-      metallurgySelect.value = 'thermally_sintered_degraded';
-      throughputSlider.value = '1300';
-      hoursSlider.value = '22';
-      backpressureSlider.value = '0.38';
-      burnerSlider.value = '100';
+    presetFlash?.addEventListener('click', () => {
+      if (broilerSelect) broilerSelect.value = 'institutional_flame_broiler';
+      if (pattySelect) pattySelect.value = 'premium_75_25_chuck';
+      if (catalystSelect) catalystSelect.value = 'severe_sintered_clog';
+      if (airflowSelect) airflowSelect.value = 'severely_choked_exhaust';
+      if (metallurgySelect) metallurgySelect.value = 'thermally_sintered_degraded';
+      if (throughputSlider) throughputSlider.value = '1300';
+      if (hoursSlider) hoursSlider.value = '22';
+      if (backpressureSlider) backpressureSlider.value = '0.38';
+      if (burnerSlider) burnerSlider.value = '100';
       calculate();
     });
 
-    presetSintering.addEventListener('click', () => {
-      broilerSelect.value = 'high_volume_fast_food';
-      pattySelect.value = 'pork_breakfast_sausage';
-      catalystSelect.value = 'severe_sintered_clog';
-      airflowSelect.value = 'code_compliant_nominal';
-      metallurgySelect.value = 'standard_pt_pd_alumina';
-      throughputSlider.value = '1100';
-      hoursSlider.value = '18';
-      backpressureSlider.value = '0.24';
-      burnerSlider.value = '100';
+    presetSintering?.addEventListener('click', () => {
+      if (broilerSelect) broilerSelect.value = 'high_volume_fast_food';
+      if (pattySelect) pattySelect.value = 'pork_breakfast_sausage';
+      if (catalystSelect) catalystSelect.value = 'severe_sintered_clog';
+      if (airflowSelect) airflowSelect.value = 'code_compliant_nominal';
+      if (metallurgySelect) metallurgySelect.value = 'standard_pt_pd_alumina';
+      if (throughputSlider) throughputSlider.value = '1100';
+      if (hoursSlider) hoursSlider.value = '18';
+      if (backpressureSlider) backpressureSlider.value = '0.24';
+      if (burnerSlider) burnerSlider.value = '100';
       calculate();
     });
 
-    // Copy Telemetry
-    copyBtn.addEventListener('click', () => {
-      const bName = broilerSelect.options[broilerSelect.selectedIndex].text;
-      const pName = pattySelect.options[pattySelect.selectedIndex].text;
-      const cName = catalystSelect.options[catalystSelect.selectedIndex].text;
-      const aName = airflowSelect.options[airflowSelect.selectedIndex].text;
-      const statusText = complianceBadge.textContent.trim();
-
+    copyBtn?.addEventListener('click', () => {
+      if (!broilerSelect || !pattySelect || !catalystSelect || !airflowSelect || !throughputSlider || !hoursSlider) return;
       const report = [
-        "=== ISITKITCHENSAFE FORENSIC BROILER CATALYTIC TELEMETRY ===",
+        '=== ISITKITCHENSAFE CONVEYOR BROILER CATALYTIC TELEMETRY ===',
         `Timestamp: ${new Date().toISOString()}`,
-        `Equipment: ${bName}`,
-        `Patty Lipid Profile: ${pName}`,
-        `Catalyst Condition: ${cName}`,
-        `Exhaust Ventilation: ${aName}`,
-        `Throughput: ${throughputSlider.value} patties/hr`,
-        `Operating Run: ${hoursSlider.value} hours`,
-        `Catalyst Core Temp: ${metricCoreTemp.textContent} (${metricCoreTempF.textContent})`,
-        `Flue Backpressure: ${metricBackpressure.textContent} (${metricBackpressurePa.textContent})`,
-        `Grease Aerosol Destruction Efficiency: ${metricDestruction.textContent}`,
-        `Autoignition Safety Margin: ${metricMargin.textContent} (${metricFlueTemp.textContent})`,
-        `CO Emissions: ${metricCo.textContent} | Acrolein: ${metricAcrolein.textContent}`,
-        `Compliance Rating: ${statusText}`,
-        `Primary Diagnosis: ${diagPrimaryRisk.textContent.trim()}`,
-        `Underlying Kinetics: ${diagMechanismsDesc.textContent.trim()}`,
-        `Action Protocol: ${diagMitigationDesc.textContent.trim()}`,
-        "Governing Standards: NFPA 96 Sec 5 & 10, UL 197, SCAQMD Rule 1138, EPA Method 5G"
+        `Equipment: ${broilerSelect.options[broilerSelect.selectedIndex]?.text || ''}`,
+        `Patty Lipid Profile: ${pattySelect.options[pattySelect.selectedIndex]?.text || ''}`,
+        `Catalyst Condition: ${catalystSelect.options[catalystSelect.selectedIndex]?.text || ''}`,
+        `Exhaust Ventilation: ${airflowSelect.options[airflowSelect.selectedIndex]?.text || ''}`,
+        `Throughput: ${throughputSlider.value} ${statusI18n.pattiesUnit || 'patties/hr'} | Run: ${hoursSlider.value} ${statusI18n.hrsUnit || 'hrs'}`,
+        `Catalyst Core Temp: ${metricCoreTemp?.textContent || ''} (${metricCoreTempF?.textContent || ''})`,
+        `Flue Backpressure: ${metricBackpressure?.textContent || ''} (${metricBackpressurePa?.textContent || ''})`,
+        `Grease Destruction Efficiency: ${metricDestruction?.textContent || ''}`,
+        `Autoignition Margin: ${metricMargin?.textContent || ''} (${metricFlueTemp?.textContent || ''})`,
+        `CO: ${metricCo?.textContent || ''} | Acrolein: ${metricAcrolein?.textContent || ''}`,
+        `Status: ${complianceBadge?.textContent?.trim() || ''}`,
+        `Diagnosis: ${diagPrimaryRisk?.textContent?.trim() || ''}`,
+        `Kinetics: ${diagMechanismsDesc?.textContent?.trim() || ''}`,
+        `Action: ${diagMitigationDesc?.textContent?.trim() || ''}`,
+        'Standards: NFPA 96 Sec 8.2 & 10.2, UL 197, ANSI Z83.11, SCAQMD Rule 1138, EPA Method 5G'
       ].join('\n');
 
       navigator.clipboard.writeText(report).then(() => {
-        const orig = copyBtnText.textContent;
-        copyBtnText.textContent = lang === 'es' ? '¡Copiado!' : lang === 'pt' ? 'Copiado!' : lang === 'zh-cn' ? '已复制！' : lang === 'ja' ? 'コピー完了！' : 'Copied Telemetry!';
-        setTimeout(() => {
-          copyBtnText.textContent = orig;
-        }, 2500);
-      }).catch(err => {
-        console.error("Failed to copy clipboard:", err);
-      });
+        if (copyBtnText) {
+          const orig = copyBtnText.textContent;
+          copyBtnText.textContent = statusI18n.copiedFeedback || 'Copied Telemetry!';
+          setTimeout(() => {
+            if (copyBtnText) copyBtnText.textContent = orig;
+          }, 2500);
+        }
+      }).catch(() => {});
     });
 
-    // Initial calculation
     calculate();
-  })();
+  }
+
+  document.addEventListener('DOMContentLoaded', initConveyorBroilerModeler);
+  initConveyorBroilerModeler();
 </script>
