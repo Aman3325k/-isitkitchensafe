@@ -11,6 +11,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const NOW = new Date().toISOString();
 const COMMIT_HASH = process.argv[2] || null;
+const SEO_COMPLIANT_TOOLS = 815;
 
 const DELIVERED_URLS = [
   '/tools/commercial-conveyor-pizza-oven-modeler/',
@@ -42,7 +43,7 @@ const METRICS = {
   i18nChecksPassed: 204019,
   i18nLegacyWarnings: 764,
   wave124SchemaChecksPassed: 404,
-  seoCompliantTools: 862,
+  seoCompliantTools: SEO_COMPLIANT_TOOLS,
   sitemapUrls: 11404,
   indexNowDedupUrls: 11492,
   consumerToolsIndexed: 106,
@@ -66,7 +67,7 @@ const wave124Task = {
   milestones: [
     {
       id: 'm1',
-      title: 'Elevate consumer tool #106 (commercial-conveyor-pizza-oven-modeler) into Consumer Tools allowlist across 5 languages with full ITEM_I18N, JS_STATUS_I18N, ANSI Z83.11 / UL 710B / NFPA 96 / OSHA / NIOSH / ACGIH accuracy, 6 allowlisted locale-aware links, 6 visible FAQs/lang & explicit WebApplication/FAQPage/BreadcrumbList JSON-LD',
+      title: 'Elevate consumer tool #106 (commercial-conveyor-pizza-oven-modeler) into Consumer Tools allowlist across 5 languages with full ITEM_I18N, JS_STATUS_I18N, 6 allowlisted locale-aware tool links, OSHA 50 / NIOSH 35 (10-hr TWA) / ACGIH 25 ppm, ANSI Z83.11 (800 ppm air-free CO) & UL 710B (<=5.0 mg/m³ EPA 202) accuracy, 6 visible FAQs/lang & explicit WebApplication/FAQPage/BreadcrumbList JSON-LD',
       status: 'completed'
     },
     {
@@ -160,7 +161,7 @@ const w124Obj = {
   status: 'COMPLETED',
   completedAt: NOW,
   tasks: [
-    'Elevate consumer tool #106 (commercial-conveyor-pizza-oven-modeler) into Consumer Tools allowlist across 5 languages with ITEM_I18N, JS_STATUS_I18N, ANSI Z83.11 / UL 710B / NFPA 96 / OSHA / NIOSH / ACGIH accuracy, 6 visible FAQs/lang & explicit WebApplication/FAQPage/BreadcrumbList JSON-LD',
+    'Elevate consumer tool #106 (commercial-conveyor-pizza-oven-modeler) into Consumer Tools allowlist across 5 languages with ITEM_I18N, JS_STATUS_I18N, OSHA/NIOSH/ACGIH & ANSI Z83.11/UL 710B accuracy, 6 visible FAQs/lang & explicit WebApplication/FAQPage/BreadcrumbList JSON-LD',
     'Publish 3 authoritative fact-checked safety guides across 5 languages (185 -> 188, 940 articles total)',
     'Wire Tools Hubs, blog/compare contextual routing, RSS, llms.txt, README.md & Wave 124 schema suite (404/404 pass)',
     'Full production build and link integrity audit (13,107 pages, 1,591,443 hrefs, 0 errors, 0 dead links)'
