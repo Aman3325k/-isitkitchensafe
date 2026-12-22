@@ -3,7 +3,7 @@
 **Run Date:** 2026-12-22 (UTC / IST)  
 **Engine Cadence:** Single-Task Focus (WIP=1) & Zero-Defect Protocol  
 **Completed Task:** **Wave 125 (`TOOL-CONSUMER-152`)** — High-Intent Material & Appliance Comparisons (`323 -> 328` / 5 languages, `1,640` localized pages, `+25` pages -> **`13,132` pages**)  
-**Production Release Commit:** `PENDING_HASH`  
+**Production Release Commit:** `bc9ef6a`  
 
 ---
 
