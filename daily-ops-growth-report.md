@@ -2,41 +2,37 @@
 
 **Run Date:** 2026-12-22 (UTC / IST)  
 **Engine Cadence:** Single-Task Focus (WIP=1) & Zero-Defect Protocol  
-**Completed Task:** **Wave 126 (`TOOL-CONSUMER-153`)** — Consumer Tool #107 Elevation (`commercial-ventless-hood-esp-modeler`) & 3 High-Impact Safety Guides (`188 -> 191` / 5 languages, `955` localized articles, `+15` pages -> **`13,147` pages**)  
-**Production Release Commit:** `2b09091`  
+**Completed Task:** **Wave 127 (`TOOL-CONSUMER-154`)** — High-Intent Material & Appliance Comparisons (`328 -> 333` / 5 languages, `1,665` localized pages, `+25` pages -> **`13,172` pages**)  
+**Production Release Commit:** *(pending commit record)*  
 
 ---
 
 ## Track 1: Live Health & SRE Audit
-- **Endpoint:** `https://isitkitchensafe.com` -> **HTTP 200 OK**, **SSL Valid** (TLSv1.3, Issuer: Google Trust Services `WE1`, valid `Dec 13 18:56:20 2026 GMT` through `Feb 11 17:56:13 2027 GMT`), **TTFB: `856 ms`** (`TOTAL: 858 ms`, cold edge `MISS`)
-- **Cloudflare Edge:** `Server: cloudflare`, `CF-RAY: a6df591c9c8dfe0b-SIN`, `x-region-cache-status: MISS`, `cf-cache-status: DYNAMIC`, `alt-svc: h3=":443"; ma=86400`
+- **Endpoint:** `https://isitkitchensafe.com` -> **HTTP 200 OK**, **SSL Valid** (Issuer: Google Trust Services `WE1`, valid `2026-12-14` through `2027-02-11`, **51 days remaining**), **TTFB: `1530 ms`** (PowerShell cold HTTPS handshake)
+- **Cloudflare Edge:** `Server: cloudflare`, `CF-Ray: a6dfb155d983708c-MRS`, `cf-cache-status: DYNAMIC`, `x-region-cache-status: MISS`, `alt-svc: h3=":443"; ma=86400`
 - **Security Headers Verified:**
   - `Strict-Transport-Security: max-age=31536000; includeSubDomains; preload`
   - `Referrer-Policy: strict-origin-when-cross-origin`
   - `X-Content-Type-Options: nosniff`
   - `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), display-capture=()`
   - `x-xss-protection: 0`
-  - *(Note: `Content-Security-Policy` and `X-Frame-Options` remain absent at the edge response; flagged for a dedicated security-headers hardening wave.)*
-- **Production Dependency Audit (`npm audit --omit=dev --json`):** `info: 0`, `low: 0`, `moderate: 6`, `high: 7`, `critical: 1`, `total: 14` (unchanged vs. Wave 125 baseline; zero new runtime dependencies introduced).
+  - *(Note: `Content-Security-Policy` and `X-Frame-Options` remain absent in live edge responses despite CSP `frame-ancestors` configured in `public/_headers`; still flagged for a dedicated security-headers hardening wave.)*
+- **Production Dependency Audit (`npm audit --omit=dev --json`):** `info: 0`, `low: 0`, `moderate: 6`, `high: 7`, `critical: 1`, `total: 14` (unchanged vs. Wave 126 baseline; zero new runtime dependencies introduced).
 
 ---
 
-## Track 2, 3 & 4: Wave 126 Engineering Deliverables (`13,132 -> 13,147` Pages)
-1. **Elevated Consumer Tool #107 (`commercial-ventless-hood-esp-modeler`) Across All 5 Languages (`106 -> 107` Consumer Tools; `815 -> 820 / 1,050` SEO-Compliant Tool Pages):**
-   - Added to [`src/data/consumer-tools-allowlist.json`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/data/consumer-tools-allowlist.json) (`106 -> 107`).
-   - **Scientific & Numeric Calibration Fixes** in [`src/data/ventless-hood-esp-data.json`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/data/ventless-hood-esp-data.json) and [`src/components/CommercialVentlessHoodEspModeler.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/components/CommercialVentlessHoodEspModeler.astro):
-     - Corrected **NFPA 96** citation to **Chapter 14** (2021 & 2024 editions; formerly Chapter 13 in 2014 ed.).
-     - Corrected occupational **ozone exposure limits**: **OSHA PEL `0.10 ppm` (8-hr TWA)**, **NIOSH REL `0.10 ppm` Ceiling** (previously misattributed to 0.05 ppm), and **ACGIH TLV-TWA `0.05 ppm` (heavy work)** / `0.08 ppm` (moderate) / `0.10 ppm` (light) / `0.20 ppm` (≤2 hr).
-     - Calibrated realistic dual-cell ESP collector plate areas (`240–380 sq ft`) and airborne grease aerosol emission rates (`0.05–0.48 lb/hr`, replacing unrealistic `16.8 lb/hr`), plus live **EPA Method 202 `mg/m³`** exit concentration display (`0.83 mg/m³` clean baseline pass vs. `≤5.0 mg/m³` ceiling).
-     - Added full 5-language `ITEM_I18N` and `JS_STATUS_I18N`, duplicate-init guard (`dataset.initialized`), fixed `"roof roof"` typo, and wired 6 allowlisted locale-aware tool cross-links.
-   - Upgraded [`src/pages/tools/commercial-ventless-hood-esp-modeler.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/tools/commercial-ventless-hood-esp-modeler.astro) and [`src/pages/[lang]/tools/commercial-ventless-hood-esp-modeler.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/%5Blang%5D/tools/commercial-ventless-hood-esp-modeler.astro) to **6 visible FAQs/lang**, companion guide cards, `excludeArticleSchema`/`excludeFaqSchema`/`excludeBreadcrumbSchema`, and explicit separate `WebApplication`, `BreadcrumbList`, and `FAQPage` JSON-LD scripts.
-2. **Published 3 Authoritative Safety Guides Across All 5 Languages (`188 -> 191`, `955` Localized Articles via [`scripts/build-wave126-guides.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/build-wave126-guides.cjs)):**
-   - `commercial-ventless-hood-esp-ul-710b-ozone-safety-guide` — UL 710B, NFPA 96 Ch. 14 (2021/2024), EPA Method 202 (`≤5.0 mg/m³`), Peek corona wire fouling, arc-over fire risk, and OSHA / NIOSH / ACGIH ozone limits.
-   - `built-luum-light-up-tumbler-cpsc-recall-26-331-safety-guide` — **CPSC Recall #26-331** (March 19, 2026: ~75,700 Lifetime Brands BUILT LUUM 16 oz & 18 oz light-up plastic tumblers sold Oct 2024–Dec 2025, 12 holiday/July 4th prints, button cell battery ingestion/chemical burn hazard, disposal & refund via `builtny.com/pages/recall`).
-   - `nylon-utensils-paa-rasff-2026-4172-aluminium-bottle-2026-4141-guide` — Dual **EU RASFF Alerts** (May 12, 2026): **#2026.4172** (Belgium, primary aromatic amines in Chinese nylon utensils via France vs. EU 10/2011 `0.002 / 0.01 mg/kg` & Reg. 284/2011) and **#2026.4141** (Netherlands, aluminium migration in Chinese drinking bottle vs. Council of Europe CM/Res(2020)9 `5 mg/kg` SRL).
-3. **Hubs, Contextual Routing & Discovery Docs Sync (`scripts/wire-wave126-elevation.cjs`):**
-   - Featured Tool #107 on EN/ES/ZH-CN/JA Tools Hubs, wired `commercialVentlessHoodEsp` and `recallsScanner` contextual routing in `blog/[slug].astro`, `[lang]/blog/[slug].astro`, `compare/[slug].astro`, and `[lang]/compare/[slug].astro`.
-   - Updated [`src/pages/rss.xml.ts`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/rss.xml.ts), [`public/llms.txt`](file:///E:/Desktop/isitkitchensafe.com/safecheck/public/llms.txt), and [`README.md`](file:///E:/Desktop/isitkitchensafe.com/safecheck/README.md) (`13,147+` static pages, `107` Home + `103` Commercial tools, `191` guides / `955` articles, plus synced stale `313` comparisons line in `README.md` to `328 / 1,640`).
+## Track 2, 3 & 4: Wave 127 Engineering Deliverables (`13,147 -> 13,172` Pages)
+1. **Published 5 Peer-Reviewed & Regulatory-Grounded Comparisons Across All 5 Languages (`328 -> 333`, `1,665` Localized Pages via [`scripts/generate-wave127-comparisons.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/generate-wave127-comparisons.cjs)):**
+   - `esp-ventless-hood-vs-catalytic-ventless-hood` — Two-stage ESP (Deutsch-Anderson capture, Peek corona fouling, MnO₂ ozone bed vs. OSHA 0.10 ppm PEL / NIOSH 0.10 ppm Ceiling / ACGIH 0.05 ppm heavy-work TLV) vs. heated catalytic + MERV/HEPA/carbon media hoods under ANSI/UL 710B (`≤5.0 mg/m³` EPA Method 202) and NFPA 96 Ch. 14 (2021/2024).
+   - `insulated-304-stainless-tumbler-vs-led-battery-plastic-tumbler` — **CPSC Recall #26-331** (March 19, 2026: ~75,700 Lifetime Brands BUILT LUUM 16 oz/18 oz light-up plastic tumblers) and **Reese's Law** (`P.L. 117-171` / `16 CFR Part 1263` / `ANSI/UL 4200A`) button-cell compartment mandates vs. battery-free vacuum 18/8 (304) stainless steel.
+   - `solid-hardwood-utensils-vs-black-nylon-utensils-paa` — **EU RASFF #2026.4172** (May 12, 2026) & **#2026.10256** (Nov 18, 2026) primary aromatic amine (PAA) alerts under **Reg. (EU) No 10/2011 + 2020/1245** (`0.002 mg/kg` REACH individual / `0.01 mg/kg` sum) and **Reg. (EU) No 284/2011** import controls vs. PAA-free one-piece hardwood (maple, cherry, beech, olive).
+   - `lined-aluminum-water-bottle-vs-unlined-304-stainless-bottle` — **EU RASFF #2026.4141** (May 12, 2026: Netherlands aluminium migration alert vs. **CoE CM/Res(2020)9** `5 mg/kg` SRL & **EFSA** `1 mg/kg bw/week` TWI), dent-cracked polymer liners, and **Reg. (EU) 2024/3190** BPA restrictions vs. liner-free passivated 304/316L stainless steel.
+   - `ductless-charcoal-hood-vs-ul-710b-esp-ventless-hood` — Contrasts thin home charcoal recirculating pads (zero outdoor NO₂/CO/benzene removal vs. WHO 24-hr `25 µg/m³` and ASHRAE 62.2 `≥100 CFM` ducted exhaust) against commercial UL 710B multi-stage ESP hoods (`≤5.0 mg/m³` EPA 202 + UL 300 suppression, strictly electric-only under NFPA 96 Ch. 14).
+2. **Canonical `technicalSpecs` & Contextual Interactive Tool Routing:**
+   - Appended all 5 canonical `technicalSpecs` records into [`src/data/specs/compare.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/data/specs/compare.cjs) (`328 -> 333`).
+   - Wired contextual routing in [`src/pages/compare/[slug].astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/compare/%5Bslug%5D.astro) and [`src/pages/[lang]/compare/[slug].astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/%5Blang%5D/compare/%5Bslug%5D.astro) (`commercialVentlessHoodEsp`, `rangeHood`, `recallsScanner`, `aluminumFoilLeaching`).
+3. **Discovery & Documentation Sync:**
+   - Updated [`public/llms.txt`](file:///E:/Desktop/isitkitchensafe.com/safecheck/public/llms.txt) and [`README.md`](file:///E:/Desktop/isitkitchensafe.com/safecheck/README.md) (`13,172+` static pages, `333` comparisons / `1,665` localized pages, incl. syncing stale `13,027+` scale bullet in `README.md`).
 
 ---
 
@@ -44,17 +40,17 @@
 
 | Audit Suite | Verified Result | Status |
 | :--- | :--- | :--- |
-| Static Production Build (`npm run build`) | **13,147** pages built in `2m 11s`, **0 errors** | PASS |
-| Link Integrity (`check-broken-links.js`) | **1,596,665** hrefs audited across **13,147** HTML files, **0 dead links** | PASS |
+| Static Production Build (`npm run build`) | **13,172** pages built in `2m 10s`, **0 errors** | PASS |
+| Link Integrity (`check-broken-links.js`) | **1,599,863** hrefs audited across **13,172** HTML files, **0 dead links** | PASS |
 | Slug Parity Across 11 Verticals | **1,907** items per language (**100% symmetric**) | PASS |
 | Redirects Budget (`generate-redirects.js`) | **1,980 / 2,000** lines (`20` headroom), **1,427** Edge entries | PASS |
-| Wave 126 Schema & Dist ([`test-wave126-schema.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/test-wave126-schema.cjs)) | **411 passed, 0 failed** (107 allowlist, calibrated JSON physics, 191×5 blog parity, `WebApplication`/`FAQPage`/`BreadcrumbList`/`Article`, 5-lang hreflang, zero raw LaTeX, `sitemap-0.xml`, `llms.txt`, `README.md`) | PASS |
-| Multilingual i18n Parity (`test:i18n -- --all --allow-legacy-2-faqs`) | **204,043 checks, 0 failures**, 764 legacy warnings | PASS |
-| Sitemap Audit (`npm run ops:sitemaps`) | **11,449 URLs** (`7722.4 KB`), status `OPTIMAL` | PASS |
-| IndexNow Dry-Run (`npm run ops:indexnow -- --dry-run`) | **11,537** deduplicated URLs (**107/107** allowlisted tools, **191** guides, **328** comparisons, 12 batches, `731.4 KB`) | PASS |
-| Engine Health (`npm run ops:quick`) | `210/210` tools registered (`1050/1050` locales), `78.1%` (**820/1050**) SEO compliant (`+5`), 0 orphans | PASS |
+| Wave 127 Schema & Dist ([`test-wave127-schema.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/test-wave127-schema.cjs)) | **645 passed, 0 failed** (333×5 parity, `{question,answer}` FAQs, `compare.cjs`, routing, `FAQPage`/`BreadcrumbList`/`Article`/`WebPage`, 5-lang hreflang, zero raw LaTeX, `sitemap-0.xml`, `llms.txt`, `README.md`) | PASS |
+| Multilingual i18n Parity (`test:i18n -- --all --allow-legacy-2-faqs`) | **204,058 checks, 0 failures**, 764 legacy warnings | PASS |
+| Sitemap Audit (`npm run ops:sitemaps`) | **11,474 URLs** (`7744.0 KB`), status `OPTIMAL` | PASS |
+| IndexNow Dry-Run (`npm run ops:indexnow -- --dry-run`) | **11,562** deduplicated URLs (12 batches, `733.7 KB`, exit `0`) | PASS |
+| Engine Health (`npm run ops:quick`) | `210/210` tools registered (`1050/1050` locales), `78.1%` (**820/1050**) SEO compliant, 0 orphans, JS `548.5 KB` total (`23.8 KB` max, `OPTIMAL`) | PASS |
 
 ---
 
-## Next Objective (`Wave 127 / TOOL-CONSUMER-154`)
-- Execute **Wave 127**: publish 5 peer-reviewed & regulatory-grounded high-intent comparisons across all 5 languages (`328 -> 333`, `1,665` localized pages, `+25` pages -> `13,172+` pages), populate canonical `technicalSpecs` in `src/data/specs/compare.cjs`, wire contextual tool routing (`commercialVentlessHoodEsp`, `recallsScanner`, etc.), and pass all build, link, i18n, and Wave 127 schema checks.
+## Next Objective (`Wave 128 / TOOL-CONSUMER-155`)
+- Execute **Wave 128**: elevate Consumer Tool #108 (`commercial-conveyor-broiler-catalytic-modeler`) into the Consumer Tools allowlist across all 5 languages and publish 3 authoritative fact-checked safety guides (`191 -> 194`, `970` localized articles, `+15` pages -> `13,187+` pages).

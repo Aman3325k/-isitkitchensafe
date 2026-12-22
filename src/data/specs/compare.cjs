@@ -5246,5 +5246,85 @@ module.exports = {
           "parameter": "Residential Range Air-Quality & Venting Rule",
           "guideline": "Install outdoor-ducted exhaust whenever gas burners fire; favor 240V dual-fuel (or full induction) to cut oven NO₂/benzene and remove oven gas-valve hazards."
       }
+  },
+  "esp-ventless-hood-vs-catalytic-ventless-hood": {
+      "materialThermal": {
+          "property": "2-Stage +10–14 kV ESP Cell vs. Heated Catalytic + MERV/HEPA/Carbon Media",
+          "threshold": "UL 710B / EPA 202: ≤5.0 mg/m³ | O₃: OSHA 0.10 / NIOSH 0.10 C / ACGIH 0.05 ppm (heavy)",
+          "details": "ESP captures 0.05–2.5 µm droplets with washable cells (240–380 sq ft) but requires MnO₂ ozone control; catalytic media avoids HV ozone and arc-over at higher filter cost."
+      },
+      "safetyStandard": {
+          "organization": "NFPA / UL / EPA / OSHA / NIOSH / ACGIH",
+          "standard": "NFPA 96 Ch. 14 (2021/2024), ANSI/UL 710B, UL 1046, UL 300 & EPA Method 202",
+          "citation": "Governs recirculating electric grease-laden vapor capture, interlocks, automatic suppression, and occupational ozone exposure ceilings."
+      },
+      "applianceSpecs": {
+          "parameter": "Commercial Ventless Filtration Selection & Servicing",
+          "guideline": "Verify written AHJ approval and electric-only UL 710B listing; soak-wash/dry ESP cells on schedule, log MnO₂ ozone bed life, and honor filter-lockout alarms."
+      }
+  },
+  "insulated-304-stainless-tumbler-vs-led-battery-plastic-tumbler": {
+      "materialThermal": {
+          "property": "Vacuum-Insulated 18/8 (304) Stainless Steel vs. LED Battery-Powered Plastic",
+          "threshold": "CPSC #26-331: ~75,700 BUILT LUUM Units | 16 CFR 1263 / UL 4200A Secure Compartment",
+          "details": "Battery-free stainless steel removes ingestion and caustic esophageal burn risk; cracked plastic LED bases expose button cells and degrade under wash moisture."
+      },
+      "safetyStandard": {
+          "organization": "US CPSC / UL / Congress",
+          "standard": "CPSC Recall #26-331 (Mar 19, 2026), Reese’s Law (P.L. 117-171), 16 CFR Part 1263 & ANSI/UL 4200A",
+          "citation": "Establishes secure coin/button cell compartment construction, mechanical abuse testing, warning labels, and recall disposal guidance."
+      },
+      "applianceSpecs": {
+          "parameter": "Safe Family Drinkware & Recall Disposal Rule",
+          "guideline": "Stop using recalled BUILT LUUM tumblers immediately, recycle button cells separately, and switch households with young children to battery-free 304 stainless steel."
+      }
+  },
+  "solid-hardwood-utensils-vs-black-nylon-utensils-paa": {
+      "materialThermal": {
+          "property": "One-Piece Solid Hardwood vs. Polyamide (PA6/PA66) Nylon Utensils",
+          "threshold": "EU 10/2011 + 2020/1245: ≤0.002 mg/kg REACH PAA / ≤0.01 mg/kg Sum | Nylon Melt: ~175–260°C",
+          "details": "Natural hardwood avoids PAA migration and melting droplets; RASFF #2026.4172 and #2026.10256 highlight recurring polyamide failures in uncertified imports."
+      },
+      "safetyStandard": {
+          "organization": "EU RASFF / European Commission",
+          "standard": "Reg. (EU) No 10/2011, (EU) 2020/1245, Reg. (EU) No 284/2011 & RASFF #2026.4172 / #2026.10256",
+          "citation": "Mandates border lab testing on China/HK polyamide utensils and sets strict non-detectable/trace PAA migration limits."
+      },
+      "applianceSpecs": {
+          "parameter": "Nonstick & High-Heat Utensil Replacement Protocol",
+          "guideline": "Discard melted, blistered, or uncertified black nylon utensils; use solid one-piece hardwood or BfR XV platinum silicone for nonstick, and 304 steel for metal pans."
+      }
+  },
+  "lined-aluminum-water-bottle-vs-unlined-304-stainless-bottle": {
+      "materialThermal": {
+          "property": "Polymer-Lined Soft Aluminum vs. Unlined Passivated 18/8 (304) Stainless Steel",
+          "threshold": "CoE CM/Res(2020)9 Al SRL: 5 mg/kg | EFSA TWI: 1 mg/kg bw/wk | Ni SRL: 0.14 mg/kg",
+          "details": "Dents crack thin aluminum liners, accelerating pH < 4.5 leaching (RASFF #2026.4141); liner-free 304/316L stainless eliminates coating failure and BPA epoxy."
+      },
+      "safetyStandard": {
+          "organization": "EU RASFF / CoE EDQM / EFSA",
+          "standard": "RASFF #2026.4141 (May 12, 2026), CoE CM/Res(2020)9 (2nd Ed. 2024) & Reg. (EU) 2024/3190",
+          "citation": "Establishes specific release limits for food-contact metals/alloys and prohibits BPA in new food-contact epoxy/plastic coatings."
+      },
+      "applianceSpecs": {
+          "parameter": "Safe Reusable Bottle Selection & Audit Rule",
+          "guideline": "Retire dented, peeling, or metallic-tasting aluminum bottles immediately; use liner-free 304/316L stainless steel or borosilicate glass and hand-clean gaskets regularly."
+      }
+  },
+  "ductless-charcoal-hood-vs-ul-710b-esp-ventless-hood": {
+      "materialThermal": {
+          "property": "Residential Carbon-Pad Recirculator vs. Commercial UL 710B ESP Hood",
+          "threshold": "UL 710B: ≤5.0 mg/m³ (EPA 202) | WHO NO₂: 25 µg/m³ (24h) | ASHRAE 62.2: ≥100 CFM Ducted",
+          "details": "Home carbon pads offer light odor relief without fine-smoke or NO₂ removal; UL 710B ESP traps grease aerosols on electric commercial units only with UL 300 suppression."
+      },
+      "safetyStandard": {
+          "organization": "NFPA / UL / EPA / WHO / ASHRAE",
+          "standard": "NFPA 96 Ch. 14, ANSI/UL 710B, EPA Method 202, UL 300, ASHRAE 62.2 & WHO 2021 AQG",
+          "citation": "Contrasts residential recirculating air-quality limits against certified commercial electric grease-vapor abatement and ducted combustion requirements."
+      },
+      "applianceSpecs": {
+          "parameter": "Home vs. Commercial Ventless Hood Compliance",
+          "guideline": "Use exterior-ducted hoods for all gas stoves; never substitute home carbon hoods for commercial UL 710B/Type I fire-code equipment."
+      }
   }
 };
