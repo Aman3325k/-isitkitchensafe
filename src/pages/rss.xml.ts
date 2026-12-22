@@ -44,6 +44,12 @@ const curatedTools: Array<{
   date: string;
 }> = [
   {
+    path: '/tools/commercial-conveyor-pizza-oven-modeler/',
+    title: 'Commercial Conveyor Pizza Oven Thermal Plume & Carbon Monoxide Dispersion Modeler',
+    description: 'Model open-portal 450°C impingement plumes, incomplete combustion CO vs. OSHA 50 / NIOSH 35 / ACGIH 25 ppm, ANSI Z83.11 (800 ppm air-free), and UL 710B / EPA Method 202.',
+    date: '2026-12-22'
+  },
+  {
     path: '/tools/commercial-charbroiler-pah-modeler/',
     title: 'Commercial Charbroiler Radiant Heat Flare-Up & PAH Emission Modeler',
     description: 'Model open gas charbroiler grease flare-ups, convective plume velocity, benzo[a]pyrene adsorption (EU 2023/915), NFPA 96 CFM capture, and OSHA 0.20 / NIOSH 0.10 mg/m³ limits.',

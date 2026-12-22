@@ -7,6 +7,467 @@ interface Props {
 }
 
 const { lang = 'en' } = Astro.props;
+const toolPrefix = lang === 'en' ? '/tools/' : `/${lang}/tools/`;
+
+interface ItemLocaleMap {
+  ovens: Record<string, { name: string; power: string }>;
+  hoods: Record<string, string>;
+  combustion: Record<string, string>;
+  flours: Record<string, string>;
+  duties: Record<string, string>;
+  riskBadges: { high: string; moderate: string; low: string };
+  presets: { gold: string; backdraft: string; neapolitan: string; ventless: string };
+  relatedTitle: string;
+  relatedSub: string;
+  relatedLinks: Array<{ slug: string; title: string; tag: string }>;
+}
+
+const ITEM_I18N: Record<SupportedLanguage, ItemLocaleMap> = {
+  en: {
+    ovens: {
+      single_deck_electric_impingement: { name: 'Single-Deck Electric Forced-Air Impingement Conveyor (16 kW, 32" Belt)', power: 'Electric (3-Phase 208V/240V)' },
+      double_stack_gas_impingement: { name: 'Double-Stack Commercial Gas Impingement Conveyor (2x 120,000 BTU/hr Natural Gas)', power: 'Natural Gas (2-Inch W.C. Manifold)' },
+      triple_stack_high_volume_gas: { name: 'Triple-Stack High-Volume Franchise Gas Impingement (3x 140,000 BTU/hr LP/NG)', power: 'Natural Gas / Propane High Output' },
+      high_temp_quartz_neapolitan: { name: 'Ultra-High-Temp Electric Quartz/Refractory Deck Conveyor (32 kW, 480°C Neapolitan)', power: 'Electric Quartz + Impingement (480V)' },
+      ventless_catalytic_single_deck: { name: 'EPA Method 202 Ventless Catalytic Single-Deck Conveyor (18 kW Recirculating)', power: 'Electric + Integral Catalyst & ESP' }
+    },
+    hoods: {
+      nfpa96_type1_engineered: 'Dedicated NFPA 96 Type I Hood (12" Overhang, 400 CFM/ft, Interlocked MUA)',
+      type2_heat_moisture_standard: 'Standard Type II Heat & Moisture Hood (6" Overhang, 220 CFM/ft)',
+      undersized_deficient_hood: 'Undersized / Retrofitted Canopy Hood (0" Overhang, 130 CFM/ft, Low MUA)',
+      negative_pressure_unhooded_failure: 'Unhooded / Severe Negative Room Pressure (Backdrafting Draft Hood)'
+    },
+    combustion: {
+      optimal_stoichiometric: 'Optimal Primary Air Shutter (10.5:1 Air-to-Gas, Clean Blue Flames)',
+      partial_lint_dust_blockage: 'Partially Blocked Air Screen & Venturi (15% Oxygen Starvation)',
+      severe_air_starvation: 'Severely Clogged Combustion Blower / Orifice (30% Starvation, Yellow Flame)'
+    },
+    flours: {
+      heavy_semolina_fatty_meats: 'Heavy Semolina / Cornmeal Dusting + Fatty Pepperoni / Sausage Grease',
+      moderate_cornmeal_standard_cheese: 'Moderate Cornmeal Dusting + Whole-Milk Mozzarella & Veggies',
+      screen_baked_lean_crust: 'Perforated Pizza Screen Baking (Zero Dusting Flour, Lean Flatbreads)'
+    },
+    duties: {
+      peak_friday_rush: 'Peak Friday Night Rush (100% Belt Saturation, 6-Hr Run)',
+      standard_lunch_shift: 'Standard Weekday Lunch Service (60% Capacity, 3-Hr Run)',
+      continuous_idle_bake_hold: 'Continuous Idle Warm-Hold (0% Dough Load, Open Draft)'
+    },
+    riskBadges: { high: 'HIGH', moderate: 'MODERATE', low: 'LOW / ZERO' },
+    presets: {
+      gold: 'Franchise Triple-Stack',
+      backdraft: 'Negative-Pressure Backdraft',
+      neapolitan: '900°F Quartz Neapolitan',
+      ventless: 'Ventless Catalytic Mall'
+    },
+    relatedTitle: 'Related Kitchen Ventilation, Gas & Fire Safety Calculators',
+    relatedSub: 'Cross-check exhaust airflow, combustion gases, oven ratings, and grease-fire emergency steps.',
+    relatedLinks: [
+      { slug: 'range-hood-extraction-efficiency-modeler', title: 'Range Hood Extraction Efficiency Modeler', tag: 'Airflow' },
+      { slug: 'gas-stove-benzene-no2-calculator', title: 'Gas Stove Benzene & NO2 Exposure Calculator', tag: 'Combustion' },
+      { slug: 'commercial-charbroiler-pah-modeler', title: 'Commercial Charbroiler PAH Modeler', tag: 'NFPA 96' },
+      { slug: 'kitchen-fire-emergency-guide', title: 'Kitchen Fire Emergency Guide', tag: 'Fire Safety' },
+      { slug: 'cookware-oven-temp-lookup', title: 'Cookware Safe Oven Temp Lookup', tag: 'Oven Limits' },
+      { slug: 'air-fryer-oven-converter', title: 'Air Fryer & Convection Oven Converter', tag: 'Thermal' }
+    ]
+  },
+  es: {
+    ovens: {
+      single_deck_electric_impingement: { name: 'Horno de Cinta Eléctrico Simple de Aire Forzado (16 kW, Banda 32")', power: 'Eléctrico (Trifásico 208V/240V)' },
+      double_stack_gas_impingement: { name: 'Horno de Cinta Doble a Gas Comercial (2x 120.000 BTU/h Gas Natural)', power: 'Gas Natural (2" c.a.)' },
+      triple_stack_high_volume_gas: { name: 'Horno de Cinta Triple a Gas de Franquicia (3x 140.000 BTU/h GN/GLP)', power: 'Gas Natural / Propano Alta Potencia' },
+      high_temp_quartz_neapolitan: { name: 'Horno de Cinta Eléctrico de Cuarzo Napolitano (32 kW, 480°C)', power: 'Cuarzo Eléctrico + Aire Forzado (480V)' },
+      ventless_catalytic_single_deck: { name: 'Horno Catalítico sin Extracción EPA 202 (18 kW Recirculante)', power: 'Eléctrico + Catalizador y ESP' }
+    },
+    hoods: {
+      nfpa96_type1_engineered: 'Campana Tipo I NFPA 96 Dedicada (Voladizo 12", 400 CFM/pie, MUA Enclavado)',
+      type2_heat_moisture_standard: 'Campana Estándar Tipo II de Calor y Vapor (Voladizo 6", 220 CFM/pie)',
+      undersized_deficient_hood: 'Campana Infradimensionada / Adaptada (0" Voladizo, 130 CFM/pie, MUA Bajo)',
+      negative_pressure_unhooded_failure: 'Sin Campana / Presión Negativa Severa (Retroceso de Tiro)'
+    },
+    combustion: {
+      optimal_stoichiometric: 'Ajuste Óptimo de Aire Primario (10,5:1, Llamas Azules Limpias)',
+      partial_lint_dust_blockage: 'Filtro y Venturi Parcialmente Obstruidos (15% Falta de Oxígeno)',
+      severe_air_starvation: 'Soplador / Inyector Gravemente Obstruido (30% Asfixia, Llama Amarilla)'
+    },
+    flours: {
+      heavy_semolina_fatty_meats: 'Espolvoreo Alto de Sémola/Maíz + Grasa de Pepperoni/Salchicha',
+      moderate_cornmeal_standard_cheese: 'Harina de Maíz Moderada + Queso Mozzarella y Verduras',
+      screen_baked_lean_crust: 'Horneado en Rejilla Perforada (Sin Harina Suelta, Masas Magras)'
+    },
+    duties: {
+      peak_friday_rush: 'Hora Punta de Viernes (100% Saturación, 6 h Continuas)',
+      standard_lunch_shift: 'Servicio de Almuerzo Estándar (60% Capacidad, 3 h)',
+      continuous_idle_bake_hold: 'Mantenimiento en Vacío Continuo (0% Carga, Tiro Abierto)'
+    },
+    riskBadges: { high: 'ALTO', moderate: 'MODERADO', low: 'BAJO / NULO' },
+    presets: {
+      gold: 'Triple a Gas Estándar',
+      backdraft: 'Retroceso por Presión Negativa',
+      neapolitan: 'Cuarzo Napolitano 480°C',
+      ventless: 'Catalítico sin Conducto'
+    },
+    relatedTitle: 'Calculadoras Relacionadas de Ventilación, Gas y Fuego en Cocina',
+    relatedSub: 'Verifique caudales de campana, gases de combustión, límites de horno y respuesta ante incendios de grasa.',
+    relatedLinks: [
+      { slug: 'range-hood-extraction-efficiency-modeler', title: 'Eficiencia de Extracción de Campana', tag: 'Flujo' },
+      { slug: 'gas-stove-benzene-no2-calculator', title: 'Calculadora de Benceno y NO2 en Gas', tag: 'Combustión' },
+      { slug: 'commercial-charbroiler-pah-modeler', title: 'Simulador de HAP en Parrillas', tag: 'NFPA 96' },
+      { slug: 'kitchen-fire-emergency-guide', title: 'Guía de Emergencia por Fuego en Cocina', tag: 'Incendios' },
+      { slug: 'cookware-oven-temp-lookup', title: 'Temperatura Segura de Utensilios', tag: 'Límites' },
+      { slug: 'air-fryer-oven-converter', title: 'Conversor Freidora de Aire y Horno', tag: 'Térmico' }
+    ]
+  },
+  pt: {
+    ovens: {
+      single_deck_electric_impingement: { name: 'Forno de Esteira Elétrico Simples (16 kW, Esteira 32")', power: 'Elétrico (Trifásico 208V/240V)' },
+      double_stack_gas_impingement: { name: 'Forno de Esteira Duplo a Gás Comercial (2x 120.000 BTU/h GN)', power: 'Gás Natural (2" c.a.)' },
+      triple_stack_high_volume_gas: { name: 'Forno de Esteira Triplo a Gás de Franquia (3x 140.000 BTU/h GN/GLP)', power: 'Gás Natural / Propano Alta Potência' },
+      high_temp_quartz_neapolitan: { name: 'Forno de Esteira Elétrico de Quartzo Napolitano (32 kW, 480°C)', power: 'Quartzo Elétrico + Ar Forçado (480V)' },
+      ventless_catalytic_single_deck: { name: 'Forno Catalítico sem Duto EPA 202 (18 kW Recirculante)', power: 'Elétrico + Catalisador e ESP' }
+    },
+    hoods: {
+      nfpa96_type1_engineered: 'Coifa Tipo I NFPA 96 Dedicada (Aba 12", 400 CFM/pé, MUA Intertravado)',
+      type2_heat_moisture_standard: 'Coifa Padrão Tipo II de Calor e Vapor (Aba 6", 220 CFM/pé)',
+      undersized_deficient_hood: 'Coifa Subdimensionada / Adaptada (0" Aba, 130 CFM/pé, MUA Baixo)',
+      negative_pressure_unhooded_failure: 'Sem Coifa / Pressão Negativa Severa (Retorno de Tiragem)'
+    },
+    combustion: {
+      optimal_stoichiometric: 'Ajuste Ótimo de Ar Primário (10,5:1, Chamas Azuis Limpas)',
+      partial_lint_dust_blockage: 'Tela e Venturi Parcialmente Obstruídos (15% Falta de O2)',
+      severe_air_starvation: 'Soprador / Orifício Gravemente Obstruído (30% Asfixia, Chama Amarela)'
+    },
+    flours: {
+      heavy_semolina_fatty_meats: 'Polvilhamento Pesado de Sêmola/Milho + Gordura de Pepperoni',
+      moderate_cornmeal_standard_cheese: 'Fubá Moderado + Queijo Mussarela e Vegetais',
+      screen_baked_lean_crust: 'Assamento em Tela Perfurada (Sem Farinha Solta, Massas Magras)'
+    },
+    duties: {
+      peak_friday_rush: 'Pico de Sexta à Noite (100% Saturação, 6 h Contínuas)',
+      standard_lunch_shift: 'Almoço Padrão em Dias Úteis (60% Capacidade, 3 h)',
+      continuous_idle_bake_hold: 'Manutenção em Vazio Contínuo (0% Carga, Tiragem Aberta)'
+    },
+    riskBadges: { high: 'ALTO', moderate: 'MODERADO', low: 'BAIXO / ZERO' },
+    presets: {
+      gold: 'Triplo a Gás Padrão',
+      backdraft: 'Retorno por Pressão Negativa',
+      neapolitan: 'Quartzo Napolitano 480°C',
+      ventless: 'Catalítico sem Duto'
+    },
+    relatedTitle: 'Calculadoras Relacionadas de Ventilação, Gás e Incêndio',
+    relatedSub: 'Verifique vazão da coifa, gases de combustão, limites de forno e combate a incêndio de gordura.',
+    relatedLinks: [
+      { slug: 'range-hood-extraction-efficiency-modeler', title: 'Eficiência de Extração de Coifa', tag: 'Fluxo' },
+      { slug: 'gas-stove-benzene-no2-calculator', title: 'Calculadora de Benzeno e NO2 em Gás', tag: 'Combustão' },
+      { slug: 'commercial-charbroiler-pah-modeler', title: 'Simulador de HAP em Charbroilers', tag: 'NFPA 96' },
+      { slug: 'kitchen-fire-emergency-guide', title: 'Guia de Emergência de Incêndio', tag: 'Segurança' },
+      { slug: 'cookware-oven-temp-lookup', title: 'Temperatura Segura de Panelas', tag: 'Limites' },
+      { slug: 'air-fryer-oven-converter', title: 'Conversor Air Fryer e Forno', tag: 'Térmico' }
+    ]
+  },
+  'zh-cn': {
+    ovens: {
+      single_deck_electric_impingement: { name: '单层电热风喷射链式烤炉（16 kW，32英寸网带）', power: '电热（三相 208V/240V）' },
+      double_stack_gas_impingement: { name: '双层商用燃气喷射链式烤炉（2x 120,000 BTU/h 天然气）', power: '天然气（2英寸水柱）' },
+      triple_stack_high_volume_gas: { name: '三层连锁高负荷燃气链式烤炉（3x 140,000 BTU/h NG/LPG）', power: '天然气/液化气高功率' },
+      high_temp_quartz_neapolitan: { name: '超高温石英电热那不勒斯链式炉（32 kW，480°C）', power: '石英辐射+热风（480V）' },
+      ventless_catalytic_single_deck: { name: 'EPA 202 无烟催化单层链式炉（18 kW 自循环）', power: '电热+内置催化与ESP' }
+    },
+    hoods: {
+      nfpa96_type1_engineered: 'NFPA 96 专用 I 类烟罩（12英寸外延，400 CFM/ft，联锁补风）',
+      type2_heat_moisture_standard: '标准 II 类排热排湿罩（6英寸外延，220 CFM/ft）',
+      undersized_deficient_hood: '欠尺寸/改造简易罩（0外延，130 CFM/ft，补风不足）',
+      negative_pressure_unhooded_failure: '无烟罩/严重室内负压（烟道废气倒灌）'
+    },
+    combustion: {
+      optimal_stoichiometric: '一次风门最佳校准（10.5:1 空燃比，纯净蓝焰）',
+      partial_lint_dust_blockage: '进气滤网与文丘里部分堵塞（缺氧 15%）',
+      severe_air_starvation: '燃烧鼓风机/喷嘴严重堵塞（缺氧 30%，黄焰冒烟）'
+    },
+    flours: {
+      heavy_semolina_fatty_meats: '大量杜兰麦粉/玉米粉 + 辣香肠/培根重油飞溅',
+      moderate_cornmeal_standard_cheese: '适量玉米粉 + 马苏里拉奶酪与蔬菜',
+      screen_baked_lean_crust: '打孔烤网烘烤（无手粉，低脂薄饼）'
+    },
+    duties: {
+      peak_friday_rush: '周五夜间爆单高峰（100% 满载，连续 6 小时）',
+      standard_lunch_shift: '工作日午市标准出餐（60% 负荷，3 小时）',
+      continuous_idle_bake_hold: '空载保温待机（0% 面胚负载，敞口对流）'
+    },
+    riskBadges: { high: '高风险', moderate: '中等', low: '低 / 零' },
+    presets: {
+      gold: '三层大负荷黄金标准',
+      backdraft: '后厨负压烟道倒灌',
+      neapolitan: '480°C 石英热解',
+      ventless: '商场无烟催化热蓄积'
+    },
+    relatedTitle: '相关通风、燃气与消防安全计算工具',
+    relatedSub: '交叉核对抽油烟机风量、燃气污染物、烤箱安全温度与油脂火灾应急流程。',
+    relatedLinks: [
+      { slug: 'range-hood-extraction-efficiency-modeler', title: '油烟机捕集效率模拟器', tag: '风量' },
+      { slug: 'gas-stove-benzene-no2-calculator', title: '燃气灶苯与 NO2 暴露计算器', tag: '燃烧' },
+      { slug: 'commercial-charbroiler-pah-modeler', title: '商用炙烤炉 PAH 模拟器', tag: 'NFPA 96' },
+      { slug: 'kitchen-fire-emergency-guide', title: '厨房火灾应急指南', tag: '消防' },
+      { slug: 'cookware-oven-temp-lookup', title: '锅具烤箱耐温查询', tag: '温度限值' },
+      { slug: 'air-fryer-oven-converter', title: '空气炸锅与烤箱换算器', tag: '热工' }
+    ]
+  },
+  ja: {
+    ovens: {
+      single_deck_electric_impingement: { name: '単段電気熱風インピンジメント炉（16 kW・32インチベルト）', power: '電気（三相 208V/240V）' },
+      double_stack_gas_impingement: { name: '2段業務用ガス式コンベア炉（2x 120,000 BTU/h 都市ガス）', power: '都市ガス（2インチ水柱）' },
+      triple_stack_high_volume_gas: { name: '3段大型FCガス式コンベア炉（3x 140,000 BTU/h NG/LP）', power: '都市ガス/LP 高出力' },
+      high_temp_quartz_neapolitan: { name: '超高温石英電気ナポリピザ炉（32 kW・480°C）', power: '石英放射＋熱風（480V）' },
+      ventless_catalytic_single_deck: { name: 'EPA 202 触媒ダクトレス単段炉（18 kW 循環式）', power: '電気＋内蔵触媒・ESP' }
+    },
+    hoods: {
+      nfpa96_type1_engineered: 'NFPA 96 専用 Type I フード（12"張出・400 CFM/ft・連動MUA）',
+      type2_heat_moisture_standard: '標準 Type II 熱気フード（6"張出・220 CFM/ft）',
+      undersized_deficient_hood: '容量不足／簡易フード（張出0"・130 CFM/ft・給気不足）',
+      negative_pressure_unhooded_failure: 'フードなし／重度室内負圧（排ガス逆流）'
+    },
+    combustion: {
+      optimal_stoichiometric: '適正一次空気調整（10.5:1・明瞭な青色火炎）',
+      partial_lint_dust_blockage: '吸気スクリーン／ベンチュリ部分閉塞（酸素不足15%）',
+      severe_air_starvation: '給気ファン／オリフィス重度閉塞（酸素不足30%・黄炎）'
+    },
+    flours: {
+      heavy_semolina_fatty_meats: '多量セモリナ/コーンミール＋ペパロニ・ソーセージ脂',
+      moderate_cornmeal_standard_cheese: '標準コーンミール＋モッツァレラチーズ・野菜',
+      screen_baked_lean_crust: '穴あきスクリーン焼成（打ち粉なし・低脂肪生地）'
+    },
+    duties: {
+      peak_friday_rush: '金曜夜ピークラッシュ（100%積載・6時間連続）',
+      standard_lunch_shift: '平日ランチ標準稼働（60%負荷・3時間）',
+      continuous_idle_bake_hold: 'アイドル保温待機（0%負荷・開放ドラフト）'
+    },
+    riskBadges: { high: '高リスク', moderate: '中程度', low: '低 / ゼロ' },
+    presets: {
+      gold: '3段大型FC黄金基準',
+      backdraft: '厨房負圧・CO逆流危険',
+      neapolitan: '480°C 石英熱分解煙',
+      ventless: '密閉モール触媒ダクトレス'
+    },
+    relatedTitle: '関連する厨房換気・ガス燃焼・火災安全ツール',
+    relatedSub: '排気風量、燃焼ガス濃度、調理器具耐熱温度、油火災対応をまとめて確認できます。',
+    relatedLinks: [
+      { slug: 'range-hood-extraction-efficiency-modeler', title: 'レンジフード捕集効率モデラー', tag: '風量' },
+      { slug: 'gas-stove-benzene-no2-calculator', title: 'ガスコンロ ベンゼン/NO2計算機', tag: '燃焼' },
+      { slug: 'commercial-charbroiler-pah-modeler', title: 'チャーブロイラー PAH モデラー', tag: 'NFPA 96' },
+      { slug: 'kitchen-fire-emergency-guide', title: 'キッチン火災緊急ガイド', tag: '火災安全' },
+      { slug: 'cookware-oven-temp-lookup', title: '調理器具オーブン耐熱検索', tag: '耐熱温度' },
+      { slug: 'air-fryer-oven-converter', title: 'エアフライヤー・オーブン換算', tag: '熱換算' }
+    ]
+  }
+};
+
+const JS_STATUS_I18N: Record<SupportedLanguage, {
+  ambient: string;
+  spill: string;
+  criticalBadge: string;
+  marginalBadge: string;
+  optimalBadge: string;
+  criticalCode: string;
+  marginalCode: string;
+  optimalCode: string;
+  criticalRisk: string;
+  criticalMitigation: string;
+  marginalRisk: string;
+  marginalMitigation: string;
+  optimalRisk: string;
+  optimalMitigation: string;
+  reportTitle: string;
+  reportOven: string;
+  reportHood: string;
+  reportCombustion: string;
+  reportFlour: string;
+  reportTemp: string;
+  reportAir: string;
+  reportResults: string;
+  reportCo: string;
+  reportPlume: string;
+  reportHeat: string;
+  reportPm: string;
+  reportStatus: string;
+  reportRisk: string;
+  reportMitigation: string;
+  reportRefs: string;
+  spillageLabel: string;
+  flueCoLabel: string;
+}> = {
+  en: {
+    ambient: '0 ppm (Ambient)',
+    spill: 'CFM Spill',
+    criticalBadge: 'CRITICAL HAZARD',
+    marginalBadge: 'MARGINAL WARNING',
+    optimalBadge: 'OPTIMAL COMPLIANT',
+    criticalCode: 'OSHA PEL EXCEEDED • SEVERE VIOLATION',
+    marginalCode: 'ACGIH TLV CONCERN • PLUME SPILLAGE',
+    optimalCode: 'NFPA 96 TYPE I • OSHA COMPLIANT',
+    criticalRisk: 'CRITICAL DANGER: Equilibrium CO ({co} ppm) exceeds the OSHA Permissible Exposure Limit (50 ppm, 8-hr TWA) or gas Make-Up Air fell below 50%. Line cooks face immediate carboxyhemoglobin poisoning and backdraft risk.',
+    criticalMitigation: 'MANDATORY: Immediately shut off gas fuel supply, evacuate affected line staff if symptoms occur, rebalance Make-Up Air to >=85%, and inspect draft diverters for flue gas backdrafting.',
+    marginalRisk: 'ELEVATED RISK: Breathing-zone CO ({co} ppm) exceeds the ACGIH TLV (25 ppm) or convective heat spillage ({kw} kW) exceeds comfort capture targets.',
+    marginalMitigation: 'Clean clogged burner lint screens to restore 10.5:1 stoichiometric blue flame (<800 ppm air-free CO per ANSI Z83.11) and extend canopy hood overhang to 12 inches beyond open portals.',
+    optimalRisk: 'SAFE OPERATION: Equilibrium CO ({co} ppm) sits well below OSHA 50 ppm, NIOSH 35 ppm, and ACGIH 25 ppm limits, with effective convective plume capture.',
+    optimalMitigation: 'Maintain bi-weekly primary air blower dusting and daily crumb tray emptying to prevent pyrolytic cornmeal smoke and duct residue buildup.',
+    reportTitle: '=== ISITKITCHENSAFE CONVEYOR PIZZA OVEN VENTILATION REPORT ===',
+    reportOven: 'Oven Architecture',
+    reportHood: 'Hood Ventilation',
+    reportCombustion: 'Combustion Stoichiometry',
+    reportFlour: 'Crust Dusting',
+    reportTemp: 'Chamber Temperature',
+    reportAir: 'Exhaust / MUA',
+    reportResults: 'DIAGNOSTIC RESULTS:',
+    reportCo: 'Breathing Zone CO',
+    reportPlume: 'Thermal Plume Velocity',
+    reportHeat: 'Sensible Heat Spillage',
+    reportPm: 'Airborne PM2.5',
+    reportStatus: 'Compliance Status',
+    reportRisk: 'Risk Summary',
+    reportMitigation: 'Engineering Protocols',
+    reportRefs: 'Standards: NFPA 96 • ANSI Z83.11 / CSA 1.8 • UL 710B / EPA 202 • OSHA 29 CFR 1910.1000 • NIOSH • ACGIH',
+    spillageLabel: 'Spillage',
+    flueCoLabel: 'CO_flue'
+  },
+  es: {
+    ambient: '0 ppm (Ambiente)',
+    spill: 'CFM Fuga',
+    criticalBadge: 'PELIGRO CRÍTICO',
+    marginalBadge: 'ALERTA MARGINAL',
+    optimalBadge: 'ÓPTIMO CUMPLIMIENTO',
+    criticalCode: 'PEL OSHA SUPERADO • INFRACCIÓN GRAVE',
+    marginalCode: 'ALERTA TLV ACGIH • FUGA TÉRMICA',
+    optimalCode: 'NFPA 96 TIPO I • CUMPLE OSHA',
+    criticalRisk: 'PELIGRO CRÍTICO: El CO de equilibrio ({co} ppm) supera el límite OSHA PEL (50 ppm, TWA 8 h) o el aire MUA cayó por debajo del 50%. Riesgo inmediato de intoxicación y retroceso de tiro.',
+    criticalMitigation: 'OBLIGATORIO: Cierre de inmediato el suministro de gas, ventile/evacúe si hay síntomas, restablezca el aire de reposición MUA al >=85% e inspeccione los cortatiros por retroceso de humos.',
+    marginalRisk: 'RIESGO ELEVADO: El CO ({co} ppm) supera el umbral ACGIH TLV (25 ppm) o el vertido térmico ({kw} kW) excede la capacidad de captura de la campana.',
+    marginalMitigation: 'Limpie los filtros del quemador para recuperar la llama azul 10,5:1 (<800 ppm libre de aire según ANSI Z83.11) y extienda el vuelo de la campana a 12 pulgadas.',
+    optimalRisk: 'OPERACIÓN SEGURA: El CO de equilibrio ({co} ppm) se mantiene por debajo de OSHA (50 ppm), NIOSH (35 ppm) y ACGIH (25 ppm) con buena captura del penacho.',
+    optimalMitigation: 'Mantenga la limpieza quincenal de toberas de aire primario y el vaciado diario de las bandejas inferiores de migas.',
+    reportTitle: '=== INFORME DE VENTILACIÓN DE HORNO DE CINTA ISITKITCHENSAFE ===',
+    reportOven: 'Arquitectura del Horno',
+    reportHood: 'Campana Extractora',
+    reportCombustion: 'Estequiometría de Combustión',
+    reportFlour: 'Harina de Espolvoreo',
+    reportTemp: 'Temperatura de Cámara',
+    reportAir: 'Extracción / MUA',
+    reportResults: 'RESULTADOS DIAGNÓSTICOS:',
+    reportCo: 'CO en Zona de Respiración',
+    reportPlume: 'Velocidad de Pluma Térmica',
+    reportHeat: 'Calor Sensible Vertido',
+    reportPm: 'PM2.5 en Aire',
+    reportStatus: 'Estado de Cumplimiento',
+    reportRisk: 'Resumen de Riesgo',
+    reportMitigation: 'Protocolos de Ingeniería',
+    reportRefs: 'Normas: NFPA 96 • ANSI Z83.11 / CSA 1.8 • UL 710B / EPA 202 • OSHA 29 CFR 1910.1000 • NIOSH • ACGIH',
+    spillageLabel: 'Fuga',
+    flueCoLabel: 'CO_humos'
+  },
+  pt: {
+    ambient: '0 ppm (Ambiente)',
+    spill: 'CFM Fuga',
+    criticalBadge: 'PERIGO CRÍTICO',
+    marginalBadge: 'ALERTA MARGINAL',
+    optimalBadge: 'CONFORME IDEAL',
+    criticalCode: 'PEL OSHA EXCEDIDO • VIOLAÇÃO GRAVE',
+    marginalCode: 'ALERTA TLV ACGIH • FUGA TÉRMICA',
+    optimalCode: 'NFPA 96 TIPO I • CONFORME OSHA',
+    criticalRisk: 'PERIGO CRÍTICO: O CO de equilíbrio ({co} ppm) excede o limite OSHA PEL (50 ppm, TWA 8 h) ou o ar MUA caiu abaixo de 50%. Risco imediato de intoxicação e retorno de fumaça.',
+    criticalMitigation: 'OBRIGATÓRIO: Corte imediatamente o gás, evacue em caso de sintomas, reequilibre o ar de reposição MUA para >=85% e inspecione os defletores contra retorno de tiragem.',
+    marginalRisk: 'RISCO ELEVADO: O CO ({co} ppm) excede o limite ACGIH TLV (25 ppm) ou o escape térmico ({kw} kW) supera a captação da coifa.',
+    marginalMitigation: 'Limpe os filtros do queimador para restaurar a chama azul 10,5:1 (<800 ppm livre de ar pela ANSI Z83.11) e estenda a aba da coifa para 12 polegadas.',
+    optimalRisk: 'OPERAÇÃO SEGURA: O CO de equilíbrio ({co} ppm) permanece abaixo de OSHA (50 ppm), NIOSH (35 ppm) e ACGIH (25 ppm) com boa captura.',
+    optimalMitigation: 'Mantenha limpeza quinzenal dos sopradores de ar primário e esvaziamento diário das bandejas coletoras de farinha.',
+    reportTitle: '=== RELATÓRIO DE VENTILAÇÃO DE FORNO DE ESTEIRA ISITKITCHENSAFE ===',
+    reportOven: 'Arquitetura do Forno',
+    reportHood: 'Coifa de Exaustão',
+    reportCombustion: 'Estequiometria de Combustão',
+    reportFlour: 'Farinha de Polvilhamento',
+    reportTemp: 'Temperatura da Câmara',
+    reportAir: 'Exaustão / MUA',
+    reportResults: 'RESULTADOS DIAGNÓSTICOS:',
+    reportCo: 'CO na Zona de Respiração',
+    reportPlume: 'Velocidade da Pluma',
+    reportHeat: 'Calor Sensível Vertido',
+    reportPm: 'PM2.5 no Ar',
+    reportStatus: 'Status de Conformidade',
+    reportRisk: 'Resumo de Risco',
+    reportMitigation: 'Protocolos de Engenharia',
+    reportRefs: 'Normas: NFPA 96 • ANSI Z83.11 / CSA 1.8 • UL 710B / EPA 202 • OSHA 29 CFR 1910.1000 • NIOSH • ACGIH',
+    spillageLabel: 'Fuga',
+    flueCoLabel: 'CO_chaminé'
+  },
+  'zh-cn': {
+    ambient: '0 ppm (环境)',
+    spill: 'CFM 逃逸',
+    criticalBadge: '危急超标',
+    marginalBadge: '临界警告',
+    optimalBadge: '最优合规',
+    criticalCode: '超出 OSHA PEL • 严重违规',
+    marginalCode: '接近 ACGIH TLV • 热羽流外溢',
+    optimalCode: 'NFPA 96 I 类 • 符合 OSHA',
+    criticalRisk: '严重危险：呼吸带平衡 CO（{co} ppm）已超过 OSHA PEL 限值（50 ppm，8 小时 TWA），或燃气工况补风低于 50%，存在急性一氧化碳中毒与倒灌风险。',
+    criticalMitigation: '强制措施：立即关闭燃气总阀，如出现头痛眩晕立即撤离人员，将补风 MUA 恢复至 >=85% 并排查防倒风罩烟气倒灌。',
+    marginalRisk: '风险升高：呼吸带 CO（{co} ppm）超过 ACGIH TLV（25 ppm），或显热外泄（{kw} kW）超出烟罩有效捕集能力。',
+    marginalMitigation: '清理堵塞的燃烧器防絮滤网以恢复 10.5:1 蓝色火焰（符合 ANSI Z83.11 无空气 CO <800 ppm），并将烟罩两端外延至 12 英寸。',
+    optimalRisk: '安全运行：平衡 CO（{co} ppm）低于 OSHA 50 ppm、NIOSH 35 ppm 与 ACGIH 25 ppm 限值，排烟罩有效捕集开口热羽流。',
+    optimalMitigation: '每两周清洁一次一次风门风机与滤网，每天清空接屑盘以防玉米粉干馏冒烟与风道积垢。',
+    reportTitle: '=== ISITKITCHENSAFE 链式披萨烤炉通风与 CO 诊断报告 ===',
+    reportOven: '烤炉架构',
+    reportHood: '排风烟罩',
+    reportCombustion: '燃烧工况',
+    reportFlour: '手粉负荷',
+    reportTemp: '炉腔温度',
+    reportAir: '排风 / 补风 MUA',
+    reportResults: '诊断结果：',
+    reportCo: '呼吸带 CO',
+    reportPlume: '热羽流流速',
+    reportHeat: '显热外泄负荷',
+    reportPm: '悬浮 PM2.5',
+    reportStatus: '合规状态',
+    reportRisk: '风险摘要',
+    reportMitigation: '工程整改建议',
+    reportRefs: '参考标准：NFPA 96 • ANSI Z83.11 / CSA 1.8 • UL 710B / EPA 202 • OSHA 29 CFR 1910.1000 • NIOSH • ACGIH',
+    spillageLabel: '逃逸率',
+    flueCoLabel: '烟道CO'
+  },
+  ja: {
+    ambient: '0 ppm (外気)',
+    spill: 'CFM 漏洩',
+    criticalBadge: '重大危険',
+    marginalBadge: '注意警告',
+    optimalBadge: '最適適合',
+    criticalCode: 'OSHA PEL 超過 • 重大違反',
+    marginalCode: 'ACGIH TLV 懸念 • 熱気漏洩',
+    optimalCode: 'NFPA 96 Type I • OSHA 適合',
+    criticalRisk: '重大危険：呼吸圏の平衡 CO（{co} ppm）が OSHA PEL（50 ppm、8時間TWA）を超過したか、ガス運転時の給気 MUA が 50% 未満です。急性中毒・逆流の危険があります。',
+    criticalMitigation: '必須対応：直ちにガス元栓を閉鎖し、症状があれば退避してください。給気 MUA を >=85% に調整し、ドラフトダイバータの逆流を点検してください。',
+    marginalRisk: 'リスク上昇：呼吸圏 CO（{co} ppm）が ACGIH TLV（25 ppm）を超過、または顕熱漏洩（{kw} kW）がフード捕集限界を超えています。',
+    marginalMitigation: 'バーナー吸気フィルターを清掃して 10.5:1 青色火炎（ANSI Z83.11 無空気 800 ppm 未満）を回復し、フード張出を12インチ確保してください。',
+    optimalRisk: '安全稼働：平衡 CO（{co} ppm）は OSHA 50 ppm・NIOSH 35 ppm・ACGIH 25 ppm を大きく下回り、良好に捕集されています。',
+    optimalMitigation: '隔週の一次空気ブロワー清掃と毎日のパン屑トレイ清掃を継続し、熱分解煙とダクト堆積を防止してください。',
+    reportTitle: '=== ISITKITCHENSAFE コンベアピザオーブン換気診断レポート ===',
+    reportOven: 'オーブン構成',
+    reportHood: '排気フード',
+    reportCombustion: '燃焼状態',
+    reportFlour: '打ち粉負荷',
+    reportTemp: '庫内温度',
+    reportAir: '排気 / 給気 MUA',
+    reportResults: '診断結果：',
+    reportCo: '呼吸圏 CO',
+    reportPlume: '熱プルーム流速',
+    reportHeat: '顕熱漏洩量',
+    reportPm: '浮遊 PM2.5',
+    reportStatus: '適合判定',
+    reportRisk: 'リスク要約',
+    reportMitigation: '推奨エンジニアリング対策',
+    reportRefs: '参照規格：NFPA 96 • ANSI Z83.11 / CSA 1.8 • UL 710B / EPA 202 • OSHA 29 CFR 1910.1000 • NIOSH • ACGIH',
+    spillageLabel: '漏洩率',
+    flueCoLabel: '排ガスCO'
+  }
+};
+
+const i18nItems = ITEM_I18N[lang];
+const statusTextDict = JS_STATUS_I18N[lang];
 
 interface Dict {
   badge: string;
@@ -407,7 +868,7 @@ const d = DICTIONARY[lang];
         data-preset="triple-stack-gold" 
         class="preset-btn text-left p-3.5 rounded-xl border border-hairline bg-surface hover:border-amber-600/50 hover:bg-amber-600/5 transition-all text-xs font-medium text-ink flex flex-col justify-between gap-2 shadow-2xs"
       >
-        <span class="font-bold text-amber-700 dark:text-amber-400">🏆 {lang === 'zh-cn' ? '三层大负荷黄金标准' : lang === 'ja' ? '3段大型FC黄金基準' : 'Franchise Triple-Stack'}</span>
+        <span class="font-bold text-amber-700 dark:text-amber-400">🏆 {i18nItems.presets.gold}</span>
         <span class="text-muted leading-tight">{d.presetFranchiseTripleStack}</span>
       </button>
 
@@ -416,7 +877,7 @@ const d = DICTIONARY[lang];
         data-preset="backdraft-danger" 
         class="preset-btn text-left p-3.5 rounded-xl border border-hairline bg-surface hover:border-red-600/50 hover:bg-red-600/5 transition-all text-xs font-medium text-ink flex flex-col justify-between gap-2 shadow-2xs"
       >
-        <span class="font-bold text-red-600 dark:text-red-400">⚠️ {lang === 'zh-cn' ? '后厨负压烟道倒灌' : lang === 'ja' ? '厨房負圧・CO逆流危険' : 'Negative-Pressure Backdraft'}</span>
+        <span class="font-bold text-red-600 dark:text-red-400">⚠️ {i18nItems.presets.backdraft}</span>
         <span class="text-muted leading-tight">{d.presetNegativePressureBackdraft}</span>
       </button>
 
@@ -425,7 +886,7 @@ const d = DICTIONARY[lang];
         data-preset="neapolitan-pyrolysis" 
         class="preset-btn text-left p-3.5 rounded-xl border border-hairline bg-surface hover:border-purple-600/50 hover:bg-purple-600/5 transition-all text-xs font-medium text-ink flex flex-col justify-between gap-2 shadow-2xs"
       >
-        <span class="font-bold text-purple-600 dark:text-purple-400">🍕 {lang === 'zh-cn' ? '那不勒斯高温热解' : lang === 'ja' ? '480°C石英熱分解煙' : '900°F Quartz Neapolitan'}</span>
+        <span class="font-bold text-purple-600 dark:text-purple-400">🍕 {i18nItems.presets.neapolitan}</span>
         <span class="text-muted leading-tight">{d.presetHighTempNeapolitanQuartz}</span>
       </button>
 
@@ -434,7 +895,7 @@ const d = DICTIONARY[lang];
         data-preset="ventless-mall" 
         class="preset-btn text-left p-3.5 rounded-xl border border-hairline bg-surface hover:border-cyan-600/50 hover:bg-cyan-600/5 transition-all text-xs font-medium text-ink flex flex-col justify-between gap-2 shadow-2xs"
       >
-        <span class="font-bold text-cyan-600 dark:text-cyan-400">🏬 {lang === 'zh-cn' ? '商场无烟催化热蓄积' : lang === 'ja' ? '密閉モール触媒ダクトレス' : 'Ventless Catalytic Mall'}</span>
+        <span class="font-bold text-cyan-600 dark:text-cyan-400">🏬 {i18nItems.presets.ventless}</span>
         <span class="text-muted leading-tight">{d.presetVentlessCatalyticMall}</span>
       </button>
     </div>
@@ -457,7 +918,7 @@ const d = DICTIONARY[lang];
         <select id="oven-config" class="w-full text-xs font-medium bg-surface border border-hairline rounded-xl px-3.5 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-amber-600/50">
           {ovenData.ovenConfigurations.map(cfg => (
             <option value={cfg.id} selected={cfg.id === 'double_stack_gas_impingement'}>
-              {cfg.name} ({cfg.thermalOutputBtuHr.toLocaleString()} BTU/hr)
+              {i18nItems.ovens[cfg.id]?.name || cfg.name} ({cfg.thermalOutputBtuHr.toLocaleString()} BTU/hr)
             </option>
           ))}
         </select>
@@ -472,7 +933,7 @@ const d = DICTIONARY[lang];
         <select id="hood-tier" class="w-full text-xs font-medium bg-surface border border-hairline rounded-xl px-3.5 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-amber-600/50">
           {ovenData.hoodVentilationTiers.map(hd => (
             <option value={hd.id} selected={hd.id === 'nfpa96_type1_engineered'}>
-              {hd.name} [Capture: {hd.captureEfficiencyPct}%]
+              {i18nItems.hoods[hd.id] || hd.name} [{hd.captureEfficiencyPct}%]
             </option>
           ))}
         </select>
@@ -487,7 +948,7 @@ const d = DICTIONARY[lang];
         <select id="combustion-condition" class="w-full text-xs font-medium bg-surface border border-hairline rounded-xl px-3.5 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-amber-600/50">
           {ovenData.combustionAirConditions.map(c => (
             <option value={c.id} selected={c.id === 'optimal_stoichiometric'}>
-              {c.name} [Flue CO: {c.coFlueConcentrationPpm} ppm]
+              {i18nItems.combustion[c.id] || c.name} [CO: {c.coFlueConcentrationPpm} ppm]
             </option>
           ))}
         </select>
@@ -502,7 +963,7 @@ const d = DICTIONARY[lang];
         <select id="crust-flour" class="w-full text-xs font-medium bg-surface border border-hairline rounded-xl px-3.5 py-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-amber-600/50">
           {ovenData.flourParticulateAndFatLoads.map(f => (
             <option value={f.id} selected={f.id === 'heavy_semolina_fatty_meats'}>
-              {f.name} [PM2.5: {f.pm25EmissionRateMgMin} mg/min]
+              {i18nItems.flours[f.id] || f.name} [PM2.5: {f.pm25EmissionRateMgMin} mg/min]
             </option>
           ))}
         </select>
@@ -571,7 +1032,7 @@ const d = DICTIONARY[lang];
           <select id="duty-cycle" class="w-full text-xs font-medium bg-surface border border-hairline rounded-lg px-2.5 py-1.5 text-ink focus:outline-none">
             {ovenData.operationalDutyCycles.map(dc => (
               <option value={dc.id} selected={dc.id === 'peak_friday_rush'}>
-                {dc.name}
+                {i18nItems.duties[dc.id] || dc.name}
               </option>
             ))}
           </select>
@@ -601,7 +1062,7 @@ const d = DICTIONARY[lang];
             <div id="co-progress" class="bg-emerald-600 h-2.5 rounded-full transition-all duration-300" style="width: 16.8%;"></div>
           </div>
           <div class="flex justify-between text-2xs text-muted font-mono mt-1">
-            <span>0 ppm (Ambient)</span>
+            <span>{statusTextDict.ambient}</span>
             <span>25 ppm (ACGIH)</span>
             <span>35 ppm (NIOSH)</span>
             <span>50 ppm (OSHA PEL)</span>
@@ -688,9 +1149,9 @@ const d = DICTIONARY[lang];
         <tbody class="divide-y divide-hairline bg-surface font-mono">
           {ovenData.ovenConfigurations.map(o => (
             <tr class="hover:bg-surface-soft/40 transition-colors">
-              <td class="p-3 font-sans font-medium text-ink">{o.name}</td>
+              <td class="p-3 font-sans font-medium text-ink">{i18nItems.ovens[o.id]?.name || o.name}</td>
               <td class="p-3">{o.thermalOutputBtuHr.toLocaleString()} BTU/hr</td>
-              <td class="p-3 font-sans">{o.powerType}</td>
+              <td class="p-3 font-sans">{i18nItems.ovens[o.id]?.power || o.powerType}</td>
               <td class="p-3">{o.chamberTempRangeC[0]}°C – {o.chamberTempRangeC[1]}°C</td>
               <td class="p-3">{(o.sensibleHeatGainBtuHr / 1000).toFixed(0)}k BTU/hr</td>
               <td class="p-3 font-sans">
@@ -699,7 +1160,7 @@ const d = DICTIONARY[lang];
                   o.coGenerationRateMgHr > 1000 ? 'bg-amber-600/10 text-amber-700 dark:text-amber-400' :
                   'bg-emerald-600/10 text-emerald-700 dark:text-emerald-400'
                 }`}>
-                  {o.coGenerationRateMgHr > 5000 ? 'HIGH' : o.coGenerationRateMgHr > 1000 ? 'MODERATE' : 'LOW / ZERO'}
+                  {o.coGenerationRateMgHr > 5000 ? i18nItems.riskBadges.high : o.coGenerationRateMgHr > 1000 ? i18nItems.riskBadges.moderate : i18nItems.riskBadges.low}
                 </span>
               </td>
             </tr>
@@ -749,9 +1210,28 @@ const d = DICTIONARY[lang];
       </div>
     </div>
   </div>
+
+  <!-- Related Consumer Tools Cross-Links -->
+  <div class="border-t border-hairline pt-8 mt-8">
+    <div class="mb-4">
+      <h3 class="text-base font-bold text-ink">{i18nItems.relatedTitle}</h3>
+      <p class="text-xs text-muted">{i18nItems.relatedSub}</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      {i18nItems.relatedLinks.map(link => (
+        <a
+          href={`${toolPrefix}${link.slug}/`}
+          class="flex items-center justify-between gap-2 p-3.5 rounded-xl bg-surface-soft border border-hairline hover:border-amber-600/50 transition-colors text-xs"
+        >
+          <span class="font-medium text-ink">{link.title}</span>
+          <span class="px-2 py-0.5 rounded-full bg-amber-600/10 text-amber-800 dark:text-amber-300 font-semibold whitespace-nowrap">{link.tag}</span>
+        </a>
+      ))}
+    </div>
+  </div>
 </div>
 
-<script is:inline define:vars={{ ovenData, d }}>
+<script is:inline define:vars={{ ovenData, d, statusTextDict }}>
   document.addEventListener('DOMContentLoaded', () => {
     const root = document.getElementById('pizza-oven-modeler-root');
     if (!root) return;
@@ -860,44 +1340,45 @@ const d = DICTIONARY[lang];
 
       // 4. Update UI Outputs
       coPpmVal.textContent = `${coPpm.toFixed(1)} ppm`;
-      plumeVelocityVal.textContent = `${effectivePlumeVelocity} FPM (${spilledCfm} CFM Spill)`;
+      plumeVelocityVal.textContent = `${effectivePlumeVelocity} FPM (${spilledCfm} ${statusTextDict.spill})`;
       heatSpillageVal.textContent = `${spilledSensibleKw} kW (${(spilledSensibleBtu / 1000).toFixed(0)}k BTU/h)`;
       pm25Val.textContent = `${pm25UgM3} µg/m³`;
 
-      // Progress bar width (max 100 ppm scale)
+      // Progress bar width (max 60 ppm visual scale)
       const progressWidth = Math.min(100, (coPpm / 60) * 100);
       coProgress.style.width = `${progressWidth}%`;
 
       // Status & Badges
       let statusClass = 'bg-emerald-600 text-white';
-      let statusText = 'COMPLIANT';
+      let statusText = statusTextDict.optimalBadge;
       let coColorClass = 'text-emerald-600 dark:text-emerald-400';
-      let complianceCode = 'NFPA 96 PASS • OSHA COMPLIANT';
+      let complianceCode = statusTextDict.optimalCode;
+      const coFormatted = coPpm.toFixed(1);
 
-      if (coPpm >= 50 || muaPct < 50 && oven.powerType.includes('Gas')) {
+      if (coPpm >= 50 || (muaPct < 50 && oven.powerType.includes('Gas'))) {
         statusClass = 'bg-red-600 text-white animate-pulse';
-        statusText = 'CRITICAL HAZARD';
+        statusText = statusTextDict.criticalBadge;
         coColorClass = 'text-red-600 dark:text-red-400';
-        complianceCode = 'OSHA PEL EXCEEDED • SEVERE VIOLATION';
+        complianceCode = statusTextDict.criticalCode;
         coProgress.className = 'bg-red-600 h-2.5 rounded-full transition-all duration-300';
-        riskDesc.textContent = `CRITICAL DANGER: Equilibrium carbon monoxide (${coPpm} ppm) exceeds the OSHA Permissible Exposure Limit (50 ppm). Line cooks are at immediate risk of carboxyhemoglobin saturation, disorientation, and syncope.`;
-        mitigationDesc.textContent = `MANDATORY: Immediately shut off gas fuel supply. Rebalance Make-Up Air to minimum 85% and inspect draft diverters for catastrophic flue gas backdrafting.`;
+        riskDesc.textContent = statusTextDict.criticalRisk.replace('{co}', coFormatted);
+        mitigationDesc.textContent = statusTextDict.criticalMitigation;
       } else if (coPpm >= 25 || spillagePct > 0.35) {
         statusClass = 'bg-amber-600 text-white';
-        statusText = 'MARGINAL WARNING';
+        statusText = statusTextDict.marginalBadge;
         coColorClass = 'text-amber-600 dark:text-amber-400';
-        complianceCode = 'ACGIH TLV CONCERN • PLUME SPILLAGE';
+        complianceCode = statusTextDict.marginalCode;
         coProgress.className = 'bg-amber-600 h-2.5 rounded-full transition-all duration-300';
-        riskDesc.textContent = `ELEVATED RISK: Worker breathing zone CO (${coPpm} ppm) exceeds ACGIH threshold (25 ppm) or thermal convective spillage (${spilledSensibleKw} kW) violates ASHRAE 154 worker comfort limits.`;
-        mitigationDesc.textContent = `Clean clogged burner lint screens to restore 10.5:1 stoichiometric flame and extend canopy hood overhang to 12 inches beyond open portals.`;
+        riskDesc.textContent = statusTextDict.marginalRisk.replace('{co}', coFormatted).replace('{kw}', spilledSensibleKw);
+        mitigationDesc.textContent = statusTextDict.marginalMitigation;
       } else {
         statusClass = 'bg-emerald-600 text-white';
-        statusText = 'OPTIMAL COMPLIANT';
+        statusText = statusTextDict.optimalBadge;
         coColorClass = 'text-emerald-600 dark:text-emerald-400';
-        complianceCode = 'NFPA 96 TYPE I • OSHA COMPLIANT';
+        complianceCode = statusTextDict.optimalCode;
         coProgress.className = 'bg-emerald-600 h-2.5 rounded-full transition-all duration-300';
-        riskDesc.textContent = `SAFE OPERATION: Equilibrium carbon monoxide (${coPpm} ppm) is well below OSHA 50 ppm limits. Effective hood capture prevents convective portal spillage into kitchen space.`;
-        mitigationDesc.textContent = `Maintain bi-weekly primary air blower dusting and daily crumb tray emptying to prevent pyrolytic cornmeal smoke generation.`;
+        riskDesc.textContent = statusTextDict.optimalRisk.replace('{co}', coFormatted);
+        mitigationDesc.textContent = statusTextDict.optimalMitigation;
       }
 
       riskBadge.className = `px-2.5 py-0.5 rounded-full text-xs font-extrabold uppercase tracking-wider ${statusClass}`;
@@ -906,7 +1387,7 @@ const d = DICTIONARY[lang];
       complianceStatusVal.textContent = complianceCode;
       complianceStatusVal.className = `font-bold font-mono text-sm ${coColorClass}`;
 
-      mechanismDesc.textContent = `V_plume = √[2·g·H·(ΔT/T_amb)] = ${effectivePlumeVelocity} FPM | CO_flue = ${combustion.coFlueConcentrationPpm} ppm | Spillage = ${(spillagePct * 100).toFixed(1)}%`;
+      mechanismDesc.textContent = `V_plume = sqrt[2·g·H·(T_diff/T_amb)] = ${effectivePlumeVelocity} FPM | ${statusTextDict.flueCoLabel} = ${combustion.coFlueConcentrationPpm} ppm | ${statusTextDict.spillageLabel} = ${(spillagePct * 100).toFixed(1)}%`;
     }
 
     // Attach listeners
@@ -967,32 +1448,33 @@ const d = DICTIONARY[lang];
     // Copy Report
     if (copyBtn) {
       copyBtn.addEventListener('click', () => {
-        const report = `=== ISITKITCHENSAFE CONVEYOR PIZZA OVEN VENTILATION REPORT ===
-Oven Architecture: ${ovenSelect.options[ovenSelect.selectedIndex].text}
-Hood Ventilation: ${hoodSelect.options[hoodSelect.selectedIndex].text}
-Combustion Stoichiometry: ${combustionSelect.options[combustionSelect.selectedIndex].text}
-Crust Dusting: ${flourSelect.options[flourSelect.selectedIndex].text}
-Chamber Temperature: ${tempSlider.value}°C (${tempVal.textContent})
-Exhaust Airflow: ${exhaustSlider.value} CFM | MUA Balance: ${muaSlider.value}%
+        const report = `${statusTextDict.reportTitle}
+${statusTextDict.reportOven}: ${ovenSelect.options[ovenSelect.selectedIndex].text}
+${statusTextDict.reportHood}: ${hoodSelect.options[hoodSelect.selectedIndex].text}
+${statusTextDict.reportCombustion}: ${combustionSelect.options[combustionSelect.selectedIndex].text}
+${statusTextDict.reportFlour}: ${flourSelect.options[flourSelect.selectedIndex].text}
+${statusTextDict.reportTemp}: ${tempSlider.value}°C (${tempVal.textContent})
+${statusTextDict.reportAir}: ${exhaustSlider.value} CFM | ${muaSlider.value}%
 
-DIAGNOSTIC RESULTS:
-Breathing Zone CO: ${coPpmVal.textContent}
-Thermal Plume Velocity: ${plumeVelocityVal.textContent}
-Sensible Heat Spillage: ${heatSpillageVal.textContent}
-Airborne PM2.5: ${pm25Val.textContent}
-Compliance Status: ${complianceStatusVal.textContent}
-Risk Summary: ${riskDesc.textContent.trim()}
-Engineering Protocols: ${mitigationDesc.textContent.trim()}
-Standard References: NFPA 96 • ANSI Z83.11 • OSHA 29 CFR 1910.1000 • ASHRAE 154
-Generated via IsItKitchenSafe Autonomous Growth & Ops Engine v2.0`;
+${statusTextDict.reportResults}
+${statusTextDict.reportCo}: ${coPpmVal.textContent}
+${statusTextDict.reportPlume}: ${plumeVelocityVal.textContent}
+${statusTextDict.reportHeat}: ${heatSpillageVal.textContent}
+${statusTextDict.reportPm}: ${pm25Val.textContent}
+${statusTextDict.reportStatus}: ${complianceStatusVal.textContent}
+${statusTextDict.reportRisk}: ${riskDesc.textContent.trim()}
+${statusTextDict.reportMitigation}: ${mitigationDesc.textContent.trim()}
+${statusTextDict.reportRefs}`;
 
-        navigator.clipboard.writeText(report).then(() => {
-          const original = copyBtnText.textContent;
-          copyBtnText.textContent = d.copiedFeedback;
-          setTimeout(() => {
-            copyBtnText.textContent = original;
-          }, 2500);
-        });
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(report).then(() => {
+            const original = copyBtnText.textContent;
+            copyBtnText.textContent = d.copiedFeedback;
+            setTimeout(() => {
+              copyBtnText.textContent = original;
+            }, 2500);
+          }).catch(() => {});
+        }
       });
     }
 
