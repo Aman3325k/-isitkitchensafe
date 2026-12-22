@@ -44,6 +44,12 @@ const curatedTools: Array<{
   date: string;
 }> = [
   {
+    path: '/tools/commercial-charbroiler-pah-modeler/',
+    title: 'Commercial Charbroiler Radiant Heat Flare-Up & PAH Emission Modeler',
+    description: 'Model open gas charbroiler grease flare-ups, convective plume velocity, benzo[a]pyrene adsorption (EU 2023/915), NFPA 96 CFM capture, and OSHA 0.20 / NIOSH 0.10 mg/m³ limits.',
+    date: '2026-12-22'
+  },
+  {
     path: '/tools/commercial-dishwasher-acidic-descaler-modeler/',
     title: 'Commercial Conveyor Dishwasher Acidic Descaler Chemical Vapor & Cavitation Modeler',
     description: 'Model phosphoric and sulfamic acid mist aerosolization, CO₂ pump cavitation, NBR vs. FKM Viton seals, and OSHA 29 CFR 1910.1000 / NIOSH / NSF/ANSI 3 limits.',
