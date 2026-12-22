@@ -44,6 +44,12 @@ const curatedTools: Array<{
   date: string;
 }> = [
   {
+    path: '/tools/commercial-dishwasher-acidic-descaler-modeler/',
+    title: 'Commercial Conveyor Dishwasher Acidic Descaler Chemical Vapor & Cavitation Modeler',
+    description: 'Model phosphoric and sulfamic acid mist aerosolization, CO₂ pump cavitation, NBR vs. FKM Viton seals, and OSHA 29 CFR 1910.1000 / NIOSH / NSF/ANSI 3 limits.',
+    date: '2026-12-22'
+  },
+  {
     path: '/tools/commercial-dishwasher-rinse-aid-modeler/',
     title: 'Commercial Dishwasher Rinse Aid Surfactant & Gut Barrier Disruption Modeler',
     description: 'Model alcohol ethoxylate surfactant carryover against Ogulur et al. (2023, JACI / PMID: 36464527) organoid thresholds, claudin-1/ZO-1 tight junctions, and TEER loss across dishware materials.',
