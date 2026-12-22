@@ -5166,5 +5166,85 @@ module.exports = {
           "parameter": "Low-PAH Outdoor Charcoal Grilling Protocol",
           "guideline": "Ignite certified lump charcoal in a steel chimney (zero lighter fluid), wait until fully ashed, grill over indirect two-zone heat with a drip pan, and keep strictly outdoors."
       }
+  },
+  "gas-conveyor-pizza-oven-vs-electric-deck-pizza-oven": {
+      "materialThermal": {
+          "property": "Open-Portal Gas Impingement Conveyor vs. Sealed Electric Deck Stone Oven",
+          "threshold": "ANSI Z83.11: ≤800 ppm Air-Free CO | OSHA 50 / NIOSH 35 (10-hr) / ACGIH 25 ppm | UL 710B: ≤5.0 mg/m³",
+          "details": "Gas conveyor ovens vent 100,000–195,000+ BTU/hr continuously through open ends; electric deck ovens eliminate combustion gases and retain radiant heat behind sealed doors."
+      },
+      "safetyStandard": {
+          "organization": "NFPA / ANSI / CSA / UL / OSHA / NIOSH",
+          "standard": "NFPA 96, ANSI Z83.11 / CSA 1.8, UL 710B (EPA Method 202) & 29 CFR 1910.1000",
+          "citation": "Benchmarks flue-gas air-free CO certification, kitchen grease exhaust rules, and occupational carbon monoxide TWA limits."
+      },
+      "applianceSpecs": {
+          "parameter": "Commercial Pizza Oven Ventilation & Hygiene Protocol",
+          "guideline": "Pair gas conveyors with 12-in overhang Type I hoods, ≥80% interlocked MUA, bi-weekly shutter cleaning, daily crumb-pan emptying, and wall CO monitors."
+      }
+  },
+  "type-1-hood-vs-ventless-ul-710b-pizza-oven-hood": {
+      "materialThermal": {
+          "property": "Ducted Welded Type I Grease Hood vs. Electric UL 710B Catalytic Recirculator",
+          "threshold": "UL 710B / EPA Method 202: ≤5.0 mg/m³ @ 500 CFM | NFPA 96 MUA: ≥80% Replacement Air",
+          "details": "Type I exhaust removes combustion gases, heat, and grease outdoors; UL 710B treats grease aerosols on approved electric ovens only and recirculates room heat."
+      },
+      "safetyStandard": {
+          "organization": "NFPA / UL / ICC / EPA",
+          "standard": "NFPA 96 § 5.1, IMC § 507, UL 710 / UL 710B, UL 1046, UL 300 & EPA Method 202",
+          "citation": "Governs grease-laden vapor classification, ventless electric exemptions, baffle flame arrestance, and automatic fire suppression."
+      },
+      "applianceSpecs": {
+          "parameter": "Commercial Kitchen Hood Selection Rule",
+          "guideline": "Mandate Type I hoods for all gas/solid-fuel ovens and unexempted fatty meats; verify written UL 710B listing + AHJ approval before installing electric ventless units."
+      }
+  },
+  "hot-surface-igniter-vs-spark-ignition-gas-oven": {
+      "materialThermal": {
+          "property": "Silicon Carbide/Nitride HSI (>1,000°C) vs. Direct Spark Electrode (DSI)",
+          "threshold": "CPSC #26-419: ~433 US + 70 CA RGV3 Units | 18 Delayed-Ignition Reports | 1 Minor Burn",
+          "details": "Aging HSIs lag below snap-ignition temperature while partially energizing bimetal valves; dirty or bent DSI electrodes can misfire before flame-sensor lockout."
+      },
+      "safetyStandard": {
+          "organization": "US CPSC / ANSI / CSA",
+          "standard": "CPSC Recall #26-419 (Apr 16, 2026) & ANSI Z21.1 / CSA 1.1 Gas Range Standards",
+          "citation": "Covers Fisher & Paykel RGV3 serial prefixes EEV, ERV, EAV, EYV, EUV, ELV, RFV and delayed oven ignition burn prevention."
+      },
+      "applianceSpecs": {
+          "parameter": "Gas Oven Delayed-Ignition Action Protocol",
+          "guideline": "Stop oven use immediately on any \"whoosh,\" door pop, or >5s gas odor; verify RGV3 serial plates and schedule free authorized ignitor repair."
+      }
+  },
+  "concealed-float-valve-vs-visible-lid-lock-pressure-cooker": {
+      "materialThermal": {
+          "property": "Concealed Handle Float Valve vs. UL 1026 Exposed Top-Lid Interlock Pin",
+          "threshold": "CPSC #26-280: ~43,500 GPC625 Units | MAX Fill: ≤2/3 Solids, ≤1/2 Foaming Foods",
+          "details": "Superheated liquid >100°C (212°F) flash-boils instantly if a lid unlocks under pressure; exposed float pins and accurate pot markings prevent premature opening and vent fouling."
+      },
+      "safetyStandard": {
+          "organization": "US CPSC / UL",
+          "standard": "CPSC Safety Warning #26-280 (Feb 24, 2026), UL 1026 (Electric) & UL 136 (Stovetop)",
+          "citation": "Documents Steelstone Group LLC / Best Buy Gourmia GPC625 unilateral warning (distinct from GTF7530 recall #27-069) and third-party interlock standards."
+      },
+      "applianceSpecs": {
+          "parameter": "Electric Pressure Cooker Inspection & Replacement Rule",
+          "guideline": "Retire and safely dispose of GPC625 immediately (do not donate); buy UL 1026 models with exposed top float pins, anti-block shields, and etched fill lines."
+      }
+  },
+  "dual-fuel-range-vs-all-gas-range-safety": {
+      "materialThermal": {
+          "property": "Gas Cooktop + Electric Oven (Dual-Fuel) vs. 15k–30k BTU All-Gas Range",
+          "threshold": "WHO 24-hr NO₂: 25 µg/m³ | EPA 1-hr NO₂: 100 ppb | ASHRAE 62.2 Exhaust: ≥100 CFM",
+          "details": "Dual-fuel eliminates oven combustion NO₂, CO, benzene, and oven delayed ignition while retaining gas cooktop emissions that still require outdoor venting."
+      },
+      "safetyStandard": {
+          "organization": "WHO / US EPA / ASHRAE / US CPSC",
+          "standard": "WHO 2021 AQG, EPA NAAQS, ASHRAE 62.2 & ANSI Z21.1 / CPSC #26-419 Context",
+          "citation": "Synthesizes Stanford / PSE Healthy Energy indoor gas combustion findings with oven delayed-ignition recall engineering controls."
+      },
+      "applianceSpecs": {
+          "parameter": "Residential Range Air-Quality & Venting Rule",
+          "guideline": "Install outdoor-ducted exhaust whenever gas burners fire; favor 240V dual-fuel (or full induction) to cut oven NO₂/benzene and remove oven gas-valve hazards."
+      }
   }
 };
