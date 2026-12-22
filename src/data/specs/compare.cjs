@@ -5006,5 +5006,85 @@ module.exports = {
           "parameter": "Optimal Meat Freezing Stack Protocol",
           "guideline": "Place parchment squares between patties for non-stick separation, then seal tightly in shiny-side-in PE freezer paper or heavy-duty freezer bags at ≤0°F."
       }
+  },
+  "phosphoric-acid-vs-citric-acid-dishwasher-descaling": {
+      "materialThermal": {
+          "property": "Inhibited Phosphoric Acid (H₃PO₄) vs. Food-Grade Citric Acid (C₆H₈O₇)",
+          "threshold": "Safe Delime Bath: 50°C–55°C (122°F–131°F) | OSHA TWA: 1.0 mg/m³ | NIOSH STEL: 3.0 mg/m³",
+          "details": "Heater-OFF temperature control suppresses mist volatility and limits CO₂ cavitation spikes; citric acid chelates light scale safely in residential stainless tubs."
+      },
+      "safetyStandard": {
+          "organization": "OSHA / NIOSH / US FDA / NSF",
+          "standard": "OSHA 29 CFR 1910.1000 Table Z-1, NIOSH REL/STEL, FDA 21 CFR § 184.1033 & NSF/ANSI 3",
+          "citation": "Separates regulated commercial phosphoric acid deliming limits from GRAS citric acid descaling for residential appliances."
+      },
+      "applianceSpecs": {
+          "parameter": "Safe Warewasher Deliming & Flush Protocol",
+          "guideline": "Verify detergent/chlorine reservoirs disconnected, shut heaters OFF (≤55°C), run exhaust ventilation, then flush twice to neutral pH before dishware enters."
+      }
+  },
+  "304-stainless-vs-aluminum-serving-utensils": {
+      "materialThermal": {
+          "property": "Passivated 304 (18/8) Cr₂O₃ Stainless Steel vs. Bare/Plated Aluminum Alloy",
+          "threshold": "EDQM 2024 SRLs: Al ≤5.0 mg/kg · Ni ≤0.14 mg/kg · Cr(III) ≤1.0 mg/kg · Mn ≤0.55 mg/kg",
+          "details": "Hot acidic foods (pH < 4.5) and chlorides strip aluminum oxide rapidly; verified 304/316 steel maintains inertness across dishwasher sanitize cycles."
+      },
+      "safetyStandard": {
+          "organization": "EDQM / Council of Europe / EU RASFF / EFSA",
+          "standard": "EDQM 2nd Ed. (2024), CoE CM/Res(2020)9, EU RASFF 2026.7016 & EFSA Al TWI (1 mg/kg bw/wk)",
+          "citation": "Benchmarks triple-contact metal release thresholds after Slovakia/Germany serving spoon recalls for aluminium and nickel migration."
+      },
+      "applianceSpecs": {
+          "parameter": "Safe Serving Utensil Selection Protocol",
+          "guideline": "Use stamped one-piece 304/316 stainless (or 18/0 for nickel allergy) for hot acidic food; restrict aluminum scoops strictly to dry cold pantry staples."
+      }
+  },
+  "borosilicate-glass-vs-glazed-ceramic-baking-dish": {
+      "materialThermal": {
+          "property": "ISO 3585 Type 3.3 Borosilicate Glass vs. Glazed Ceramic/Earthenware",
+          "threshold": "Type 3.3 ΔT: ~150°C–160°C | EU 84/500 Cat. 3: Pb 1.5 mg/L, Cd 0.1 mg/L",
+          "details": "Uncoated borosilicate glass eliminates glaze crazing and flux migration; sustained 180°C–220°C acidic roasting intensifies metal diffusion from defective ceramic glazes."
+      },
+      "safetyStandard": {
+          "organization": "ISO / European Commission / US FDA / EU RASFF",
+          "standard": "ISO 3585, Dir. 84/500/EEC & 2005/31/EC, Reg. (EC) 1935/2004 Art. 3, RASFF 2026.6556 & FDA CPG 7117.06/07",
+          "citation": "Contrasts inert silicate baking glass against multi-metal ceramic bakeware migration risks documented in July 2026."
+      },
+      "applianceSpecs": {
+          "parameter": "Safe Oven Roasting & Storage Rule",
+          "guideline": "Bake acidic dishes in uncoated Type 3.3 borosilicate or DoC-certified uncrazed ceramic; cool on dry wood trivets and retire crazed stoneware from hot food."
+      }
+  },
+  "disposable-aluminum-bbq-plate-vs-304-stainless-grill-tray": {
+      "materialThermal": {
+          "property": "Heavy-Gauge 304 Stainless Steel Tray vs. Thin Bare Aluminum Foil Pan",
+          "threshold": "EDQM 2024 Al SRL: ≤5.0 mg/kg | EFSA TWI: 1 mg/kg bw/wk | Al Melt: ~660°C",
+          "details": "Acidic marinades and NaCl strip thin aluminum oxide rapidly at 200°C–260°C grilling temperatures; stainless 304 remains inert and rigid."
+      },
+      "safetyStandard": {
+          "organization": "EDQM / CoE / EFSA / EU RASFF",
+          "standard": "EU RASFF 2026.3907, EDQM 2nd Ed. (2024) CM/Res(2020)9 & EFSA Al TWI (2008)",
+          "citation": "Documented multi-country European aluminum migration alert across disposable barbecue trays."
+      },
+      "applianceSpecs": {
+          "parameter": "Acid-Safe Outdoor Grilling Protocol",
+          "guideline": "Grill acidic/marinated proteins on perforated 304 stainless trays; use foil pans only below grates as non-food drip catchers."
+      }
+  },
+  "silicone-induction-mat-vs-bare-glass-cooktop": {
+      "materialThermal": {
+          "property": "Silicone + Fiberglass Core Induction Mat vs. Bare Glass-Ceramic (SCHOTT/EuroKera)",
+          "threshold": "Mat Max: ~230°C–250°C (450°F–480°F) | Bare Glass Thermal Gradient: ~700°C",
+          "details": "Non-magnetic silicone permits induction coupling for wet cooking yet creates thermistor sensor lag and melts rapidly under empty or searing pans."
+      },
+      "safetyStandard": {
+          "organization": "UL / IEC / Cooktop OEMs",
+          "standard": "UL 858, IEC 60335-2-6 & Manufacturer Glass-Ceramic Operating Manuals",
+          "citation": "Highlights strict induction-only compatibility, thermal-sensor feedback limits, and prohibitions on radiant electric glass."
+      },
+      "applianceSpecs": {
+          "parameter": "Safe Induction Glass Protection Protocol",
+          "guideline": "Use mats solely for low-medium wet induction cooking (≤230°C); lift (never slide) dry clean pots on bare glass for searing, Boost, or warranty compliance."
+      }
   }
 };
