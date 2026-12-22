@@ -5326,5 +5326,85 @@ module.exports = {
           "parameter": "Home vs. Commercial Ventless Hood Compliance",
           "guideline": "Use exterior-ducted hoods for all gas stoves; never substitute home carbon hoods for commercial UL 710B/Type I fire-code equipment."
       }
+  },
+  "catalytic-conveyor-broiler-vs-traditional-chain-broiler": {
+      "materialThermal": {
+          "property": "Pt/Pd Gamma-Alumina Catalyst vs. Unfiltered Chain Flue",
+          "threshold": "Active: 315°C–538°C | Sintering: >800°C | Choke Limit: >0.18 in. w.g. ΔP",
+          "details": "100–250 CPSI monoliths oxidize 92%–98% of smoke when clean; soot occlusion stalls Venturi burners and raises CO above OSHA 50 / NIOSH 35 / ACGIH 25 ppm."
+      },
+      "safetyStandard": {
+          "organization": "NFPA / UL / EPA / SCAQMD / OSHA",
+          "standard": "NFPA 96 Sec 8.2 & 10.2, UL 197, EPA Method 5G, SCAQMD Rule 1138 & OSHA CO PEL",
+          "citation": "Governs grease-laden exhaust abatement, differential pressure interlocks, Ansul R-102 fire suppression, and kitchen worker CO/acrolein limits (0.10 ppm)."
+      },
+      "applianceSpecs": {
+          "parameter": "Conveyor Broiler Preventive Maintenance Schedule",
+          "guideline": "Run a 20-minute empty-conveyor thermal burnout daily, log differential pressure readings, and perform quarterly ultrasonic alkaline catalyst cleaning."
+      }
+  },
+  "silicone-pouch-baby-bottle-vs-plastic-shell-baby-bottle": {
+      "materialThermal": {
+          "property": "Platinum-Cured LSR Pouch vs. Single-Wall Polypropylene (PP #5)",
+          "threshold": "PP Shedding: up to 16.2M particles/L (70°C–95°C) | LSR: FDA 21 CFR 177.2600",
+          "details": "Silicone liners isolate milk from rigid PP walls; decorated plastic outer shells risk bubbling/peeling film hazards (CPSC #26-530)."
+      },
+      "safetyStandard": {
+          "organization": "FDA / CPSC / Nature Food",
+          "standard": "FDA 21 CFR 177.2600, CPSC Recall #26-530 (June 4, 2026) & 16 CFR Part 1501",
+          "citation": "Regulates repeated-use food-contact silicone extractables, exterior shell peeling choking alerts (B11654), and infant small-parts hazard screening."
+      },
+      "applianceSpecs": {
+          "parameter": "Safe Baby Bottle Prep & Inspection Protocol",
+          "guideline": "Mix formula in glass/steel before cooling and transferring; inspect shells after every wash and retire bubbling, peeling, or torn parts immediately."
+      }
+  },
+  "glass-lined-insulated-bottle-vs-unlined-304-stainless-bottle": {
+      "materialThermal": {
+          "property": "Concealed Glass Liner vs. Monolithic 304 (18/8) Stainless Steel",
+          "threshold": "CPSC #26-475: 20 breaks, 1 oral injury | CoE CM/Res(2020)9 Ni SRL: 0.14 mg/kg",
+          "details": "Opaque stainless sleeves hide inner glass fractures from drops or lid torque; unlined 304/316L steel eliminates shatter and ingestion hazards."
+      },
+      "safetyStandard": {
+          "organization": "CPSC / CoE EDQM",
+          "standard": "CPSC Recall #26-475 (May 7, 2026) & CoE CM/Res(2020)9 (2nd Ed. 2024)",
+          "citation": "Documents hidden glass-liner laceration recalls (~800 Analemma 24 oz bottles) and metal food-contact specific release limits."
+      },
+      "applianceSpecs": {
+          "parameter": "Hidden-Breakage Prevention Rule",
+          "guideline": "Prefer unlined 304/316L steel for travel; if choosing glass, always select transparent borosilicate so hairline cracks are immediately visible."
+      }
+  },
+  "solid-304-stainless-baby-bottle-vs-ppsu-baby-bottle": {
+      "materialThermal": {
+          "property": "304 Stainless Steel vs. PPSU (Polyphenylsulfone, Tg ~220°C)",
+          "threshold": "Steam Autoclave: 121°C–134°C (1,000+ cycles) | PP Baseline: 16.2M particles/L",
+          "details": "Stainless guarantees zero microplastic release; PPSU offers high-Tg autoclave durability with translucent ounce visibility."
+      },
+      "safetyStandard": {
+          "organization": "FDA / Nature Food / CoE EDQM",
+          "standard": "FDA 21 CFR 177.1655 (Polysulfone), FDA 21 CFR 177.2600 (Silicone) & Li et al. (2020)",
+          "citation": "Covers extraction limits for repeated-use polysulfone food articles, platinum-cured silicone nipples, and heat-driven PP shedding context."
+      },
+      "applianceSpecs": {
+          "parameter": "Safe Infant Bottle Warming & Hygiene Standard",
+          "guideline": "Use warm water baths (never microwaves), wrist-test formula temp, inspect nipples for tears, and replace scratched PPSU bottles annually."
+      }
+  },
+  "ptfe-coated-broiler-grate-vs-304-stainless-broiler-grate": {
+      "materialThermal": {
+          "property": "PTFE Fluoropolymer Coating vs. Bare 304 Stainless Steel",
+          "threshold": "PTFE Max: 260°C (500°F) | Rapid Pyrolysis: ≥350°C (662°F) | Broilers: 500°C–800°C+",
+          "details": "Direct radiant broiler heat overwhelms PTFE limits, triggering polymer fume fever fumes; bare 304 steel remains inert with zero coating off-gassing."
+      },
+      "safetyStandard": {
+          "organization": "FDA / NSF / CDC",
+          "standard": "FDA 21 CFR 177.1550, NSF/ANSI 51 & CDC Polymer Fume Fever Guidance",
+          "citation": "Defines food-contact perfluorocarbon resin limits under intended temperatures vs. high-heat thermal decomposition hazards."
+      },
+      "applianceSpecs": {
+          "parameter": "Direct Broiler & High-Heat Grate Selection Rule",
+          "guideline": "Use bare 304/316 stainless steel or cast iron under broilers and direct flames; never place PTFE mats/grates above 260°C (500°F)."
+      }
   }
 };
