@@ -5486,5 +5486,85 @@ module.exports = {
           "parameter": "Safe Rotisserie Drip-Pan Selection Rule",
           "guideline": "Use fitted heavy-gauge 304/316L pans directly under radiant burners; always support disposable foil pans on rigid sheet trays when used at home."
       }
+  },
+  "pellet-conveyor-smoker-vs-electric-smoker-pah": {
+      "materialThermal": {
+          "property": "Solid-Fuel Pellet HACA Pyrolysis vs. Indirect Thermostated Electric Smoke",
+          "threshold": "EU 2023/915 BaP: 2.0 µg/kg | PAH4: 12.0 µg/kg (Trad. derogation: 5.0 / 30.0 µg/kg)",
+          "details": "Sub-stoichiometric pellet smoldering (λ < 0.9, 350°C–550°C) accelerates HACA ring growth and Junge-Pankow condensation onto lipophilic bark fat caps."
+      },
+      "safetyStandard": {
+          "organization": "European Commission / NFPA / OSHA / NIOSH",
+          "standard": "Reg. (EU) 2023/915, NFPA 96 (2024) Ch. 15 & Table 12.4, OSHA 0.2 / NIOSH 0.1 mg/m³ CTPV",
+          "citation": "Consolidated EU PAH limits (replacing EU 1881/2006 & 2015/1125) paired with dedicated solid-fuel exhaust and worker breathing-zone controls."
+      },
+      "applianceSpecs": {
+          "parameter": "Low-PAH Wood-Smoking Operation Protocol",
+          "guideline": "Maintain lean forced draft (λ ≥ 1.05), burn pure hardwoods (Post Oak/Applewood; never softwoods), trim exterior fat caps, and inspect ducts monthly."
+      }
+  },
+  "dedicated-solid-fuel-exhaust-vs-shared-grease-duct-smoker": {
+      "materialThermal": {
+          "property": "Dedicated Solid-Fuel Exhaust Duct vs. Shared Standard Grease Duct",
+          "threshold": "Duct trigger: 0.078 in (2,000 µm) | Fan: 0.125 in (3,175 µm) | Stage 3 ignition: ~450°C (≥3.18 mm)",
+          "details": "Uncontrolled Stage 3 glazed creosote fires can exceed 1,100°C; sparks carried into shared gas/electric grease ducts ignite neighboring fryer films."
+      },
+      "safetyStandard": {
+          "organization": "NFPA / UL / AHJ",
+          "standard": "NFPA 96 (2024 Ed.) Chapter 15 (ex-Ch. 14) & Table 12.4, UL 1046 Spark Arrestor, UL 300",
+          "citation": "Mandates completely independent solid-fuel exhaust routing, spark arrestors ahead of grease filters, monthly inspections, and ≤50 µm bare-metal scraping."
+      },
+      "applianceSpecs": {
+          "parameter": "Solid-Fuel Exhaust Inspection Cadence",
+          "guideline": "Inspect monthly regardless of sales volume, clean to ≤50 µm bare metal at 2.0 mm duct thickness, and verify interlocked UL 300 or water-spray suppression."
+      }
+  },
+  "remote-push-button-pressure-cooker-vs-legacy-twist-valve-cooker": {
+      "materialThermal": {
+          "property": "UL 1026 Interlocked Remote-Release Cooker vs. Legacy Obscured-Valve Lid",
+          "threshold": "Steam pressure: 10–12 psi (>100°C) | Warning #27-030: ~393,000 Y6D-36 units (24 burns)",
+          "details": "Premature lid rotation while superheated liquid remains pressurized causes instant steam flashing and severe face, chest, and arm scald eruptions."
+      },
+      "safetyStandard": {
+          "organization": "U.S. CPSC / UL",
+          "standard": "CPSC Warning #27-030 (Oct 15, 2026), CPSC Warning #26-280 (Feb 24, 2026), ANSI/UL 1026",
+          "citation": "Unilateral warnings indicate zero importer recall remedy (Power Quick Pot Y6D-36; Gourmia GPC625) requiring immediate disposal—never donate or resell."
+      },
+      "applianceSpecs": {
+          "parameter": "Safe Electric Pressure Cooker Checklist",
+          "guideline": "Verify active UL 1026 listing, visible metallic float pin, engraved 1/2 (foaming) & 2/3 max-fill lines, and remote release keeping hands clear of the vent."
+      }
+  },
+  "bamboo-melamine-composite-bowl-vs-304-stainless-kids-bowl": {
+      "materialThermal": {
+          "property": "Bamboo-Melamine Thermoset Composite vs. Monolithic 304/316L Stainless Steel",
+          "threshold": "EU Melamine SML: 2.5 mg/kg | Formaldehyde SML: 15 mg/kg | Hydrolysis accel: >70°C & acidic pH",
+          "details": "Ground bamboo flour bonded with melamine-formaldehyde resin is an unauthorized filler under Reg. (EU) No 10/2011 and degrades faster in hot soup or citrus."
+      },
+      "safetyStandard": {
+          "organization": "EU RASFF / European Commission / IARC / NSF",
+          "standard": "EU RASFF #2026.2152 (Mar 13, 2026), Reg. (EU) No 10/2011, IARC Group 1 (Formaldehyde)",
+          "citation": "Swiss notification flagged melamine migration from bamboo bowls; chronic melamine targets kidney tubules while 304/316L steel remains inert and dishwasher-safe."
+      },
+      "applianceSpecs": {
+          "parameter": "Kids & Hot-Soup Bowl Selection Rule",
+          "guideline": "Never microwave or dishwasher-wash bamboo-melamine bowls; discard chalky or scratched units and standardize 304/316L stainless, borosilicate, or plain opal glass."
+      }
+  },
+  "pfas-free-aqueous-coated-bowl-vs-fluorinated-bagasse-bowl": {
+      "materialThermal": {
+          "property": "PFAS-Free Aqueous-Barrier Fiber vs. Fluorinated (PFAS) Bagasse Molded Fiber",
+          "threshold": "EU PPWR Art. 5(5): ≥25 ppb single | ≥250 ppb sum targeted | ≥50 ppm total PFAS (incl. polymeric)",
+          "details": "Hot, fatty, and acidic takeout accelerates fluorotelomer and side-chain polymer release; EU PPWR entered full force Aug 12, 2026 with zero sell-through grace period."
+      },
+      "safetyStandard": {
+          "organization": "European Commission / U.S. FDA",
+          "standard": "Reg. (EU) 2025/40 (PPWR Art. 5(5), Aug 12, 2026), FDA 2024 Phase-Out & 35 Revoked FCNs",
+          "citation": "Requires tiered total-fluorine screening (≥50 mg/kg triggers LC-MS/MS or pyrolysis-GC/MS) and mandatory EU Declaration of Conformity (DoC) documentation."
+      },
+      "applianceSpecs": {
+          "parameter": "Safe Takeout Packaging & Reheating Rule",
+          "guideline": "Verify PFAS-free barrier certification or PPWR DoC for food service; transfer hot greasy takeout to glass, ceramic, or stainless steel before microwaving."
+      }
   }
 };
