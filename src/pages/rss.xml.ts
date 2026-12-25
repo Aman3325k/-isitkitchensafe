@@ -44,6 +44,12 @@ const curatedTools: Array<{
   date: string;
 }> = [
   {
+    path: '/tools/commercial-conveyor-smoker-pah-modeler/',
+    title: 'Commercial Continuous Conveyor Smoker PAH & Wood Pellet Creosote Modeler',
+    description: 'Model hardwood pellet HACA pyrolysis, Benzo[a]pyrene & PAH4 deposition under Regulation (EU) 2023/915, NFPA 96 (2024 Ch. 15 & Table 12.4) creosote, and OSHA/NIOSH/ACGIH CTPV limits.',
+    date: '2026-12-25'
+  },
+  {
     path: '/tools/commercial-rotisserie-creosote-modeler/',
     title: 'Commercial Rotisserie Gas Burner Radiant Heat Flare & Fat Creosote Deposition Modeler',
     description: 'Model ceramic burner grease spatter autoignition, exhaust duct creosote deposition vs. 0.078 in (2,000 µm) NFPA 96 trigger, OSHA/NIOSH/ACGIH limits, and EU 2023/915 PAH ceilings.',

@@ -2,37 +2,39 @@
 
 **Run Date:** 2026-12-25 (UTC / IST)  
 **Engine Cadence:** Single-Task Focus (WIP=1) & Zero-Defect Protocol  
-**Completed Task:** **Wave 131 (`TOOL-CONSUMER-158`)** — High-Intent Material & Appliance Comparisons (`338 -> 343` / 5 languages, `+25` localized pages -> **`13,252` pages**)  
-**Production Release Commit:** `3ba3431`
+**Completed Task:** **Wave 132 (`TOOL-CONSUMER-159`)** — Consumer Tool **#110** Elevation (`commercial-conveyor-smoker-pah-modeler`) & **3 High-Impact Safety Guides** (`197 -> 200` / 5 languages = **1,000 localized articles milestone!**, `+15` pages -> **`13,267` pages**)  
+**Production Release Commit:** *(pending commit hash)*
 
 ---
 
 ## Track 1: Live Health & SRE Audit
-- **Endpoint:** `https://isitkitchensafe.com` -> **HTTP 200 OK**, **SSL Valid** (Issuer: Google Trust Services `WE1`, valid `2026-12-14` through `2027-02-11`, `TLSv1.3`, `curl` `SSL_VERIFY: 0`), **TTFB: `904 ms`** (`curl`), `Invoke-WebRequest` total `1,114 ms`, body `163,988` bytes
-- **Cloudflare Edge:** `Server: cloudflare`, `CF-RAY: a6f552235ba1e82b-SIN`, `cf-cache-status: DYNAMIC`, `x-region-cache-status: MISS`, `alt-svc: h3=":443"; ma=86400`, `Server-Timing: cfEdge;dur=38,cfOrigin;dur=49`
+- **Endpoint:** `https://isitkitchensafe.com` -> **HTTP 200 OK**, **SSL Valid** (Issuer: Google Trust Services `WE1`, valid `2026-12-14` through `2027-02-11`, `curl` `SSL_VERIFY: 0`), **TTFB: `744 ms`** (`curl`), total `1,318 ms`, body `164,238` bytes (`Invoke-WebRequest`: `2,117 ms` cold)
+- **Cloudflare Edge:** `Server: cloudflare`, `CF-RAY: a6f5a9cbfd28f8e2-SIN`, `cf-cache-status: DYNAMIC`, `x-region-cache-status: MISS`, `alt-svc: h3=":443"; ma=86400`, `Server-Timing: cfCacheStatus;desc="DYNAMIC",cfEdge;dur=41,cfOrigin;dur=64`
 - **Security Headers Verified:**
   - `Strict-Transport-Security: max-age=31536000; includeSubDomains; preload`
-  - `Referrer-Policy: strict-origin-when-cross-origin`
-  - `X-Content-Type-Options: nosniff`
-  - `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), display-capture=()`
+  - `referrer-policy: strict-origin-when-cross-origin`
+  - `x-content-type-options: nosniff`
+  - `permissions-policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), display-capture=()`
   - `x-xss-protection: 0`
   - *(Note: `Content-Security-Policy` and `X-Frame-Options` remain absent in live edge responses; flagged for a dedicated security-headers hardening wave.)*
-- **Production Dependency Audit (`npm audit --omit=dev --json`):** `info: 0`, `low: 0`, `moderate: 5`, `high: 9`, `critical: 1`, `total: 15` *(unchanged vs. Wave 130 baseline; zero dependencies added in this wave.)*
+- **Production Dependency Audit (`npm audit --omit=dev --json`):** `info: 0`, `low: 0`, `moderate: 5`, `high: 9`, `critical: 1`, `total: 15` *(unchanged vs. Wave 131 baseline; zero dependencies added in this wave.)*
 
 ---
 
-## Track 2, 3 & 4: Wave 131 Engineering Deliverables (`13,227 -> 13,252` Pages)
-1. **Published 5 Regulatory & Recall-Grounded Comparisons Across All 5 Languages (`338 -> 343`, `1,715` Localized Pages via [`scripts/generate-wave131-comparisons.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/generate-wave131-comparisons.cjs)):**
-   - `gas-rotisserie-oven-vs-electric-rotisserie-oven-pah` — Commercial gas infrared/open-flame vs. sealed electric convection rotisserie ovens (poultry fat `315°C–330°C` flash / `360°C–390°C` autoignition, **NFPA 96 (2024) Table 12.4** `0.078 in / 2,000 µm` duct & `0.125 in / 3,175 µm` fan triggers, `≤50 µm` residual, `≥1,500 FPM`, **EU 2023/915** `2.0 / 12.0 µg/kg` BaP/PAH4 std., OSHA/NIOSH/ACGIH CTPV & acrolein limits, **FDA Food Code 2022 § 4-301.14 / 4-204.11 / 4-202.18**, UL 1046 & UL 300).
-   - `sealed-personal-blender-cup-vs-vented-pitcher-blender` — Sealed screw-on personal bullet cups vs. atmospheric vented pitcher blenders anchored to **CPSC Recall #27-122** (Dec 10, 2026: ~31.5M U.S. + ~782,914 Canada Nutribullet 600W/900W units, `1,350+` incidents / `330+` injuries, photo-upload free replacement cup via `Nutribullet.com`, `866-204-6110`, `CapitalBrands5077@sedgwick.com`, `≤1 min` cold-only rule).
-   - `spring-loaded-french-door-oven-vs-drop-down-air-fryer-oven` — Spring-loaded French-door ovens vs. gravity-assisted positive-detent drop-down single-door ovens anchored to **CPSC Recall #27-069** (Nov 2026: ~176,000 / `175,951` Target-exclusive Gourmia `GTF7530`, UPC `810002862779`, `57` incidents / `40` hand/wrist burns, free doorstop repair kit via `gourmia.com/recall.asp` / `888-834-0092`) contrasted with Oct 2026 Kalorik MAXX disposal warning.
-   - `water-bath-grease-trough-vs-dry-drip-pan-rotisserie` — Sloped water-bath/self-draining rotisserie troughs vs. static dry drip pans (`10–20 L` pooled `180°C` fat Class K risk, daily bone/skin strainer flushing, no-water-on-grease-fire rule, NFPA 96 Table 12.4 & UL 300).
-   - `304-stainless-rotisserie-drip-pan-vs-disposable-aluminum-pan` — Heavy-gauge 304 (18/8) stainless-steel drip pans vs. thin disposable aluminum foil pans (**EFSA** `1 mg/kg bw/week` TWI, **EU RASFF #2026.3907** May 2026 disposable BBQ plate migration alert vs. `5.0 mg/kg` CoE SRL, hot-fat buckle/Class K spill prevention, NSF/ANSI 51).
-2. **E-E-A-T Technical Specs, Contextual Tool Routing & Discovery Sync:**
-   - Appended 5 canonical `technicalSpecs` entries to [`src/data/specs/compare.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/data/specs/compare.cjs) (`338 -> 343`).
-   - Wired contextual tool routing across [`src/pages/compare/[slug].astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/compare/[slug].astro) and [`src/pages/[lang]/compare/[slug].astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/[lang]/compare/[slug].astro) (`commercialRotisserieCreosote`, `recallsScanner`, `aluminumFoilLeaching`).
-   - Updated [`public/llms.txt`](file:///E:/Desktop/isitkitchensafe.com/safecheck/public/llms.txt) and [`README.md`](file:///E:/Desktop/isitkitchensafe.com/safecheck/README.md) (`13,252+` static pages, `109` consumer tools, `197` evergreen guides, `343` comparisons × 5 languages = `1,715` localized pages).
-   - Reconciled stale Wave 130 (`TOOL-CONSUMER-157`) metadata in `logs/autonomous-growth-history.json` (`commercial_rotisserie_creosote_modeler` marked `deployed_indexed_v2`) and `logs/website_growth_roadmap.json` (`wave-130` marked `COMPLETED`).
+## Track 2, 3 & 4: Wave 132 Engineering Deliverables (`13,252 -> 13,267` Pages)
+1. **Elevated Consumer Tool #110 (`commercial-conveyor-smoker-pah-modeler`) Across All 5 Languages:**
+   - Added to [`src/data/consumer-tools-allowlist.json`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/data/consumer-tools-allowlist.json) (`109 -> 110` Google-indexed consumer tools; `825 -> 830 / 1,050` SEO-compliant localized tool pages, `79.0%`).
+   - Rebuilt [`src/components/CommercialConveyorSmokerPahModeler.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/components/CommercialConveyorSmokerPahModeler.astro) with full `ITEM_I18N` and `JS_STATUS_I18N` (all 5 locales), `dataset.initialized` duplicate-listener guard, static Tailwind badge class maps (fixing dynamic `bg-${color}` purge bug), NFPA 96 (2024) `2.0 mm` (`0.078 in / 2,000 µm`) duct trigger & `3.18 mm` glazed Stage 3 ceiling, OSHA (`0.20`) / NIOSH (`0.10 mg/m³`) worker CTPV telemetry, safe clipboard fallback, and 6 allowlisted locale-aware tool cross-links.
+   - Refactored [`src/pages/tools/commercial-conveyor-smoker-pah-modeler.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/tools/commercial-conveyor-smoker-pah-modeler.astro) and [`src/pages/[lang]/tools/commercial-conveyor-smoker-pah-modeler.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/[lang]/tools/commercial-conveyor-smoker-pah-modeler.astro) with deduplicated `WebApplication`/`BreadcrumbList`/`FAQPage` JSON-LD (`exclude*Schema={true}`), `availableLocales`, 6 visible `<details>` FAQs per language, and 3 companion guide links.
+   - Updated [`src/data/conveyor-smoker-pah-data.json`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/data/conveyor-smoker-pah-data.json) to cite **Commission Regulation (EU) 2023/915** (consolidating legacy `EU 2015/1125` & `835/2011`), **NFPA 96 (2024 Ed.) Chapter 15 (formerly Ch. 14) & Table 12.4**, and **OSHA / ACGIH / NIOSH** CTPV limits (`0.2 / 0.2 A1 / 0.1 mg/m³`), and fixed `Turpenes` typo.
+2. **Published 3 Fact-Checked Safety Guides Across All 5 Languages (`197 -> 200`, `1,000` Localized Articles Milestone via [`scripts/build-wave132-guides.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/build-wave132-guides.cjs)):**
+   - `commercial-conveyor-smoker-pah-nfpa-96-safety-guide` — **EU 2023/915** (`2.0 / 12.0 µg/kg` std. vs. `5.0 / 30.0 µg/kg` traditional-smoking derogations), HACA pellet pyrolysis, Junge-Pankow partitioning, **NFPA 96 (2024) Ch. 15 & Table 12.4** monthly inspection, `0.078 in` (`2,000 µm`) bare-metal cleaning trigger, and **OSHA/NIOSH/ACGIH** CTPV limits.
+   - `tristar-power-quick-pot-y6d-36-cpsc-warning-27-030-safety-guide` — **CPSC Product Safety Warning #27-030** (Oct 15, 2026: **~393,000** Tristar 6-qt Power Quick Pot electric pressure cookers, Model `Y6D-36`, sold July 2018–Nov 2023 for `$44–$160` at Walmart.com/Amazon.com/eBay, **24 serious burn injuries**, importer refused voluntary recall/remedy -> immediate disposal, do not donate).
+   - `bamboo-melamine-bowl-rasff-2026-2152-eu-ppwr-pfas-guide` — **EU RASFF #2026.2152** (Switzerland, Mar 13, 2026: melamine migration from bamboo bowls; Reg. `(EU) 10/2011` unauthorized bamboo filler) paired with **EU PPWR (`Regulation (EU) 2025/40`, Art. 5(5))** food-packaging PFAS limits effective **August 12, 2026** (`≥25 ppb` single / `≥250 ppb` sum targeted / `≥50 ppm` total PFAS incl. polymeric, zero grandfathering, mandatory EU DoC).
+3. **Hubs, Contextual Routing & Discovery Sync ([`scripts/wire-wave132-elevation.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/wire-wave132-elevation.cjs)):**
+   - Spotlighted `commercial-conveyor-smoker-pah-modeler` across EN + ES + ZH-CN + JA Tools Hubs (and synced card label to `NFPA 96 (2024) Ch. 15`).
+   - Wired contextual tool routing in [`src/pages/blog/[slug].astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/blog/[slug].astro), [`src/pages/[lang]/blog/[slug].astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/[lang]/blog/[slug].astro), [`src/pages/compare/[slug].astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/compare/[slug].astro), and [`src/pages/[lang]/compare/[slug].astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/[lang]/compare/[slug].astro).
+   - Updated [`src/pages/rss.xml.ts`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/rss.xml.ts), [`public/llms.txt`](file:///E:/Desktop/isitkitchensafe.com/safecheck/public/llms.txt), and [`README.md`](file:///E:/Desktop/isitkitchensafe.com/safecheck/README.md) (`13,267+` static pages, `110` consumer tools, `200` evergreen guides × 5 = `1,000` articles, `343` comparisons × 5 = `1,715` pages).
 
 ---
 
@@ -40,17 +42,17 @@
 
 | Audit Suite | Verified Result | Status |
 | :--- | :--- | :--- |
-| Static Production Build (`npm run build`) | **13,252** pages built in `2m 10s`, **0 errors** | PASS |
-| Link Integrity (`check-broken-links.js`) | **1,610,362** hrefs audited across **13,252** HTML files, **0 dead links** | PASS |
+| Static Production Build (`npm run build`) | **13,267** pages built in `2m 5s`, **0 errors** | PASS |
+| Link Integrity (`check-broken-links.js`) | **1,612,396** hrefs audited across **13,267** HTML files, **0 dead links** | PASS |
 | Slug Parity Across 11 Verticals | **1,907** items per language (**100% symmetric**) | PASS |
 | Redirects Budget (`generate-redirects.js`) | **1,980 / 2,000** lines (`20` headroom), **1,427** Edge entries | PASS |
-| Wave 131 Schema & Dist ([`test-wave131-schema.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/test-wave131-schema.cjs)) | **645 passed, 0 failed** (`--dist`: `343×5` dataset parity, valid `FAQPage`/`BreadcrumbList`/`Article`/`WebPage` JSON-LD, 5-lang `hreflang`, zero raw LaTeX, `sitemap-0.xml`, `llms.txt`, `README.md`) | PASS |
-| Multilingual i18n Parity (`test:i18n -- --all --allow-legacy-2-faqs`) | **204,106 checks, 0 failures**, 764 legacy warnings (`761` FAQ count + `3` legacy `microwave/egg`) | PASS |
-| Sitemap Audit (`npm run ops:sitemaps`) | **11,564 URLs** (`7,821.6 KB`), status `OPTIMAL` | PASS |
-| IndexNow Dry-Run (`npm run ops:indexnow -- --dry-run`) | **11,652** deduplicated URLs (`12` batches, `742.2 KB`, `3,607` priority consumer URLs, exit `0`) | PASS |
-| Engine Health (`npm run ops:quick`) | `210/210` tools registered (`1050/1050` locales), `78.6%` (**825/1050**) SEO compliant, 0 orphans, JS `568.7 KB` total (`23.8 KB` max, `OPTIMAL`), CSS `355.7 KB` (`340.8 KB` max, pre-existing) | PASS |
+| Wave 132 Schema & Dist ([`test-wave132-schema.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/test-wave132-schema.cjs)) | **356 passed, 0 failed** (`--dist`: `110` allowlist, `200×5` guides, valid `WebApplication`/`FAQPage`/`BreadcrumbList` JSON-LD, 5-lang `hreflang`, zero raw LaTeX, `sitemap-0.xml`, `llms.txt`, `README.md`) | PASS |
+| Multilingual i18n Parity (`test:i18n -- --all --allow-legacy-2-faqs`) | **204,115 checks, 0 failures**, 764 legacy warnings | PASS |
+| Sitemap Audit (`npm run ops:sitemaps`) | **11,584 URLs** (`7,838.3 KB`), status `OPTIMAL` | PASS |
+| IndexNow Dry-Run (`npm run ops:indexnow -- --dry-run`) | **11,672** deduplicated URLs (`12` batches, `744.0 KB`, `3,627` priority consumer URLs, exit `0`) | PASS |
+| Engine Health (`npm run ops:quick`) | `210/210` tools registered (`1050/1050` locales), `79.0%` (**830/1050**) SEO compliant, 0 orphans, JS `568.0 KB` total (`23.8 KB` max, `OPTIMAL`), CSS `355.7 KB` (`340.8 KB` max, pre-existing) | PASS |
 
 ---
 
-## Next Objective (`Wave 132 / TOOL-CONSUMER-159`)
-- Execute **Wave 132**: elevate consumer tool **#110** (`commercial-conveyor-smoker-pah-modeler`) across all 5 languages and publish **3 high-impact safety guides** (`197 -> 200` / 5 languages, reaching the **1,000 localized articles** milestone -> `13,267+` pages).
+## Next Objective (`Wave 133 / TOOL-CONSUMER-160`)
+- Execute **Wave 133**: publish **5 high-intent regulatory & recall-grounded comparisons** across all 5 languages (`343 -> 348`, `+25` localized pages -> **`13,292` pages**) anchored to **EU 2023/915**, **NFPA 96 Ch. 15**, **CPSC Warning #27-030**, **RASFF #2026.2152**, and **EU PPWR (2025/40)**, plus `src/data/specs/compare.cjs` specs and contextual tool routing.

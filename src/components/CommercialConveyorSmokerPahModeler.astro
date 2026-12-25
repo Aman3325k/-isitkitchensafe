@@ -7,6 +7,7 @@ interface Props {
 }
 
 const { lang = 'en' } = Astro.props;
+const toolPrefix = lang === 'en' ? '/tools/' : `/${lang}/tools/`;
 
 interface Dict {
   badge: string;
@@ -30,6 +31,9 @@ interface Dict {
   creosoteDaysHelp: string;
   sparkArrestorLabel: string;
   sparkArrestorHelp: string;
+  sparkCleanOpt: string;
+  sparkCloggedOpt: string;
+  sparkMissingOpt: string;
   presetsTitle: string;
   presetBrisk: string;
   presetFouled: string;
@@ -49,6 +53,10 @@ interface Dict {
   mitigationLabel: string;
   scienceTitle: string;
   scienceSub: string;
+  hacaTitle: string;
+  hacaText: string;
+  jpTitle: string;
+  jpText: string;
   tableTitle: string;
   tableSub: string;
   colModel: string;
@@ -67,327 +75,645 @@ interface Dict {
   rule3Text: string;
   rule4Title: string;
   rule4Text: string;
+  relatedTitle: string;
+  relatedSub: string;
   copyReportBtn: string;
-  copiedFeedback: string;
 }
 
 const DICTIONARY: Record<SupportedLanguage, Dict> = {
   en: {
     badge: "Combustion Toxicology & Food Safety",
-    title: "Commercial Continuous Conveyor Smoker Polycyclic Aromatic Hydrocarbon (PAH) Wood Pellet Combustion Modeler",
-    subtitle: "Simulate industrial commercial conveyor barbecue pit wood pellet pyrolysis, forced-draft velocity, Benzo[a]pyrene and Chrysene PAH particle deposition onto meat bark, and NFPA 96 solid-fuel commercial kitchen flue creosote spark arrestor requirements.",
+    title: "Commercial Continuous Conveyor Smoker PAH & Creosote Modeler",
+    subtitle: "Simulate industrial conveyor barbecue pit wood pellet pyrolysis, air-fuel stoichiometry (λ), Benzo[a]pyrene & PAH4 deposition onto meat bark, and NFPA 96 (2024 Ch. 15 & Table 12.4) solid-fuel flue creosote and spark arrestor safety.",
     controlsTitle: "Conveyor Smoker Aerodynamics, Pellet Combustion & Meat Substrate",
-    controlsSub: "Configure commercial conveyor pit architecture, hardwood pellet species, chamber smoking temperature, conveyor transit dwell time, combustion air-fuel stoichiometry (λ), meat fat cap thickness, and flue creosote maintenance state.",
+    controlsSub: "Configure conveyor pit architecture, hardwood pellet species, chamber temperature, transit dwell time, air-fuel ratio (λ), meat fat cap thickness, and flue maintenance interval.",
     smokerLabel: "Commercial Conveyor Pit Smoker Architecture:",
-    smokerHelp: "Industrial 60-ft Continuous Mesh Conveyor (4,200 CFM) vs Rotary Carousel (1,100 CFM) vs Compact Countertop (380 CFM) vs 90-Day Uncleaned Flue-Choked Pit.",
+    smokerHelp: "60-ft continuous mesh conveyor (4,200 CFM) vs. rotary carousel (1,100 CFM) vs. compact charcuterie (380 CFM) vs. 90-day soot-choked pit.",
     woodLabel: "Wood Pellet Species & Lignin Composition:",
-    woodHelp: "Shagbark Hickory (29.5% lignin) vs Texas Post Oak (24.2%) vs Mesquite (33.0%) vs Orchard Applewood (21.0%) vs Industrial Softwood/Pine Blend.",
+    woodHelp: "Hickory (29.5% lignin) vs. Texas Post Oak (24.2%) vs. Mesquite (33.0%) vs. Applewood (21.0%) vs. prohibited softwood/pine blend.",
     tempLabel: "Smoking Chamber Temperature (°F):",
-    tempHelp: "Convection chamber temperature (180°F to 325°F; governs aerosol cooling and gas-to-particle PAH condensation onto meat surface).",
+    tempHelp: "Convection chamber temperature (180°F–325°F; governs aerosol cooling and gas-to-particle PAH condensation).",
     timeLabel: "Conveyor Transit Smoke Dwell Time (Hours):",
-    timeHelp: "Continuous transit time inside the smoke zone (1.0 to 14.0 hours; cumulative convective mass transfer deposition of submicron soot particles).",
+    timeHelp: "Continuous transit time in the smoke zone (1.0–14.0 hrs; cumulative convective soot deposition).",
     lambdaLabel: "Combustion Firepot Air-Fuel Ratio (Lambda λ):",
-    lambdaHelp: "Air-fuel stoichiometry (0.6 rich smoldering to 1.4 lean forced-draft; sub-stoichiometric oxygen accelerates HACA ring growth and PAH yield).",
+    lambdaHelp: "Air-fuel stoichiometry (0.60 rich smoldering to 1.40 lean forced-draft; λ < 1.0 accelerates HACA PAH synthesis).",
     fatCapLabel: "Meat Substrate Fat Cap Thickness (mm):",
-    fatCapHelp: "Surface lipid barrier (0 mm lean poultry to 15 mm whole packer brisket; lipophilic PAHs partition preferentially into rendered fat).",
-    creosoteDaysLabel: "Operating Days Since Last Flue Cleanout (Days):",
-    creosoteDaysHelp: "Continuous operating days without mechanical duct scraping (0 to 180 days; governs stage 1 to stage 3 creosote accumulation).",
+    fatCapHelp: "Surface lipid barrier (0 mm lean poultry to 15 mm brisket; lipophilic PAHs partition into rendered fat).",
+    creosoteDaysLabel: "Operating Days Since Last Flue Cleanout:",
+    creosoteDaysHelp: "Days without rotary duct scraping (0–180 days; monthly inspection required under NFPA 96 Table 12.4).",
     sparkArrestorLabel: "UL 1046 Spark Arrestor & Flue Quench State:",
-    sparkArrestorHelp: "Clean Stainless Baffle with Mist Quench vs Tar-Clogged Screen vs Bypassed/Missing Spark Filter.",
-    presetsTitle: "Operational & Regulatory Simulation Presets:",
-    presetBrisk: "EFSA Compliant Texas Brisket Smoke",
-    presetFouled: "Smoldering High-PAH Hickory Over-Exposure",
-    presetCreosote: "Creosote Stage 3 Chimney Fire Hazard",
-    presetPoultry: "Lean Poultry Fruitwood Rapid Conveyor Pass",
-    diagnosticTitle: "EFSA 2015/1125 & NFPA 96 Solid-Fuel Safety Telemetry",
-    diagnosticSub: "Real-time physics evaluation across HACA ring kinetics, Junge-Pankow gas-particle partitioning, meat bark lipid uptake, and flue creosote fire hazard.",
+    sparkArrestorHelp: "Clean stainless baffle with water mist header vs. tar-clogged screen vs. bypassed/missing spark filter.",
+    sparkCleanOpt: "Clean UL 1046 Baffle + Water Mist Header (Compliant)",
+    sparkCloggedOpt: "Tar-Clogged Baffle Screen (~50% Airflow Choked)",
+    sparkMissingOpt: "Missing / Bypassed Spark Screen (Non-Compliant)",
+    presetsTitle: "Operational & Regulatory Presets:",
+    presetBrisk: "EU 2023/915 Compliant Brisket",
+    presetFouled: "Smoldering Hickory PAH Spike",
+    presetCreosote: "Stage 3 Glazed Creosote Hazard",
+    presetPoultry: "Fruitwood Lean Poultry Pass",
+    diagnosticTitle: "EU 2023/915 & NFPA 96 (2024) Solid-Fuel Telemetry",
+    diagnosticSub: "Real-time modeling across HACA ring kinetics, Junge-Pankow partitioning, lipid uptake, flue creosote triggers, and CTPV worker exposure.",
     bapLabel: "Meat Bark Benzo[a]pyrene (BaP)",
-    efsa4Label: "Sum of EFSA 4 PAHs (BaP+CHR+BaA+BbF)",
+    efsa4Label: "Sum of 4 PAHs (PAH4)",
     chamberPahLabel: "Chamber PAH Smoke Plume",
-    creosoteLabel: "Flue Creosote Stage & Thickness",
+    creosoteLabel: "Flue Creosote Thickness",
     fireRiskLabel: "NFPA 96 Flue Fire Hazard",
-    workerPpomLabel: "Operator Breathing Zone PPOM",
+    workerPpomLabel: "Worker Breathing Zone CTPV",
     complianceStatusLabel: "REGULATORY COMPLIANCE STATUS",
-    primaryRiskLabel: "Primary Failure Vulnerability:",
-    mechanismsLabel: "Active Physical & Chemical Mechanisms:",
-    mitigationLabel: "Engineering Remediation Directive:",
-    scienceTitle: "Combustion Kinetics of PAHs & Solid-Fuel Creosote Thermodynamics",
-    scienceSub: "Comprehensive scientific formulation of the HACA ring-growth mechanism, gas-particle partitioning, and NFPA 96 Chapter 14 safety mandates.",
+    primaryRiskLabel: "Primary Failure Vulnerability: ",
+    mechanismsLabel: "Active Physical & Chemical Mechanisms: ",
+    mitigationLabel: "Engineering Remediation Directive: ",
+    scienceTitle: "PAH Combustion Kinetics & Solid-Fuel Creosote Thermodynamics",
+    scienceSub: "Core physical mechanisms under Regulation (EU) 2023/915 (consolidating legacy 2015/1125), NFPA 96 (2024 Ch. 15 / Table 12.4), and OSHA/NIOSH/ACGIH.",
+    hacaTitle: "HACA Pyrosynthesis Ring-Closure Kinetics",
+    hacaText: "The Hydrogen Abstraction C2H2 Addition (HACA) pathway drives sequential growth of 4-ring (Chrysene) and 5-ring (Benzo[a]pyrene) aromatic hydrocarbons during oxygen-starved wood pellet pyrolysis above 350°C.",
+    jpTitle: "Junge-Pankow Gas-to-Particle Partitioning",
+    jpText: "As smoke cools from a ~400°C firepot to a ~110°C conveyor chamber, low-vapor-pressure PAHs condense onto submicron soot particles, transferring into the rendered lipid bark layer.",
     tableTitle: "Commercial Barbecue Smoker Architectural & Operational Matrix",
-    tableSub: "Engineering specifications, heat ratings, creosote accumulation rates, and spark arrestor classifications across commercial smoker configurations.",
+    tableSub: "Specifications, heat ratings, airflow, and NFPA 96 classifications across commercial pellet smoker configurations.",
     colModel: "Smoker Architecture Model",
     colClass: "NFPA 96 Classification",
-    colVolume: "Chamber Volume (cu ft)",
-    colBelt: "Conveyor Belt Dimensions",
-    colBurner: "Burner & Pyrolyzer Rating",
-    colAirflow: "Exhaust Draft (CFM)",
-    rulesTitle: "Commercial Smokehouse Life-Safety & Food Safety Engineering Directives",
-    rulesSub: "Mandatory compliance guidelines under Commission Regulation (EU) 2015/1125, NFPA 96 Chapter 14, and OSHA 29 CFR 1910.1000.",
-    rule1Title: "EFSA Maximum Regulatory Limits for Smoked Meats",
-    rule1Text: "Commission Regulation (EU) 2015/1125 mandates a strict ceiling of 2.0 μg/kg for Benzo[a]pyrene and 12.0 μg/kg for the sum of EFSA 4 PAHs in commercial smoked meats. Exceeding these limits constitutes a severe toxicological adulteration.",
-    rule2Title: "HACA Pyrolysis Mechanism & Air-Fuel Ratio (λ)",
-    rule2Text: "Sub-stoichiometric oxygen starvation (λ < 0.9) in wood pellet firepots dramatically accelerates the Hydrogen Abstraction C2H2 Addition (HACA) reaction pathway, multiplying polycyclic aromatic hydrocarbon synthesis by up to 400%.",
-    rule3Title: "NFPA 96 Chapter 14 Solid-Fuel Dedicated Flue Mandate",
-    rule3Text: "Solid-fuel commercial cooking appliances must be served by an independent, dedicated exhaust duct system completely separated from gas or electric cooking appliance flues to prevent volatile creosote cross-ignition.",
-    rule4Title: "Stage 3 Glazed Creosote Autoignition Threshold",
-    rule4Text: "Flue creosote deposits exceeding 3.18 mm (1/8 in.) classify as Stage 3 hard glazed pitch, which can autoignite at 450°C (842°F) and sustain uncontrolled 1,100°C (2,000°F) structural chimney fires.",
-    copyReportBtn: "Copy Telemetry Report",
-    copiedFeedback: "Telemetry Report Copied to Clipboard!"
+    colVolume: "Chamber Volume",
+    colBelt: "Belt Dimensions",
+    colBurner: "Burner & Pyrolyzer",
+    colAirflow: "Exhaust Draft",
+    rulesTitle: "Commercial Smokehouse Life-Safety & Food Safety Directives",
+    rulesSub: "Mandatory thresholds under Regulation (EU) 2023/915, NFPA 96 (2024) Ch. 15 & Table 12.4, and OSHA/NIOSH/ACGIH.",
+    rule1Title: "EU 2023/915 Smoked Meat PAH Ceilings",
+    rule1Text: "Commission Regulation (EU) 2023/915 (repealing EC 1881/2006 / 2015/1125) caps standard smoked meats at 2.0 µg/kg BaP and 12.0 µg/kg PAH4 (5.0 / 30.0 µg/kg only for specified Member State traditional-smoking derogations).",
+    rule2Title: "HACA Pyrolysis & Air-Fuel Ratio (λ)",
+    rule2Text: "Oxygen starvation (λ < 0.9) accelerates HACA acetylene addition in pellet firepots, sharply increasing Benzo[a]pyrene and Chrysene yield compared with lean forced-draft combustion (λ ≥ 1.05).",
+    rule3Title: "NFPA 96 (2024) Ch. 15 Dedicated Exhaust & Monthly Inspection",
+    rule3Text: "Solid-fuel cooking equipment (2024 Ch. 15, formerly Ch. 14) requires a dedicated exhaust duct independent of gas/electric flues, UL 1046 spark arrestors, and monthly inspection under Table 12.4.",
+    rule4Title: "Bare-Metal Duct Trigger & Stage 3 Autoignition",
+    rule4Text: "Clean ducts to bare metal (≤50 µm residual) at 2.0 mm (0.078 in / 2,000 µm). Deposits ≥3.18 mm (0.125 in / fan-housing trigger) form glazed pitch capable of autoigniting near 450°C.",
+    relatedTitle: "Related Combustion, Hood & Fire Safety Tools",
+    relatedSub: "Continue your audit with linked commercial exhaust, charbroiler, and kitchen fire-response calculators.",
+    copyReportBtn: "Copy Telemetry Report"
   },
   es: {
     badge: "Toxicología de Combustión y Seguridad Alimentaria",
-    title: "Simulador de Hidrocarburos Aromáticos Policíclicos (HAP) y Combustión de Pellets en Ahumadores Continuos",
-    subtitle: "Modela la pirólisis de pellets de madera en ahumadores comerciales de banda continua, tiro forzado, deposición de Benzo[a]pireno y Criseno en la corteza de la carne, y requisitos de atrapachispas y hollín según NFPA 96.",
+    title: "Simulador de HAP y Creosota en Ahumadores Comerciales Continuos",
+    subtitle: "Modele la pirólisis de pellets de madera, estequiometría aire-combustible (λ), deposición de Benzo[a]pireno y HAP4 en la corteza de la carne y seguridad de chimeneas NFPA 96 (2024 Cap. 15 y Tabla 12.4).",
     controlsTitle: "Aerodinámica del Ahumador, Combustión de Pellets y Sustrato Cárnico",
-    controlsSub: "Configure la arquitectura del ahumador de banda continua, especie de madera, temperatura de ahumado, tiempo de tránsito, relación aire-combustible (λ), espesor de grasa y estado del ducto de humos.",
-    smokerLabel: "Arquitectura del Ahumador Comercial de Banda Continua:",
-    smokerHelp: "Ahumador Industrial de 60 pies (4,200 CFM) vs Rotatorio de Carrusel (1,100 CFM) vs Compacto de Mostrador (380 CFM) vs Ahumador Degradado con 90 días de hollín.",
-    woodLabel: "Especie de Pellets de Madera y Contenido de Lignina:",
-    woodHelp: "Nogal Hickory (29.5% lignina) vs Roble Post Oak (24.2%) vs Mezquite (33.0%) vs Manzano (21.0%) vs Mezcla de Resinosas/Pino.",
-    tempLabel: "Temperatura de la Cámara de Ahumado (°F):",
-    tempHelp: "Temperatura convectiva (180°F a 325°F; determina el enfriamiento de aerosoles y condensación de HAP en la carne).",
-    timeLabel: "Tiempo de Tránsito de la Carne en Ahumado (Horas):",
-    timeHelp: "Tiempo de permanencia en la banda continua (1.0 a 14.0 horas; acumulación de masa de partículas de hollín submicrónico).",
-    lambdaLabel: "Relación Aire-Combustible del Quemador (Lambda λ):",
-    lambdaHelp: "Estequiometría de combustión (0.6 combustión rica humeante a 1.4 tiro forzado pobre; la falta de oxígeno dispara los HAP).",
-    fatCapLabel: "Espesor de la Capa de Grasa de la Carne (mm):",
-    fatCapHelp: "Capa lipídica superficial (0 mm ave magra a 15 mm brisket vacuno; los HAP lipofílicos se disuelven preferentemente en la grasa).",
-    creosoteDaysLabel: "Días de Operación Desde la Última Limpieza del Ducto:",
-    creosoteDaysHelp: "Días continuos sin deshollinado mecánico (0 a 180 días; determina acumulación de creosota etapa 1 a 3).",
-    sparkArrestorLabel: "Estado del Atrapachispas UL 1046 y Aspersor:",
-    sparkArrestorHelp: "Filtro de Acero Inoxidable Limpio con Nebulizador vs Filtro Colmatado con Brea vs Filtro Omitido/Ausente.",
-    presetsTitle: "Preajustes Operativos y de Cumplimiento Normativo:",
-    presetBrisk: "Brisket Texano Conforme a Límites EFSA",
-    presetFouled: "Sobreexposición Crítica a HAP con Nogal Humeante",
-    presetCreosote: "Riesgo de Fuego en Chimenea por Creosota Etapa 3",
-    presetPoultry: "Paso Rápido de Aves Magras con Madera Frutal",
-    diagnosticTitle: "Telemetría de Seguridad EFSA 2015/1125 y NFPA 96",
-    diagnosticSub: "Evaluación física en tiempo real de cinética HACA, partición gas-partícula de Junge-Pankow, absorción lipídica y riesgo de fuego en chimenea.",
-    bapLabel: "Benzo[a]pireno en Corteza (BaP)",
-    efsa4Label: "Suma de 4 HAP EFSA (BaP+CHR+BaA+BbF)",
-    chamberPahLabel: "Penacho de HAP en Cámara",
-    creosoteLabel: "Etapa y Espesor de Creosota en Ducto",
-    fireRiskLabel: "Riesgo de Incendio en Chimenea NFPA 96",
-    workerPpomLabel: "Exposición de Operadores (PPOM)",
+    controlsSub: "Configure la arquitectura del ahumador, especie de madera, temperatura de cámara, tiempo de tránsito, relación aire-combustible (λ), capa de grasa y días desde la última limpieza.",
+    smokerLabel: "Arquitectura del Ahumador Comercial Continuo:",
+    smokerHelp: "Banda continua de 60 pies (4.200 CFM) vs. carrusel rotatorio (1.100 CFM) vs. compacto (380 CFM) vs. ducto obstruido (90 días).",
+    woodLabel: "Especie de Pellets de Madera y Lignina:",
+    woodHelp: "Nogal Hickory (29,5%) vs. Roble Post Oak (24,2%) vs. Mezquite (33,0%) vs. Manzano (21,0%) vs. pino resinoso (prohibido).",
+    tempLabel: "Temperatura de la Cámara (°F):",
+    tempHelp: "Temperatura convectiva (180°F–325°F; regula la condensación gas-partícula de los HAP).",
+    timeLabel: "Tiempo de Tránsito en Ahumado (Horas):",
+    timeHelp: "Permanencia continua en la zona de humo (1,0–14,0 h; deposición acumulada de hollín).",
+    lambdaLabel: "Relación Aire-Combustible (Lambda λ):",
+    lambdaHelp: "Estequiometría (0,60 rica humeante a 1,40 pobre con tiro forzado; λ < 1,0 dispara síntesis HACA).",
+    fatCapLabel: "Espesor de la Capa de Grasa (mm):",
+    fatCapHelp: "Barrera lipídica superficial (0 mm ave magra a 15 mm brisket; los HAP se disuelven en grasa).",
+    creosoteDaysLabel: "Días Desde la Última Limpieza del Ducto:",
+    creosoteDaysHelp: "Días sin raspado mecánico (0–180 días; inspección mensual obligatoria según NFPA 96 Tabla 12.4).",
+    sparkArrestorLabel: "Estado del Atrapachispas UL 1046:",
+    sparkArrestorHelp: "Deflector inox limpio con nebulizador vs. malla saturada de brea vs. filtro ausente/omitido.",
+    sparkCleanOpt: "Deflector UL 1046 Limpio + Nebulizador (Conforme)",
+    sparkCloggedOpt: "Malla Saturada de Brea (~50% Flujo Bloqueado)",
+    sparkMissingOpt: "Atrapachispas Ausente / Omitido (No Conforme)",
+    presetsTitle: "Preajustes Operativos y Normativos:",
+    presetBrisk: "Brisket Conforme UE 2023/915",
+    presetFouled: "Pico HAP Nogal Humeante",
+    presetCreosote: "Creosota Etapa 3 (Peligro)",
+    presetPoultry: "Ave Magra Madera Frutal",
+    diagnosticTitle: "Telemetría UE 2023/915 y NFPA 96 (2024)",
+    diagnosticSub: "Evaluación en tiempo real de cinética HACA, partición Junge-Pankow, absorción lipídica, creosota y exposición CTPV.",
+    bapLabel: "Benzo[a]pireno (BaP) en Corteza",
+    efsa4Label: "Suma de 4 HAP (PAH4)",
+    chamberPahLabel: "Penacho HAP en Cámara",
+    creosoteLabel: "Espesor de Creosota",
+    fireRiskLabel: "Riesgo de Incendio NFPA 96",
+    workerPpomLabel: "CTPV en Zona Respiratoria",
     complianceStatusLabel: "ESTADO DE CUMPLIMIENTO NORMATIVO",
-    primaryRiskLabel: "Vulnerabilidad Principal:",
-    mechanismsLabel: "Mecanismos Físicos y Químicos Activos:",
-    mitigationLabel: "Directriz Técnica de Corrección:",
-    scienceTitle: "Cinética de Combustión de HAP y Termodinámica de Creosota",
-    scienceSub: "Formulación científica rigurosa del mecanismo HACA, partición gas-partícula y mandatos de seguridad según NFPA 96 Capítulo 14.",
-    tableTitle: "Matriz Arquitectónica y Operativa de Ahumadores Comerciales",
-    tableSub: "Especificaciones de ingeniería, potencias térmicas, tasas de acumulación de creosota y clasificación de atrapachispas.",
+    primaryRiskLabel: "Vulnerabilidad Principal: ",
+    mechanismsLabel: "Mecanismos Físicos y Químicos: ",
+    mitigationLabel: "Directriz Técnica de Corrección: ",
+    scienceTitle: "Cinética de HAP y Termodinámica de Creosota",
+    scienceSub: "Mecanismos clave bajo Reglamento (UE) 2023/915 (consolida 2015/1125), NFPA 96 (2024 Cap. 15 / Tabla 12.4) y OSHA/NIOSH/ACGIH.",
+    hacaTitle: "Cinética HACA de Cierre de Anillos",
+    hacaText: "La adición de acetileno (HACA) acelera la formación de criseno (4 anillos) y benzo[a]pireno (5 anillos) durante la pirólisis con déficit de oxígeno por encima de 350°C.",
+    jpTitle: "Partición Gas-Partícula Junge-Pankow",
+    jpText: "Al enfriarse el humo de ~400°C a ~110°C, los HAP poco volátiles condensan sobre partículas submicrónicas de hollín y migran hacia la grasa superficial.",
+    tableTitle: "Matriz Arquitectónica de Ahumadores Comerciales",
+    tableSub: "Especificaciones técnicas, potencia térmica, caudal de extracción y clasificación NFPA 96.",
     colModel: "Modelo de Ahumador",
     colClass: "Clasificación NFPA 96",
-    colVolume: "Volumen de Cámara (pies³)",
-    colBelt: "Dimensiones de Banda",
-    colBurner: "Quemador y Pirólisis",
-    colAirflow: "Tiro de Extracción (CFM)",
-    rulesTitle: "Directrices de Ingeniería y Seguridad Alimentaria para Ahumadores",
-    rulesSub: "Normas de obligado cumplimiento bajo Reglamento (UE) 2015/1125, NFPA 96 Capítulo 14 y OSHA 29 CFR 1910.1000.",
-    rule1Title: "Límites Máximos EFSA en Carnes Ahumadas",
-    rule1Text: "El Reglamento (UE) 2015/1125 fija un techo estricto de 2.0 μg/kg para Benzo[a]pireno y 12.0 μg/kg para la suma de los 4 HAP principales (BaP, CHR, BaA, BbF).",
-    rule2Title: "Mecanismo HACA y Relación de Combustión (λ)",
-    rule2Text: "La falta de oxígeno en el brasero de pellets (λ < 0.9) estimula la síntesis de anillos aromáticos por adición de acetileno (mecanismo HACA), multiplicando los carcinógenos.",
-    rule3Title: "Ducto Exclusivo Obligatorio según NFPA 96",
-    rule3Text: "Los ahumadores comerciales de combustible sólido deben contar con un ducto de extracción independiente y exclusivo para impedir la inflamación cruzada de creosota.",
-    rule4Title: "Autoignición de Creosota Vítrea Etapa 3",
-    rule4Text: "Depósitos superiores a 3.18 mm (1/8 pulg.) forman creosota vidriada dura que autoigniciona a 450°C, desatando incendios de chimenea de más de 1,100°C.",
-    copyReportBtn: "Copiar Informe de Telemetría",
-    copiedFeedback: "¡Informe Copiado al Portapapeles!"
+    colVolume: "Volumen Cámara",
+    colBelt: "Dimensiones Banda",
+    colBurner: "Quemador / Pirolizador",
+    colAirflow: "Extracción",
+    rulesTitle: "Directrices de Seguridad Alimentaria e Incendios",
+    rulesSub: "Umbrales obligatorios bajo UE 2023/915, NFPA 96 (2024) Cap. 15 y Tabla 12.4, y OSHA/NIOSH/ACGIH.",
+    rule1Title: "Límites UE 2023/915 en Carnes Ahumadas",
+    rule1Text: "El Reglamento (UE) 2023/915 fija 2,0 µg/kg BaP y 12,0 µg/kg PAH4 estándar (5,0 / 30,0 µg/kg solo bajo derogaciones tradicionales nacionales).",
+    rule2Title: "Pirólisis HACA y Relación Aire-Combustible (λ)",
+    rule2Text: "La falta de oxígeno (λ < 0,9) multiplica la síntesis de HAP en el quemador frente a combustión pobre con tiro forzado (λ ≥ 1,05).",
+    rule3Title: "Ducto Exclusivo NFPA 96 (2024) Cap. 15 e Inspección Mensual",
+    rule3Text: "Equipos de combustible sólido (Cap. 15 en 2024, antes Cap. 14) requieren ducto independiente, atrapachispas UL 1046 e inspección mensual según Tabla 12.4.",
+    rule4Title: "Umbral de Limpieza y Autoignición Etapa 3",
+    rule4Text: "Limpie a metal desnudo (≤50 µm) al alcanzar 2,0 mm (0,078 in / 2.000 µm). Más de 3,18 mm (0,125 in) forma creosota vítrea autoignitable a ~450°C.",
+    relatedTitle: "Herramientas Relacionadas de Combustión y Extracción",
+    relatedSub: "Complete su auditoría con simuladores vinculados de asadores, campanas y respuesta ante incendios.",
+    copyReportBtn: "Copiar Informe de Telemetría"
   },
   pt: {
     badge: "Toxicologia de Combustão e Segurança dos Alimentos",
-    title: "Simulador de Hidrocarbonetos Aromáticos Policíclicos (HAP) em Defumadores Contínuos de Pellets",
-    subtitle: "Simule a pirólise de pellets em defumadores comerciais de esteira contínua, tiragem forçada, deposição de Benzo[a]pireno e Criseno na crosta da carne e normas de chaminé NFPA 96.",
+    title: "Simulador de HAP e Creosoto em Defumadores Comerciais Contínuos",
+    subtitle: "Simule a pirólise de pellets de madeira, estequiometria ar-combustível (λ), deposição de Benzo[a]pireno e HAP4 na crosta da carne e segurança de dutos NFPA 96 (2024 Cap. 15 e Tabela 12.4).",
     controlsTitle: "Aerodinâmica do Defumador, Combustão de Pellets e Substrato Cárneo",
-    controlsSub: "Configure a arquitetura do defumador de esteira, espécie de madeira, temperatura de defumação, tempo de trânsito, estequiometria (λ), capa de gordura e conservação da chaminé.",
-    smokerLabel: "Arquitetura do Defumador Comercial de Esteira:",
-    smokerHelp: "Defumador Industrial de 60 pés (4.200 CFM) vs Carrossel Rotativo (1.100 CFM) vs Compacto de Bancada (380 CFM) vs Defumador com 90 dias de acúmulo de fuligem.",
-    woodLabel: "Espécie de Pellets de Madeira e Teor de Lignina:",
-    woodHelp: "Nogueira Hickory (29.5% lignina) vs Carvalho Post Oak (24.2%) vs Mesquite (33.0%) vs Macieira (21.0%) vs Mistura de Pinus/Resinosas.",
-    tempLabel: "Temperatura da Câmara de Defumação (°F):",
-    tempHelp: "Temperatura convectiva (180°F a 325°F; comanda o resfriamento de aerossóis e a condensação de HAP na carne).",
-    timeLabel: "Tempo de Trânsito da Carne na Esteira (Horas):",
-    timeHelp: "Tempo contínuo na esteira sob fumaça (1.0 a 14.0 horas; transferência convectiva de partículas de fuligem submicrométricas).",
-    lambdaLabel: "Razão Ar-Combustível da Queima (Lambda λ):",
-    lambdaHelp: "Estequiometria da fornalha (0.6 queima rica em brasa a 1.4 tiragem pobre; falta de oxigênio gera explosão de HAP).",
-    fatCapLabel: "Espessura da Camada de Gordura da Carne (mm):",
-    fatCapHelp: "Barreira lipídica superficial (0 mm ave magra a 15 mm brisket bovino; os HAP lipofílicos dissolvem-se na gordura fundida).",
-    creosoteDaysLabel: "Dias de Operação Desde a Última Raspagem da Chaminé:",
-    creosoteDaysHelp: "Dias contínuos sem limpeza mecânica (0 a 180 dias; determina o estágio 1 a 3 de creosoto na chaminé).",
-    sparkArrestorLabel: "Estado do Filtro Corta-Fagulhas UL 1046:",
-    sparkArrestorHelp: "Filtro Inox Limpo com Aspersor de Névoa vs Filtro Obstruído por Alcatrão vs Filtro Ausente/Omitido.",
-    presetsTitle: "Predefinições de Operação e Conformidade Normativa:",
-    presetBrisk: "Brisket Texano Conforme Limites EFSA",
-    presetFouled: "Super-Exposição Crítica a HAP com Nogueira em Brasa",
-    presetCreosote: "Risco de Incêndio em Chaminé por Creosoto Estágio 3",
-    presetPoultry: "Passagem Rápida de Aves Magras com Madeira Frutal",
-    diagnosticTitle: "Telemetria de Segurança EFSA 2015/1125 e NFPA 96",
-    diagnosticSub: "Avaliação física em tempo real de cinética HACA, partição gás-partícula de Junge-Pankow, absorção lipídica e perigo de ignição na chaminé.",
-    bapLabel: "Benzo[a]pireno na Crosta (BaP)",
-    efsa4Label: "Soma dos 4 HAP EFSA (BaP+CHR+BaA+BbF)",
-    chamberPahLabel: "Pluma de HAP na Câmara",
-    creosoteLabel: "Estágio e Espessura de Creosoto no Duto",
-    fireRiskLabel: "Risco de Incêndio no Duto NFPA 96",
-    workerPpomLabel: "Exposição dos Operadores (PPOM)",
+    controlsSub: "Configure o modelo de defumador, espécie de madeira, temperatura, tempo de trânsito, relação ar-combustível (λ), capa de gordura e dias desde a limpeza.",
+    smokerLabel: "Arquitetura do Defumador Comercial Contínuo:",
+    smokerHelp: "Esteira contínua de 60 pés (4.200 CFM) vs. carrossel rotativo (1.100 CFM) vs. compacto (380 CFM) vs. duto obstruído (90 dias).",
+    woodLabel: "Espécie de Pellets de Madeira e Lignina:",
+    woodHelp: "Nogueira Hickory (29,5%) vs. Carvalho Post Oak (24,2%) vs. Mesquite (33,0%) vs. Macieira (21,0%) vs. pinus resinoso (proibido).",
+    tempLabel: "Temperatura da Câmara (°F):",
+    tempHelp: "Temperatura convectiva (180°F–325°F; regula a condensação gás-partícula dos HAP).",
+    timeLabel: "Tempo de Trânsito sob Fumaça (Horas):",
+    timeHelp: "Permanência contínua na esteira (1,0–14,0 h; deposição acumulada de fuligem).",
+    lambdaLabel: "Razão Ar-Combustível (Lambda λ):",
+    lambdaHelp: "Estequiometria (0,60 rica fumegante a 1,40 pobre forçada; λ < 1,0 acelera a síntese HACA).",
+    fatCapLabel: "Espessura da Capa de Gordura (mm):",
+    fatCapHelp: "Barreira lipídica superficial (0 mm ave magra a 15 mm brisket; HAP são lipofílicos).",
+    creosoteDaysLabel: "Dias Desde a Última Limpeza do Duto:",
+    creosoteDaysHelp: "Dias sem raspagem mecânica (0–180 dias; inspeção mensal exigida pela NFPA 96 Tabela 12.4).",
+    sparkArrestorLabel: "Estado do Corta-Fagulhas UL 1046:",
+    sparkArrestorHelp: "Defletor inox limpo com névoa d'água vs. tela entupida por alcatrão vs. filtro ausente/omitido.",
+    sparkCleanOpt: "Defletor UL 1046 Limpo + Aspersor (Conforme)",
+    sparkCloggedOpt: "Tela Entupida com Alcatrão (~50% Fluxo Obstruído)",
+    sparkMissingOpt: "Corta-Fagulhas Ausente / Omitido (Não Conforme)",
+    presetsTitle: "Predefinições Operacionais e Normativas:",
+    presetBrisk: "Brisket Conforme UE 2023/915",
+    presetFouled: "Pico HAP Nogueira Fumegante",
+    presetCreosote: "Creosoto Estágio 3 (Perigo)",
+    presetPoultry: "Ave Magra Madeira Frutal",
+    diagnosticTitle: "Telemetria UE 2023/915 e NFPA 96 (2024)",
+    diagnosticSub: "Avaliação em tempo real de cinética HACA, partição Junge-Pankow, absorção lipídica, creosoto e exposição CTPV.",
+    bapLabel: "Benzo[a]pireno (BaP) na Crosta",
+    efsa4Label: "Soma dos 4 HAP (PAH4)",
+    chamberPahLabel: "Pluma HAP na Câmara",
+    creosoteLabel: "Espessura de Creosoto",
+    fireRiskLabel: "Risco de Incêndio NFPA 96",
+    workerPpomLabel: "CTPV na Zona Respiratória",
     complianceStatusLabel: "STATUS DE CONFORMIDADE NORMATIVA",
-    primaryRiskLabel: "Vulnerabilidade Primária:",
-    mechanismsLabel: "Mecanismos Físicos e Químicos Ativos:",
-    mitigationLabel: "Diretriz Técnica de Remediação:",
-    scienceTitle: "Cinética de Formação de HAP e Termodinâmica de Creosoto",
-    scienceSub: "Formulação científica detalhada do mecanismo HACA, partição gás-partícula e requisitos de segurança do Capítulo 14 da NFPA 96.",
-    tableTitle: "Matriz Arquitetônica e Operacional de Defumadores Comerciais",
-    tableSub: "Especificações de engenharia, potência térmica, taxa de acúmulo de creosoto e classe de corta-fagulhas.",
+    primaryRiskLabel: "Vulnerabilidade Primária: ",
+    mechanismsLabel: "Mecanismos Físicos e Químicos: ",
+    mitigationLabel: "Diretriz Técnica de Remediação: ",
+    scienceTitle: "Cinética de HAP e Termodinâmica de Creosoto",
+    scienceSub: "Mecanismos sob Regulamento (UE) 2023/915 (consolida 2015/1125), NFPA 96 (2024 Cap. 15 / Tabela 12.4) e OSHA/NIOSH/ACGIH.",
+    hacaTitle: "Cinética HACA de Fechamento de Anéis",
+    hacaText: "A adição de acetileno (HACA) acelera a síntese de criseno (4 anéis) e benzo[a]pireno (5 anéis) na pirólise pobre em oxigênio acima de 350°C.",
+    jpTitle: "Partição Gás-Partícula Junge-Pankow",
+    jpText: "Ao esfriar a fumaça de ~400°C para ~110°C, HAP de baixa volatilidade condensam em fuligem submicrométrica e migram para a gordura superficial.",
+    tableTitle: "Matriz Arquitetônica de Defumadores Comerciais",
+    tableSub: "Especificações, potência térmica, vazão de exaustão e classificação NFPA 96.",
     colModel: "Modelo de Defumador",
     colClass: "Classificação NFPA 96",
-    colVolume: "Volume da Câmara (pé³)",
-    colBelt: "Dimensões da Esteira",
-    colBurner: "Queimador e Pirólise",
-    colAirflow: "Tiragem de Exaustão (CFM)",
-    rulesTitle: "Diretrizes de Engenharia e Segurança em Defumadores Comerciais",
-    rulesSub: "Normas mandatórias sob Regulamento (UE) 2015/1125, NFPA 96 Capítulo 14 e OSHA 29 CFR 1910.1000.",
-    rule1Title: "Limites Regulatórios EFSA para Carnes Defumadas",
-    rule1Text: "O Regulamento (UE) 2015/1125 estabelece teto máximo de 2.0 μg/kg para Benzo[a]pireno e 12.0 μg/kg para a soma dos 4 HAP marcadores (BaP, CHR, BaA, BbF).",
-    rule2Title: "Mecanismo HACA e Razão de Combustão (λ)",
-    rule2Text: "A carência de oxigênio no queimador de pellets (λ < 0.9) acelera fortemente o mecanismo HACA de adição de acetileno, disparando a formação de hidrocarbonetos policíclicos.",
-    rule3Title: "Duto Exclusivo Mandatório Conforme NFPA 96",
-    rule3Text: "Aparelhos de cocção com combustível sólido devem possuir sistema de exaustão completamente independente para evitar a propagação de fogo de creosoto.",
-    rule4Title: "Autoignição de Creosoto Vítreo Estágio 3",
-    rule4Text: "Camadas acima de 3.18 mm (1/8 pol.) formam creosoto vítreo rígido que autoigniza a 450°C, gerando incêndios de chaminé descontrolados a mais de 1.100°C.",
-    copyReportBtn: "Copiar Relatório de Telemetria",
-    copiedFeedback: "Relatório Copiado para a Área de Transferência!"
+    colVolume: "Volume Câmara",
+    colBelt: "Dimensões Esteira",
+    colBurner: "Queimador / Pirolisador",
+    colAirflow: "Exaustão",
+    rulesTitle: "Diretrizes de Segurança Alimentar e Contra Incêndio",
+    rulesSub: "Limites obrigatórios sob UE 2023/915, NFPA 96 (2024) Cap. 15 e Tabela 12.4, e OSHA/NIOSH/ACGIH.",
+    rule1Title: "Limites UE 2023/915 em Carnes Defumadas",
+    rule1Text: "O Regulamento (UE) 2023/915 limita carnes defumadas padrão a 2,0 µg/kg BaP e 12,0 µg/kg PAH4 (5,0 / 30,0 µg/kg apenas em derrogações tradicionais).",
+    rule2Title: "Pirólise HACA e Razão Ar-Combustível (λ)",
+    rule2Text: "Falta de oxigênio (λ < 0,9) multiplica a formação de HAP frente à combustão magra com tiragem forçada (λ ≥ 1,05).",
+    rule3Title: "Duto Exclusivo NFPA 96 (2024) Cap. 15 e Inspeção Mensal",
+    rule3Text: "Equipamentos a combustível sólido (Cap. 15 em 2024, antes Cap. 14) exigem duto dedicado, corta-fagulhas UL 1046 e inspeção mensal pela Tabela 12.4.",
+    rule4Title: "Gatilho de Limpeza e Autoignição Estágio 3",
+    rule4Text: "Limpe até o metal exposto (≤50 µm) ao atingir 2,0 mm (0,078 pol / 2.000 µm). Acima de 3,18 mm (0,125 pol) há risco de autoignição a ~450°C.",
+    relatedTitle: "Ferramentas Relacionadas de Combustão e Exaustão",
+    relatedSub: "Complemente sua auditoria com simuladores de churrasqueiras, coifas e resposta a incêndios.",
+    copyReportBtn: "Copiar Relatório de Telemetria"
   },
   'zh-cn': {
-    badge: "燃烧毒理学与食品接触安全工程",
-    title: "商用连续式履带烟熏炉木颗粒热解多环芳烃 (PAH) 与烟道焦油沉积模拟器",
-    subtitle: "模拟商用工业连续网带式烧烤烟熏炉木质颗粒热解、强力强制送风风速、苯并[a]芘 (BaP) 与䓛 (Chrysene) 等PAH在肉品表皮焦香层 (Bark) 的气溶胶沉降沉积动力学，以及NFPA 96固体燃料商业厨房烟道木质焦油 (Creosote) 与防火阻火器工程要求。",
-    controlsTitle: "履带式烟熏炉空气动力学、颗粒热解燃烧及肉品基底参数",
-    controlsSub: "配置商用连续网带烟熏炉架构、阔叶硬木颗粒种类、烟熏室对流烘烤温度、传送带烟熏停留时长、火箱燃烧空燃化学计量比 (λ)、肉品表面脂肪层厚度以及排烟烟道除焦维护周期。",
-    smokerLabel: "商用连续履带烟熏炉型号架构：",
-    smokerHelp: "工业级60英尺连续网带烟熏炉 (4,200 CFM) 对比 旋转吊篮式烟熏炉 (1,100 CFM) 对比 台面紧凑型履带烟熏机 (380 CFM) 对比 90天未清灰严重结焦堵塞烟熏炉。",
-    woodLabel: "硬木颗粒树种与木质素含量比例：",
-    woodHelp: "山核桃木 Hickory (29.5%木质素) 对比 德州冬青栎 Post Oak (24.2%) 对比 牧豆木 Mesquite (33.0%) 对比 苹果木 Applewood (21.0%) 对比 建筑级松木软木颗粒 (违禁)。",
-    tempLabel: "烟熏箱对流加热温度 (°F)：",
-    tempHelp: "对流腔室运行温度 (180°F 至 325°F；决定气态多环芳烃气溶胶的冷却析出与向肉品表面的凝结沉积率)。",
-    timeLabel: "网带传送烟熏停留时间 (小时)：",
-    timeHelp: "肉品在烟熏气流中的连续传送时间 (1.0 至 14.0 小时；决定亚微米级炭黑颗粒的累积对流传质通量)。",
-    lambdaLabel: "颗粒燃烧室过量空气系数 (Lambda λ)：",
-    lambdaHelp: "火箱燃烧空燃比 (0.6富燃阴燃缺氧 至 1.4贫燃强对流；严重缺氧环境急剧加速HACA芳环闭合反应并提高PAH产率)。",
-    fatCapLabel: "肉品基底表面脂肪层厚度 (mm)：",
-    fatCapHelp: "肉品表层油脂吸附屏障 (0 mm纯瘦禽肉 至 15 mm整块牛胸肉牛油层；强亲脂性PAH极易溶解富集于融化脂肪相中)。",
-    creosoteDaysLabel: "排烟管道距上次人工机械除焦运行天数 (天)：",
-    creosoteDaysHelp: "烟道无清扫连续运行时间 (0 至 180 天；决定烟道内壁从1级片状烟灰演变为3级玻璃质硬化易燃焦油的厚度)。",
-    sparkArrestorLabel: "UL 1046 认证阻火器与水雾喷淋状态：",
-    sparkArrestorHelp: "洁净不锈钢百叶阻火网配置自动喷淋 对比 焦油严重糊堵滤网 对比 拆除/未安装阻火器。",
-    presetsTitle: "工况与食品安全合规预设模式：",
-    presetBrisk: "符合欧盟EFSA限值的德州牛胸肉烟熏工况",
-    presetFouled: "山核桃木缺氧阴燃高浓度PAH超标危险工况",
-    presetCreosote: "烟道3级玻璃质焦油积聚引发烟囱火灾隐患",
-    presetPoultry: "果木禽肉低脂短周期快速履带烟熏工况",
-    diagnosticTitle: "欧盟EFSA 2015/1125 与 NFPA 96 固体燃料安全遥测系统",
-    diagnosticSub: "基于HACA多环芳烃自由基反应动力学、Junge-Pankow气-粒分配模型、肉品表皮脂溶性吸收及烟道焦油闪爆危险性进行实时评估。",
-    bapLabel: "肉品表皮苯并[a]芘 (BaP) 浓度",
-    efsa4Label: "欧盟4项总PAH (BaP+CHR+BaA+BbF)",
-    chamberPahLabel: "烟熏室内烟气PAH总浓度",
-    creosoteLabel: "烟道焦油沉积阶段与厚度",
-    fireRiskLabel: "NFPA 96 烟道烟囱火灾风险等级",
-    workerPpomLabel: "操作人员呼吸带颗粒物 (PPOM)",
-    complianceStatusLabel: "法规合规与质量状态判定",
-    primaryRiskLabel: "核心安全隐患诊断：",
-    mechanismsLabel: "主导物理与化学作用机理：",
-    mitigationLabel: "工程技术整改与控烟指令：",
-    scienceTitle: "生物质热解多环芳烃生成化学与烟道木焦油热力学",
-    scienceSub: "深入解析HACA乙炔加成芳环增长动力学、吸附冷凝传质机制及NFPA 96第14章固体燃料独立排烟管道消防硬性规定。",
-    tableTitle: "商用烧烤烟熏炉工程参数与性能对比矩阵",
-    tableSub: "各类工业与商业烟熏设备的结构尺寸、热负荷、焦油析出速度及阻火安全配置参数。",
-    colModel: "烟熏炉设备架构",
-    colClass: "NFPA 96 防火等级",
-    colVolume: "腔室容积 (立方英尺)",
-    colBelt: "传送网带尺寸规格",
-    colBurner: "热解燃烧器额定功率",
-    colAirflow: "排烟设计风量 (CFM)",
-    rulesTitle: "商业烟熏房食品接触毒理学与生命消防安全强制规范",
-    rulesSub: "欧盟委员会条例 (EU) 2015/1125、NFPA 96第14章及OSHA 29 CFR 1910.1000核心条款。",
-    rule1Title: "欧盟EFSA烟熏肉制品多环芳烃法定限值",
-    rule1Text: "欧盟委员会 (EU) 2015/1125 条例对商业烟熏肉制品强制执行最高限量：苯并[a]芘 (BaP) 不得超过 2.0 μg/kg (ppb)，四种关键PAH总量不得超过 12.0 μg/kg，超标产品直接定性为化学污染掺假。",
-    rule2Title: "HACA 热解自由基反应与过量空气系数 (λ)",
-    rule2Text: "当火箱空燃比偏向富燃缺氧 (λ < 0.9) 时，未完全裂解的乙炔小分子与苯系自由基迅速发生氢提取乙炔加成 (HACA) 反应，促使低阶多环芳烃向高致癌性的5环苯并[a]芘急剧跃迁转化。",
-    rule3Title: "NFPA 96 第14章 固体燃料独立专用排烟管道",
-    rule3Text: "所有燃用木材或木颗粒的商用烹饪排烟系统必须具备完全独立的排风管道，严禁与燃气、电热排烟风道混接，以防挥发性木醋酸与焦油引发跨系统爆燃串火。",
-    rule4Title: "第3级硬化玻璃质焦油自燃闪火危险",
-    rule4Text: "烟道内壁冷凝油垢厚度若超过 3.18 mm (1/8 英寸)，将固化为极难清除的3级玻璃质沥青焦油。该形态在 450°C (842°F) 即可发生自燃，形成高达 1,100°C 的破坏性烟囱大火。",
-    copyReportBtn: "复制诊断遥测报告",
-    copiedFeedback: "报告已成功复制至剪贴板！"
+    badge: "燃烧毒理学与食品安全工程",
+    title: "商用连续履带烟熏炉多环芳烃 (PAH) 与木焦油模拟器",
+    subtitle: "模拟商用连续网带烟熏炉木颗粒热解、空燃比 (λ)、苯并[a]芘与 PAH4 肉表沉降动力学，以及 NFPA 96 (2024 第15章及表12.4) 固体燃料独立排烟与阻火器规范。",
+    controlsTitle: "烟熏炉空气动力学、颗粒燃烧与肉品基底参数",
+    controlsSub: "配置连续网带烟熏炉型号、硬木颗粒树种、腔室温度、烟熏停留时长、空燃比 (λ)、脂肪层厚度及排烟道清灰周期。",
+    smokerLabel: "商用连续履带烟熏炉架构：",
+    smokerHelp: "60英尺工业连续网带 (4,200 CFM) 对比 旋转架 (1,100 CFM) 对比 紧凑熟食炉 (380 CFM) 对比 90天未清焦堵塞炉。",
+    woodLabel: "木颗粒树种与木质素含量：",
+    woodHelp: "山核桃 Hickory (29.5%) 对比 德州栎木 Post Oak (24.2%) 对比 牧豆木 Mesquite (33.0%) 对比 苹果木 (21.0%) 对比 违禁软木松木。",
+    tempLabel: "烟熏腔室温度 (°F)：",
+    tempHelp: "对流腔室温度 (180°F–325°F；决定气溶胶冷却与气-粒冷凝速率)。",
+    timeLabel: "网带停留烟熏时长 (小时)：",
+    timeHelp: "连续处于烟气区的时长 (1.0–14.0 小时；炭黑颗粒对流累积沉降)。",
+    lambdaLabel: "燃烧火箱空燃比 (Lambda λ)：",
+    lambdaHelp: "过量空气系数 (0.60 缺氧阴燃 至 1.40 强制富氧；λ < 1.0 加速 HACA 芳环生成)。",
+    fatCapLabel: "肉品表层脂肪厚度 (mm)：",
+    fatCapHelp: "油脂屏障厚度 (0 mm 瘦禽肉 至 15 mm 牛胸肉；亲脂性 PAH 易溶于熔融脂肪)。",
+    creosoteDaysLabel: "距上次烟道机械除焦运行天数：",
+    creosoteDaysHelp: "连续未刮焦天数 (0–180 天；NFPA 96 表12.4 规定固体燃料每月检查)。",
+    sparkArrestorLabel: "UL 1046 阻火器与喷淋状态：",
+    sparkArrestorHelp: "洁净不锈钢百叶配水雾 vs. 焦油堵塞滤网 vs. 拆除/旁通。",
+    sparkCleanOpt: "洁净 UL 1046 阻火网 + 水雾喷淋（合规）",
+    sparkCloggedOpt: "焦油堵塞滤网（约50%风量受阻）",
+    sparkMissingOpt: "阻火器缺失/旁通（违规隐患）",
+    presetsTitle: "工况与合规预设：",
+    presetBrisk: "符合 EU 2023/915 牛胸肉",
+    presetFouled: "山核桃阴燃 PAH 飙升",
+    presetCreosote: "3级玻璃质焦油火险",
+    presetPoultry: "果木低脂禽肉快速烟熏",
+    diagnosticTitle: "EU 2023/915 与 NFPA 96 (2024) 遥测",
+    diagnosticSub: "实时计算 HACA 芳环反应、Junge-Pankow 分配、脂溶性吸附、烟道焦油触发值及 CTPV 职业暴露。",
+    bapLabel: "表皮苯并[a]芘 (BaP)",
+    efsa4Label: "4项多环芳烃总量 (PAH4)",
+    chamberPahLabel: "腔室烟气 PAH",
+    creosoteLabel: "烟道焦油厚度",
+    fireRiskLabel: "NFPA 96 火灾风险",
+    workerPpomLabel: "呼吸带 CTPV",
+    complianceStatusLabel: "法规合规状态",
+    primaryRiskLabel: "首要风险诊断：",
+    mechanismsLabel: "主导物理与化学机理：",
+    mitigationLabel: "工程整改指令：",
+    scienceTitle: "PAH 燃烧动力学与固体燃料焦油热力学",
+    scienceSub: "基于 (EU) 2023/915 条例（整合原 2015/1125）、NFPA 96 (2024 第15章/表12.4) 与 OSHA/NIOSH/ACGIH 标准。",
+    hacaTitle: "HACA 芳环闭合动力学",
+    hacaText: "在 350°C 以上缺氧热解下，氢提取乙炔加成 (HACA) 机制驱动 4 环䓛与 5 环苯并[a]芘连续生成。",
+    jpTitle: "Junge-Pankow 气-粒分配",
+    jpText: "烟气从约 400°C 火箱冷却至约 110°C 腔室时，低挥发性 PAH 冷凝至亚微米炭黑表面并渗入肉表脂肪层。",
+    tableTitle: "商用烟熏炉架构参数矩阵",
+    tableSub: "各商用木颗粒烟熏设备的容积、网带尺寸、风量与 NFPA 96 分类。",
+    colModel: "烟熏炉型号",
+    colClass: "NFPA 96 分类",
+    colVolume: "腔室容积",
+    colBelt: "网带尺寸",
+    colBurner: "燃烧器配置",
+    colAirflow: "排烟风量",
+    rulesTitle: "商业烟熏房生命与食品安全规范",
+    rulesSub: "EU 2023/915、NFPA 96 (2024) 第15章及表12.4、OSHA/NIOSH/ACGIH 核心限值。",
+    rule1Title: "EU 2023/915 烟熏肉 PAH 上限",
+    rule1Text: "(EU) 2023/915 条例规定常规烟熏肉 BaP ≤ 2.0 µg/kg、PAH4 ≤ 12.0 µg/kg（特定成员国传统烟熏本地豁免为 5.0 / 30.0 µg/kg）。",
+    rule2Title: "HACA 热解与空燃比 (λ)",
+    rule2Text: "缺氧阴燃 (λ < 0.9) 大幅加速 PAH 合成；保持强制富氧送风 (λ ≥ 1.05) 可显著降低致癌物产率。",
+    rule3Title: "NFPA 96 (2024) 第15章独立烟道与月检",
+    rule3Text: "固体燃料设备（2024 版第15章，旧版第14章）须采用独立排烟道、UL 1046 阻火器，并按表12.4 每月检查。",
+    rule4Title: "裸金属刮焦触发值与3级自燃",
+    rule4Text: "沉积达 2.0 mm (0.078 in / 2,000 µm) 须清至裸金属 (残留 ≤50 µm)；达 3.18 mm (0.125 in) 易在约 450°C 自燃。",
+    relatedTitle: "相关燃烧、排烟与消防工具",
+    relatedSub: "继续使用关联的商用油烟、炭烤与厨房灭火应急工具。",
+    copyReportBtn: "复制遥测报告"
   },
   ja: {
     badge: "燃焼毒性学・食品安全衛生工学",
-    title: "業務用連続コンベア式スモーカー木質ペレット熱分解多環芳香族炭化水素 (PAH)・煙道タール沈着シミュレーター",
-    subtitle: "産業用連続メッシュベルト式BBQスモーカーにおける木質ペレットの不完全燃焼熱分解、強制通風ドラフト風速、肉表面クラスト層 (Bark) へのベンゾ[a]ピレン (BaP) およびクリセン (Chrysene) 等PAH微粒子沈着速度、ならびにNFPA 96固体燃料業務用厨房煙道クレオソート・火花捕集器の安全性をモデル化。",
-    controlsTitle: "コンベアスモーカー流体力学、ペレット熱分解燃焼および食肉基質パラメーター",
-    controlsSub: "連続コンベアスモーカーの機種構造、広葉樹ペレット木質素比率、スモーク室対流温度、コンベア通過滞留時間、燃焼室空気過剰率 (λ)、食肉表面脂肪層厚さ、および排気煙道清掃管理状態を設定。",
-    smokerLabel: "業務用連続コンベアスモーカー構造：",
-    smokerHelp: "工業用60フィート連続メッシュコンベア (4,200 CFM) vs 回転ラック式スモーカー (1,100 CFM) vs 卓上小型コンベア機 (380 CFM) vs 90日間未清掃タール堆積スモーカー。",
-    woodLabel: "木質ペレット樹種およびリグニン含有比率：",
-    woodHelp: "ヒッコリー Hickory (29.5%リグニン) vs ポストオーク Post Oak (24.2%) vs メスキート Mesquite (33.0%) vs アップルウッド (21.0%) vs 建築廃材系針葉樹ペレット (使用禁止)。",
-    tempLabel: "スモーク室対流設定温度 (°F)：",
-    tempHelp: "庫内加熱温度 (180°F〜325°F; ガス状PAHエアロゾルの冷却凝縮および肉表面への微粒子沈着効率を左右)。",
-    timeLabel: "コンベア通過スモーク滞留時間 (時間)：",
-    timeHelp: "スモーク気流内での連続通過時間 (1.0〜14.0時間; 亜ミクロン煤粒子の対流物質移動による累積付着量)。",
-    lambdaLabel: "燃焼炉空気過剰率 (Lambda λ)：",
-    lambdaHelp: "火床の燃焼空燃比 (0.6リッチ燻焼不完全燃焼〜1.4リーン強制送風; 酸素欠乏によりHACA芳香環成長反応が激化)。",
-    fatCapLabel: "食肉表面の脂身 (ファットキャップ) 厚さ (mm)：",
-    fatCapHelp: "肉表面の脂質バリア (0 mm赤身家禽肉〜15 mmブリスケット外層脂身; 強い脂溶性をもつPAHは溶融脂質へ優先分配)。",
-    creosoteDaysLabel: "排気煙道の前回機械清掃からの稼働日数 (日)：",
-    creosoteDaysHelp: "ダクト清掃なしの連続稼働日数 (0〜180日; 煙道内壁が第1段階煤灰から第3段階硬質ガラス状タールへ劣化)。",
-    sparkArrestorLabel: "UL 1046認証スパークアレスタ・消火スプリンクラー状態：",
-    sparkArrestorHelp: "正常なステンレス製バッフルと自動水噴霧 vs タール目詰まりフィルター vs フィルター未装着・バイパス状態。",
-    presetsTitle: "標準運転および法規制シミュレーションプリセット：",
-    presetBrisk: "欧州EFSA基準適合テキサスブリスケット燻煙",
-    presetFouled: "ヒッコリー不完全燃焼高濃度PAH過剰被曝",
-    presetCreosote: "第3段階硬質クレオソート煙道火災危険シナリオ",
-    presetPoultry: "果樹ペレット低脂肪鶏肉高速コンベア通過",
-    diagnosticTitle: "欧州EFSA 2015/1125 および NFPA 96 固体燃料安全テレメトリー",
-    diagnosticSub: "HACAフリーラジカル反応速度論、Junge-Pankow気-粒分配モデル、食肉脂質吸着速度、および煙道クレオソート火災リスクのリアルタイム評価。",
-    bapLabel: "肉表面ベンゾ[a]ピレン (BaP) 濃度",
-    efsa4Label: "EFSA基準主要4種PAH合計値",
-    chamberPahLabel: "スモーク室内PAHエアロゾル総量",
-    creosoteLabel: "煙道クレオソート堆積段階・厚さ",
-    fireRiskLabel: "NFPA 96 煙道火災・自然発火リスク",
-    workerPpomLabel: "作業者呼吸域浮遊粒子 (PPOM)",
-    complianceStatusLabel: "法規制適合・安全性評価ステータス",
-    primaryRiskLabel: "主要危険要因診断：",
-    mechanismsLabel: "支配的物理・化学機構：",
-    mitigationLabel: "工学的改善・保守指令：",
-    scienceTitle: "多環芳香族炭化水素 (PAH) 生成論と煙道クレオソート熱力学",
-    scienceSub: "HACAアセチレン付加反応機構、ガス-粒子間吸着凝縮熱力学、およびNFPA 96第14章固体燃料独立排気基準の科学的解明。",
-    tableTitle: "業務用バーベキュースモーカー機種仕様比較マトリクス",
-    tableSub: "各商用・産業用スモーカーの寸法、バーナー熱量、タール析出速度および防爆防火仕様一覧。",
-    colModel: "スモーカー機種形式",
-    colClass: "NFPA 96 防火等級",
-    colVolume: "庫内容積 (立方フィート)",
-    colBelt: "コンベアベルト寸法",
-    colBurner: "熱分解バーナー定格熱量",
-    colAirflow: "排気設計風量 (CFM)",
-    rulesTitle: "業務用燻製施設における食品衛生毒性学および消防安全指針",
-    rulesSub: "欧州委員会規則 (EU) 2015/1125、NFPA 96第14章およびOSHA 29 CFR 1910.1000の核心規程。",
-    rule1Title: "燻製食品に関する欧州EFSA法的規制上限値",
-    rule1Text: "欧州委員会規則 (EU) 2015/1125は、商業燻製肉製品におけるベンゾ[a]ピレン (BaP) を2.0 μg/kg以下、主要4種PAH合計を12.0 μg/kg以下と厳格に義務付けています。",
-    rule2Title: "HACA 熱分解反応機構と空気過剰率 (λ)",
-    rule2Text: "ペレット火床が酸素不足 (λ < 0.9) に陥ると、アセチレンラジカルによるHACA (Hydrogen Abstraction C2H2 Addition) 環化反応が劇的に進行し、高発がん性PAHの生成量が急増します。",
-    rule3Title: "NFPA 96 第14章 固体燃料専用排気ダクトの義務化",
-    rule3Text: "木材や木質ペレットを使用する業務用調理排気系は、他のガス・電気調理用ダクトから完全に独立した単独排気系統としなければならず、合流接続は禁止されています。",
-    rule4Title: "第3段階ガラス状クレオソートの自然発火限界",
-    rule4Text: "煙道堆積タールの厚さが3.18 mm (1/8インチ) を超えると、除去困難な第3段階硬質エナメル状に変化します。このタールは450°Cで自然発火し、1,100°Cを超える壊滅的煙突火災を誘発します。",
-    copyReportBtn: "診断テレメトリー報告をコピー",
-    copiedFeedback: "報告書をクリップボードにコピーしました！"
+    title: "業務用連続コンベアスモーカー PAH・クレオソートモデラー",
+    subtitle: "連続ベルト式BBQスモーカーの木質ペレット熱分解、空燃比 (λ)、BaP・PAH4 沈着、NFPA 96（2024年版第15章・表12.4）固体燃料排気・火花捕集器基準を診断。",
+    controlsTitle: "スモーカー流体力学・ペレット燃焼・食肉設定",
+    controlsSub: "スモーカー形式、広葉樹ペレット樹種、庫内温度、滞留時間、空気過剰率 (λ)、脂身厚さ、清掃経過日数を指定。",
+    smokerLabel: "業務用連続コンベアスモーカー形式：",
+    smokerHelp: "60ft連続メッシュベルト (4,200 CFM)／回転カルーセル (1,100 CFM)／小型機 (380 CFM)／90日未清掃詰まり機。",
+    woodLabel: "木質ペレット樹種・リグニン率：",
+    woodHelp: "ヒッコリー (29.5%)／ポストオーク (24.2%)／メスキート (33.0%)／アップルウッド (21.0%)／禁止針葉樹ブレンド。",
+    tempLabel: "スモーク室温度 (°F)：",
+    tempHelp: "庫内対流温度 (180°F–325°F；エアロゾル冷却とガス-粒子凝縮を左右)。",
+    timeLabel: "コンベア通過滞留時間 (時間)：",
+    timeHelp: "煙気域での連続通過時間 (1.0–14.0時間；煤微粒子の累積付着量)。",
+    lambdaLabel: "燃焼空気過剰率 (Lambda λ)：",
+    lambdaHelp: "空燃比 (0.60酸欠燻焼〜1.40強制送風；λ < 1.0でHACA環化反応が急進)。",
+    fatCapLabel: "脂身（ファットキャップ）厚さ (mm)：",
+    fatCapHelp: "表面脂質層 (0 mm赤身鶏肉〜15 mmブリスケット；脂溶性PAHが溶融脂質に集中)。",
+    creosoteDaysLabel: "前回ダクト清掃からの稼働日数：",
+    creosoteDaysHelp: "機械清掃なしの連続稼働日数 (0–180日；NFPA 96 表12.4で月次点検義務)。",
+    sparkArrestorLabel: "UL 1046 火花捕集器の状態：",
+    sparkArrestorHelp: "清浄ステンレスバッフル＋水噴霧／タール目詰まり／未装着・バイパス。",
+    sparkCleanOpt: "清浄 UL 1046 バッフル＋水噴霧（適合）",
+    sparkCloggedOpt: "タール目詰まり網（風量約50%低下）",
+    sparkMissingOpt: "火花捕集器未装着・バイパス（不適合）",
+    presetsTitle: "運用・規制プリセット：",
+    presetBrisk: "EU 2023/915 適合ブリスケット",
+    presetFouled: "ヒッコリー酸欠PAH急増",
+    presetCreosote: "第3段階タール火災危険",
+    presetPoultry: "果樹ペレット赤身鶏肉",
+    diagnosticTitle: "EU 2023/915・NFPA 96 (2024) テレメトリー",
+    diagnosticSub: "HACA速度論、Junge-Pankow分配、脂質吸収、ダクト堆積基準、作業者CTPVばく露をリアルタイム評価。",
+    bapLabel: "表面ベンゾ[a]ピレン (BaP)",
+    efsa4Label: "PAH4 合計値",
+    chamberPahLabel: "庫内PAH煙気濃度",
+    creosoteLabel: "クレオソート厚さ",
+    fireRiskLabel: "NFPA 96 火災リスク",
+    workerPpomLabel: "作業者呼吸域 CTPV",
+    complianceStatusLabel: "法規制適合ステータス",
+    primaryRiskLabel: "主要リスク要因：",
+    mechanismsLabel: "物理・化学メカニズム：",
+    mitigationLabel: "工学的改善指針：",
+    scienceTitle: "PAH燃焼速度論とクレオソート熱力学",
+    scienceSub: "規則 (EU) 2023/915（旧2015/1125統合）、NFPA 96 (2024 第15章・表12.4)、OSHA/NIOSH/ACGIH基準に準拠。",
+    hacaTitle: "HACA 芳香環成長速度論",
+    hacaText: "350°C超の酸素不足熱分解でアセチレン付加 (HACA) が進み、クリセン (4環) とベンゾ[a]ピレン (5環) が生成されます。",
+    jpTitle: "Junge-Pankow 気-粒分配モデル",
+    jpText: "約400°Cの火床から約110°Cの庫内へ冷却されると、低蒸気圧PAHが微小煤に凝縮し肉表面脂質へ移行します。",
+    tableTitle: "業務用スモーカー仕様比較マトリクス",
+    tableSub: "各ペレットスモーカーの容積、ベルト寸法、風量、NFPA 96分類一覧。",
+    colModel: "スモーカー形式",
+    colClass: "NFPA 96 分類",
+    colVolume: "庫内容積",
+    colBelt: "ベルト寸法",
+    colBurner: "バーナー出力",
+    colAirflow: "排気風量",
+    rulesTitle: "業務用燻製施設の安全・食品衛生指針",
+    rulesSub: "EU 2023/915、NFPA 96 (2024) 第15章・表12.4、OSHA/NIOSH/ACGIH上限値。",
+    rule1Title: "EU 2023/915 燻製肉PAH規制値",
+    rule1Text: "規則 (EU) 2023/915は通常燻製肉をBaP 2.0 µg/kg・PAH4 12.0 µg/kg以下に制限（一部加盟国の伝統燻製例外は5.0 / 30.0 µg/kg）。",
+    rule2Title: "HACA熱分解と空気過剰率 (λ)",
+    rule2Text: "酸欠状態 (λ < 0.9) はPAH合成を急増させます。強制送風でλ ≥ 1.05を維持すると生成量が大幅に抑制されます。",
+    rule3Title: "NFPA 96 (2024) 第15章専用ダクト・月次点検",
+    rule3Text: "固体燃料調理機器（2024年版第15章、旧第14章）は独立排気ダクト・UL 1046火花捕集器と表12.4の月次点検が必須です。",
+    rule4Title: "清掃基準と第3段階自然発火",
+    rule4Text: "堆積2.0 mm (0.078 in / 2,000 µm) で素地露出 (残渣≤50 µm) まで清掃。3.18 mm (0.125 in) 超は約450°Cで自然発火の恐れがあります。",
+    relatedTitle: "関連する燃焼・排気・火災安全ツール",
+    relatedSub: "業務用排気・チャコールグリル・火災緊急対応ツールと併用して安全性を確認。",
+    copyReportBtn: "診断レポートをコピー"
   }
 };
 
+const ITEM_I18N: Record<SupportedLanguage, {
+  smokers: Record<string, { name: string; classification: string; burners: string }>;
+  woods: Record<string, string>;
+}> = {
+  en: {
+    smokers: {
+      industrial_continuous_mesh_conveyor_smoker: { name: 'Industrial Multi-Zone Mesh Conveyor Smoker (60 ft)', classification: 'Solid-Fuel Pit (NFPA 96 2024 Ch. 15)', burners: 'Dual 350,000 BTU/hr Pellet Pyrolyzers' },
+      commercial_carousel_rotary_conveyor_smoker: { name: 'Commercial Rotary Carousel Smoker (16-Spit)', classification: 'Restaurant Rotisserie Pit (NFPA 96 / UL 197)', burners: 'Single 180,000 BTU/hr Pellet Gasifier' },
+      compact_countertop_conveyor_charcuterie_smoker: { name: 'Compact Electric-Auger Charcuterie Smoker (12 ft)', classification: 'Artisanal Smokehouse (NFPA 96 Ch. 15)', burners: 'Single 65,000 BTU/hr Micro-Auger' },
+      unmaintained_soot_choked_conveyor_pit: { name: 'Unmaintained 90-Day Soot-Choked Pit (Glazed Flue)', classification: 'Hazardous Violation (NFPA 96)', burners: 'Fouled Clinker-Choked Firepot' }
+    },
+    woods: {
+      hickory_hardwood_pellets: '100% Shagbark Hickory (29.5% lignin, heavy smoke)',
+      post_oak_hardwood_pellets: 'Texas Post Oak (24.2% lignin, balanced)',
+      mesquite_hardwood_pellets: 'Honey Mesquite (33.0% lignin, ultra-high PAH risk)',
+      applewood_fruitwood_pellets: 'Orchard Applewood (21.0% lignin, low resin)',
+      industrial_softwood_blend_pellets: 'Softwood / Pine Blend (31.8% lignin, PROHIBITED)'
+    }
+  },
+  es: {
+    smokers: {
+      industrial_continuous_mesh_conveyor_smoker: { name: 'Ahumador Industrial de Banda de Malla (60 pies)', classification: 'Combustible Sólido (NFPA 96 2024 Cap. 15)', burners: 'Doble Pirolizador 350.000 BTU/h' },
+      commercial_carousel_rotary_conveyor_smoker: { name: 'Ahumador Rotatorio de Carrusel (16 espetos)', classification: 'Asador Comercial (NFPA 96 / UL 197)', burners: 'Gasificador 180.000 BTU/h' },
+      compact_countertop_conveyor_charcuterie_smoker: { name: 'Ahumador Compacto de Charcutería (12 pies)', classification: 'Ahumadero Artesanal (NFPA 96 Cap. 15)', burners: 'Micro-sinfín 65.000 BTU/h' },
+      unmaintained_soot_choked_conveyor_pit: { name: 'Ahumador Obstruido 90 Días (Creosota Vítrea)', classification: 'Violación Peligrosa (NFPA 96)', burners: 'Brasero Obstruido por Escoria' }
+    },
+    woods: {
+      hickory_hardwood_pellets: 'Nogal Hickory 100% (29,5% lignina, humo denso)',
+      post_oak_hardwood_pellets: 'Roble Post Oak (24,2% lignina, equilibrado)',
+      mesquite_hardwood_pellets: 'Mezquite (33,0% lignina, riesgo HAP muy alto)',
+      applewood_fruitwood_pellets: 'Manzano (21,0% lignina, baja resina)',
+      industrial_softwood_blend_pellets: 'Mezcla de Pino/Resinosas (31,8% lignina, PROHIBIDO)'
+    }
+  },
+  pt: {
+    smokers: {
+      industrial_continuous_mesh_conveyor_smoker: { name: 'Defumador Industrial de Esteira Contínua (60 pés)', classification: 'Combustível Sólido (NFPA 96 2024 Cap. 15)', burners: 'Duplo Pirolisador 350.000 BTU/h' },
+      commercial_carousel_rotary_conveyor_smoker: { name: 'Defumador Rotativo Carrossel (16 espetos)', classification: 'Rotisserie Comercial (NFPA 96 / UL 197)', burners: 'Gaseificador 180.000 BTU/h' },
+      compact_countertop_conveyor_charcuterie_smoker: { name: 'Defumador Compacto de Charcutaria (12 pés)', classification: 'Defumador Artesanal (NFPA 96 Cap. 15)', burners: 'Micro-rosca 65.000 BTU/h' },
+      unmaintained_soot_choked_conveyor_pit: { name: 'Defumador Obstruído 90 Dias (Creosoto Vítreo)', classification: 'Violação Perigosa (NFPA 96)', burners: 'Fornalha Obstruída' }
+    },
+    woods: {
+      hickory_hardwood_pellets: 'Nogueira Hickory 100% (29,5% lignina, fumaça densa)',
+      post_oak_hardwood_pellets: 'Carvalho Post Oak (24,2% lignina, equilibrado)',
+      mesquite_hardwood_pellets: 'Mesquite (33,0% lignina, risco HAP muito alto)',
+      applewood_fruitwood_pellets: 'Macieira (21,0% lignina, baixa resina)',
+      industrial_softwood_blend_pellets: 'Mistura de Pinus/Resinosas (31,8% lignina, PROIBIDO)'
+    }
+  },
+  'zh-cn': {
+    smokers: {
+      industrial_continuous_mesh_conveyor_smoker: { name: '工业级多温区连续网带烟熏炉（60英尺）', classification: '固体燃料设备 (NFPA 96 2024 第15章)', burners: '双 350,000 BTU/hr 热解燃烧器' },
+      commercial_carousel_rotary_conveyor_smoker: { name: '商用旋转吊架烟熏炉（16轴）', classification: '餐厅烤炉 (NFPA 96 / UL 197)', burners: '单 180,000 BTU/hr 气化炉' },
+      compact_countertop_conveyor_charcuterie_smoker: { name: '紧凑型电螺旋熟食烟熏炉（12英尺）', classification: '精品烟熏房 (NFPA 96 第15章)', burners: '单 65,000 BTU/hr 微型螺旋炉' },
+      unmaintained_soot_choked_conveyor_pit: { name: '90天未清灰堵塞烟熏炉（玻璃质焦油）', classification: '重大违规风险 (NFPA 96)', burners: '结渣堵塞火箱' }
+    },
+    woods: {
+      hickory_hardwood_pellets: '100% 山核桃木 Hickory（29.5% 木质素）',
+      post_oak_hardwood_pellets: '德州栎木 Post Oak（24.2% 木质素，均衡）',
+      mesquite_hardwood_pellets: '牧豆木 Mesquite（33.0% 木质素，高PAH）',
+      applewood_fruitwood_pellets: '苹果木果木（21.0% 木质素，低树脂）',
+      industrial_softwood_blend_pellets: '软木/松木混杂颗粒（31.8% 木质素，违禁）'
+    }
+  },
+  ja: {
+    smokers: {
+      industrial_continuous_mesh_conveyor_smoker: { name: '工業用マルチゾーン連続網ベルトスモーカー (60 ft)', classification: '固体燃料機器 (NFPA 96 2024 第15章)', burners: 'デュアル 350,000 BTU/hr 熱分解炉' },
+      commercial_carousel_rotary_conveyor_smoker: { name: '業務用回転カルーセルスモーカー (16軸)', classification: '店舗ロティサリー (NFPA 96 / UL 197)', burners: 'シングル 180,000 BTU/hr ガス化炉' },
+      compact_countertop_conveyor_charcuterie_smoker: { name: '小型電動オーガ熟成肉スモーカー (12 ft)', classification: '小規模燻製室 (NFPA 96 第15章)', burners: 'シングル 65,000 BTU/hr マイクロオーガ' },
+      unmaintained_soot_choked_conveyor_pit: { name: '90日未清掃タール閉塞スモーカー', classification: '危険違反状態 (NFPA 96)', burners: '灰詰まり不完全燃焼火床' }
+    },
+    woods: {
+      hickory_hardwood_pellets: 'ヒッコリー100% (リグニン29.5%、強燻煙)',
+      post_oak_hardwood_pellets: 'ポストオーク (リグニン24.2%、標準)',
+      mesquite_hardwood_pellets: 'メスキート (リグニン33.0%、高PAH)',
+      applewood_fruitwood_pellets: 'アップルウッド (リグニン21.0%、低樹脂)',
+      industrial_softwood_blend_pellets: '針葉樹・松ブレンド (リグニン31.8%、使用禁止)'
+    }
+  }
+};
+
+const JS_STATUS_I18N: Record<SupportedLanguage, Record<string, string>> = {
+  en: {
+    stoich: 'Stoichiometric', rich: 'Rich / Smoldering', lean: 'Lean / Forced Draft',
+    daysUnit: 'days', hrsUnit: 'hrs',
+    bapPass: 'PASS (≤2.0 µg/kg)', bapMarginal: 'MARGINAL (≤2.0 µg/kg)', bapFail: 'FAIL (>2.0 µg/kg)',
+    pah4Pass: 'PASS (≤12.0 µg/kg)', pah4Marginal: 'MARGINAL (≤12.0 µg/kg)', pah4Fail: 'FAIL (>12.0 µg/kg)',
+    plumeClean: 'CLEAN SMOKE PLUME', plumeElevated: 'ELEVATED PLUME', plumeHeavy: 'HEAVY SOOT DENSE',
+    stage1: 'Stage 1: Flaky Soot', stage2: 'Stage 2: Duct Clean Trigger (≥2.0 mm)', stage3: 'Stage 3: Glazed Pitch (≥3.18 mm)',
+    fireLow: 'LOW', fireMod: 'MODERATE', fireHigh: 'HIGH FLUE RISK', fireSevere: 'SEVERE RISK', fireCrit: 'CRITICAL DEFECT',
+    sparkActive: 'Arrestor Active', sparkClogged: 'Arrestor Clogged', sparkMissing: 'ARRESTOR MISSING',
+    ppomOk: 'OSHA & NIOSH OK', ppomNiosh: 'NIOSH REL (>0.10)', ppomFail: 'OSHA PEL (>0.20)',
+    bannerOk: 'FULL COMPLIANCE (EU 2023/915 & NFPA 96)',
+    bannerPah: 'NON-COMPLIANT: PAH LIMIT EXCEEDANCE',
+    bannerFire: 'NON-COMPLIANT: NFPA 96 CHIMNEY FIRE HAZARD',
+    bannerWorker: 'WARNING: OCCUPATIONAL CTPV THRESHOLD EXCEEDED',
+    riskPah: 'BaP ({bap} µg/kg) or PAH4 ({pah4} µg/kg) exceeds EU 2023/915 standard ceilings (2.0 / 12.0 µg/kg).',
+    mechPah: 'Low oxygen (λ = {lam}) accelerates HACA cyclization using {wood}. Fat cap ({fat} mm) absorbs lipophilic PAHs over {hrs} hrs.',
+    mitPah: 'Increase forced-draft airflow (λ ≥ 1.05), shorten direct smoke dwell time, trim fat cap, or switch to lower-lignin Post Oak or Applewood.',
+    riskFire: 'Creosote thickness ({mm} mm) hits NFPA 96 (2024) cleaning/fire triggers or spark arrestor is compromised.',
+    mechFire: 'Condensed wood tars accumulated over {days} operating days; glazed Stage 3 deposits autoignite near 450°C.',
+    mitFire: 'Shut down immediately, scrape duct to bare metal (≤50 µm residual), and restore UL 1046 spark arrestor with mist header.',
+    riskWorker: 'Worker breathing-zone CTPV ({ppom} mg/m³) exceeds OSHA PEL (0.20 mg/m³) or NIOSH REL (0.10 mg/m³).',
+    mechWorker: 'Restricted hood exhaust draft allows smoke plume spillover into operator stations during rich combustion (λ = {lam}).',
+    mitWorker: 'Verify dedicated exhaust airflow, clear UL 1046 baffles, restore makeup air balance, and conduct industrial hygiene air sampling.',
+    riskOk: 'Combustion stays inside EU 2023/915 standard ceilings and NFPA 96 (2024) duct maintenance limits.',
+    mechOk: 'Forced-draft excess air favors syringol/guaiacol aroma over HACA PAH ring growth with controlled soot deposition.',
+    mitOk: 'Hold λ ≥ 1.05, wash spark baffles weekly, and complete monthly solid-fuel inspections per NFPA 96 Table 12.4.',
+    copied: 'Telemetry Report Copied!', copyErr: 'Clipboard unavailable — copy manually.',
+    repTitle: '=== COMMERCIAL CONVEYOR SMOKER PAH & CREOSOTE TELEMETRY ==='
+  },
+  es: {
+    stoich: 'Estequiométrica', rich: 'Rica / Humeante', lean: 'Pobre / Tiro forzado',
+    daysUnit: 'días', hrsUnit: 'h',
+    bapPass: 'CUMPLE (≤2,0 µg/kg)', bapMarginal: 'LÍMITE (≤2,0 µg/kg)', bapFail: 'NO CUMPLE (>2,0 µg/kg)',
+    pah4Pass: 'CUMPLE (≤12,0 µg/kg)', pah4Marginal: 'LÍMITE (≤12,0 µg/kg)', pah4Fail: 'NO CUMPLE (>12,0 µg/kg)',
+    plumeClean: 'HUMO LIMPIO', plumeElevated: 'PENACHO ELEVADO', plumeHeavy: 'HOLLÍN DENSO',
+    stage1: 'Etapa 1: Hollín seco', stage2: 'Etapa 2: Limpiar ducto (≥2,0 mm)', stage3: 'Etapa 3: Creosota vítrea (≥3,18 mm)',
+    fireLow: 'BAJO', fireMod: 'MODERADO', fireHigh: 'RIESGO ALTO', fireSevere: 'RIESGO SEVERO', fireCrit: 'DEFECTO CRÍTICO',
+    sparkActive: 'Atrapachispas activo', sparkClogged: 'Atrapachispas obstruido', sparkMissing: 'FALTA ATRAPACHISPAS',
+    ppomOk: 'OSHA y NIOSH OK', ppomNiosh: 'NIOSH REL (>0,10)', ppomFail: 'OSHA PEL (>0,20)',
+    bannerOk: 'CONFORME (UE 2023/915 y NFPA 96)',
+    bannerPah: 'NO CONFORME: EXCESO DE HAP',
+    bannerFire: 'NO CONFORME: PELIGRO DE INCENDIO NFPA 96',
+    bannerWorker: 'AVISO: EXCESO LABORAL DE CTPV',
+    riskPah: 'BaP ({bap} µg/kg) o PAH4 ({pah4} µg/kg) superan los límites estándar UE 2023/915 (2,0 / 12,0 µg/kg).',
+    mechPah: 'Déficit de oxígeno (λ = {lam}) acelera HACA con {wood}. La grasa ({fat} mm) retiene HAP durante {hrs} h.',
+    mitPah: 'Suba el aire forzado (λ ≥ 1,05), reduzca tiempo en humo directo, recorte grasa o use Roble Post Oak / Manzano.',
+    riskFire: 'La creosota ({mm} mm) alcanza umbrales de limpieza/incendio NFPA 96 (2024) o el atrapachispas falla.',
+    mechFire: 'Alquitranes condensados en {days} días de operación; la Etapa 3 autoigniciona cerca de 450°C.',
+    mitFire: 'Detenga el equipo, raspe el ducto a metal desnudo (≤50 µm) y restaure el atrapachispas UL 1046 con nebulizador.',
+    riskWorker: 'CTPV en zona respiratoria ({ppom} mg/m³) supera OSHA PEL (0,20 mg/m³) o NIOSH REL (0,10 mg/m³).',
+    mechWorker: 'El tiro restringido permite fuga de humo hacia operadores durante combustión rica (λ = {lam}).',
+    mitWorker: 'Verifique caudal dedicado, limpie deflectores UL 1046, equilibre aire de reposición y mida exposición.',
+    riskOk: 'Combustión dentro de los límites UE 2023/915 y mantenimiento de ducto NFPA 96 (2024).',
+    mechOk: 'Exceso de aire favorece aroma siringol/guaiacol sobre síntesis HACA con hollín controlado.',
+    mitOk: 'Mantenga λ ≥ 1,05, lave deflectores semanalmente e inspeccione mensualmente según NFPA 96 Tabla 12.4.',
+    copied: '¡Informe copiado!', copyErr: 'Portapapeles no disponible.',
+    repTitle: '=== TELEMETRÍA AHUMADOR CONTINUO HAP Y CREOSOTA ==='
+  },
+  pt: {
+    stoich: 'Estequiométrica', rich: 'Rica / Fumegante', lean: 'Pobre / Tiragem forçada',
+    daysUnit: 'dias', hrsUnit: 'h',
+    bapPass: 'OK (≤2,0 µg/kg)', bapMarginal: 'LIMITE (≤2,0 µg/kg)', bapFail: 'FALHA (>2,0 µg/kg)',
+    pah4Pass: 'OK (≤12,0 µg/kg)', pah4Marginal: 'LIMITE (≤12,0 µg/kg)', pah4Fail: 'FALHA (>12,0 µg/kg)',
+    plumeClean: 'FUMAÇA LIMPA', plumeElevated: 'PLUMA ELEVADA', plumeHeavy: 'FULIGEM DENSA',
+    stage1: 'Estágio 1: Fuligem seca', stage2: 'Estágio 2: Limpar duto (≥2,0 mm)', stage3: 'Estágio 3: Creosoto vítreo (≥3,18 mm)',
+    fireLow: 'BAIXO', fireMod: 'MODERADO', fireHigh: 'RISCO ALTO', fireSevere: 'RISCO SEVERO', fireCrit: 'DEFEITO CRÍTICO',
+    sparkActive: 'Corta-fagulhas ativo', sparkClogged: 'Corta-fagulhas entupido', sparkMissing: 'SEM CORTA-FAGULHAS',
+    ppomOk: 'OSHA e NIOSH OK', ppomNiosh: 'NIOSH REL (>0,10)', ppomFail: 'OSHA PEL (>0,20)',
+    bannerOk: 'CONFORME (UE 2023/915 e NFPA 96)',
+    bannerPah: 'NÃO CONFORME: EXCESSO DE HAP',
+    bannerFire: 'NÃO CONFORME: RISCO DE INCÊNDIO NFPA 96',
+    bannerWorker: 'AVISO: LIMITE OCUPACIONAL CTPV EXCEDIDO',
+    riskPah: 'BaP ({bap} µg/kg) ou PAH4 ({pah4} µg/kg) excedem os tetos padrão UE 2023/915 (2,0 / 12,0 µg/kg).',
+    mechPah: 'Falta de oxigênio (λ = {lam}) acelera HACA com {wood}. Gordura ({fat} mm) absorve HAP em {hrs} h.',
+    mitPah: 'Aumente o ar forçado (λ ≥ 1,05), reduza exposição direta à fumaça, apare gordura ou use Post Oak / Macieira.',
+    riskFire: 'Creosoto ({mm} mm) atinge gatilhos de limpeza/fogo NFPA 96 (2024) ou o corta-fagulhas está comprometido.',
+    mechFire: 'Alcatrões condensados por {days} dias; Estágio 3 autoigniza perto de 450°C.',
+    mitFire: 'Desligue imediatamente, raspe até o metal exposto (≤50 µm) e restaure o corta-fagulhas UL 1046 com névoa.',
+    riskWorker: 'CTPV na zona respiratória ({ppom} mg/m³) excede OSHA PEL (0,20 mg/m³) ou NIOSH REL (0,10 mg/m³).',
+    mechWorker: 'Tiragem restrita permite escape de fumaça aos operadores em queima rica (λ = {lam}).',
+    mitWorker: 'Verifique exaustão dedicada, limpe defletores UL 1046, ajuste ar de reposição e faça amostragem.',
+    riskOk: 'Combustão dentro dos limites UE 2023/915 e manutenção NFPA 96 (2024).',
+    mechOk: 'Excesso de ar favorece aromas siringol/guaiacol sobre anelação HACA com fuligem controlada.',
+    mitOk: 'Mantenha λ ≥ 1,05, lave defletores semanalmente e faça inspeção mensal (NFPA 96 Tabela 12.4).',
+    copied: 'Relatório copiado!', copyErr: 'Área de transferência indisponível.',
+    repTitle: '=== TELEMETRIA DEFUMADOR CONTÍNUO HAP E CREOSOTO ==='
+  },
+  'zh-cn': {
+    stoich: '化学计量比', rich: '富燃/阴燃', lean: '贫燃/强送风',
+    daysUnit: '天', hrsUnit: '小时',
+    bapPass: '合格 (≤2.0 µg/kg)', bapMarginal: '接近上限 (≤2.0 µg/kg)', bapFail: '超标 (>2.0 µg/kg)',
+    pah4Pass: '合格 (≤12.0 µg/kg)', pah4Marginal: '接近上限 (≤12.0 µg/kg)', pah4Fail: '超标 (>12.0 µg/kg)',
+    plumeClean: '烟气清洁', plumeElevated: '烟气偏浓', plumeHeavy: '重度炭黑',
+    stage1: '1级：松散烟灰', stage2: '2级：触发清焦 (≥2.0 mm)', stage3: '3级：玻璃质焦油 (≥3.18 mm)',
+    fireLow: '低风险', fireMod: '中等', fireHigh: '高火险', fireSevere: '严重火险', fireCrit: '重大缺陷',
+    sparkActive: '阻火器正常', sparkClogged: '阻火器堵塞', sparkMissing: '缺少阻火器',
+    ppomOk: '符合 OSHA/NIOSH', ppomNiosh: '超 NIOSH (>0.10)', ppomFail: '超 OSHA (>0.20)',
+    bannerOk: '完全合规 (EU 2023/915 & NFPA 96)',
+    bannerPah: '不合规：PAH 超过法定限值',
+    bannerFire: '不合规：NFPA 96 烟道火灾风险',
+    bannerWorker: '警告：职业 CTPV 暴露超限',
+    riskPah: 'BaP ({bap} µg/kg) 或 PAH4 ({pah4} µg/kg) 超过 EU 2023/915 标准限值 (2.0 / 12.0 µg/kg)。',
+    mechPah: '缺氧 (λ = {lam}) 加速 {wood} 的 HACA 反应；脂肪层 ({fat} mm) 在 {hrs} 小时内富集 PAH。',
+    mitPah: '提高强制送风 (λ ≥ 1.05)、缩短直接烟熏时间、修整表层脂肪或改用低木质素栎木/苹果木。',
+    riskFire: '焦油厚度 ({mm} mm) 触发 NFPA 96 (2024) 清洗/火险红线或阻火器失效。',
+    mechFire: '运行 {days} 天冷凝木焦油积聚；3级玻璃质焦油可在约 450°C 自燃。',
+    mitFire: '立即停炉，机械清除至裸金属 (残留 ≤50 µm)，恢复带水雾喷淋的 UL 1046 阻火器。',
+    riskWorker: '呼吸带 CTPV ({ppom} mg/m³) 超过 OSHA (0.20) 或 NIOSH (0.10) 限值。',
+    mechWorker: '排风受限导致富燃烟气 (λ = {lam}) 逸散至操作工位。',
+    mitWorker: '核查独立排风量、清洗 UL 1046 挡板、平衡补风并开展职业卫生采样。',
+    riskOk: '燃烧参数位于 EU 2023/915 与 NFPA 96 (2024) 安全范围内。',
+    mechOk: '富氧条件有利于丁香酚/愈创木酚风味形成，抑制 HACA 致癌环合成。',
+    mitOk: '保持 λ ≥ 1.05，每周清洗阻火挡板，并按 NFPA 96 表12.4 执行月度检查。',
+    copied: '遥测报告已复制！', copyErr: '剪贴板不可用，请手动复制。',
+    repTitle: '=== 商用连续烟熏炉 PAH 与焦油遥测报告 ==='
+  },
+  ja: {
+    stoich: '理論空燃比', rich: 'リッチ/燻焼', lean: 'リーン/強制送風',
+    daysUnit: '日', hrsUnit: '時間',
+    bapPass: '適合 (≤2.0 µg/kg)', bapMarginal: '注意 (≤2.0 µg/kg)', bapFail: '超過 (>2.0 µg/kg)',
+    pah4Pass: '適合 (≤12.0 µg/kg)', pah4Marginal: '注意 (≤12.0 µg/kg)', pah4Fail: '超過 (>12.0 µg/kg)',
+    plumeClean: '清浄な煙気', plumeElevated: 'やや高濃度', plumeHeavy: '高密度煤煙',
+    stage1: '第1段階：乾燥煤', stage2: '第2段階：清掃基準 (≥2.0 mm)', stage3: '第3段階：硬質タール (≥3.18 mm)',
+    fireLow: '低', fireMod: '中', fireHigh: '高リスク', fireSevere: '深刻リスク', fireCrit: '重大欠陥',
+    sparkActive: '捕集器正常', sparkClogged: '捕集器目詰まり', sparkMissing: '捕集器未装着',
+    ppomOk: 'OSHA/NIOSH適合', ppomNiosh: 'NIOSH超過 (>0.10)', ppomFail: 'OSHA超過 (>0.20)',
+    bannerOk: '適合 (EU 2023/915・NFPA 96)',
+    bannerPah: '不適合：PAH基準値超過',
+    bannerFire: '不適合：NFPA 96 煙道火災危険',
+    bannerWorker: '警告：作業環境CTPV上限超過',
+    riskPah: 'BaP ({bap} µg/kg) または PAH4 ({pah4} µg/kg) が EU 2023/915 基準 (2.0 / 12.0 µg/kg) を超過しています。',
+    mechPah: '酸欠 (λ = {lam}) により {wood} のHACA反応が促進され、脂身 ({fat} mm) が {hrs} 時間でPAHを吸着します。',
+    mitPah: '強制送風を強化 (λ ≥ 1.05) し、直燻時間を短縮、脂身をトリミング、またはポストオーク/アップルウッドへ切替えてください。',
+    riskFire: 'クレオソート ({mm} mm) が NFPA 96 (2024) 清掃/火災基準に達したか、火花捕集器が機能不全です。',
+    mechFire: '{days} 日間の稼働で凝縮タールが堆積。第3段階は約450°Cで自然発火し得ます。',
+    mitFire: '直ちに運転停止し、素地露出 (残渣≤50 µm) まで清掃のうえ、水噴霧付 UL 1046 捕集器を復旧してください。',
+    riskWorker: '呼吸域 CTPV ({ppom} mg/m³) が OSHA (0.20) または NIOSH (0.10) を超過しています。',
+    mechWorker: '排気不足により不完全燃焼煙気 (λ = {lam}) が作業域へ漏洩しています。',
+    mitWorker: '専用排気風量と UL 1046 バッフル清掃を確認し、給気バランス調整および作業環境測定を行ってください。',
+    riskOk: 'EU 2023/915 および NFPA 96 (2024) の許容範囲内です。',
+    mechOk: '十分な送風によりHACA環化反応が抑制され、香気成分が優位に保たれます。',
+    mitOk: 'λ ≥ 1.05を維持し、週次バッフル洗浄と NFPA 96 表12.4 に基づく月次点検を実施してください。',
+    copied: 'レポートをコピーしました！', copyErr: 'クリップボードを利用できません。',
+    repTitle: '=== 業務用連続スモーカー PAH・クレオソート報告 ==='
+  }
+};
+
+const RELATED_TOOLS: Record<SupportedLanguage, Array<{ slug: string; label: string; desc: string }>> = {
+  en: [
+    { slug: 'commercial-rotisserie-creosote-modeler', label: 'Commercial Rotisserie Creosote Modeler', desc: 'Ceramic burner flares & duct creosote.' },
+    { slug: 'commercial-charbroiler-pah-modeler', label: 'Commercial Charbroiler PAH Modeler', desc: 'Radiant flare-ups, BaP & NFPA 96 CFM.' },
+    { slug: 'commercial-conveyor-broiler-catalytic-modeler', label: 'Conveyor Broiler Catalytic Modeler', desc: 'Pt/Pd backpressure & CO/acrolein.' },
+    { slug: 'commercial-ventless-hood-esp-modeler', label: 'Ventless Hood ESP & Ozone Modeler', desc: 'EPA Method 202 & UL 710B interlocks.' },
+    { slug: 'charcoal-gas-grill-pah-hca-modeler', label: 'Grill PAH & HCA Risk Modeler', desc: 'Charcoal vs. gas flare-up toxicology.' },
+    { slug: 'kitchen-fire-emergency-guide', label: 'Kitchen Fire Emergency Guide', desc: 'Class K suppression & grease fires.' }
+  ],
+  es: [
+    { slug: 'commercial-rotisserie-creosote-modeler', label: 'Simulador de Asadores y Creosota', desc: 'Llamaradas y depósitos en ducto.' },
+    { slug: 'commercial-charbroiler-pah-modeler', label: 'Simulador HAP de Parrilla Comercial', desc: 'Llamaradas, BaP y CFM NFPA 96.' },
+    { slug: 'commercial-conveyor-broiler-catalytic-modeler', label: 'Asador Continuo Catalítico', desc: 'Contrapresión Pt/Pd, CO y acroleína.' },
+    { slug: 'commercial-ventless-hood-esp-modeler', label: 'Campana sin Ducto ESP y Ozono', desc: 'EPA 202 y enclavamientos UL 710B.' },
+    { slug: 'charcoal-gas-grill-pah-hca-modeler', label: 'Simulador HAP y HCA en Parrilla', desc: 'Toxicología en carbón frente a gas.' },
+    { slug: 'kitchen-fire-emergency-guide', label: 'Guía de Emergencia ante Incendios', desc: 'Supresión Clase K y grasa.' }
+  ],
+  pt: [
+    { slug: 'commercial-rotisserie-creosote-modeler', label: 'Simulador de Rotisserie e Creosoto', desc: 'Queimadores cerâmicos e duto.' },
+    { slug: 'commercial-charbroiler-pah-modeler', label: 'Simulador HAP de Charbroiler', desc: 'Chamas, BaP e CFM NFPA 96.' },
+    { slug: 'commercial-conveyor-broiler-catalytic-modeler', label: 'Broiler Contínuo Catalítico', desc: 'Contrapressão Pt/Pd e acroleína.' },
+    { slug: 'commercial-ventless-hood-esp-modeler', label: 'Coifa sem Duto ESP e Ozônio', desc: 'EPA 202 e intertravos UL 710B.' },
+    { slug: 'charcoal-gas-grill-pah-hca-modeler', label: 'Simulador HAP/HCA em Churrasqueira', desc: 'Toxicologia carvão vs. gás.' },
+    { slug: 'kitchen-fire-emergency-guide', label: 'Guia de Emergência contra Incêndio', desc: 'Extinção Classe K e gordura.' }
+  ],
+  'zh-cn': [
+    { slug: 'commercial-rotisserie-creosote-modeler', label: '商用烤鸡炉油焦模拟器', desc: '陶瓷燃烧器爆燃与烟道积油。' },
+    { slug: 'commercial-charbroiler-pah-modeler', label: '商用炭火烤炉 PAH 模拟器', desc: '明火闪燃、BaP 与 NFPA 96 风量。' },
+    { slug: 'commercial-conveyor-broiler-catalytic-modeler', label: '履带烤炉催化阻塞模拟器', desc: 'Pt/Pd 压降、CO 与丙烯醛。' },
+    { slug: 'commercial-ventless-hood-esp-modeler', label: '无烟道静电油烟与臭氧模拟器', desc: 'EPA 202 与 UL 710B 联锁。' },
+    { slug: 'charcoal-gas-grill-pah-hca-modeler', label: '烧烤 PAH/HCA 风险模拟器', desc: '炭烤与燃气闪燃毒理学。' },
+    { slug: 'kitchen-fire-emergency-guide', label: '厨房火灾应急指南', desc: 'K 类油火扑救与应急。' }
+  ],
+  ja: [
+    { slug: 'commercial-rotisserie-creosote-modeler', label: '業務用ロティサリー油煙モデラー', desc: 'バーナー発火とダクト堆積。' },
+    { slug: 'commercial-charbroiler-pah-modeler', label: '業務用チャーブロイラーPAHモデラー', desc: '炎上、BaP、NFPA 96風量。' },
+    { slug: 'commercial-conveyor-broiler-catalytic-modeler', label: 'コンベアブロイラー触媒モデラー', desc: 'Pt/Pd背圧とCO・アクロレイン。' },
+    { slug: 'commercial-ventless-hood-esp-modeler', label: 'ベントレスフードESP・オゾン', desc: 'EPA 202とUL 710B連動。' },
+    { slug: 'charcoal-gas-grill-pah-hca-modeler', label: 'グリルPAH/HCAリスクモデラー', desc: '炭火・ガスの毒性比較。' },
+    { slug: 'kitchen-fire-emergency-guide', label: '厨房火災緊急対応ガイド', desc: 'クラスK油脂火災の初期対応。' }
+  ]
+};
+
 const d = DICTIONARY[lang];
+const itemsLoc = ITEM_I18N[lang];
+const jsLoc = JS_STATUS_I18N[lang];
+const relatedTools = RELATED_TOOLS[lang];
 ---
 
 <div class="not-prose my-8 p-6 sm:p-8 rounded-3xl bg-surface-card border border-hairline shadow-sm" id="conveyor-smoker-tool-root">
+  <script type="application/json" data-smoker-i18n set:html={JSON.stringify(jsLoc)} />
+
   <!-- Header Bar -->
   <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-hairline">
     <div>
@@ -404,9 +730,9 @@ const d = DICTIONARY[lang];
 
     <!-- Presets Selector -->
     <div class="w-full sm:w-auto">
-      <label class="block text-xs font-bold uppercase tracking-wider text-muted mb-1">
+      <span class="block text-xs font-bold uppercase tracking-wider text-muted mb-1">
         {d.presetsTitle}
-      </label>
+      </span>
       <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
         <button type="button" data-preset="brisket" class="px-3 py-1.5 rounded-lg bg-surface-soft hover:bg-surface-hover text-xs font-medium text-ink border border-hairline transition-colors">
           {d.presetBrisk}
@@ -427,42 +753,31 @@ const d = DICTIONARY[lang];
   <!-- Interactive Controls Grid -->
   <div class="my-8">
     <div class="mb-4">
-      <h3 class="text-base font-bold text-ink">
-        {d.controlsTitle}
-      </h3>
-      <p class="text-xs text-muted">
-        {d.controlsSub}
-      </p>
+      <h3 class="text-base font-bold text-ink">{d.controlsTitle}</h3>
+      <p class="text-xs text-muted">{d.controlsSub}</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- 1. Smoker Architecture -->
       <div class="space-y-1">
-        <label for="smoker-model-select" class="block text-xs font-bold text-ink">
-          {d.smokerLabel}
-        </label>
+        <label for="smoker-model-select" class="block text-xs font-bold text-ink">{d.smokerLabel}</label>
         <select id="smoker-model-select" class="w-full p-2.5 rounded-xl bg-surface-soft border border-hairline text-xs font-medium text-ink focus:ring-2 focus:ring-rose-500">
           {smokerData.smokerArchitectures.map(s => (
-            <option value={s.id}>{s.name}</option>
+            <option value={s.id}>{itemsLoc.smokers[s.id]?.name ?? s.name}</option>
           ))}
         </select>
         <p class="text-[11px] text-muted leading-tight">{d.smokerHelp}</p>
       </div>
 
-      <!-- 2. Wood Pellet Species -->
       <div class="space-y-1">
-        <label for="wood-pellet-select" class="block text-xs font-bold text-ink">
-          {d.woodLabel}
-        </label>
+        <label for="wood-pellet-select" class="block text-xs font-bold text-ink">{d.woodLabel}</label>
         <select id="wood-pellet-select" class="w-full p-2.5 rounded-xl bg-surface-soft border border-hairline text-xs font-medium text-ink focus:ring-2 focus:ring-rose-500">
           {smokerData.woodPelletProfiles.map(w => (
-            <option value={w.id}>{w.name}</option>
+            <option value={w.id}>{itemsLoc.woods[w.id] ?? w.name}</option>
           ))}
         </select>
         <p class="text-[11px] text-muted leading-tight">{d.woodHelp}</p>
       </div>
 
-      <!-- 3. Smoking Chamber Temperature -->
       <div class="space-y-1">
         <div class="flex justify-between items-center text-xs">
           <label for="chamber-temp-input" class="font-bold text-ink">{d.tempLabel}</label>
@@ -472,27 +787,24 @@ const d = DICTIONARY[lang];
         <p class="text-[11px] text-muted leading-tight">{d.tempHelp}</p>
       </div>
 
-      <!-- 4. Conveyor Transit Dwell Time -->
       <div class="space-y-1">
         <div class="flex justify-between items-center text-xs">
           <label for="transit-time-input" class="font-bold text-ink">{d.timeLabel}</label>
-          <span id="transit-time-val" class="font-mono font-bold text-rose-600">6.0 hrs</span>
+          <span id="transit-time-val" class="font-mono font-bold text-rose-600">6.0 {jsLoc.hrsUnit}</span>
         </div>
         <input type="range" id="transit-time-input" min="1.0" max="14.0" step="0.5" value="6.0" class="w-full accent-rose-600 cursor-pointer" />
         <p class="text-[11px] text-muted leading-tight">{d.timeHelp}</p>
       </div>
 
-      <!-- 5. Air-Fuel Stoichiometry (Lambda) -->
       <div class="space-y-1">
         <div class="flex justify-between items-center text-xs">
           <label for="lambda-input" class="font-bold text-ink">{d.lambdaLabel}</label>
-          <span id="lambda-val" class="font-mono font-bold text-rose-600">1.10 (Lean)</span>
+          <span id="lambda-val" class="font-mono font-bold text-rose-600">1.10 ({jsLoc.lean})</span>
         </div>
         <input type="range" id="lambda-input" min="0.60" max="1.40" step="0.05" value="1.10" class="w-full accent-rose-600 cursor-pointer" />
         <p class="text-[11px] text-muted leading-tight">{d.lambdaHelp}</p>
       </div>
 
-      <!-- 6. Meat Fat Cap Thickness -->
       <div class="space-y-1">
         <div class="flex justify-between items-center text-xs">
           <label for="fat-cap-input" class="font-bold text-ink">{d.fatCapLabel}</label>
@@ -502,25 +814,21 @@ const d = DICTIONARY[lang];
         <p class="text-[11px] text-muted leading-tight">{d.fatCapHelp}</p>
       </div>
 
-      <!-- 7. Operating Days Without Flue Cleanout -->
       <div class="space-y-1">
         <div class="flex justify-between items-center text-xs">
           <label for="creosote-days-input" class="font-bold text-ink">{d.creosoteDaysLabel}</label>
-          <span id="creosote-days-val" class="font-mono font-bold text-rose-600">14 days</span>
+          <span id="creosote-days-val" class="font-mono font-bold text-rose-600">14 {jsLoc.daysUnit}</span>
         </div>
         <input type="range" id="creosote-days-input" min="0" max="180" step="2" value="14" class="w-full accent-rose-600 cursor-pointer" />
         <p class="text-[11px] text-muted leading-tight">{d.creosoteDaysHelp}</p>
       </div>
 
-      <!-- 8. Spark Arrestor & Quench State -->
-      <div class="space-y-1">
-        <label for="spark-arrestor-select" class="block text-xs font-bold text-ink">
-          {d.sparkArrestorLabel}
-        </label>
+      <div class="space-y-1 md:col-span-2 lg:col-span-2">
+        <label for="spark-arrestor-select" class="block text-xs font-bold text-ink">{d.sparkArrestorLabel}</label>
         <select id="spark-arrestor-select" class="w-full p-2.5 rounded-xl bg-surface-soft border border-hairline text-xs font-medium text-ink focus:ring-2 focus:ring-rose-500">
-          <option value="clean_mist">Clean UL 1046 Baffle + Water Mist Header (Compliant)</option>
-          <option value="tar_clogged">Tar-Clogged Baffle Screen (50% Airflow Choked)</option>
-          <option value="bypassed_missing">Missing / Tampered Spark Screen (Illegal Bypass)</option>
+          <option value="clean_mist">{d.sparkCleanOpt}</option>
+          <option value="tar_clogged">{d.sparkCloggedOpt}</option>
+          <option value="bypassed_missing">{d.sparkMissingOpt}</option>
         </select>
         <p class="text-[11px] text-muted leading-tight">{d.sparkArrestorHelp}</p>
       </div>
@@ -529,17 +837,13 @@ const d = DICTIONARY[lang];
 
   <!-- Telemetry Cards Grid -->
   <div class="my-8 pt-6 border-t border-hairline">
-    <div class="flex items-center justify-between gap-4 mb-4">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
       <div>
-        <h3 class="text-base font-bold text-ink">
-          {d.diagnosticTitle}
-        </h3>
-        <p class="text-xs text-muted">
-          {d.diagnosticSub}
-        </p>
+        <h3 class="text-base font-bold text-ink">{d.diagnosticTitle}</h3>
+        <p class="text-xs text-muted">{d.diagnosticSub}</p>
       </div>
       <button type="button" id="copy-telemetry-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-soft hover:bg-surface-hover text-xs font-semibold text-ink border border-hairline transition-colors">
-        <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
         </svg>
         <span id="copy-btn-text">{d.copyReportBtn}</span>
@@ -547,120 +851,82 @@ const d = DICTIONARY[lang];
     </div>
 
     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-      <!-- Metric 1: BaP -->
       <div class="p-4 rounded-2xl bg-surface-soft border border-hairline">
-        <span class="block text-[11px] font-bold text-muted uppercase tracking-wider mb-1">
-          {d.bapLabel}
-        </span>
+        <span class="block text-[11px] font-bold text-muted uppercase tracking-wider mb-1">{d.bapLabel}</span>
         <div class="flex items-baseline gap-1">
           <span id="metric-bap" class="text-2xl font-black text-ink">0.82</span>
-          <span class="text-xs font-medium text-muted">μg/kg</span>
+          <span class="text-xs font-medium text-muted">µg/kg</span>
         </div>
-        <span id="badge-bap" class="inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-600">
-          PASS (&lt;2.0 μg/kg)
-        </span>
+        <span id="badge-bap" class="inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-700">{jsLoc.bapPass}</span>
       </div>
 
-      <!-- Metric 2: EFSA 4 Sum -->
       <div class="p-4 rounded-2xl bg-surface-soft border border-hairline">
-        <span class="block text-[11px] font-bold text-muted uppercase tracking-wider mb-1">
-          {d.efsa4Label}
-        </span>
+        <span class="block text-[11px] font-bold text-muted uppercase tracking-wider mb-1">{d.efsa4Label}</span>
         <div class="flex items-baseline gap-1">
           <span id="metric-efsa4" class="text-2xl font-black text-ink">4.95</span>
-          <span class="text-xs font-medium text-muted">μg/kg</span>
+          <span class="text-xs font-medium text-muted">µg/kg</span>
         </div>
-        <span id="badge-efsa4" class="inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-600">
-          PASS (&lt;12.0 μg/kg)
-        </span>
+        <span id="badge-efsa4" class="inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-700">{jsLoc.pah4Pass}</span>
       </div>
 
-      <!-- Metric 3: Chamber PAH Plume -->
       <div class="p-4 rounded-2xl bg-surface-soft border border-hairline">
-        <span class="block text-[11px] font-bold text-muted uppercase tracking-wider mb-1">
-          {d.chamberPahLabel}
-        </span>
+        <span class="block text-[11px] font-bold text-muted uppercase tracking-wider mb-1">{d.chamberPahLabel}</span>
         <div class="flex items-baseline gap-1">
           <span id="metric-chamber-pah" class="text-2xl font-black text-ink">145</span>
-          <span class="text-xs font-medium text-muted">μg/m³</span>
+          <span class="text-xs font-medium text-muted">µg/m³</span>
         </div>
-        <span id="badge-chamber-pah" class="inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/10 text-blue-600">
-          OPTIMAL
-        </span>
+        <span id="badge-chamber-pah" class="inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/10 text-blue-700">{jsLoc.plumeClean}</span>
       </div>
 
-      <!-- Metric 4: Flue Creosote Stage -->
       <div class="p-4 rounded-2xl bg-surface-soft border border-hairline">
-        <span class="block text-[11px] font-bold text-muted uppercase tracking-wider mb-1">
-          {d.creosoteLabel}
-        </span>
+        <span class="block text-[11px] font-bold text-muted uppercase tracking-wider mb-1">{d.creosoteLabel}</span>
         <div class="flex items-baseline gap-1">
-          <span id="metric-creosote-mm" class="text-2xl font-black text-ink">0.8</span>
+          <span id="metric-creosote-mm" class="text-2xl font-black text-ink">0.80</span>
           <span class="text-xs font-medium text-muted">mm</span>
         </div>
-        <span id="badge-creosote-stage" class="inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-600">
-          Stage 1 Soot
-        </span>
+        <span id="badge-creosote-stage" class="inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-700">{jsLoc.stage1}</span>
       </div>
 
-      <!-- Metric 5: NFPA 96 Fire Hazard -->
       <div class="p-4 rounded-2xl bg-surface-soft border border-hairline">
-        <span class="block text-[11px] font-bold text-muted uppercase tracking-wider mb-1">
-          {d.fireRiskLabel}
-        </span>
+        <span class="block text-[11px] font-bold text-muted uppercase tracking-wider mb-1">{d.fireRiskLabel}</span>
         <div class="flex items-baseline gap-1">
-          <span id="metric-fire-index" class="text-xl font-black text-emerald-600">LOW</span>
+          <span id="metric-fire-index" class="text-lg font-black text-emerald-700">{jsLoc.fireLow}</span>
         </div>
-        <span id="badge-spark-status" class="inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-600">
-          Arrestor Active
-        </span>
+        <span id="badge-spark-status" class="inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-700">{jsLoc.sparkActive}</span>
       </div>
 
-      <!-- Metric 6: Operator PPOM -->
       <div class="p-4 rounded-2xl bg-surface-soft border border-hairline">
-        <span class="block text-[11px] font-bold text-muted uppercase tracking-wider mb-1">
-          {d.workerPpomLabel}
-        </span>
+        <span class="block text-[11px] font-bold text-muted uppercase tracking-wider mb-1">{d.workerPpomLabel}</span>
         <div class="flex items-baseline gap-1">
           <span id="metric-worker-ppom" class="text-2xl font-black text-ink">0.06</span>
           <span class="text-xs font-medium text-muted">mg/m³</span>
         </div>
-        <span id="badge-worker-ppom" class="inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-600">
-          OSHA PEL OK
-        </span>
+        <span id="badge-worker-ppom" class="inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-700">{jsLoc.ppomOk}</span>
       </div>
     </div>
   </div>
 
   <!-- Diagnostic Evaluation Callout Box -->
   <div class="my-6 p-5 sm:p-6 rounded-2xl bg-surface-soft border border-hairline">
-    <div class="flex items-center justify-between gap-2 mb-3">
-      <span class="text-xs font-bold text-muted uppercase tracking-wider">
-        {d.complianceStatusLabel}
-      </span>
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <span class="text-xs font-bold text-muted uppercase tracking-wider">{d.complianceStatusLabel}</span>
       <span id="banner-compliance-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white">
-        FULL COMPLIANCE (EFSA 2015/1125 &amp; NFPA 96)
+        {jsLoc.bannerOk}
       </span>
     </div>
 
     <div class="space-y-2 text-xs sm:text-sm text-ink leading-relaxed">
       <p>
         <strong class="text-rose-600">{d.primaryRiskLabel}</strong>
-        <span id="diag-primary-risk" class="text-muted">
-          Controlled combustion; Benzo[a]pyrene and EFSA 4 sum remain safely beneath European Food Safety Authority limits. Flue soot accumulation within normal monthly maintenance envelope.
-        </span>
+        <span id="diag-primary-risk" class="text-muted">{jsLoc.riskOk}</span>
       </p>
       <p>
         <strong class="text-ink">{d.mechanismsLabel}</strong>
-        <span id="diag-mechanisms" class="text-muted">
-          Forced-draft excess air promotes oxidative cleavage of volatile lignin fragments. Syringol and guaiacol flavor profiles dominate over cyclized HACA pyrosynthesis. Thermophoretic soot deposition onto rendered surface lipid layer is moderated.
-        </span>
+        <span id="diag-mechanisms" class="text-muted">{jsLoc.mechOk}</span>
       </p>
       <p>
         <strong class="text-ink">{d.mitigationLabel}</strong>
-        <span id="diag-mitigation" class="text-muted">
-          Maintain forced-draft pellet pot airflow (λ ≥ 1.05). Perform standard weekly spark baffle washing and schedule monthly rotary flue scraping per NFPA 96 Chapter 14.
-        </span>
+        <span id="diag-mitigation" class="text-muted">{jsLoc.mitOk}</span>
       </p>
     </div>
   </div>
@@ -668,48 +934,32 @@ const d = DICTIONARY[lang];
   <!-- Scientific Reference & Formula Deep Dive -->
   <div class="my-8 pt-8 border-t border-hairline">
     <div class="mb-4">
-      <h3 class="text-lg font-bold text-ink">
-        {d.scienceTitle}
-      </h3>
-      <p class="text-xs text-muted">
-        {d.scienceSub}
-      </p>
+      <h3 class="text-lg font-bold text-ink">{d.scienceTitle}</h3>
+      <p class="text-xs text-muted">{d.scienceSub}</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
       <div class="p-5 rounded-2xl bg-surface-soft border border-hairline">
-        <h4 class="text-sm font-bold text-ink mb-1">
-          HACA Pyrosynthesis Ring-Closure Kinetics
-        </h4>
+        <h4 class="text-sm font-bold text-ink mb-1">{d.hacaTitle}</h4>
         <div class="p-3 my-2 rounded-xl bg-surface font-mono text-xs text-ink border border-hairline/60">
           R<sub>HACA</sub> = k<sub>0</sub> &middot; exp(-E<sub>a</sub> / RT) &middot; [C<sub>2</sub>H<sub>2</sub>] &middot; [Aromatic&bull;] &middot; (1 - &lambda;)
         </div>
-        <p class="text-xs text-muted leading-relaxed">
-          The Hydrogen Abstraction C2H2 Addition (HACA) mechanism governs the sequential formation of 4-ring (Chrysene) and 5-ring (Benzo[a]pyrene) aromatic hydrocarbons from acetylene during oxygen-starved wood pellet pyrolysis above 350°C.
-        </p>
+        <p class="text-xs text-muted leading-relaxed">{d.hacaText}</p>
       </div>
 
       <div class="p-5 rounded-2xl bg-surface-soft border border-hairline">
-        <h4 class="text-sm font-bold text-ink mb-1">
-          Junge-Pankow Gas-to-Particle Partitioning
-        </h4>
+        <h4 class="text-sm font-bold text-ink mb-1">{d.jpTitle}</h4>
         <div class="p-3 my-2 rounded-xl bg-surface font-mono text-xs text-ink border border-hairline/60">
           &Phi; = c &middot; &theta; / (p<sub>L</sub><sup>0</sup> + c &middot; &theta;) &emsp; &theta; = S<sub>part</sub> / V
         </div>
-        <p class="text-xs text-muted leading-relaxed">
-          As smoke cools from 400°C firebox to 110°C conveyor chamber, semi-volatile PAHs with low subcooled liquid vapor pressures (p<sub>L</sub><sup>0</sup>) rapidly condense onto submicron soot particulate surfaces, driving subsequent mass transfer into the meat bark fat layer.
-        </p>
+        <p class="text-xs text-muted leading-relaxed">{d.jpText}</p>
       </div>
     </div>
 
     <!-- Engineering Matrix Table -->
     <div class="mt-8">
-      <h4 class="text-sm font-bold text-ink mb-1">
-        {d.tableTitle}
-      </h4>
-      <p class="text-xs text-muted mb-3">
-        {d.tableSub}
-      </p>
+      <h4 class="text-sm font-bold text-ink mb-1">{d.tableTitle}</h4>
+      <p class="text-xs text-muted mb-3">{d.tableSub}</p>
       <div class="overflow-x-auto rounded-2xl border border-hairline">
         <table class="w-full text-left text-xs">
           <thead class="bg-surface-soft border-b border-hairline text-muted font-bold uppercase tracking-wider text-[11px]">
@@ -725,11 +975,11 @@ const d = DICTIONARY[lang];
           <tbody class="divide-y divide-hairline">
             {smokerData.smokerArchitectures.map(s => (
               <tr class="hover:bg-surface-hover/50 transition-colors">
-                <td class="p-3 font-semibold text-ink">{s.name}</td>
-                <td class="p-3 text-muted">{s.classification}</td>
+                <td class="p-3 font-semibold text-ink">{itemsLoc.smokers[s.id]?.name ?? s.name}</td>
+                <td class="p-3 text-muted">{itemsLoc.smokers[s.id]?.classification ?? s.classification}</td>
                 <td class="p-3 font-mono text-ink">{s.chamberVolumeCuFt} ft³</td>
                 <td class="p-3 text-muted">{s.beltWidthInches}" &times; {s.beltTravelLengthFt} ft</td>
-                <td class="p-3 text-muted">{s.burners}</td>
+                <td class="p-3 text-muted">{itemsLoc.smokers[s.id]?.burners ?? s.burners}</td>
                 <td class="p-3 font-mono text-ink">{s.airflowCfm} CFM</td>
               </tr>
             ))}
@@ -740,12 +990,8 @@ const d = DICTIONARY[lang];
 
     <!-- Mandatory Directives Grid -->
     <div class="mt-8 pt-6 border-t border-hairline">
-      <h4 class="text-sm font-bold text-ink mb-1">
-        {d.rulesTitle}
-      </h4>
-      <p class="text-xs text-muted mb-4">
-        {d.rulesSub}
-      </p>
+      <h4 class="text-sm font-bold text-ink mb-1">{d.rulesTitle}</h4>
+      <p class="text-xs text-muted mb-4">{d.rulesSub}</p>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="p-4 rounded-xl bg-surface-soft border border-hairline">
           <h5 class="text-xs font-bold text-ink mb-1">{d.rule1Title}</h5>
@@ -765,17 +1011,56 @@ const d = DICTIONARY[lang];
         </div>
       </div>
     </div>
+
+    <!-- Cross-Linked Allowlisted Tools -->
+    <div class="mt-8 pt-6 border-t border-hairline">
+      <h4 class="text-sm font-bold text-ink mb-1">{d.relatedTitle}</h4>
+      <p class="text-xs text-muted mb-4">{d.relatedSub}</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {relatedTools.map(rt => (
+          <a
+            href={`${toolPrefix}${rt.slug}/`}
+            class="p-3.5 rounded-xl bg-surface-soft border border-hairline hover:border-rose-500/50 transition-colors block"
+          >
+            <div class="text-xs font-bold text-ink">{rt.label}</div>
+            <div class="text-[11px] text-muted mt-0.5">{rt.desc}</div>
+          </a>
+        ))}
+      </div>
+    </div>
   </div>
 </div>
 
 <script>
   import smokerData from '../data/conveyor-smoker-pah-data.json';
 
+  const BADGE_CLASSES = {
+    emerald: 'inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-700',
+    amber: 'inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/10 text-amber-700',
+    rose: 'inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/10 text-rose-700',
+    blue: 'inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/10 text-blue-700'
+  } as const;
+
+  const VALUE_CLASSES = {
+    emerald: 'text-lg font-black text-emerald-700',
+    amber: 'text-lg font-black text-amber-700',
+    rose: 'text-lg font-black text-rose-700'
+  } as const;
+
+  type Tone = keyof typeof VALUE_CLASSES;
+
+  function fmt(template: string, vars: Record<string, string>) {
+    return Object.entries(vars).reduce((acc, [k, v]) => acc.replaceAll(`{${k}}`, v), template);
+  }
+
   function initSmokerModeler() {
     const root = document.getElementById('conveyor-smoker-tool-root');
-    if (!root) return;
+    if (!root || root.dataset.initialized === 'true') return;
+    root.dataset.initialized = 'true';
 
-    // Elements
+    const i18nEl = root.querySelector('script[data-smoker-i18n]');
+    const L: Record<string, string> = i18nEl ? JSON.parse(i18nEl.textContent || '{}') : {};
+
     const smokerSelect = document.getElementById('smoker-model-select') as HTMLSelectElement;
     const woodSelect = document.getElementById('wood-pellet-select') as HTMLSelectElement;
     const tempInput = document.getElementById('chamber-temp-input') as HTMLInputElement;
@@ -790,7 +1075,6 @@ const d = DICTIONARY[lang];
     const creosoteDaysVal = document.getElementById('creosote-days-val');
     const sparkSelect = document.getElementById('spark-arrestor-select') as HTMLSelectElement;
 
-    // Metrics
     const metricBap = document.getElementById('metric-bap');
     const badgeBap = document.getElementById('badge-bap');
     const metricEfsa4 = document.getElementById('metric-efsa4');
@@ -804,13 +1088,11 @@ const d = DICTIONARY[lang];
     const metricWorkerPpom = document.getElementById('metric-worker-ppom');
     const badgeWorkerPpom = document.getElementById('badge-worker-ppom');
 
-    // Diagnostic Banner
     const complianceBadge = document.getElementById('banner-compliance-badge');
     const diagPrimaryRisk = document.getElementById('diag-primary-risk');
     const diagMechanisms = document.getElementById('diag-mechanisms');
     const diagMitigation = document.getElementById('diag-mitigation');
 
-    // Copy Button
     const copyBtn = document.getElementById('copy-telemetry-btn');
     const copyText = document.getElementById('copy-btn-text');
 
@@ -824,301 +1106,261 @@ const d = DICTIONARY[lang];
       const creosoteDays = parseFloat(creosoteDaysInput.value);
       const sparkState = sparkSelect.value;
 
-      // Update Labels
       if (tempVal) tempVal.textContent = `${chamberTempF} °F`;
-      if (timeVal) timeVal.textContent = `${transitHours.toFixed(1)} hrs`;
+      if (timeVal) timeVal.textContent = `${transitHours.toFixed(1)} ${L.hrsUnit || 'hrs'}`;
       if (lambdaVal) {
-        let label = 'Stoichiometric';
-        if (lambda < 0.95) label = 'Rich / Smoldering';
-        else if (lambda > 1.05) label = 'Lean / Forced Draft';
+        let label = L.stoich || 'Stoichiometric';
+        if (lambda < 0.95) label = L.rich || 'Rich / Smoldering';
+        else if (lambda > 1.05) label = L.lean || 'Lean / Forced Draft';
         lambdaVal.textContent = `${lambda.toFixed(2)} (${label})`;
       }
       if (fatCapVal) fatCapVal.textContent = `${fatCapMm} mm`;
-      if (creosoteDaysVal) creosoteDaysVal.textContent = `${creosoteDays} days`;
+      if (creosoteDaysVal) creosoteDaysVal.textContent = `${creosoteDays} ${L.daysUnit || 'days'}`;
 
-      // Find datasets
       const smoker = smokerData.smokerArchitectures.find(s => s.id === smokerId) || smokerData.smokerArchitectures[0];
       const wood = smokerData.woodPelletProfiles.find(w => w.id === woodId) || smokerData.woodPelletProfiles[0];
 
-      // 1. Firebox PAH Generation (HACA Mechanism)
-      // Lignin multiplier relative to baseline 24%
       const ligninFactor = wood.ligninContentPct / 24.0;
-      // Oxygen starvation factor: if lambda < 1.0, formation multiplies exponentially
-      let oxygenFactor = 1.0;
-      if (lambda < 1.0) {
-        oxygenFactor = 1.0 + Math.pow((1.0 - lambda) * 4.2, 1.8);
-      } else {
-        oxygenFactor = Math.max(0.4, 1.0 - (lambda - 1.0) * 0.7);
-      }
+      const oxygenFactor = lambda < 1.0
+        ? 1.0 + Math.pow((1.0 - lambda) * 4.2, 1.8)
+        : Math.max(0.4, 1.0 - (lambda - 1.0) * 0.7);
+      const thermalFactor = Math.exp(-Math.pow(wood.pyrolysisTempOptimalC - 410, 2) / 32000);
 
-      // Pyrolysis temperature response curve centered around 420°C
-      const fireboxTempC = wood.pyrolysisTempOptimalC;
-      const thermalFactor = Math.exp(-Math.pow(fireboxTempC - 410, 2) / 32000);
-
-      // Raw smoke chamber PAH aerosol concentration (μg/m³)
-      const baseChamberPah = 120.0;
-      const chamberPah = baseChamberPah * ligninFactor * oxygenFactor * thermalFactor * (smoker.smokeRecirculationPct / 45.0);
-
-      // 2. Meat Bark Deposition & Partitioning
-      // Chamber temp effect: lower temp increases gas-to-particle condensation (Junge-Pankow)
+      const chamberPah = 120.0 * ligninFactor * oxygenFactor * thermalFactor * (smoker.smokeRecirculationPct / 45.0);
       const condensationFactor = 1.0 + Math.max(0, (260 - chamberTempF) / 100);
-      // Fat cap lipophilic uptake: fat absorbs PAHs with high partition coefficient
       const fatFactor = 1.0 + (fatCapMm / 15.0) * 1.35;
-      // Transit time accumulation (saturation curve)
       const timeSaturation = 1.0 - Math.exp(-transitHours / 5.2);
 
-      // Meat BaP concentration (μg/kg wet weight) - EFSA limit is 2.0 μg/kg
-      const baseBaP = 0.42;
-      const meatBaP = baseBaP * (chamberPah / 100.0) * condensationFactor * fatFactor * (timeSaturation * 2.8);
-      
-      // Sum of EFSA 4 PAHs: typically 5.4x to 6.8x BaP depending on wood resin
+      const meatBaP = 0.42 * (chamberPah / 100.0) * condensationFactor * fatFactor * (timeSaturation * 2.8);
       const efsa4Ratio = 5.2 + (wood.ligninContentPct / 10.0);
       const meatEfsa4 = meatBaP * efsa4Ratio;
 
-      // 3. Flue Creosote Accumulation
-      // Creosote accumulation rate in oz/hr
-      const baseCreosoteOzHr = smoker.creosoteAccumulationRateOzHr;
       const creosoteWoodFactor = wood.ligninContentPct / 22.0;
-      const creosoteSmokeFactor = (lambda < 1.0) ? (1.0 + (1.0 - lambda) * 2.0) : 0.85;
-      const dailyOzAccum = baseCreosoteOzHr * 14.0 * creosoteWoodFactor * creosoteSmokeFactor;
-      const totalOzAccum = (dailyOzAccum * creosoteDays) / 16.0; // lbs
-
-      // Thickness in mm (approx 0.12 mm per operating week under standard load)
+      const creosoteSmokeFactor = lambda < 1.0 ? (1.0 + (1.0 - lambda) * 2.0) : 0.85;
       let creosoteThicknessMm = (creosoteDays * 0.055) * (creosoteWoodFactor * creosoteSmokeFactor);
       if (smoker.id === 'unmaintained_soot_choked_conveyor_pit') {
         creosoteThicknessMm += 2.8;
       }
 
-      // Stage classification
-      let creosoteStage = 'Stage 1: Flaky Soot';
-      let creosoteColor = 'emerald';
+      let creosoteStage = L.stage1 || 'Stage 1: Flaky Soot';
+      let creosoteTone: Tone = 'emerald';
       if (creosoteThicknessMm >= 3.18) {
-        creosoteStage = 'Stage 3: Glazed Pitch (Hazard)';
-        creosoteColor = 'rose';
-      } else if (creosoteThicknessMm >= 1.27) {
-        creosoteStage = 'Stage 2: Tarry Crust (Warning)';
-        creosoteColor = 'amber';
+        creosoteStage = L.stage3 || 'Stage 3: Glazed Pitch (≥3.18 mm)';
+        creosoteTone = 'rose';
+      } else if (creosoteThicknessMm >= 2.0) {
+        creosoteStage = L.stage2 || 'Stage 2: Duct Clean Trigger (≥2.0 mm)';
+        creosoteTone = 'amber';
       }
 
-      // 4. Fire Hazard Rating
-      let fireHazard = 'LOW';
-      let fireColor = 'emerald';
-      let sparkBadgeText = 'Arrestor Active';
-      let sparkBadgeColor = 'emerald';
+      let fireHazard = L.fireLow || 'LOW';
+      let fireTone: Tone = 'emerald';
+      let sparkBadgeText = L.sparkActive || 'Arrestor Active';
+      let sparkTone: Tone = 'emerald';
 
       if (sparkState === 'bypassed_missing') {
-        sparkBadgeText = 'ARRESTOR MISSING';
-        sparkBadgeColor = 'rose';
-        fireHazard = creosoteThicknessMm > 1.27 ? 'CRITICAL DEFECT' : 'HIGH';
-        fireColor = 'rose';
+        sparkBadgeText = L.sparkMissing || 'ARRESTOR MISSING';
+        sparkTone = 'rose';
+        fireHazard = creosoteThicknessMm >= 2.0 ? (L.fireCrit || 'CRITICAL DEFECT') : (L.fireHigh || 'HIGH FLUE RISK');
+        fireTone = 'rose';
       } else if (sparkState === 'tar_clogged') {
-        sparkBadgeText = 'Arrestor Clogged';
-        sparkBadgeColor = 'amber';
-        fireHazard = creosoteThicknessMm > 2.0 ? 'SEVERE RISK' : 'MODERATE';
-        fireColor = 'amber';
-      } else {
-        if (creosoteThicknessMm >= 3.18) {
-          fireHazard = 'HIGH FLUE RISK';
-          fireColor = 'amber';
-        }
+        sparkBadgeText = L.sparkClogged || 'Arrestor Clogged';
+        sparkTone = 'amber';
+        fireHazard = creosoteThicknessMm >= 2.0 ? (L.fireSevere || 'SEVERE RISK') : (L.fireMod || 'MODERATE');
+        fireTone = creosoteThicknessMm >= 3.18 ? 'rose' : 'amber';
+      } else if (creosoteThicknessMm >= 3.18) {
+        fireHazard = L.fireHigh || 'HIGH FLUE RISK';
+        fireTone = 'rose';
+      } else if (creosoteThicknessMm >= 2.0) {
+        fireHazard = L.fireMod || 'MODERATE';
+        fireTone = 'amber';
       }
 
-      // 5. Worker Breathing Zone PPOM (mg/m³) - OSHA PEL is 0.20 mg/m³
       const roomDraftLoss = (4500 - smoker.airflowCfm) / 4500;
       const workerPpom = Math.max(0.02, 0.04 + (chamberPah / 2500.0) * Math.max(0.2, roomDraftLoss) * (lambda < 0.9 ? 1.8 : 1.0));
 
-      // Render Telemetry
       if (metricBap) metricBap.textContent = meatBaP.toFixed(2);
       if (badgeBap) {
         if (meatBaP > 2.0) {
-          badgeBap.textContent = 'FAIL (>2.0 μg/kg)';
-          badgeBap.className = 'inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/10 text-rose-600';
+          badgeBap.textContent = L.bapFail || 'FAIL (>2.0 µg/kg)';
+          badgeBap.className = BADGE_CLASSES.rose;
         } else if (meatBaP > 1.5) {
-          badgeBap.textContent = 'MARGINAL (<2.0 μg/kg)';
-          badgeBap.className = 'inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/10 text-amber-600';
+          badgeBap.textContent = L.bapMarginal || 'MARGINAL (≤2.0 µg/kg)';
+          badgeBap.className = BADGE_CLASSES.amber;
         } else {
-          badgeBap.textContent = 'PASS (<2.0 μg/kg)';
-          badgeBap.className = 'inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-600';
+          badgeBap.textContent = L.bapPass || 'PASS (≤2.0 µg/kg)';
+          badgeBap.className = BADGE_CLASSES.emerald;
         }
       }
 
       if (metricEfsa4) metricEfsa4.textContent = meatEfsa4.toFixed(2);
       if (badgeEfsa4) {
         if (meatEfsa4 > 12.0) {
-          badgeEfsa4.textContent = 'FAIL (>12.0 μg/kg)';
-          badgeEfsa4.className = 'inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/10 text-rose-600';
+          badgeEfsa4.textContent = L.pah4Fail || 'FAIL (>12.0 µg/kg)';
+          badgeEfsa4.className = BADGE_CLASSES.rose;
         } else if (meatEfsa4 > 9.0) {
-          badgeEfsa4.textContent = 'MARGINAL (<12.0 μg/kg)';
-          badgeEfsa4.className = 'inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/10 text-amber-600';
+          badgeEfsa4.textContent = L.pah4Marginal || 'MARGINAL (≤12.0 µg/kg)';
+          badgeEfsa4.className = BADGE_CLASSES.amber;
         } else {
-          badgeEfsa4.textContent = 'PASS (<12.0 μg/kg)';
-          badgeEfsa4.className = 'inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-600';
+          badgeEfsa4.textContent = L.pah4Pass || 'PASS (≤12.0 µg/kg)';
+          badgeEfsa4.className = BADGE_CLASSES.emerald;
         }
       }
 
       if (metricChamberPah) metricChamberPah.textContent = Math.round(chamberPah).toString();
       if (badgeChamberPah) {
         if (chamberPah > 300) {
-          badgeChamberPah.textContent = 'HEAVY SOOT DENSE';
-          badgeChamberPah.className = 'inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/10 text-rose-600';
+          badgeChamberPah.textContent = L.plumeHeavy || 'HEAVY SOOT DENSE';
+          badgeChamberPah.className = BADGE_CLASSES.rose;
         } else if (chamberPah > 180) {
-          badgeChamberPah.textContent = 'ELEVATED PLUME';
-          badgeChamberPah.className = 'inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/10 text-amber-600';
+          badgeChamberPah.textContent = L.plumeElevated || 'ELEVATED PLUME';
+          badgeChamberPah.className = BADGE_CLASSES.amber;
         } else {
-          badgeChamberPah.textContent = 'CLEAN SMOKE PLUME';
-          badgeChamberPah.className = 'inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/10 text-blue-600';
+          badgeChamberPah.textContent = L.plumeClean || 'CLEAN SMOKE PLUME';
+          badgeChamberPah.className = BADGE_CLASSES.blue;
         }
       }
 
       if (metricCreosoteMm) metricCreosoteMm.textContent = creosoteThicknessMm.toFixed(2);
       if (badgeCreosoteStage) {
         badgeCreosoteStage.textContent = creosoteStage;
-        badgeCreosoteStage.className = `inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-${creosoteColor}-500/10 text-${creosoteColor}-600`;
+        badgeCreosoteStage.className = BADGE_CLASSES[creosoteTone];
       }
 
       if (metricFireIndex) {
         metricFireIndex.textContent = fireHazard;
-        metricFireIndex.className = `text-xl font-black text-${fireColor}-600`;
+        metricFireIndex.className = VALUE_CLASSES[fireTone];
       }
       if (badgeSparkStatus) {
         badgeSparkStatus.textContent = sparkBadgeText;
-        badgeSparkStatus.className = `inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-${sparkBadgeColor}-500/10 text-${sparkBadgeColor}-600`;
+        badgeSparkStatus.className = BADGE_CLASSES[sparkTone];
       }
 
       if (metricWorkerPpom) metricWorkerPpom.textContent = workerPpom.toFixed(2);
       if (badgeWorkerPpom) {
         if (workerPpom > 0.20) {
-          badgeWorkerPpom.textContent = 'OSHA PEL EXCEEDED';
-          badgeWorkerPpom.className = 'inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/10 text-rose-600';
+          badgeWorkerPpom.textContent = L.ppomFail || 'OSHA PEL (>0.20)';
+          badgeWorkerPpom.className = BADGE_CLASSES.rose;
+        } else if (workerPpom > 0.10) {
+          badgeWorkerPpom.textContent = L.ppomNiosh || 'NIOSH REL (>0.10)';
+          badgeWorkerPpom.className = BADGE_CLASSES.amber;
         } else {
-          badgeWorkerPpom.textContent = 'OSHA PEL OK';
-          badgeWorkerPpom.className = 'inline-block mt-2 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-600';
+          badgeWorkerPpom.textContent = L.ppomOk || 'OSHA & NIOSH OK';
+          badgeWorkerPpom.className = BADGE_CLASSES.emerald;
         }
       }
 
-      // Comprehensive Compliance Banner & Diagnostic Guidance
       const isEfsaPassing = meatBaP <= 2.0 && meatEfsa4 <= 12.0;
-      const isFireSafe = fireHazard === 'LOW' && creosoteThicknessMm < 3.18 && sparkState === 'clean_mist';
-      const isWorkerSafe = workerPpom <= 0.20;
+      const isFireSafe = creosoteThicknessMm < 2.0 && sparkState === 'clean_mist';
+      const isWorkerSafe = workerPpom <= 0.10;
 
       if (complianceBadge) {
         if (isEfsaPassing && isFireSafe && isWorkerSafe) {
-          complianceBadge.textContent = 'FULL COMPLIANCE (EFSA 2015/1125 & NFPA 96)';
+          complianceBadge.textContent = L.bannerOk || 'FULL COMPLIANCE (EU 2023/915 & NFPA 96)';
           complianceBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white';
-        } else if (!isEfsaPassing && isFireSafe) {
-          complianceBadge.textContent = 'NON-COMPLIANT: TOXICOLOGICAL PAH EXCEEDANCE';
-          complianceBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-600 text-white';
         } else if (!isFireSafe) {
-          complianceBadge.textContent = 'NON-COMPLIANT: NFPA 96 CHIMNEY FIRE HAZARD';
+          complianceBadge.textContent = L.bannerFire || 'NON-COMPLIANT: NFPA 96 CHIMNEY FIRE HAZARD';
           complianceBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-700 text-white';
+        } else if (!isEfsaPassing) {
+          complianceBadge.textContent = L.bannerPah || 'NON-COMPLIANT: PAH LIMIT EXCEEDANCE';
+          complianceBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-600 text-white';
         } else {
-          complianceBadge.textContent = 'WARNING: OCCUPATIONAL HEALTH THRESHOLD BREACH';
+          complianceBadge.textContent = L.bannerWorker || 'WARNING: OCCUPATIONAL CTPV THRESHOLD EXCEEDED';
           complianceBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-600 text-white';
         }
       }
 
+      const vars = {
+        bap: meatBaP.toFixed(2),
+        pah4: meatEfsa4.toFixed(2),
+        lam: lambda.toFixed(2),
+        wood: woodSelect.options[woodSelect.selectedIndex]?.text || wood.name,
+        fat: String(fatCapMm),
+        hrs: transitHours.toFixed(1),
+        mm: creosoteThicknessMm.toFixed(2),
+        days: String(creosoteDays),
+        ppom: workerPpom.toFixed(2)
+      };
+
       if (diagPrimaryRisk && diagMechanisms && diagMitigation) {
-        if (!isEfsaPassing) {
-          diagPrimaryRisk.textContent = `Carcinogenic Benzo[a]pyrene (${meatBaP.toFixed(2)} μg/kg) or EFSA 4 sum (${meatEfsa4.toFixed(2)} μg/kg) exceeds statutory EU limits. Product violates food safety standards.`;
-          diagMechanisms.textContent = `Severe oxygen starvation (λ = ${lambda.toFixed(2)}) drives radical acetylene HACA cyclization in ${wood.name}. High fat cap (${fatCapMm} mm) acts as a lipophilic sink for condensable aromatic aerosols over ${transitHours.toFixed(1)} transit hours.`;
-          diagMitigation.textContent = 'Immediately increase forced-draft blower air (λ ≥ 1.05), reduce dwell time under direct smoke, trim excessive subcutaneous fat, or transition to lower-lignin hardwood pellets (e.g. Texas Post Oak or Applewood).';
-        } else if (!isFireSafe) {
-          diagPrimaryRisk.textContent = `Chimney autoignition hazard detected. Flue creosote thickness (${creosoteThicknessMm.toFixed(2)} mm) exceeds NFPA 96 Chapter 14 limits or spark arrestor is compromised.`;
-          diagMechanisms.textContent = `Condensed pyroligneous acids and wood tar have accumulated over ${creosoteDays} operating days. Saturated creosote auto-ignites at 450°C and can ignite roof structures with 1,100°C flue fires.`;
-          diagMitigation.textContent = 'Shut down conveyor smoker immediately. Perform complete mechanical rotary duct scraping and restore UL 1046 certified spark arrestor with functioning water mist quench header.';
+        if (!isFireSafe) {
+          diagPrimaryRisk.textContent = fmt(L.riskFire || '', vars);
+          diagMechanisms.textContent = fmt(L.mechFire || '', vars);
+          diagMitigation.textContent = fmt(L.mitFire || '', vars);
+        } else if (!isEfsaPassing) {
+          diagPrimaryRisk.textContent = fmt(L.riskPah || '', vars);
+          diagMechanisms.textContent = fmt(L.mechPah || '', vars);
+          diagMitigation.textContent = fmt(L.mitPah || '', vars);
+        } else if (!isWorkerSafe) {
+          diagPrimaryRisk.textContent = fmt(L.riskWorker || '', vars);
+          diagMechanisms.textContent = fmt(L.mechWorker || '', vars);
+          diagMitigation.textContent = fmt(L.mitWorker || '', vars);
         } else {
-          diagPrimaryRisk.textContent = 'Controlled combustion; Benzo[a]pyrene and EFSA 4 sum remain safely beneath European Food Safety Authority limits. Flue soot accumulation within normal monthly maintenance envelope.';
-          diagMechanisms.textContent = 'Forced-draft excess air promotes oxidative cleavage of volatile lignin fragments. Syringol and guaiacol flavor profiles dominate over cyclized HACA pyrosynthesis. Thermophoretic soot deposition onto rendered surface lipid layer is moderated.';
-          diagMitigation.textContent = 'Maintain forced-draft pellet pot airflow (λ ≥ 1.05). Perform standard weekly spark baffle washing and schedule monthly rotary flue scraping per NFPA 96 Chapter 14.';
+          diagPrimaryRisk.textContent = fmt(L.riskOk || '', vars);
+          diagMechanisms.textContent = fmt(L.mechOk || '', vars);
+          diagMitigation.textContent = fmt(L.mitOk || '', vars);
         }
       }
     }
 
-    // Attach Event Listeners
     [smokerSelect, woodSelect, tempInput, timeInput, lambdaInput, fatCapInput, creosoteDaysInput, sparkSelect].forEach(el => {
       if (el) el.addEventListener('input', calculate);
     });
 
-    // Preset handlers
-    const presetBtns = root.querySelectorAll('button[data-preset]');
-    presetBtns.forEach(btn => {
+    root.querySelectorAll('button[data-preset]').forEach(btn => {
       btn.addEventListener('click', () => {
         const p = btn.getAttribute('data-preset');
         if (p === 'brisket') {
           smokerSelect.value = 'industrial_continuous_mesh_conveyor_smoker';
           woodSelect.value = 'post_oak_hardwood_pellets';
-          tempInput.value = '225';
-          timeInput.value = '8.0';
-          lambdaInput.value = '1.15';
-          fatCapInput.value = '6';
-          creosoteDaysInput.value = '10';
-          sparkSelect.value = 'clean_mist';
+          tempInput.value = '225'; timeInput.value = '8.0'; lambdaInput.value = '1.15';
+          fatCapInput.value = '6'; creosoteDaysInput.value = '10'; sparkSelect.value = 'clean_mist';
         } else if (p === 'fouled') {
           smokerSelect.value = 'commercial_carousel_rotary_conveyor_smoker';
           woodSelect.value = 'hickory_hardwood_pellets';
-          tempInput.value = '210';
-          timeInput.value = '12.0';
-          lambdaInput.value = '0.65';
-          fatCapInput.value = '12';
-          creosoteDaysInput.value = '45';
-          sparkSelect.value = 'clean_mist';
+          tempInput.value = '210'; timeInput.value = '12.0'; lambdaInput.value = '0.65';
+          fatCapInput.value = '12'; creosoteDaysInput.value = '25'; sparkSelect.value = 'clean_mist';
         } else if (p === 'creosote') {
           smokerSelect.value = 'unmaintained_soot_choked_conveyor_pit';
           woodSelect.value = 'mesquite_hardwood_pellets';
-          tempInput.value = '260';
-          timeInput.value = '6.0';
-          lambdaInput.value = '0.75';
-          fatCapInput.value = '8';
-          creosoteDaysInput.value = '90';
-          sparkSelect.value = 'tar_clogged';
+          tempInput.value = '260'; timeInput.value = '6.0'; lambdaInput.value = '0.75';
+          fatCapInput.value = '8'; creosoteDaysInput.value = '90'; sparkSelect.value = 'tar_clogged';
         } else if (p === 'poultry') {
           smokerSelect.value = 'compact_countertop_conveyor_charcuterie_smoker';
           woodSelect.value = 'applewood_fruitwood_pellets';
-          tempInput.value = '240';
-          timeInput.value = '2.5';
-          lambdaInput.value = '1.20';
-          fatCapInput.value = '1';
-          creosoteDaysInput.value = '5';
-          sparkSelect.value = 'clean_mist';
+          tempInput.value = '240'; timeInput.value = '2.5'; lambdaInput.value = '1.20';
+          fatCapInput.value = '1'; creosoteDaysInput.value = '5'; sparkSelect.value = 'clean_mist';
         }
         calculate();
       });
     });
 
-    // Copy Telemetry
     if (copyBtn && copyText) {
       copyBtn.addEventListener('click', () => {
-        const report = `=== COMMERCIAL CONVEYOR SMOKER PAH & CREOSOTE TELEMETRY ===
-Smoker Model: ${smokerSelect.options[smokerSelect.selectedIndex].text}
-Wood Pellet Fuel: ${woodSelect.options[woodSelect.selectedIndex].text}
-Chamber Temperature: ${tempInput.value} °F
-Transit Dwell Time: ${timeInput.value} Hours
-Air-Fuel Stoichiometry (Lambda): ${lambdaInput.value}
-Meat Fat Cap: ${fatCapInput.value} mm
-Days Since Flue Sweep: ${creosoteDaysInput.value} Days
-Spark Arrestor: ${sparkSelect.options[sparkSelect.selectedIndex].text}
-
--- RESULTS --
-Meat Bark Benzo[a]pyrene (BaP): ${metricBap?.textContent} μg/kg (EFSA Limit: 2.0 μg/kg)
-Sum of EFSA 4 PAHs: ${metricEfsa4?.textContent} μg/kg (EFSA Limit: 12.0 μg/kg)
-Chamber Smoke Plume PAH: ${metricChamberPah?.textContent} μg/m³
-Flue Creosote Thickness: ${metricCreosoteMm?.textContent} mm (${badgeCreosoteStage?.textContent})
-Flue Fire Hazard Rating: ${metricFireIndex?.textContent}
-Worker Breathing Zone PPOM: ${metricWorkerPpom?.textContent} mg/m³ (OSHA PEL: 0.20 mg/m³)
-Compliance Status: ${complianceBadge?.textContent}
-===========================================================`;
-
-        navigator.clipboard.writeText(report).then(() => {
-          const original = copyText.textContent;
-          copyText.textContent = 'Copied!';
-          setTimeout(() => {
-            copyText.textContent = original;
-          }, 2000);
-        });
+        const report = `${L.repTitle || '=== COMMERCIAL CONVEYOR SMOKER TELEMETRY ==='}
+Smoker: ${smokerSelect.options[smokerSelect.selectedIndex]?.text || ''}
+Wood: ${woodSelect.options[woodSelect.selectedIndex]?.text || ''}
+Chamber Temp: ${tempInput.value} °F | Dwell: ${timeInput.value} ${L.hrsUnit || 'hrs'} | Lambda: ${lambdaInput.value}
+Fat Cap: ${fatCapInput.value} mm | Days Since Cleanout: ${creosoteDaysInput.value} ${L.daysUnit || 'days'}
+BaP: ${metricBap?.textContent} µg/kg (EU 2023/915: ≤2.0) | PAH4: ${metricEfsa4?.textContent} µg/kg (≤12.0)
+Chamber PAH: ${metricChamberPah?.textContent} µg/m³ | Creosote: ${metricCreosoteMm?.textContent} mm (${badgeCreosoteStage?.textContent})
+Fire Risk: ${metricFireIndex?.textContent} | CTPV: ${metricWorkerPpom?.textContent} mg/m³ (OSHA 0.20 / NIOSH 0.10)
+Status: ${complianceBadge?.textContent}`;
+        const orig = copyText.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(report).then(() => {
+            copyText.textContent = L.copied || 'Copied!';
+            setTimeout(() => { copyText.textContent = orig; }, 2000);
+          }).catch(() => {
+            copyText.textContent = L.copyErr || 'Copy unavailable';
+            setTimeout(() => { copyText.textContent = orig; }, 2000);
+          });
+        } else {
+          copyText.textContent = L.copyErr || 'Copy unavailable';
+          setTimeout(() => { copyText.textContent = orig; }, 2000);
+        }
       });
     }
 
-    // Initial run
     calculate();
   }
 
