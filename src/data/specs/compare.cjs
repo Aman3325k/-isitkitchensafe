@@ -5406,5 +5406,85 @@ module.exports = {
           "parameter": "Direct Broiler & High-Heat Grate Selection Rule",
           "guideline": "Use bare 304/316 stainless steel or cast iron under broilers and direct flames; never place PTFE mats/grates above 260°C (500°F)."
       }
+  },
+  "gas-rotisserie-oven-vs-electric-rotisserie-oven-pah": {
+      "materialThermal": {
+          "property": "Gas Infrared Radiant Flame vs. Shielded Electric Convection",
+          "threshold": "Fat Autoignition: 360°C–390°C | NFPA 96 Duct: 0.078 in (2,000 µm) | ≥1,500 FPM",
+          "details": "Direct lipid contact on >500°C gas emitters accelerates PAH pyrolysis and thermophoretic duct creosote below 1,500 FPM; electric units cut combustion NO2/CO."
+      },
+      "safetyStandard": {
+          "organization": "NFPA / EU / OSHA / NIOSH / FDA",
+          "standard": "NFPA 96 (2024) Table 12.4, Reg. (EU) 2023/915, UL 300 & FDA § 4-301.14 / 4-204.11 / 4-202.18",
+          "citation": "Governs grease depth triggers (≤50 µm residual), standard smoked meat BaP/PAH4 limits (2.0 / 12.0 µg/kg), and CTPV/acrolein worker limits."
+      },
+      "applianceSpecs": {
+          "parameter": "Commercial Rotisserie Exhaust & Inspection Standard",
+          "guideline": "Maintain ≥1,500 FPM Type I capture, daily drain flushing, seated UL 1046 baffles, and active UL 300 suppression; swap cracked ceramic emitters promptly."
+      }
+  },
+  "sealed-personal-blender-cup-vs-vented-pitcher-blender": {
+      "materialThermal": {
+          "property": "Unvented Sealed Pressure Vessel vs. Atmospheric Vented Pitcher",
+          "threshold": "≤1 min blend limit | ZERO hot/warm/CO2 liquids | 330+ injuries (CPSC #27-122)",
+          "details": "Friction heat and rim dents/chips/notches on sealed screw-on cups cause over-pressurization and forcible blade-cup separation during operation."
+      },
+      "safetyStandard": {
+          "organization": "CPSC / Capital Brands",
+          "standard": "CPSC Recall #27-122 (Dec 10, 2026) — Nutribullet 600W & 900W",
+          "citation": "Covers ~31.5M U.S. (+~782,914 Canada) units sold Mar 2012–Nov 2026; 1,350+ incident reports and 330+ cut/burn injuries."
+      },
+      "applianceSpecs": {
+          "parameter": "Safe Personal Blender Inspection & Claim Protocol",
+          "guideline": "Inspect rims under bright light, blend cold ingredients ≤1 min, keep damaged cups for photo claim at Nutribullet.com / 866-204-6110."
+      }
+  },
+  "spring-loaded-french-door-oven-vs-drop-down-air-fryer-oven": {
+      "materialThermal": {
+          "property": "Spring-Loaded Dual French Hinge vs. Gravity-Assisted Bottom Hinge",
+          "threshold": "Operating Temp: ~200°C (400°F) | GTF7530: 57 incidents / 40 wrist-hand burns",
+          "details": "Slight elbow/utensil bump past spring detent snaps hot glass edges across forearms; bottom-hinged stops resist accidental horizontal closure."
+      },
+      "safetyStandard": {
+          "organization": "CPSC / Gourmia",
+          "standard": "CPSC Recall #27-069 (Nov 2026) — Model GTF7530 (UPC 810002862779)",
+          "citation": "Covers ~176,000 (175,951) Target-exclusive units (Oct 2021–June 2026); free mail-in doorstop kit vs. Oct 2026 Kalorik MAXX disposal warning."
+      },
+      "applianceSpecs": {
+          "parameter": "Countertop Oven Burn-Prevention & Remedy Protocol",
+          "guideline": "Order free kit at gourmia.com/recall.asp or 888-834-0092; use forearm-length oven mitts and verify open-door detents before reaching in."
+      }
+  },
+  "water-bath-grease-trough-vs-dry-drip-pan-rotisserie": {
+      "materialThermal": {
+          "property": "Water-Buffered Draining Trough vs. Static Radiant Dry Fat Pool",
+          "threshold": "Flash: 315°C–330°C | Autoignition: 360°C–390°C | Drain Volume Risk: 10–20 L",
+          "details": "Cooling and draining rendered fat keeps lipids well below flashover while suppressing acrolein and thermophoretic duct creosote aerosols."
+      },
+      "safetyStandard": {
+          "organization": "NFPA / UL / OSHA / FDA",
+          "standard": "NFPA 96 (2024) Table 12.4, UL 300, FDA § 4-204.11 & OSHA/NIOSH Acrolein 0.1 ppm",
+          "citation": "Frames Class K grease pool fire mitigation, bare-metal ≤50 µm duct cleaning thresholds, and safe shift-end drain flushing protocols."
+      },
+      "applianceSpecs": {
+          "parameter": "Rotisserie Grease Basin Daily SOP",
+          "guideline": "Verify water level before ignition, clear bone/skin strainers, drain and flush basins every shift, and maintain active UL 300 suppression."
+      }
+  },
+  "304-stainless-rotisserie-drip-pan-vs-disposable-aluminum-pan": {
+      "materialThermal": {
+          "property": "Heavy-Gauge 304 Stainless Steel vs. Thin Disposable Aluminum Foil",
+          "threshold": "Al TWI: 1 mg/kg bw/wk | CoE Al SRL: 5.0 mg/kg | Al Melt: ~660°C vs. SS >1,400°C",
+          "details": "Bare Al2O3 corrodes in pH <4.5 salty/acidic bastes and collapses under heavy 180°C fat loads; passivated 304 steel stays rigid and inert."
+      },
+      "safetyStandard": {
+          "organization": "EFSA / EU RASFF / CoE EDQM / NSF",
+          "standard": "EFSA 1 mg/kg bw/wk TWI, EU RASFF #2026.3907, CoE CM/Res(2020)9 & NSF/ANSI 51",
+          "citation": "Connects May 2026 disposable aluminum migration alerts with commercial cleanability and Class K hot-fat spill prevention."
+      },
+      "applianceSpecs": {
+          "parameter": "Safe Rotisserie Drip-Pan Selection Rule",
+          "guideline": "Use fitted heavy-gauge 304/316L pans directly under radiant burners; always support disposable foil pans on rigid sheet trays when used at home."
+      }
   }
 };
