@@ -1,15 +1,15 @@
 # IsItKitchenSafe Autonomous Growth & Ops Engine — Daily Report
 
-**Run Date:** 2026-12-22 (UTC / IST)  
+**Run Date:** 2026-12-25 (UTC / IST)  
 **Engine Cadence:** Single-Task Focus (WIP=1) & Zero-Defect Protocol  
-**Completed Task:** **Wave 129 (`TOOL-CONSUMER-156`)** — High-Intent Material & Appliance Comparisons (`333 -> 338` / 5 languages, `1,690` localized comparison pages, `+25` pages -> **`13,212` pages**)  
-**Production Release Commit:** `b49c919`
+**Completed Task:** **Wave 130 (`TOOL-CONSUMER-157`)** — Consumer Tool #109 Elevation (`commercial-rotisserie-creosote-modeler`) & 3 High-Impact Safety Guides (`194 -> 197` / 5 languages, `985` localized articles -> **`13,227` pages**)  
+**Production Release Commit:** `PENDING`
 
 ---
 
 ## Track 1: Live Health & SRE Audit
-- **Endpoint:** `https://isitkitchensafe.com` -> **HTTP 200 OK**, **SSL Valid** (Issuer: Google Trust Services `WE1`, valid through `2027-02-11`), **Total Response Time: `2,459 ms`** (PowerShell `Invoke-WebRequest`), Cloudflare `Server-Timing: cfEdge;dur=17,cfOrigin;dur=113`
-- **Cloudflare Edge:** `Server: cloudflare`, `CF-RAY: a6e008b9fc8be18d-MRS`, `cf-cache-status: DYNAMIC`, `x-region-cache-status: HIT`, `Age: 3596`, `alt-svc: h3=":443"; ma=86400`
+- **Endpoint:** `https://isitkitchensafe.com` -> **HTTP 200 OK**, **SSL Valid** (Issuer: Google Trust Services `WE1`, valid `2026-12-13` through `2027-02-11`, `TLSv1.3`), **Total Response Time: `1,326 ms`** (PowerShell `Invoke-WebRequest`), Cloudflare `Server-Timing: cfCacheStatus;desc="DYNAMIC",cfEdge;dur=17,cfOrigin;dur=318`, size `164,118` bytes
+- **Cloudflare Edge:** `Server: cloudflare`, `CF-RAY: a6f4fa0778cffde2-SIN`, `cf-cache-status: DYNAMIC`, `x-region-cache-status: MISS`, `alt-svc: h3=":443"; ma=86400`
 - **Security Headers Verified:**
   - `Strict-Transport-Security: max-age=31536000; includeSubDomains; preload`
   - `Referrer-Policy: strict-origin-when-cross-origin`
@@ -17,21 +17,20 @@
   - `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), display-capture=()`
   - `x-xss-protection: 0`
   - *(Note: `Content-Security-Policy` and `X-Frame-Options` remain absent in live edge responses; flagged for a dedicated security-headers hardening wave.)*
-- **Production Dependency Audit (`npm audit --omit=dev --json`):** `info: 0`, `low: 0`, `moderate: 6`, `high: 7`, `critical: 1`, `total: 14` (unchanged vs. Wave 128 baseline; zero new runtime dependencies introduced).
+- **Production Dependency Audit (`npm audit --omit=dev --json`):** `info: 0`, `low: 0`, `moderate: 5`, `high: 9`, `critical: 1`, `total: 15` *(vs. Wave 129 baseline `moderate: 6, high: 7, critical: 1, total: 14`; zero new runtime dependencies added in this wave — upstream advisory movement flagged for a dedicated dependency wave.)*
 
 ---
 
-## Track 2, 3 & 4: Wave 129 Engineering Deliverables (`13,187 -> 13,212` Pages)
-1. **Published 5 Peer-Reviewed & Regulatory-Grounded Comparisons Across All 5 Languages (`333 -> 338`, `1,690` Localized Pages via [`scripts/generate-wave129-comparisons.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/generate-wave129-comparisons.cjs)):**
-   - `catalytic-conveyor-broiler-vs-traditional-chain-broiler` — Pt/Pd gamma-alumina catalytic oxidation (100–250 CPSI, 92%–98% smoke drop, EPA Method 5G, SCAQMD Rule 1138, ΔP `>0.18 in. w.g.` Venturi choking, `>800°C` sintering, OSHA 50 / NIOSH 35 / ACGIH 25 ppm CO & `0.10 ppm` acrolein) vs. unfiltered chain broilers under NFPA 96 Type I hoods & UL 300 suppression.
-   - `silicone-pouch-baby-bottle-vs-plastic-shell-baby-bottle` — Platinum-cured LSR silicone pouch (`FDA 21 CFR 177.2600`) isolating heated formula from PP shedding (up to `16.2M particles/L`, Li et al., 2020, *Nature Food*) vs. outer-shell bubbling/peeling choking hazard flagged by **CPSC Recall #26-530** (June 4, 2026: Boon NURSH `B11654`, UPC `669028116546`) and single-piece PP bottles.
-   - `glass-lined-insulated-bottle-vs-unlined-304-stainless-bottle` — **CPSC Recall #26-475** (May 7, 2026: ~800 Analemma 24 oz glass-lined stainless bottles, 20 breakage reports including 1 oral injury; opaque steel concealing internal cracks) vs. shatterproof monolithic 304/316L stainless steel (`CoE CM/Res(2020)9` Ni SRL `0.14 mg/kg`).
-   - `solid-304-stainless-baby-bottle-vs-ppsu-baby-bottle` — Zero-microplastic 304 stainless steel vs. medical-grade PPSU (`Tg ~220°C`, `FDA 21 CFR 177.1655`, `1,000+` steam autoclave cycles at `121°C–134°C`) with `FDA 21 CFR 177.2600` platinum silicone nipples and water-bath warming guidance.
-   - `ptfe-coated-broiler-grate-vs-304-stainless-broiler-grate` — PTFE thermal ceiling (`~260°C / 500°F`, rapid pyrolysis `≥350°C / 662°F`, polymer fume fever & pet-bird lethality, `FDA 21 CFR 177.1550` / `NSF/ANSI 51` intended-use context) vs. bare 304 stainless steel safe under `500°C–800°C+` radiant broilers.
-2. **Canonical Technical Specs, Contextual Routing & Discovery Sync:**
-   - Appended 5 canonical `technicalSpecs` blocks to [`src/data/specs/compare.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/data/specs/compare.cjs) (`333 -> 338`).
-   - Wired contextual interactive tool routing in [`src/pages/compare/[slug].astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/compare/%5Bslug%5D.astro) and [`src/pages/[lang]/compare/[slug].astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/%5Blang%5D/compare/%5Bslug%5D.astro) (`commercialConveyorBroilerCatalytic`, `recallsScanner`, `babyBottle`, `ovenTemp`).
-   - Updated [`public/llms.txt`](file:///E:/Desktop/isitkitchensafe.com/safecheck/public/llms.txt) and [`README.md`](file:///E:/Desktop/isitkitchensafe.com/safecheck/README.md) (`13,212+` static pages, `338` comparisons / `1,690` localized pages, `1,600,000+` audited links).
+## Track 2, 3 & 4: Wave 130 Engineering Deliverables (`13,212 -> 13,227` Pages)
+1. **Elevated Consumer Tool #109 (`commercial-rotisserie-creosote-modeler`) Across All 5 Languages (`108 -> 109` Google-Indexed Consumer Tools via [`scripts/wire-wave130-elevation.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/wire-wave130-elevation.cjs)):**
+   - Added to [`src/data/consumer-tools-allowlist.json`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/data/consumer-tools-allowlist.json) (`109` unique slugs) with full 5-locale `ITEM_I18N` and `JS_STATUS_I18N` localization in [`CommercialRotisserieCreosoteModeler.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/components/CommercialRotisserieCreosoteModeler.astro).
+   - Fixed duplicate-init guard, switched cross-links to locale-aware `toolPrefix` across 6 allowlisted tools, aligned creosote threshold with the **NFPA 96 (2024) Table 12.4** `2.0 mm` (`0.078 in` / `2,000 µm`) duct trigger, synced Table 12.4 wording in [`rotisserie-creosote-data.json`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/data/rotisserie-creosote-data.json#L217), removed invalid FDA `§ 4-204.110` references in favor of `§ 4-301.14`, `§ 4-204.11`, and `§ 4-202.18`, and added 6 visible `<details>` FAQs/locale with explicit `WebApplication`, `FAQPage`, and `BreadcrumbList` JSON-LD.
+2. **Published 3 Fact-Checked Safety Guides Across All 5 Languages (`194 -> 197`, `985` Localized Articles via [`scripts/build-wave130-guides.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/build-wave130-guides.cjs)):**
+   - `commercial-rotisserie-creosote-nfpa-96-safety-guide` — Poultry lipid autoignition (`360°C–390°C`), thermophoretic duct condensation (`<1,500 FPM`), **NFPA 96 (2024) Table 12.4** triggers (`0.078 in / 2,000 µm` duct, `0.125 in / 3,175 µm` fan housing, `≤0.002 in / 50 µm` residual), **Commission Regulation (EU) 2023/915** (`2.0 µg/kg` BaP / `12.0 µg/kg` PAH4 standard; `5.0 / 30.0 µg/kg` traditional derogation), and OSHA/NIOSH/ACGIH CTPV & acrolein limits.
+   - `nutribullet-600-900-blender-cpsc-recall-27-122-safety-guide` — **CPSC Recall #27-122** (Dec 10, 2026): ~31.5M U.S. (+~782,914 Canada) Nutribullet 600W/900W personal blenders sold Mar 2012–Nov 2026, damaged cup rim over-pressurization, `1,350+` incident reports / `330+` injuries, photo-upload free replacement cup (`866-204-6110`, `CapitalBrands5077@sedgwick.com`).
+   - `gourmia-9-slice-air-fryer-oven-cpsc-recall-27-069-safety-guide` — **CPSC Recall #27-069** (Nov 2026): ~175,951 (~176,000) Gourmia `GTF7530` (UPC `810002862779`) ovens sold exclusively at Target (Oct 2021–June 2026), spring-loaded French door burn hazard (`57` incidents, `40` hand/wrist burns), free mail-in doorstop repair kit (`gourmia.com/recall.asp`, `888-834-0092`).
+3. **Hubs, Contextual Routing, RSS & Discovery Sync:**
+   - Wired `commercialRotisserieCreosote` across EN/`[lang]` tools hubs, blog/compare contextual routing, [`src/pages/rss.xml.ts`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/rss.xml.ts), [`public/llms.txt`](file:///E:/Desktop/isitkitchensafe.com/safecheck/public/llms.txt), and [`README.md`](file:///E:/Desktop/isitkitchensafe.com/safecheck/README.md) (`13,227+` static pages, `109` consumer tools, `197` evergreen guides, `338` comparisons).
 
 ---
 
@@ -39,20 +38,20 @@
 
 | Audit Suite | Verified Result | Status |
 | :--- | :--- | :--- |
-| Static Production Build (`npm run build`) | **13,212** pages built in `2m 17s`, **0 errors** | PASS |
-| Link Integrity (`check-broken-links.js`) | **1,605,100** hrefs audited across **13,212** HTML files, **0 dead links** | PASS |
+| Static Production Build (`npm run build`) | **13,227** pages built in `2m 12s`, **0 errors** | PASS |
+| Link Integrity (`check-broken-links.js`) | **1,607,166** hrefs audited across **13,227** HTML files, **0 dead links** | PASS |
 | Slug Parity Across 11 Verticals | **1,907** items per language (**100% symmetric**) | PASS |
 | Redirects Budget (`generate-redirects.js`) | **1,980 / 2,000** lines (`20` headroom), **1,427** Edge entries | PASS |
-| Wave 129 Schema & Dist ([`test-wave129-schema.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/test-wave129-schema.cjs)) | **645 passed, 0 failed** (`338×5` comparisons, `technicalSpecs`, valid `{question, answer}` FAQs, `FAQPage`/`BreadcrumbList`/`Article`/`WebPage` JSON-LD, `hreflang`, zero raw LaTeX, `sitemap-0.xml`, `llms.txt`, `README.md`) | PASS |
-| Multilingual i18n Parity (`test:i18n -- --all --allow-legacy-2-faqs`) | **204,082 checks, 0 failures**, 764 legacy warnings (`761` FAQ count + `3` legacy `microwave/egg`) | PASS |
-| Sitemap Audit (`npm run ops:sitemaps`) | **11,519 URLs** (`7783.0 KB`), status `OPTIMAL` | PASS |
-| IndexNow Dry-Run (`npm run ops:indexnow -- --dry-run`) | **11,607** deduplicated URLs (12 batches, `738.0 KB`, exit `0`) | PASS |
-| Engine Health (`npm run ops:quick`) | `210/210` tools registered (`1050/1050` locales), `78.6%` (**825/1050**) SEO compliant, 0 orphans, JS `568.1 KB` total (`23.8 KB` max, `OPTIMAL`) | PASS |
+| Wave 130 Schema & Dist ([`test-wave130-schema.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/test-wave130-schema.cjs)) | **359 passed, 0 failed** (`--dist`: `109` allowlist, `197×5` guides, `WebApplication`/`FAQPage`/`BreadcrumbList` JSON-LD, `<details>` FAQs, `hreflang`, zero raw LaTeX, `sitemap-0.xml`, `llms.txt`, `README.md`) | PASS |
+| Multilingual i18n Parity (`test:i18n -- --all --allow-legacy-2-faqs`) | **204,091 checks, 0 failures**, 764 legacy warnings (`761` FAQ count + `3` legacy `microwave/egg`) | PASS |
+| Sitemap Audit (`npm run ops:sitemaps`) | **11,539 URLs** (`7,799.8 KB`), status `OPTIMAL` | PASS |
+| IndexNow Dry-Run (`npm run ops:indexnow -- --dry-run`) | **11,627** deduplicated URLs (`12` batches, `739.8 KB`, `3,602` priority consumer URLs, exit `0`) | PASS |
+| Engine Health (`npm run ops:quick`) | `210/210` tools registered (`1050/1050` locales), `78.6%` (**825/1050**) SEO compliant, 0 orphans, JS `568.7 KB` total (`23.8 KB` max, `OPTIMAL`) | PASS |
 
 ---
 
-## Next Objective (`Wave 130 / TOOL-CONSUMER-157`)
-- Execute **Wave 130**: elevate consumer tool #109 (`commercial-rotisserie-creosote-modeler`) into the Consumer Tools allowlist across all 5 languages (`108 -> 109` indexed consumer tools) and publish 3 authoritative fact-checked safety guides (`194 -> 197`, `985` localized articles, `+15` pages -> `13,227+` pages).
+## Next Objective (`Wave 131 / TOOL-CONSUMER-158`)
+- Execute **Wave 131**: expand high-intent material & appliance comparisons (`338 -> 343` / 5 languages, `+25` pages -> `13,252+` pages) grounded in peer-reviewed research and Wave 130 recall/safety clusters (rotisserie creosote/exhaust, sealed personal blender cups, French-door air fryer ovens).
 
 ---
 

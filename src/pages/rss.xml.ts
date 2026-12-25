@@ -44,6 +44,12 @@ const curatedTools: Array<{
   date: string;
 }> = [
   {
+    path: '/tools/commercial-rotisserie-creosote-modeler/',
+    title: 'Commercial Rotisserie Gas Burner Radiant Heat Flare & Fat Creosote Deposition Modeler',
+    description: 'Model ceramic burner grease spatter autoignition, exhaust duct creosote deposition vs. 0.078 in (2,000 µm) NFPA 96 trigger, OSHA/NIOSH/ACGIH limits, and EU 2023/915 PAH ceilings.',
+    date: '2026-12-25'
+  },
+  {
     path: '/tools/commercial-conveyor-broiler-catalytic-modeler/',
     title: 'Commercial Conveyor Broiler Catalytic Converter Thermal Choke & Grease Aerosol Autoignition Modeler',
     description: 'Model Pt/Pd honeycomb thermal choke (>0.18" w.g. Darcy-Weisbach backpressure), CO & acrolein spikes, >800°C sintering, and NFPA 96 Sec 10.2 grease duct autoignition.',

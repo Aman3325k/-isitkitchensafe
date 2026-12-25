@@ -3,7 +3,6 @@ import Layout from '../../../layouts/Layout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import CommercialRotisserieCreosoteModeler from '../../../components/CommercialRotisserieCreosoteModeler.astro';
 import type { SupportedLanguage } from '../../../i18n/ui';
-import { useTranslations, useTranslatedPath } from '../../../i18n/utils';
 
 export function getStaticPaths() {
   const availableLocales: SupportedLanguage[] = ['en', 'es', 'pt', 'zh-cn', 'ja'];
@@ -21,218 +20,313 @@ interface Props {
 }
 
 const { lang, availableLocales } = Astro.props;
-const t = useTranslations(lang);
-const tp = useTranslatedPath(lang);
+const canonicalUrl = `https://isitkitchensafe.com/${lang}/tools/commercial-rotisserie-creosote-modeler/`;
+const homeUrl = `https://isitkitchensafe.com/${lang}/`;
+const toolsUrl = `https://isitkitchensafe.com/${lang}/tools/`;
+const blogPrefix = `/${lang}/blog/`;
 
 interface LocaleContent {
   pageTitle: string;
   pageDescription: string;
-  breadcrumbs: Array<{ label: string; href?: string }>;
-  faqs: Array<{ question: string; answer: string }>;
+  homeLabel: string;
+  toolsLabel: string;
+  crumbLabel: string;
   monoBadge: string;
   monoTitle: string;
   monoSub: string;
+  faqs: Array<{ question: string; answer: string }>;
   section1Title: string;
   section1Body: string;
   section2Title: string;
   section2Body: string;
   section3Title: string;
   section3Body: string;
+  guidesTitle: string;
+  faqTitle: string;
+  guides: Array<{ slug: string; tag: string; title: string; desc: string }>;
 }
 
-const CONTENT: Record<SupportedLanguage, LocaleContent> = {
-  en: {} as any,
+const CONTENT: Record<Exclude<SupportedLanguage, 'en'>, LocaleContent> = {
   es: {
-    pageTitle: "Simulador de Llamaradas en Quemadores de Asadores de Pollos y Deposición de Creosota | IsItKitchenSafe",
-    pageDescription: "Modele la ignición por salpicaduras de grasa en quemadores cerámicos radiantes, la condensación de creosota en chimeneas y las emisiones de HAP bajo NFPA 96, OSHA y Reglamento UE 835/2011.",
-    breadcrumbs: [
-      { label: 'Inicio', href: '/es/' },
-      { label: 'Herramientas', href: '/es/tools/' },
-      { label: 'Simulador de Asadores de Pollos y Creosota' }
-    ],
+    pageTitle: "Simulador de Llamaradas en Quemadores de Asadores y Deposición de Creosota | IsItKitchenSafe",
+    pageDescription: "Modele la ignición de grasa en quemadores cerámicos, la condensación de creosota en conductos y las emisiones de HAP bajo NFPA 96 (2024 Tabla 12.4), OSHA/NIOSH/ACGIH, FDA Food Code y UE 2023/915.",
+    homeLabel: 'Inicio',
+    toolsLabel: 'Herramientas',
+    crumbLabel: 'Simulador de Asadores y Creosota',
+    monoBadge: 'Toxicología de Combustión y Prevención de Incendios',
+    monoTitle: 'Simulador de Llamaradas en Quemadores de Asadores y Deposición de Creosota',
+    monoSub: 'Modele la ignición por salpicaduras de grasa, la condensación de creosota en conductos y las emisiones de HAP bajo NFPA 96 (2024 Tabla 12.4), OSHA/NIOSH/ACGIH, FDA Food Code (§ 4-301.14 / § 4-204.11) y UE 2023/915.',
     faqs: [
       {
-        question: "¿Qué causa las llamaradas y la autoignición de grasa en los quemadores cerámicos de asadores comerciales?",
-        answer: "La grasa avícola desprendida durante el asado gotea sobre los quemadores. Esta grasa posee un punto de autoignición entre 360°C y 390°C (680°F–734°F) y un punto de inflamación cercano a 315°C–330°C. Si las gotas golpean placas cerámicas fisuradas o deflectores metálicos recalentados, el aceite se acumula y arde espontáneamente, generando llamaradas amarillas intensas que pueden alcanzar los filtros de extracción."
+        question: "¿Qué causa las llamaradas y la autoignición de grasa en asadores comerciales?",
+        answer: "La grasa avícola fundida tiene un punto de inflamación cercano a 315°C–330°C y autoignición entre 360°C y 390°C. Las placas cerámicas limpias (800°C–920°C) vaporizan gotas mínimas, pero las fisuras o deflectores recalentados atrapan aceite y generan llamaradas amarillas persistentes."
       },
       {
-        question: "¿Cómo se condensa y acumula la creosota grasa en los conductos de extracción?",
-        answer: "Al asar lotes de 32 a 64 pollos, se desprenden entre 8 y 20 litros de grasa, generando de 180 a 890 gramos de aerosoles por hora. Si la velocidad del aire en los conductos baja de 1.500 FPM (pies por minuto) o la chimenea es excesivamente larga, el humo se enfría por debajo de su punto de rocío (140°C), condensando creosota combustible en las paredes y codos del conducto."
+        question: "¿Cómo se condensa la creosota grasa dentro de los conductos de extracción?",
+        answer: "Al asar de 32 a 64 pollos se desprenden 8–20 L de grasa y 180–890 g/h de aerosoles. Si la velocidad baja de 1.500 FPM o el conducto enfría el humo bajo ~140°C, la termoforesis deposita creosota alquitranada combustible en las paredes."
       },
       {
-        question: "¿Cuáles son los límites de limpieza obligatoria de conductos bajo la norma NFPA 96?",
-        answer: "Bajo la norma NFPA 96 Tabla 11.4, los sistemas de extracción para asadores de alto volumen deben inspeccionarse con periodicidad mensual o trimestral. Cuando la acumulación de creosota grasa alcance 0,05 pulgadas (1,27 mm / 50 milésimas / ~2.000 µm), es obligatorio efectuar una limpieza química con agua a presión (hidrojet) por personal certificado hasta dejar el metal expuesto."
+        question: "¿Qué exige la norma NFPA 96 (2024) sobre inspección y limpieza de conductos?",
+        answer: "La Tabla 12.4 de NFPA 96 (2024; ediciones previas Tabla 11.4) exige inspección mensual (combustible sólido), trimestral (alto volumen), semestral (moderado) o anual (bajo). Debe limpiarse hasta el metal desnudo (≤0,002 pulg / 50 µm residual) al alcanzar 0,078 pulg (2,0 mm / 2.000 µm) en conductos o 0,125 pulg (3.175 µm) en extractores."
       },
       {
-        question: "¿Cómo se forman hidrocarburos aromáticos policíclicos (HAP) como el benzo[a]pireno en asadores?",
-        answer: "Cuando la grasa líquida cae sobre llamas abiertas o superficies radiantes a más de 500°C, sufre pirólisis térmica incompleta. Mediante recombinación por radicales libres (mecanismo HACA), los ácidos grasos forman HAP cancerígenos. El Reglamento UE 835/2011 limita estrictamente el benzo[a]pireno a un máximo legal de 5,0 µg/kg en carnes asadas."
+        question: "¿Cuáles son los límites actuales de la UE para benzo[a]pireno y PAH4 en carnes?",
+        answer: "El Reglamento (UE) 2023/915 (que derogó y sustituyó al UE 835/2011) fija máximos estándar de 2,0 µg/kg para benzo[a]pireno y 12,0 µg/kg para PAH4. Los topes de 5,0 y 30,0 µg/kg aplican solo bajo exenciones específicas de ahumado tradicional."
       },
       {
-        question: "¿Por qué un desagüe obstruido en la bandeja de goteo genera riesgo de incendio catastrófico?",
-        answer: "Los asadores cuentan con bandejas inclinadas para evacuar la grasa hacia depósitos fríos. Si trozos de piel quemada bloquean el desagüe, se acumulan más de 10 o 15 litros de grasa a más de 180°C bajo los pollos en giro. Una sola chispa del quemador puede encender todo el depósito, generando un incendio incontrolable Clase K a más de 900°C."
+        question: "¿Por qué un desagüe obstruido provoca un incendio Clase K catastrófico?",
+        answer: "Si restos de piel o hueso bloquean la bandeja inclinada, se acumulan 10–22+ L de grasa líquida a 180°C bajo los quemadores radiantes. Una chispa enciende todo el depósito y desata un incendio Clase K superior a 900°C."
       },
       {
-        question: "¿Cuáles son los límites de exposición laboral de OSHA para trabajadores cerca de asadores?",
-        answer: "Bajo la norma OSHA 29 CFR 1910.1000 Tabla Z-1, el límite de exposición permisible (PEL) para volátiles de brea de hulla (fracción soluble en benceno que contiene HAP) es de 0,20 mg/m³ para jornadas de 8 horas. Además, la degradación de grasa libera acroleína (límite OSHA: 0,1 ppm), un potente irritante pulmonar."
+        question: "¿Cuáles son los límites OSHA, NIOSH y ACGIH para CTPV y acroleína?",
+        answer: "Para volátiles de brea de hulla (CTPV): OSHA PEL 0,2 mg/m³ TWA (fracción soluble en benceno), NIOSH REL 0,1 mg/m³ (ciclohexano) y ACGIH TLV 0,2 mg/m³ (A1). Para acroleína: OSHA 0,1 ppm TWA, NIOSH 0,1 ppm (STEL 0,3 ppm) y ACGIH techo 0,1 ppm (Piel)."
       }
     ],
-    monoBadge: "Toxicología de Combustión y Prevención de Incendios",
-    monoTitle: "Simulador de Llamaradas en Quemadores de Asadores de Pollos y Deposición de Creosota",
-    monoSub: "Modele la ignición por salpicaduras de grasa en quemadores cerámicos radiantes, la condensación de creosota en chimeneas y las emisiones de HAP bajo NFPA 96, OSHA y Reglamento UE 835/2011.",
-    section1Title: "Pirólisis Térmica y Cinética de Ignición en Placas Cerámicas Radiantes",
-    section1Body: "En asadores a gas comerciales, los emisores cerámicos infrarrojos funcionan a temperaturas de 800°C a 920°C para penetrar la piel del pollo. Cuando decenas de aves liberan grasa a 150-200 mL/min, las salpicaduras tocan los quemadores. Si la cerámica está limpia, ocurre ebullición de Leidenfrost que vaporiza el aceite casi al instante; sin embargo, en placas agrietadas o sucias, la grasa se infiltra y genera llamaradas violentas y persistentes.",
-    section2Title: "Termoforesis en Conductos, Punto de Rocío y Condensación de Creosota",
-    section2Body: "Los aerosoles grasos submicrónicos escapan de los filtros mecánicos y ascienden por la chimenea. Al viajar por conductos horizontales largos y fríos, la temperatura de los humos desciende por debajo de 140°C. El gradiente térmico empuja las partículas hacia las paredes metálicas (termoforesis), depositando una capa de creosota alquitranada que arde con suma facilidad y supera con frecuencia el umbral crítico de 1,27 mm de NFPA 96.",
-    section3Title: "Hidrocarburos Aromáticos Policíclicos (HAP) y Toxicología Laboral OSHA",
-    section3Body: "La combustión incompleta de triglicéridos sobre superficies incandescentes sintetiza benzo[a]pireno y otros HAP del Grupo 1 de la IARC. Además de contaminar la superficie de la carne por encima del techo legal europeo de 5 µg/kg, los humos cargados de acroleína y partículas ultrafinas se dispersan en cocinas con extracción deficiente, superando los límites de salud ocupacional de OSHA."
+    section1Title: "Pirólisis Térmica e Ignición en Placas Cerámicas Radiantes",
+    section1Body: "Los emisores cerámicos infrarrojos operan a 800°C–920°C (2,5–3,5 µm). Cuando decenas de pollos sueltan grasa, las placas íntegras vaporizan microgotas; en cambio, las placas agrietadas o carbonizadas permiten fuga de gas y generan puntos calientes >980°C con llamaradas continuas.",
+    section2Title: "Termoforesis en Conductos y Umbrales NFPA 96 (2024)",
+    section2Body: "Los aerosoles submicrónicos atraviesan los filtros UL 1046 y se enfrían en tramos largos. NFPA 96 exige limpieza inmediata hasta el metal desnudo (≤50 µm residual) al llegar a 0,078 pulg (2,0 mm / 2.000 µm) en conductos o 0,125 pulg (3.175 µm) en extractores, junto con FDA Food Code § 4-301.14 y § 4-204.11.",
+    section3Title: "Límites HAP (UE 2023/915) y Exposición Ocupacional",
+    section3Body: "El Reglamento (UE) 2023/915 fija 2,0 µg/kg BaP y 12,0 µg/kg PAH4 estándar (exención tradicional 5,0 / 30,0 µg/kg). En cocina, OSHA limita CTPV a 0,2 mg/m³ (NIOSH 0,1 mg/m³) y acroleína a 0,1 ppm (ACGIH techo 0,1 ppm).",
+    guidesTitle: 'Guías y Retiros Relacionados',
+    faqTitle: 'Preguntas Frecuentes',
+    guides: [
+      { slug: 'commercial-rotisserie-creosote-nfpa-96-safety-guide', tag: 'Guía NFPA 96', title: 'Seguridad en Asadores Comerciales y Creosota', desc: 'Tabla 12.4, umbral 2.000 µm, UE 2023/915 y OSHA/ACGIH.' },
+      { slug: 'nutribullet-600-900-blender-cpsc-recall-27-122-safety-guide', tag: 'Retiro CPSC #27-122', title: 'Retiro Nutribullet 600 y 900 (~31,5M Unidades)', desc: 'Borde de vaso dañado, 330+ lesiones y reemplazo gratuito.' },
+      { slug: 'gourmia-9-slice-air-fryer-oven-cpsc-recall-27-069-safety-guide', tag: 'Retiro CPSC #27-069', title: 'Retiro Horno Air Fryer Gourmia GTF7530', desc: '~176.000 unidades en Target, quemaduras y kit gratuito.' }
+    ]
   },
   pt: {
-    pageTitle: "Simulador de Chamas em Queimadores de Frangueiras e Deposição de Creosoto | IsItKitchenSafe",
-    pageDescription: "Modele a ignição por respingos de gordura em queimadores cerâmicos radiantes, o acúmulo de creosoto em dutos de exaustão e as emissões de HAP sob NFPA 96, OSHA e Regulamento UE 835/2011.",
-    breadcrumbs: [
-      { label: 'Início', href: '/pt/' },
-      { label: 'Ferramentas', href: '/pt/tools/' },
-      { label: 'Simulador de Frangueiras e Creosoto' }
-    ],
+    pageTitle: "Simulador de Chamas em Frangueiras e Deposição de Creosoto | IsItKitchenSafe",
+    pageDescription: "Modele ignição de gordura em queimadores cerâmicos, condensação de creosoto e emissões de HAP sob NFPA 96 (2024 Tabela 12.4), OSHA/NIOSH/ACGIH, FDA Food Code e UE 2023/915.",
+    homeLabel: 'Início',
+    toolsLabel: 'Ferramentas',
+    crumbLabel: 'Simulador de Frangueiras e Creosoto',
+    monoBadge: 'Toxicologia de Combustão e Prevenção de Incêndios',
+    monoTitle: 'Simulador de Chamas em Frangueiras e Deposição de Creosoto',
+    monoSub: 'Modele ignição por respingos de gordura, condensação de creosoto em dutos e emissões de HAP sob NFPA 96 (2024 Tabela 12.4), OSHA/NIOSH/ACGIH, FDA Food Code (§ 4-301.14 / § 4-204.11) e UE 2023/915.',
     faqs: [
       {
-        question: "O que provoca labaredas e autoignição de gordura nos queimadores cerâmicos de frangueiras comerciais?",
-        answer: "A gordura de frango derretida durante o assamento atinge queimadores incandescentes. Essa gordura possui autoignição entre 360°C e 390°C (680°F–734°F) e fulgor entre 315°C e 330°C. Quando os respingos atingem cerâmicas com microfissuras ou defletores de metal sobreaquecidos, o óleo atinge sua temperatura crítica e incendeia, criando chamas contínuas que alcançam os dutos."
+        question: "O que provoca labaredas e autoignição de gordura em frangueiras comerciais?",
+        answer: "A gordura de frango tem ponto de fulgor próximo a 315°C–330°C e autoignição entre 360°C e 390°C. Placas cerâmicas íntegras (800°C–920°C) vaporizam microgotas, mas fissuras ou defletores superaquecidos retêm óleo e geram chamas contínuas."
       },
       {
-        question: "Como o creosoto de gordura se condensa e se acumula nos dutos de exaustão de rotisserias?",
-        answer: "Ao assar de 32 a 64 frangos por fornada, liberam-se até 20 litros de gordura, emitindo de 180 a 890 gramas de aerossóis por hora. Se a velocidade do ar nos dutos ficar abaixo de 1.500 FPM ou o duto for muito extenso, o vapor esfria abaixo de 140°C, precipitando creosoto altamente combustível nas paredes e curvas dos dutos."
+        question: "Como o creosoto de gordura se condensa nos dutos de exaustão?",
+        answer: "Assar de 32 a 64 frangos libera 8–20 L de gordura e 180–890 g/h de aerossóis. Se a velocidade cair abaixo de 1.500 FPM ou a fumaça esfriar abaixo de ~140°C, a termoforese deposita creosoto inflamável nas paredes do duto."
       },
       {
-        question: "Quais são os limites de espessura de gordura e limpeza obrigatória pela norma NFPA 96?",
-        answer: "Conforme a NFPA 96 Tabela 11.4, chaminés comerciais de cocção pesada exigem inspeção periódica mensal ou trimestral. Caso o creosoto atinja 0,05 polegadas (1,27 mm / ~2.000 µm), a limpeza por hidrojateamento com produtos químicos desengraxantes é legalmente obrigatória até o metal virgem."
+        question: "O que exige a NFPA 96 (2024) sobre inspeção e limpeza de dutos?",
+        answer: "A Tabela 12.4 (edições anteriores Tabela 11.4) exige inspeção mensal (combustível sólido), trimestral (alto volume), semestral (moderado) ou anual (baixo). A limpeza até o metal nu (≤0,002 pol / 50 µm residual) é obrigatória ao atingir 0,078 pol (2,0 mm / 2.000 µm) nos dutos ou 0,125 pol (3.175 µm) nos ventiladores."
       },
       {
-        question: "Como são gerados hidrocarbonetos policíclicos aromáticos (HAP) como o benzo[a]pireno no assado?",
-        answer: "O choque térmico da gordura fluida contra superfícies acima de 500°C provoca pirólise incompleta e condensação de radicais livres em anéis aromáticos (HAP). O Regulamento Europeu 835/2011 estabelece limite máximo estrito de 5,0 µg/kg de benzo[a]pireno em carnes assadas comerciais para proteger contra riscos carcinogênicos."
+        question: "Quais são os limites atuais da UE para benzo[a]pireno e PAH4?",
+        answer: "O Regulamento (UE) 2023/915 (substituiu o UE 835/2011) limita carnes defumadas padrão a 2,0 µg/kg de BaP e 12,0 µg/kg de PAH4. Os limites de 5,0 e 30,0 µg/kg valem apenas sob derrogações de defumação tradicional."
       },
       {
-        question: "Por que uma calha de gordura com ralo entupido gera risco iminente de incêndio Classe K?",
-        answer: "As frangueiras possuem calhas inclinadas para escoamento contínuo da gordura derretida. Se restos de pele ou osso obstruírem o ralo, acumulam-se mais de 10 a 15 litros de óleo quente a 180°C logo abaixo dos espetos giratórios. Uma labareda do queimador pode inflamar toda a poça, provocando um incêndio violento que supera 900°C em instantes."
+        question: "Por que um ralo entupido gera incêndio Classe K catastrófico?",
+        answer: "Resíduos de osso ou pele entupindo a calha acumulam 10–22+ L de gordura a 180°C sob queimadores radiantes. Uma faísca pode inflamar todo o reservatório, gerando incêndio Classe K acima de 900°C."
       },
       {
-        question: "Quais são os limites ocupacionais da OSHA para trabalhadores próximos a fornos de frango assado?",
-        answer: "Sob a norma OSHA 29 CFR 1910.1000 Tabela Z-1, o limite permissível de exposição (PEL) para voláteis de alcatrão de hulha (fração contendo HAP) é de 0,20 mg/m³ em média de 8 horas. A queima da gordura também libera acroleína (PEL OSHA: 0,1 ppm), forte irritante do trato respiratório superior."
+        question: "Quais são os limites OSHA, NIOSH e ACGIH para CTPV e acroleína?",
+        answer: "Para CTPV: OSHA PEL 0,2 mg/m³ TWA (solúvel em benzeno), NIOSH REL 0,1 mg/m³ (ciclohexano) e ACGIH TLV 0,2 mg/m³ (A1). Para acroleína: OSHA 0,1 ppm TWA, NIOSH 0,1 ppm (STEL 0,3 ppm) e ACGIH teto 0,1 ppm (Pele)."
       }
     ],
-    monoBadge: "Toxicologia de Combustão e Prevenção de Incêndios",
-    monoTitle: "Simulador de Chamas em Queimadores de Frangueiras e Deposição de Creosoto",
-    monoSub: "Modele a ignição por respingos de gordura em queimadores cerâmicos radiantes, o acúmulo de creosoto em dutos de exaustão e as emissões de HAP sob NFPA 96, OSHA e Regulamento UE 835/2011.",
-    section1Title: "Pirólise Térmica e Cinética de Ignição em Placas Cerâmicas Radiantes",
-    section1Body: "Em frangueiras comerciais a gás, queimadores infravermelhos operam entre 800°C e 920°C para dourar a pele uniformemente. Com dezenas de frangos liberando até 200 mL de gordura por minuto, os respingos colidem com a cerâmica. Se a placa for lisa e íntegra, o efeito Leidenfrost vaporiza a gota rapidamente; contudo, cerâmicas trincadas causam acúmulo de óleo e labaredas persistentes.",
-    section2Title: "Termoforese em Dutos de Exaustão, Ponto de Orvalho e Creosoto",
-    section2Body: "Partículas submicrométricas de gordura atravessam filtros metálicos e sobem pelo duto. Em trechos horizontais compridos, a fumaça esfria abaixo de 140°C. O gradiente térmico projeta os aerossóis para as paredes metálicas, acumulando crostas de creosoto inflamável que ultrapassam o limite de 1,27 mm da NFPA 96 e alimentam incêndios devastadores de chaminé.",
-    section3Title: "Hidrocarbonetos Aromáticos Policíclicos (HAP) e Segurança Ocupacional OSHA",
-    section3Body: "A queima incompleta de triglicerídeos gera benzo[a]pireno e outros HAPs classificados como carcinógenos humanos Grupo 1. Coifas mal dimensionadas deixam esses vapores tóxicos e acroleína escaparem para o ambiente de trabalho da cozinha, ultrapassando os limites da OSHA e expondo operadores a riscos graves de intoxicação crônica."
+    section1Title: "Pirólise Térmica e Ignição em Placas Cerâmicas Radiantes",
+    section1Body: "Emissores cerâmicos infravermelhos operam a 800°C–920°C (2,5–3,5 µm). Placas limpas vaporizam microgotas; cerâmicas rachadas permitem fuga de gás e criam pontos >980°C com labaredas persistentes.",
+    section2Title: "Termoforese em Dutos e Gatilhos NFPA 96 (2024)",
+    section2Body: "Aerossóis submicrométricos passam por filtros UL 1046 e condensam em dutos frios. A NFPA 96 exige limpeza até o metal nu (≤50 µm residual) ao atingir 0,078 pol (2,0 mm / 2.000 µm) nos dutos ou 0,125 pol (3.175 µm) nos ventiladores, alinhada ao FDA Food Code § 4-301.14 e § 4-204.11.",
+    section3Title: "Limites de HAP (UE 2023/915) e Exposição Ocupacional",
+    section3Body: "O Regulamento (UE) 2023/915 estabelece 2,0 µg/kg BaP e 12,0 µg/kg PAH4 padrão (derrogação tradicional 5,0 / 30,0 µg/kg). Em cozinhas, a OSHA limita CTPV a 0,2 mg/m³ (NIOSH 0,1 mg/m³) e acroleína a 0,1 ppm (ACGIH teto 0,1 ppm).",
+    guidesTitle: 'Guias e Recalls Relacionados',
+    faqTitle: 'Perguntas Frequentes',
+    guides: [
+      { slug: 'commercial-rotisserie-creosote-nfpa-96-safety-guide', tag: 'Guia NFPA 96', title: 'Segurança em Frangueiras e Creosoto', desc: 'Tabela 12.4, gatilho 2.000 µm, UE 2023/915 e OSHA/ACGIH.' },
+      { slug: 'nutribullet-600-900-blender-cpsc-recall-27-122-safety-guide', tag: 'Recall CPSC #27-122', title: 'Recall Nutribullet 600 e 900 (~31,5M Unidades)', desc: 'Borda danificada, 330+ lesões e copo gratuito.' },
+      { slug: 'gourmia-9-slice-air-fryer-oven-cpsc-recall-27-069-safety-guide', tag: 'Recall CPSC #27-069', title: 'Recall Forno Air Fryer Gourmia GTF7530', desc: '~176.000 unidades Target, queimaduras e kit gratuito.' }
+    ]
   },
   'zh-cn': {
-    pageTitle: "商用燃气烤鸡炉红外陶瓷燃烧器油脂爆燃与排烟管道杂酚油沉积模拟器 | IsItKitchenSafe",
-    pageDescription: "精确模拟商用旋转烤鸡炉在连续批量烘烤工况下的油脂飞溅爆燃、排烟管道油焦（杂酚油）凝结速率及多环芳烃（PAH）排放动力学（依据NFPA 96、OSHA及欧盟835/2011标准）。",
-    breadcrumbs: [
-      { label: '首页', href: '/zh-cn/' },
-      { label: '实用工具', href: '/zh-cn/tools/' },
-      { label: '商用烤鸡炉油脂爆燃与烟道油焦模拟器' }
-    ],
+    pageTitle: "商用燃气烤鸡炉红外陶瓷燃烧器爆燃与排烟管道杂酚油沉积模拟器 | IsItKitchenSafe",
+    pageDescription: "依据 NFPA 96（2024 表12.4）、OSHA/NIOSH/ACGIH、FDA 食品法典及 EU 2023/915 标准，模拟商用烤鸡炉油脂爆燃、烟道油焦凝结及 PAH 排放。",
+    homeLabel: '首页',
+    toolsLabel: '实用工具',
+    crumbLabel: '商用烤鸡炉油焦模拟器',
+    monoBadge: '燃烧毒理学与工业消防工程',
+    monoTitle: '商用燃气烤鸡炉红外陶瓷燃烧器爆燃与排烟管道杂酚油沉积模拟器',
+    monoSub: '依据 NFPA 96（2024 表12.4）、OSHA/NIOSH/ACGIH、FDA 食品法典（§ 4-301.14 / § 4-204.11）及 EU 2023/915，模拟油脂飞溅爆燃、烟道油焦凝结与 PAH 排放。',
     faqs: [
       {
-        question: "商用旋转烤鸡炉红外陶瓷板油脂飞溅爆燃与自燃的主要成因是什么？",
-        answer: "商用烤鸡炉在烘烤过程中，禽肉皮下脂肪受热大量融化滴沥。鸡油主要由油酸、软脂酸及亚油酸甘油三酯组成，其闪点约为315°C–330°C，自燃温度为360°C–390°C。正常工作的陶瓷辐射板温度高达800°C–920°C，微量油滴会发生莱顿弗罗斯特沸腾瞬间汽化；但如果陶瓷板开裂或下部金属防护罩积碳，渗入的鸡油便会达到自燃点，引发猛烈的黄色火柱并蔓延至吸烟罩。"
+        question: "商用烤鸡炉陶瓷燃烧器爆燃与油脂自燃的成因是什么？",
+        answer: "融化禽油闪点约 315°C–330°C，自燃点约 360°C–390°C。完好陶瓷板（800°C–920°C）可瞬时汽化微油滴，但开裂或积碳板面与过热金属防护罩会截留油脂并引发持续黄焰。"
       },
       {
-        question: "排烟管道内部的可燃性杂酚油（硬质油垢）是如何冷凝沉积的？",
-        answer: "单批烘烤32至64只肉鸡会融化8至20升油脂，产生每小时180至890克的油雾气溶胶。当排烟管道风速低于NFPA 96规范要求的1,500 FPM（英尺/分钟）或水平管道过长时，高温油烟降温跌破140°C–160°C的甘油三酯凝结露点。在热泳力作用下，微米级油滴沉降在冰冷的管道壁上，氧化交联聚合形成极易引燃的沥青状硬油垢。"
+        question: "油焦（杂酚油）如何在排烟管道内壁冷凝？",
+        answer: "每批烤制 32–64 只肉鸡会融化 8–20 L 油脂，产生 180–890 g/h 油雾。若风速低于 1,500 FPM 或水平管过长导致温度跌破 ~140°C，热泳力会使油雾在管壁聚合为易燃油垢。"
       },
       {
-        question: "NFPA 96消防法规对商业油烟管道的强制清洗深度和检查周期有何规定？",
-        answer: "依据NFPA 96标准第11.4节，商业高负荷旋转烤炉排烟管道每1至3个月必须进行专业机械检查。法规明确规定：当管道内壁油垢厚度达到0.05英寸（1.27毫米 / 50 mil / 约2,000微米）时，必须由持证专业人员使用高温化学水力喷射（Hydro-jet）彻底清洗至完全裸露金属基层。"
+        question: "NFPA 96（2024）对烟道检查周期和强制清洗厚度有何规定？",
+        answer: "表12.4（旧版表11.4）规定：固体燃料每月、高负荷每季度、中负荷每半年、低负荷每年检查一次。无论周期如何，当烟道油垢达 0.078 英寸（2.0 mm / 2,000 µm，风机壳体 0.125 英寸 / 3,175 µm）时必须立即清洗至裸露金属（残余 ≤0.002 英寸 / 50 µm）。"
       },
       {
-        question: "烤鸡过程中强致癌物苯并[a]芘等多环芳烃（PAH）是如何合成的？",
-        answer: "当融化鸡油直接滴在超过500°C的高温燃气火焰或赤热陶瓷辐射板上时，脂肪链发生剧烈的不完全热解（裂化）。通过自由基重组反应（HACA机理），脂肪酸脱氢裂解为乙炔等小分子，再快速环化缩合为强致癌性多环芳烃。欧盟835/2011号法规严格规定商用烤肉制品中苯并[a]芘含量不得超过 5.0 µg/kg。"
+        question: "欧盟现行法规对烤肉中苯并[a]芘和 PAH4 的限量是多少？",
+        answer: "欧盟 (EU) 2023/915（已废止并替代 EU 835/2011）规定常规熏制肉类苯并[a]芘上限为 2.0 µg/kg、PAH4 为 12.0 µg/kg；5.0 / 30.0 µg/kg 仅适用于特定成员国传统熏制豁免。"
       },
       {
-        question: "为什么烤炉底部接油槽排油口堵塞会导致灾难性的池火（K类火灾）？",
-        answer: "商用烤鸡炉底部设有倾斜集油槽，正常情况下应将融化热油实时导入外部冷油桶或水冷槽。一旦焦黑鸡皮碎屑堵塞排油口，炉底数分钟内就会积聚10至20升处于180°C高温的沸腾液态油脂。陶瓷燃烧器迸发的火星掉入该油池将直接引燃整个油槽，瞬间爆发超过900°C的失控K类猛烈池火。"
+        question: "排油口堵塞为何会诱发灾难性 K 类池火？",
+        answer: "鸡皮或碎骨堵死排油口会在炉底蓄积 10–22+ L 温度达 180°C 的热油，一颗火星即可瞬间引燃整个油槽，爆发超过 900°C 的 K 类大火。"
       },
       {
-        question: "OSHA对熟食加工间和烤鸡炉操作工人的职业卫生暴露限值是多少？",
-        answer: "依据美国OSHA 29 CFR 1910.1000法案Z-1表，煤焦油沥青挥发物（含有多环芳烃PAHs的苯可溶物）的8小时时间加权平均容许暴露浓度（TWA PEL）为 0.20 mg/m³。此外，油脂热裂解还会大量释放丙烯醛气体（OSHA限值仅为 0.1 ppm），对工人呼吸道黏膜造成严重急性刺激。"
+        question: "OSHA、NIOSH 与 ACGIH 对 CTPV 和丙烯醛的限值是多少？",
+        answer: "煤焦油沥青挥发物（CTPV）：OSHA PEL 0.2 mg/m³（苯可溶物）、NIOSH REL 0.1 mg/m³（环己烷萃取）、ACGIH TLV 0.2 mg/m³（A1）。丙烯醛：OSHA 0.1 ppm TWA、NIOSH 0.1 ppm（STEL 0.3 ppm）、ACGIH 顶值 0.1 ppm（皮）。"
       }
     ],
-    monoBadge: "燃烧毒理学与工业消防工程",
-    monoTitle: "商用燃气烤鸡炉红外陶瓷燃烧器油脂爆燃与排烟管道杂酚油沉积模拟器",
-    monoSub: "精确模拟商用旋转烤鸡炉在连续批量烘烤工况下的油脂飞溅爆燃、排烟管道油焦（杂酚油）凝结速率及多环芳烃（PAH）排放动力学（依据NFPA 96、OSHA及欧盟835/2011标准）。",
-    section1Title: "热工燃烧裂解动力学与红外陶瓷板油滴自燃机理",
-    section1Body: "商用燃气烤鸡炉利用800°C至920°C的红外微孔堇青石陶瓷板发射2.5至3.5微米波长辐射热，实现皮脆肉嫩效果。但大量禽肉烘烤时滴落的油脂若飞溅至微孔堵塞或龟裂断损的陶瓷板上，油滴将破坏莱顿弗罗斯特绝热汽化膜，并在局部980°C以上的高温点瞬间引燃，产生持续火柱并加剧烟道吸油风险。",
-    section2Title: "排烟管道热泳效应、油雾凝结露点与杂酚油沉积",
-    section2Body: "未被滤网拦截的亚微米级油雾进入烟道后，在长水平管段内快速散热。当油烟温度降至140°C以下时，温差驱动的热泳力将油滴推向冷管壁，凝结沉淀为沥青状硬油垢。这种油垢在长期烘烤下每月可增厚超过2毫米，一旦达到NFPA 96规定的1.27毫米红线即构成随时可能被引燃的致命火灾通道。",
-    section3Title: "强致癌多环芳烃（PAH）合成与OSHA车间职业健康防护",
-    section3Body: "油脂接触炽热金属和燃气火焰的不完全燃烧会催化合成苯并[a]芘等强致癌多环芳烃。除了附着在鸡肉表皮可能突破欧盟5 µg/kg法定安全红线外，烟道漏风还会使丙烯醛和芳烃油烟扩散至操作区，必须配置风量大于2,000 CFM的高性能负压专用排烟罩以符合OSHA法规标准。"
+    section1Title: "红外陶瓷板热解与油滴自燃动力学",
+    section1Body: "商用烤鸡炉陶瓷板工作于 800°C–920°C（2.5–3.5 µm）。完好板面可汽化微量油滴；开裂板面则会发生燃气泄漏并形成 >980°C 热点引发持续明火。",
+    section2Title: "排烟道热泳沉积与 NFPA 96（2024）清洗红线",
+    section2Body: "亚微米油雾穿过 UL 1046 挡板滤网后在冷管段冷凝。NFPA 96 规定烟道达 0.078 英寸（2.0 mm / 2,000 µm，风机壳体 0.125 英寸 / 3,175 µm）须立即清洗至裸金属（≤50 µm），同时遵守 FDA § 4-301.14 与 § 4-204.11。",
+    section3Title: "EU 2023/915 PAH 限量与职业暴露防护",
+    section3Body: "EU 2023/915 规定常规上限 2.0 µg/kg BaP 与 12.0 µg/kg PAH4（传统豁免 5.0 / 30.0 µg/kg）。操作区 OSHA 限值为 CTPV 0.2 mg/m³（NIOSH 0.1 mg/m³）与丙烯醛 0.1 ppm。",
+    guidesTitle: '配套安全与召回指南',
+    faqTitle: '常见问题',
+    guides: [
+      { slug: 'commercial-rotisserie-creosote-nfpa-96-safety-guide', tag: 'NFPA 96 指南', title: '商用烤鸡炉油焦与防火安全指南', desc: '表12.4、2,000 µm 清洗线、EU 2023/915 与 OSHA 限值。' },
+      { slug: 'nutribullet-600-900-blender-cpsc-recall-27-122-safety-guide', tag: 'CPSC 召回 #27-122', title: 'Nutribullet 600/900 破壁机召回（约 3,150 万台）', desc: '杯口受损爆裂风险、330+ 受伤与免费换杯。' },
+      { slug: 'gourmia-9-slice-air-fryer-oven-cpsc-recall-27-069-safety-guide', tag: 'CPSC 召回 #27-069', title: 'Gourmia GTF7530 空气炸烤箱召回', desc: 'Target 约 17.6 万台、法式门烫伤与免费维修包。' }
+    ]
   },
   ja: {
-    pageTitle: "業務用ガスロティサリーチキン焼成機 赤外線バーナー油脂発火＆排気ダクト油煙堆積モデラー | IsItKitchenSafe",
-    pageDescription: "業務用回転式ロティサリーチキンオーブンにおける赤外線バーナーへの鶏脂発火リスク、排気ダクト内の可燃性油煙（タール）凝縮速度、およびPAH排出キネティクスをNFPA 96、OSHA、EU 835/2011基準に基づき精密モデル化。",
-    breadcrumbs: [
-      { label: 'ホーム', href: '/ja/' },
-      { label: 'ツール', href: '/ja/tools/' },
-      { label: 'ロティサリー油脂発火＆ダクト油煙モデラー' }
-    ],
+    pageTitle: "業務用ガスロティサリー 赤外線バーナー油脂発火＆排気ダクト油煙堆積モデラー | IsItKitchenSafe",
+    pageDescription: "NFPA 96（2024 表12.4）、OSHA/NIOSH/ACGIH、FDA食品コード、EU規則 2023/915 に基づき、油脂発火・ダクト油煙凝縮・PAH排出をモデル化します。",
+    homeLabel: 'ホーム',
+    toolsLabel: 'ツール',
+    crumbLabel: 'ロティサリー油煙モデラー',
+    monoBadge: '燃焼毒性学＆業務用厨房防災工学',
+    monoTitle: '業務用ガスロティサリー 赤外線バーナー油脂発火＆排気ダクト油煙堆積モデラー',
+    monoSub: 'NFPA 96（2024 表12.4）、OSHA/NIOSH/ACGIH、FDA食品コード（§ 4-301.14 / § 4-204.11）、EU規則 2023/915 に基づき、油脂発火・ダクトタール凝縮・PAH排出を精密評価。',
     faqs: [
       {
-        question: "業務用ロティサリーの赤外線セラミックバーナーで鶏脂が爆燃・自然発火する原因は何ですか？",
-        answer: "丸鶏の回転ロースト中に溶出した鶏脂はオレイン酸やリノール酸などの脂肪酸に富み、引火点は約315°C〜330°C、自然発火点は約360°C〜390°Cです。正常な赤外線セラミック板は800°C〜920°Cで作動し油滴を瞬時に気化させますが、セラミック板に微細亀裂が生じたり下部遮熱板に油膜が蓄積すると、滞留した油脂が自発的に発火し激しい火炎を発生させます。"
+        question: "業務用ロティサリーの赤外線セラミックバーナーで油脂発火が起きる原因は？",
+        answer: "鶏脂の引火点は約 315°C〜330°C、自然発火点は約 360°C〜390°C です。清浄なセラミック板（800°C〜920°C）は微細油滴を気化させますが、亀裂や煤詰まりがあると油脂が滞留して激しい黄炎が発生します。"
       },
       {
-        question: "排気ダクト内に可燃性の油煙タール（クレオソート）が凝縮沈着するメカニズムとは？",
-        answer: "丸鶏32〜64羽の一括調理では8〜20リットルの油脂が溶出し、毎時180〜890グラムの油煙エアロゾルが発生します。排気ダクト内の風速がNFPA 96基準の1,500 FPM未満に落ちたり水平ダクトが長すぎると、排気ガスが油脂の凝縮露点（140°C〜160°C）以下に冷え、熱泳動によってダクト内壁に粘調な可燃性タールが厚く沈着します。"
+        question: "排気ダクト内壁に油煙タールが凝縮堆積するメカニズムは？",
+        answer: "32〜64羽の一括調理で 8〜20 L の脂が溶出し毎時 180〜890 g のエアロゾルが発生します。風速が 1,500 FPM 未満または低温化（~140°C 未満）すると熱泳動で壁面に可燃性タールが蓄積します。"
       },
       {
-        question: "NFPA 96が定めるダクト清掃の義務基準値と点検周期はどうなっていますか？",
-        answer: "米NFPA 96 Table 11.4に基づき、業務用大量調理用オーブンの排気ダクトは毎月〜四半期ごとに有資格者による検査が義務付けられています。堆積した油煙タールの厚みが0.05インチ（1.27 mm / 50 mil / 約2,000 µm）に達した時点で、温水高圧薬品洗浄（ハイドロジェット）により完全に地金を露出させる清掃が義務化されています。"
+        question: "NFPA 96（2024）の点検周期と強制清掃基準値は？",
+        answer: "表12.4（旧版表11.4）は固形燃料＝毎月、高負荷＝四半期、中負荷＝半年、低負荷＝年1回の点検を定めています。ダクト内 0.078 インチ（2.0 mm / 2,000 µm、ファン内 0.125 インチ / 3,175 µm）到達時は地金露出（残余 ≤0.002 インチ / 50 µm）までの清掃が必須です。"
       },
       {
-        question: "ロティサリー調理中に発がん性物質ベンゾ[a]ピレン（PAH）はどのように生成されますか？",
-        answer: "溶出した鶏脂が高温の直火や500°Cを超える赤外線放射板に滴下すると不完全熱分解（ピロリシス）を起こします。HACAラジカル重合機構を経てアセチレン等の小分子が縮合環化し、ベンゾ[a]ピレンをはじめとするPAHを合成します。EU規則835/2011ではロースト肉中のベンゾ[a]ピレン上限値を厳格に 5.0 µg/kg と定めています。"
+        question: "EU の食肉中ベンゾ[a]ピレンおよび PAH4 基準値は？",
+        answer: "EU規則 2023/915（EU 835/2011 を廃止・置換）は通常の燻製肉に対し BaP 2.0 µg/kg、PAH4 12.0 µg/kg を上限としています。5.0 / 30.0 µg/kg は特定加盟国の伝統製法例外のみ適用されます。"
       },
       {
-        question: "炉底ドレントラフの排出口詰まりがなぜ大規模プール火災（クラスK火災）を引き起こすのですか？",
-        answer: "ロティサリー炉底には傾斜油受けパンがあり、外部の油缶へ排出する設計です。焦げた鶏皮片でドレン孔が塞がれると、180°C前後の熱油が10〜20リットル以上底部に滞留します。バーナーからの飛散火花がこの油溜まりに引火すると、炉内全体が900°Cを超える激しいクラスK油火災と化し、数秒で制御不能に陥ります。"
+        question: "ドレン詰まりがなぜクラス K プール火災を招くのですか？",
+        answer: "鶏皮や骨片で排油口が詰まると、180°C の熱油が 10〜22 L 以上も炉底に滞留します。火花ひとつで全体が発火し、900°C 超のクラス K 火災に拡大します。"
       },
       {
-        question: "ロティサリー周辺で働く調理従事者に対するOSHA労働安全暴露基準は？",
-        answer: "米OSHA 29 CFR 1910.1000 Table Z-1では、コールタールピッチ揮発物（PAHを含むベンゼン可溶分）の8時間時間加重平均許容濃度（TWA PEL）を 0.20 mg/m³ と規定しています。また油脂の熱分解により猛毒のアクロレインガス（OSHA基準: 0.1 ppm）が発生するため、排気能力2,000 CFM以上の専用局所排気フードが必須です。"
+        question: "OSHA・NIOSH・ACGIH の CTPV・アクロレイン暴露基準は？",
+        answer: "CTPV：OSHA PEL 0.2 mg/m³（ベンゼン可溶分）、NIOSH REL 0.1 mg/m³（シクロヘキサン抽出分）、ACGIH TLV 0.2 mg/m³（A1）。アクロレイン：OSHA 0.1 ppm TWA、NIOSH 0.1 ppm（STEL 0.3 ppm）、ACGIH 天井値 0.1 ppm（経皮）。"
       }
     ],
-    monoBadge: "燃焼毒性学＆業務用厨房防災工学",
-    monoTitle: "業務用ガスロティサリーチキン焼成機 赤外線バーナー油脂発火＆排気ダクト油煙堆積モデラー",
-    monoSub: "業務用回転式ロティサリーチキンオーブンにおける赤外線バーナーへの鶏脂発火リスク、排気ダクト内の可燃性油煙（タール）凝縮速度、およびPAH排出キネティクスをNFPA 96、OSHA、EU 835/2011基準に基づき精密モデル化。",
-    section1Title: "熱工学的熱分解動力学と赤外線セラミック面における油滴自然発火機構",
-    section1Body: "業務用ガスロティサリーは800°C〜920°Cで作動する赤外線コージライトセラミックから2.5〜3.5µmの放射熱を放出し均一に皮を焼き上げます。しかし大量の丸鶏から毎分200mLに及ぶ油脂が滴下する際、ひび割れや目詰まりのあるセラミック板に当たるとライデンフロスト蒸気膜が破壊され、980°C超のホットスポットから炎が噴き上がる原因となります。",
-    section2Title: "排気ダクト内熱泳動効果、油煙凝縮露点、およびタール沈着キネティクス",
-    section2Body: "フィルターを突破した微小油煙エアロゾルはダクト内を通過する過程で放熱冷却されます。排気温度が140°Cを下回ると温度勾配による熱泳動で管壁へ油滴が衝突凝縮し、可燃性タール層を形成します。これが月間2ミリ以上のペースで成長するとNFPA 96の制限値1.27mmを突破し、重大な煙道火災を引き起こします。",
-    section3Title: "発がん性多環芳香族炭化水素（PAH）合成とOSHA作業環境許容基準",
-    section3Body: "高温放射面での不完全燃焼はベンゾ[a]ピレン等の強力な発がん性PAHを急激に合成します。チキン表面に吸着してEU 5 µg/kg基準を超過する危険に加え、漏出したアクロレインやPAH油煙を作業者呼吸域に滞留させないため、風量2,000 CFM以上の高性能Type Iフードの常時稼働が不可欠です。"
+    section1Title: "赤外線セラミック面の熱分解と油滴自発発火",
+    section1Body: "コージライト放射板は 800°C〜920°C（2.5〜3.5 µm）で稼働します。亀裂や炭化付着があると生ガス流出と 980°C 超のホットスポットが生じ連続火炎の原因となります。",
+    section2Title: "ダクト内熱泳動凝縮と NFPA 96（2024）清掃基準",
+    section2Body: "UL 1046 フィルターを通過した微細油煙は冷却ダクトでタール化します。NFPA 96 は 0.078 インチ（2.0 mm / 2,000 µm、ファン内 0.125 インチ）到達時の地金露出清掃（≤50 µm）を義務付け、FDA § 4-301.14 / § 4-204.11 と連動します。",
+    section3Title: "EU 2023/915 PAH 上限と作業環境管理",
+    section3Body: "EU 2023/915 の標準上限は BaP 2.0 µg/kg・PAH4 12.0 µg/kg（伝統例外 5.0 / 30.0 µg/kg）。厨房作業域では OSHA が CTPV 0.2 mg/m³（NIOSH 0.1 mg/m³）、アクロレイン 0.1 ppm を規定しています。",
+    guidesTitle: '関連安全・リコールガイド',
+    faqTitle: 'よくある質問',
+    guides: [
+      { slug: 'commercial-rotisserie-creosote-nfpa-96-safety-guide', tag: 'NFPA 96 ガイド', title: '業務用ロティサリー油煙・防火ガイド', desc: '表12.4、2,000 µm 基準、EU 2023/915・OSHA 規制。' },
+      { slug: 'nutribullet-600-900-blender-cpsc-recall-27-122-safety-guide', tag: 'CPSC リコール #27-122', title: 'Nutribullet 600/900 リコール（約3,150万台）', desc: 'カップ縁損傷の破損危険、330件超の負傷と無償交換。' },
+      { slug: 'gourmia-9-slice-air-fryer-oven-cpsc-recall-27-069-safety-guide', tag: 'CPSC リコール #27-069', title: 'Gourmia GTF7530 エアフライヤーリコール', desc: 'Target 約17.6万台、扉やけど事故と無償修理キット。' }
+    ]
   }
 };
 
-const c = CONTENT[lang];
+const c = CONTENT[lang as Exclude<SupportedLanguage, 'en'>];
+
+const webAppSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": c.monoTitle,
+  "url": canonicalUrl,
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "All",
+  "browserRequirements": "Requires JavaScript.",
+  "description": c.pageDescription,
+  "inLanguage": lang,
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "IsItKitchenSafe",
+    "url": "https://isitkitchensafe.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://isitkitchensafe.com/favicon.svg"
+    }
+  }
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": c.homeLabel, "item": homeUrl },
+    { "@type": "ListItem", "position": 2, "name": c.toolsLabel, "item": toolsUrl },
+    { "@type": "ListItem", "position": 3, "name": c.crumbLabel, "item": canonicalUrl }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": c.faqs.map(faq => ({
+    "@type": "Question",
+    "name": faq.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": faq.answer
+    }
+  }))
+};
+
+const breadcrumbs = [
+  { label: c.homeLabel, href: `/${lang}/` },
+  { label: c.toolsLabel, href: `/${lang}/tools/` },
+  { label: c.crumbLabel }
+];
 ---
 
-<Layout title={c.pageTitle} description={c.pageDescription} faqs={c.faqs} availableLocales={availableLocales}>
-  <!-- Breadcrumbs -->
+<Layout
+  title={c.pageTitle}
+  description={c.pageDescription}
+  faqs={c.faqs}
+  excludeArticleSchema={true}
+  excludeFaqSchema={true}
+  excludeBreadcrumbSchema={true}
+  availableLocales={availableLocales}
+  lang={lang}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(webAppSchema)} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
+
   <div class="bg-surface-soft border-b border-hairline py-1">
     <div class="max-w-[1280px] mx-auto px-6">
-      <Breadcrumbs items={c.breadcrumbs} className="mb-0" />
+      <Breadcrumbs items={breadcrumbs} className="mb-0" />
     </div>
   </div>
 
   <div class="max-w-[1280px] mx-auto px-6 py-10 md:py-16">
-    <!-- Header -->
     <header class="max-w-4xl mb-10">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-amber-500/10 text-amber-800 dark:text-amber-300 mb-3 border border-amber-500/20">
         <span>🔥</span>
@@ -246,40 +340,49 @@ const c = CONTENT[lang];
       </p>
     </header>
 
-    <!-- Interactive Modeler Component -->
     <CommercialRotisserieCreosoteModeler lang={lang} />
 
-    <!-- Scientific Deep-Dive Analysis -->
-    <section class="prose max-w-none text-ink border-t border-hairline pt-12 mt-12 space-y-12">
-      <!-- Section 1 -->
+    <section class="prose max-w-none text-ink border-t border-hairline pt-12 mt-12 space-y-10">
       <article>
-        <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-4">
-          {c.section1Title}
-        </h2>
-        <p class="text-sm md:text-base leading-relaxed text-muted mb-4">
-          {c.section1Body}
-        </p>
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-4">{c.section1Title}</h2>
+        <p class="text-sm md:text-base leading-relaxed text-muted mb-4">{c.section1Body}</p>
       </article>
+      <article>
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-4">{c.section2Title}</h2>
+        <p class="text-sm md:text-base leading-relaxed text-muted mb-4">{c.section2Body}</p>
+      </article>
+      <article>
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-4">{c.section3Title}</h2>
+        <p class="text-sm md:text-base leading-relaxed text-muted mb-4">{c.section3Body}</p>
+      </article>
+    </section>
 
-      <!-- Section 2 -->
-      <article>
-        <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-4">
-          {c.section2Title}
-        </h2>
-        <p class="text-sm md:text-base leading-relaxed text-muted mb-4">
-          {c.section2Body}
-        </p>
-      </article>
+    <section class="mt-12 pt-10 border-t border-hairline">
+      <h2 class="text-2xl font-bold text-ink mb-4">{c.guidesTitle}</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {c.guides.map((g) => (
+          <a href={`${blogPrefix}${g.slug}/`} class="p-4 rounded-2xl bg-surface-soft border border-hairline hover:border-amber-500/50 transition-colors block">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">{g.tag}</span>
+            <h3 class="text-sm font-bold text-ink mt-1 mb-1">{g.title}</h3>
+            <p class="text-xs text-muted">{g.desc}</p>
+          </a>
+        ))}
+      </div>
+    </section>
 
-      <!-- Section 3 -->
-      <article>
-        <h2 class="text-2xl md:text-3xl font-bold tracking-tight mb-4">
-          {c.section3Title}
-        </h2>
-        <p class="text-sm md:text-base leading-relaxed text-muted mb-4">
-          {c.section3Body}
-        </p>
-      </article>
+    <section class="mt-12 pt-10 border-t border-hairline">
+      <h2 class="text-2xl font-bold text-ink mb-5">{c.faqTitle}</h2>
+      <div class="space-y-3">
+        {c.faqs.map((faq) => (
+          <details class="group rounded-2xl bg-surface-soft border border-hairline p-4 sm:p-5">
+            <summary class="flex cursor-pointer items-center justify-between gap-4 font-semibold text-ink text-sm sm:text-base list-none">
+              <span>{faq.question}</span>
+              <span class="text-muted group-open:rotate-180 transition-transform shrink-0">▾</span>
+            </summary>
+            <p class="mt-3 text-sm text-muted leading-relaxed">{faq.answer}</p>
+          </details>
+        ))}
+      </div>
     </section>
   </div>
 </Layout>
