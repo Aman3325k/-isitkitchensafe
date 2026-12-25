@@ -90,7 +90,7 @@ export const ui = {
     'action.backToTop': 'Back to top',
 
     // Homepage Hero & Features
-    'home.heroTitle': 'Is It Kitchen Safe?',
+    'home.heroTitle': 'Is It Kitchen Safe? Appliance Safety Guides',
     'home.heroSubtitle': 'Instant kitchen appliance safety answers. Prevent fires, broken cookware, and toxic fumes.',
     'home.searchPlaceholder': 'Search over 2,000+ everyday kitchen items...',
     'home.popularSearches': 'Popular Searches',
@@ -205,7 +205,7 @@ export const ui = {
     'action.backToTop': 'Volver arriba',
 
     // Homepage Hero & Features
-    'home.heroTitle': '¿Es Seguro en la Cocina?',
+    'home.heroTitle': '¿Es Seguro en la Cocina? Guías de Seguridad',
     'home.heroSubtitle': 'Respuestas de seguridad instantáneas para cada electrodoméstico. Evita incendios, daños en utensilios y vapores tóxicos.',
     'home.searchPlaceholder': 'Busca entre más de 2.000 artículos cotidianos...',
     'home.popularSearches': 'Búsquedas Populares',
@@ -320,7 +320,7 @@ export const ui = {
     'action.backToTop': 'Voltar ao topo',
 
     // Homepage Hero & Features
-    'home.heroTitle': 'É Seguro na Cozinha?',
+    'home.heroTitle': 'É Seguro na Cozinha? Guias de Segurança',
     'home.heroSubtitle': 'Respostas rápidas de segurança para cada eletrodoméstico. Evite incêndios, utensílios quebrados e vapores tóxicos.',
     'home.searchPlaceholder': 'Pesquise entre mais de 2.000 itens de cozinha...',
     'home.popularSearches': 'Pesquisas Populares',
@@ -435,7 +435,7 @@ export const ui = {
     'action.backToTop': '返回顶部',
 
     // Homepage Hero & Features
-    'home.heroTitle': '厨房安全速查手册',
+    'home.heroTitle': '厨房安全速查指南：厨房电器安全参考手册',
     'home.heroSubtitle': '即时清晰的厨房电器安全指南。防止火灾、餐具破损及有毒气体释放。',
     'home.searchPlaceholder': '搜索 2,000+ 种日常厨具与食材...',
     'home.popularSearches': '热门搜索',
@@ -550,7 +550,7 @@ export const ui = {
     'action.backToTop': 'トップへ戻る',
 
     // Homepage Hero & Features
-    'home.heroTitle': 'キッチン家電の安全性早見表',
+    'home.heroTitle': 'キッチン安全チェッカー｜家電の安全性早見表',
     'home.heroSubtitle': '家電ごとの安全性を即座にチェック。火災や破損、有害ガスの発生を未然に防ぎます。',
     'home.searchPlaceholder': '2,000以上のキッチン用品・食材を検索...',
     'home.popularSearches': '人気の検索',

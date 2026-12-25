@@ -53,3 +53,17 @@
 
 ## Next Objective (`Wave 130 / TOOL-CONSUMER-157`)
 - Execute **Wave 130**: elevate consumer tool #109 (`commercial-rotisserie-creosote-modeler`) into the Consumer Tools allowlist across all 5 languages (`108 -> 109` indexed consumer tools) and publish 3 authoritative fact-checked safety guides (`194 -> 197`, `985` localized articles, `+15` pages -> `13,227+` pages).
+
+---
+
+## Homepage & Sitewide On-Page SEO Audit Remediation (2026-12-25)
+- **Trigger:** Seobility on-page SEO report (`80%` score: `H1` 19 chars, `47` headings, `Link structure 11%`, `0` external links, no social share buttons).
+- **Fixes Applied (All 5 Languages: `en`, `es`, `pt`, `zh-cn`, `ja`):**
+  1. **H1 & Title Keyword Alignment ([`src/i18n/ui.ts`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/i18n/ui.ts)):** Expanded `home.heroTitle` across all 5 locales (`en`: `"Is It Kitchen Safe? Appliance Safety Guides"`, 43 chars).
+  2. **Heading Hierarchy (`47 -> 19` headings: `1 H1, 9 H2, 9 H3`):** Converted non-section UI labels (`Cookie Consent`, 3 footer columns, matrix dynamic label, 7 appliance tiles, 10 tool tiles, 6 directory tiles) from `<h3>` to `<p>` in [`src/layouts/Layout.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/layouts/Layout.astro) and [`src/components/HomePageTemplate.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/components/HomePageTemplate.astro).
+  3. **Internal Anchor Cleanup (`26 -> 4` editorial/about links >60 chars; `0` duplicate generic card CTAs on EN):** Replaced whole-card `<a>` wrappers (up to 217 chars) and duplicate `"Read Detailed Safety Breakdown"` / `"Read full guide"` CTAs with CSS stretched-links (`after:absolute after:inset-0`) using concise, unique titles/CTAs. Unwrapped the 152-char footer disclaimer link into plain text + short `"Full disclaimer →"` link (`22 chars`).
+  4. **Authoritative Outbound Sources (`0 -> 7` external links):** Added verified `.gov` links in Methodology — FDA Food Contact Substances (21 CFR), USDA FSIS Safe Food Handling, and FoodSafety.gov Cold Storage Chart (`rel="noopener noreferrer"`).
+  5. **Zero-Tracker Social Sharing:** Added localized native Web Share / copy-link button (`navigator.share` + clipboard fallback) plus X, Facebook, Reddit, Pinterest, and Email share links in the homepage About card.
+- **Verification:** `npm run build` compiled **13,227** pages with **0 errors**; `check-broken-links.js` audited **1,607,166** hrefs with **0 dead links** and **100% slug parity**.
+- **Follow-up Note:** Cookie Consent banner in `Layout.astro` links to hardcoded `/privacy/` on non-EN locales (`es`, `pt`, `zh-cn`, `ja`), which can be switched to `getDirectoryUrl('privacy', currentLang)` in a future pass.
+
