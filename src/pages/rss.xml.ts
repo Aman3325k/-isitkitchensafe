@@ -44,6 +44,12 @@ const curatedTools: Array<{
   date: string;
 }> = [
   {
+    path: '/tools/commercial-pressure-steamer-gasket-modeler/',
+    title: 'Commercial Pressure Steamer Door Gasket Hydrolytic Rupture & Scald Jet Modeler',
+    description: 'Model VMQ/EPDM door gasket thermal embrittlement, Saint-Venant choked sonic jets (k = 1.30, critical ratio 0.546), ASME BPVC Sec. VIII door thrust, FDA 21 CFR § 177.2600 seals, NSF/ANSI 4 interlocks, and OSHA 29 CFR 1910.212 safety.',
+    date: '2026-12-25'
+  },
+  {
     path: '/tools/commercial-conveyor-smoker-pah-modeler/',
     title: 'Commercial Continuous Conveyor Smoker PAH & Wood Pellet Creosote Modeler',
     description: 'Model hardwood pellet HACA pyrolysis, Benzo[a]pyrene & PAH4 deposition under Regulation (EU) 2023/915, NFPA 96 (2024 Ch. 15 & Table 12.4) creosote, and OSHA/NIOSH/ACGIH CTPV limits.',
