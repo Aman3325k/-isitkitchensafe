@@ -5886,5 +5886,85 @@ module.exports = {
       "parameter": "Refrigerated MAP Pasta Cold-Chain Verification Rule",
       "guideline": "Store fresh MAP pasta on middle or lower interior fridge shelves (never door bins), verify 35°F–38°F (2°C–3°C) with a standalone thermometer, unpack chilled groceries immediately, and discard or return recalled Lot T9101926 trays even if previously frozen."
     }
+  },
+  "gaseous-ozone-vs-aqueous-ozone-uv-c-sanitation": {
+    "materialThermal": {
+      "property": "Continuous Cold Gaseous Ozone (O₃, >80% RH) vs. Aqueous Ozonated Water & UV-C (254 nm)",
+      "threshold": "Gaseous O₃: 50–250 ppm, >80% RH, ΔP < −25 Pa | Aqueous O₃: 1–5 mg/L rinse | UV-C: line-of-sight 254 nm",
+      "details": "Gaseous ozone penetrates shadowed conveyor crevices and dry packaging zones non-thermally, but dry bacterial endospores (Bacillus cereus) and melanized fungal conidia (Aspergillus niger) resist dry O₃ at ≤50% RH; capillary hydration above 80% RH drives •OH radical cascades. Aqueous ozonated water avoids airborne IDLH pockets for wet produce rinses yet leaves surfaces wet, while UV-C (254 nm) provides zero off-gas toxicity but cannot sanitize shaded undersides."
+    },
+    "safetyStandard": {
+      "organization": "U.S. FDA / OSHA / NIOSH / ACGIH",
+      "standard": "FDA 21 CFR § 173.368 (FCC / cGMP), OSHA 29 CFR § 1910.1000 Table Z-1, NIOSH REL & ACGIH TLVs",
+      "citation": "FDA 21 CFR § 173.368 approves gaseous and aqueous ozone as a secondary direct food additive (antimicrobial agent) under FCC specs and cGMP (no fixed single ppm cap). Worker zones: OSHA 0.10 ppm (0.2 mg/m³) 8-hr TWA; NIOSH 0.10 ppm ceiling & 5 ppm IDLH; ACGIH 0.05 (heavy), 0.08 (moderate), 0.10 (light), ≤0.20 ppm (≤2 h), A4."
+    },
+    "applianceSpecs": {
+      "parameter": "Non-Thermal Food-Contact Sanitation Selection Rule",
+      "guideline": "Use negative-pressure gaseous O₃ tunnels (ΔP < −25 Pa) with >80% RH conditioning and biological-indicator validation for dry packaging/conveyors; choose aqueous ozonated water for wash-down produce flumes and UV-C (254 nm) for open, shadow-free flat surfaces."
+    }
+  },
+  "hopcalite-catalyst-vs-activated-carbon-ozone-destructor": {
+    "materialThermal": {
+      "property": "Heated Hopcalite Catalyst (70% MnO₂ / 30% CuO) vs. Granular Activated Carbon Off-Gas Bed",
+      "threshold": "Hopcalite: 60°C–70°C bed, ≤25,000 h⁻¹, >99.98% 2 O₃ → 3 O₂ | Carbon: consumes media, humidity breakthrough & hot spots",
+      "details": "Because industrial ozone tunnels run at 50–250 ppm (10×–50× above the NIOSH 5 ppm IDLH), exhaust abatement is safety-critical. Heated Hopcalite honeycomb catalytically converts ozone back to O₂ without stoichiometric consumption, whereas wet activated carbon loses capacity via moisture poisoning and oxidizes exothermically—creating breakthrough and runaway ignition hazards at high ppm."
+    },
+    "safetyStandard": {
+      "organization": "OSHA / NIOSH / ACGIH",
+      "standard": "OSHA 29 CFR § 1910.1000 Table Z-1 (0.10 ppm TWA) & NIOSH IDLH (5 ppm) Exhaust Abatement Controls",
+      "citation": "Maintained Hopcalite (60°C–70°C bed heater preventing condensation poisoning) or thermal oxidizers (>350°C) keep exhaust stacks and adjacent breathing zones below OSHA 0.10 ppm TWA, NIOSH 0.10 ppm ceiling, and ACGIH heavy-work 0.05 ppm TLV with interlocked electrochemical sensors."
+    },
+    "applianceSpecs": {
+      "parameter": "Commercial Ozone Off-Gas Destruction Rule",
+      "guideline": "Install preheated Hopcalite (MnO₂-CuO) honeycomb beds (≤25,000 h⁻¹ space velocity) or >350°C thermal oxidizers for continuous 50–250 ppm gaseous O₃ exhaust; reserve dry activated carbon strictly for low-ppm polishing filters—never damp high-concentration tunnel vents."
+    }
+  },
+  "ptfe-316l-stainless-vs-neoprene-ozone-conveyor-belt": {
+    "materialThermal": {
+      "property": "316L Stainless / PTFE / PVDF / Virgin PP vs. Neoprene & Natural Rubber Elastomers",
+      "threshold": "50–250 ppm O₃ continuous exposure | Saturated/fluorinated & 316L: ozone-inert | Unsaturated rubbers: rapid ozonolysis cracking",
+      "details": "High-concentration gaseous ozone cleaves carbon–carbon double bonds in unsaturated elastomers (neoprene, natural rubber), opening rough surface fissures that harbor Listeria/biofilm niches and shed elastomer crumbs into food. Passivated 316L stainless steel, PTFE, PVDF, and virgin polypropylene resist oxidative chain scission across prolonged humid (>80% RH) sanitation shifts."
+    },
+    "safetyStandard": {
+      "organization": "U.S. FDA / NSF",
+      "standard": "FDA 21 CFR § 173.368 cGMP, 21 CFR § 177.1550 (PTFE) & Food-Contact Cleanability Standards",
+      "citation": "Food-contact conveyor belting, guides, and tunnel gaskets exposed to cGMP ozone sanitation must remain smooth, non-absorbent, corrosion-resistant, and free of cracking or flaking particulate that compromises cleanability and food safety."
+    },
+    "applianceSpecs": {
+      "parameter": "Ozone Tunnel Material Compatibility Rule",
+      "guideline": "Specify passivated 316L stainless steel, PTFE, PVDF, or virgin polypropylene belts and seals inside gaseous ozone tunnels; eliminate natural rubber and neoprene elastomers from direct ozone zones and inspect flexible gaskets on every PM cycle."
+    }
+  },
+  "bfr-xv-silicone-loaf-pan-vs-borosilicate-glass-loaf-pan": {
+    "materialThermal": {
+      "property": "Verified Platinum-Cured BfR XV Silicone Loaf Pan vs. ISO 3585 Type 3.3 Borosilicate Glass Loaf Pan",
+      "threshold": "BfR Rec. XV: ≤0.5% (w/w) VOC (4 h @ 200°C) | Silicone max: ~220°C–230°C | Borosilicate: 0% VOC, ΔT ~150°C–160°C",
+      "details": "EU RASFF #2026.7759 (Sep 2, 2026, Slovakia) flagged volatile organic constituents (VOCs) migrating from a Chinese-origin silicone loaf pan distributed via Poland—highlighting incomplete post-curing that leaves cyclic siloxanes and catalyst residues. ISO 3585 Type 3.3 borosilicate glass releases zero VOCs or siloxanes and withstands browning heat, though it requires thermal-shock discipline and gentle impact handling."
+    },
+    "safetyStandard": {
+      "organization": "German BfR / CoE / European Commission / U.S. FDA",
+      "standard": "EU RASFF #2026.7759, BfR Rec. XV (≤0.5% VOC), CoE ResAP(2004)5, Reg. (EC) 1935/2004 Art. 3 & FDA 21 CFR § 177.2600",
+      "citation": "RASFF #2026.7759 (Sep 2, 2026, info notification for follow-up, \"not serious\") illustrates why finished food-contact silicone must pass accredited ≤0.5% w/w thermal volatile loss tests (4 h @ 200°C). Passing the home \"pinch-white\" test only hints at filler load and does NOT prove VOC compliance."
+    },
+    "applianceSpecs": {
+      "parameter": "Low-VOC Loaf Pan Selection & Baking Rule",
+      "guideline": "Choose Type 3.3 borosilicate glass (or bare 304 stainless / aluminized steel) for zero-VOC high-heat loaves and acidic batters; if using silicone bakeware, buy documented BfR XV / LFGB or FDA 21 CFR § 177.2600 platinum-cured molds, keep ovens ≤220°C–230°C, avoid broilers, and discard pans with persistent chemical odor or oily film."
+    }
+  },
+  "polyester-bpa-ni-can-liner-vs-legacy-epoxy-can-liner": {
+    "materialThermal": {
+      "property": "Verified Bisphenol-Free Polyester / Acrylic Can Liner vs. Legacy BPA Epoxy Food-Can Varnish",
+      "threshold": "Reg. (EU) 2024/3190: intentional BPA banned | Jul 20, 2026 general end | Jan 20, 2028 select fruit/veg/fish cans",
+      "details": "EU RASFF #2026.8008 (Sep 10, 2026, Germany) detected BPA migration from canned bamboo shoots (strips/slices, origin China via Netherlands). Traditional BPA-epoxy varnishes hydrolyze under thermal retort sterilization, salty brines, and seam dents; verified non-BPA polyester, acrylic, or oleoresin coatings eliminate intentional BPA—while avoiding regrettable BPS/BPF bisphenol swaps."
+    },
+    "safetyStandard": {
+      "organization": "European Commission / EFSA / U.S. FDA",
+      "standard": "EU RASFF #2026.8008 & Commission Regulation (EU) 2024/3190 (Replacing Reg. (EU) 2018/213)",
+      "citation": "Reg. (EU) 2024/3190 entered into force Jan 20, 2025, banning intentional BPA in food-contact varnishes, coatings, plastics, adhesives, and inks. General 18-mo transition ended Jul 20, 2026; select fruit/vegetable/fishery metal cans (and external-only varnishes) run to Jan 20, 2028 (+12-mo fill window for compliant empty cans; no forced recall of lawfully stocked goods)."
+    },
+    "applianceSpecs": {
+      "parameter": "Canned Vegetable & Brine Exposure Reduction Rule",
+      "guideline": "Prefer fresh produce, chilled vacuum pouches, or glass jars with verified bisphenol-free lids; for canned foods, look for verified \"bisphenol-free\" (not just \"BPA-free\") polyester/acrylic liners, store cool, discard bulging or deeply dented tins, never heat inside the can, and drain plus rinse brined bamboo shoots before cooking."
+    }
   }
 };
