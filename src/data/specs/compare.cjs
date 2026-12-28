@@ -5806,5 +5806,85 @@ module.exports = {
       "parameter": "Matrix-Matched MAP Gas Selection Rule",
       "guideline": "Match gas blend to fat content: high-O₂ MAP (65%–80% O₂) fits short-display lean red meat or low-fat leafy greens; switch fatty chicken skin, cured RTE deli meats, and raw walnuts/almonds (65.2% fat) to nitrogen-enriched (90% N₂ / 10% O₂) or 100% N₂ flushing."
     }
+  },
+  "saturated-steam-retort-vs-water-immersion-spray-retort": {
+    "materialThermal": {
+      "property": "Still Saturated Steam Retort (§ 113.40(a)) vs. Water Immersion (§ 113.40(b)) & Cascading Water Spray (§ 113.40(j))",
+      "threshold": "Steam: 3,500 W/m²K, 8-min vent, 45 psig | Immersion: 2,200 W/m²K, 55 psig | Spray: 2,800 W/m²K, 50 psig",
+      "details": "Pure saturated steam delivers the highest condensing heat-transfer coefficient but demands rigorous open-bleeder venting to purge insulating non-condensable air (Dalton’s Law drops trapped-air zones <450 W/m²K). Water-immersion and cascading water-spray retorts add modulating compressed-air overpressure (10–18 psig) to protect glass jars, retort pouches, and thin aluminum cans from outward ΔP buckling."
+    },
+    "safetyStandard": {
+      "organization": "U.S. FDA / USDA-FSIS / ASME",
+      "standard": "FDA 21 CFR § 113.40(a)/(b)/(e)/(j) & § 113.89, USDA-FSIS 9 CFR Part 431 & ASME BPVC Sec. VIII Div. 1 UG-35.2",
+      "citation": "Cascading water-spray retorts fall under § 113.40(j) (\"Other systems\"), not § 113.40(e) (discontinuous agitating water). Deviations trigger § 113.89 reprocessing, processing-authority evaluation, or destruction. ASME UG-35.2 requires redundant locks and ≤0.2 psig release (48-in door @ 45 psig = 81,430 lbf / 36.9 t)."
+    },
+    "applianceSpecs": {
+      "parameter": "Commercial Retort Architecture Selection Rule",
+      "guideline": "Use still saturated steam (§ 113.40(a)) with verified venting schedules for rigid 3-piece tinplate cans; select water immersion (§ 113.40(b)) or cascading spray (§ 113.40(j)) with dynamic air overpressure for glass lug jars, flexible foil pouches, and 2-piece aluminum cans."
+    }
+  },
+  "tinplate-steel-can-vs-aluminum-can-double-seam": {
+    "materialThermal": {
+      "property": "3-Piece Welded Sanitary Tinplate Steel Can (300×407) vs. 2-Piece D&I Aluminum Can (202×504)",
+      "threshold": "Tinplate: 0.22 mm, 34.0 psig buckle, 28.0 psig panel, 58% overlap | Aluminum: 0.11 mm, 19.5 psig buckle, 14.0 psig panel, 48% overlap",
+      "details": "Beaded tinplate steel cans withstand ~74% higher internal peaking pressure than lightweight drawn-and-ironed aluminum beverage-style cans (3104-H19 body / 5182-H48 end). Under an uncompensated 18 psig cooling-lag pressure drop at 124°C, outward ΔP reaches +22.2 psid—exceeding the 19.5 psig aluminum buckle ceiling and compromising double-seam integrity."
+    },
+    "safetyStandard": {
+      "organization": "U.S. FDA / USDA-FSIS",
+      "standard": "FDA 21 CFR Part 113 / § 113.60(a) & USDA-FSIS 9 CFR Part 431 (Consolidating Legacy §§ 318.300 / 381.300)",
+      "citation": "Processors must inspect double-seam teardowns (overlap, tightness, hook dimensions) at least every 4 operating hours and maintain synchronized overpressure margins (4.0 psig tinplate vs. 8.0 psig aluminum recommended) to prevent micro-channel post-process leakage."
+    },
+    "applianceSpecs": {
+      "parameter": "Metal Can Retort Selection & Seam QA Rule",
+      "guideline": "Choose beaded 3-piece tinplate steel for high-temperature saturated steam retorting and demanding transit; when retorting 2-piece aluminum cans (e.g., RTD coffee), run counter-pressure overpressure retorts with controlled cooling ramps so net ΔP stays inside +19.5 / −14.0 psid."
+    }
+  },
+  "glass-lug-jar-vs-foil-retort-pouch-closure": {
+    "materialThermal": {
+      "property": "Flint Glass Jar with Plastisol-Lined Steel Lug Cap vs. 4-Ply Foil Retort Pouch (PET/Alu/OPA/R-CPP)",
+      "threshold": "Glass lug: 3.2 mm wall, 6.5 psig pop-off, 45.0 psig ext. | Foil pouch: 0.13 mm, 10 mm seal, 14.0 psig burst, 50.0 psig ext.",
+      "details": "Rigid glass lug jars tolerate high external compression (45 psig) but lift or leak at just +6.5 psig outward ΔP, losing vacuum and risking Clostridium botulinum ingress—as highlighted by the Dec 24, 2026 Ballerina Farm voluntary FDA recall. Four-ply foil pouches handle +14.0 psig burst load and heat faster thanks to flat geometry, yet require strict overpressure (10.5 psig margin) and puncture-free handling."
+    },
+    "safetyStandard": {
+      "organization": "U.S. FDA",
+      "standard": "FDA 21 CFR Part 113 & Ballerina Farm Voluntary Jar-Seal Recall (Posted Dec 24, 2026)",
+      "citation": "Ballerina Farm recalled all 16 oz Tomato Relish (incl. lot 120426) and Chunky Pear & Apple Sauce (lots 112026, 112526, 120426) jars sold Nov 30–Dec 23, 2026 at Midway Grocery & Kamas Farm Stand, UT due to compromised seals (refund via 385-223-2009 / support@ballerinafarm.com)."
+    },
+    "applianceSpecs": {
+      "parameter": "Non-Can Retort Closure Safety Rule",
+      "guideline": "Always process both glass lug jars and 4-ply foil pouches under synchronized air overpressure (10–18 psig). At home, inspect jars for a concave vacuum button and intact rim—never open or taste a bulging, unsealed, or recalled jar; double-bag and discard."
+    }
+  },
+  "pressure-canner-vs-boiling-water-bath-canning": {
+    "materialThermal": {
+      "property": "Pressurized Low-Acid Canning (121.1°C / 250°F) vs. Boiling-Water Bath Canning (100°C / 212°F)",
+      "threshold": "Low-acid (pH >4.6, aw >0.85): 12-D F0 ≥2.52 min theoretical (≥3.0 min floor) | High-acid (pH ≤4.6): 100°C water bath",
+      "details": "Boiling water at sea level never exceeds 100°C (212°F), leaving heat-resistant proteolytic Clostridium botulinum spores (D121.1 = 0.21 min, z = 10°C) alive in low-acid vegetables, meats, broths, and soups. Achieving commercial 12-D sterility requires steam pressure near 15 psig (~121.1°C) in a validated pressure canner or commercial retort."
+    },
+    "safetyStandard": {
+      "organization": "U.S. FDA / USDA / NCHFP",
+      "standard": "FDA 21 CFR § 113.83 (12-D Process Filing), USDA Complete Guide to Home Canning & Part 108",
+      "citation": "Low-acid foods (equilibrium pH >4.6, aw >0.85) demand filed scheduled processes delivering F0 ≥3.0 min operational minimum (4.5–6.0+ min commercial). Electric multi-cookers (Instant Pot) are NOT validated substitutes for USDA pressure canners."
+    },
+    "applianceSpecs": {
+      "parameter": "pH-Gated Home & Artisan Canning Rule",
+      "guideline": "Restrict boiling-water baths strictly to high-acid foods (pH ≤4.6: jams, pickles, properly acidified tomatoes/fruits). Use only a calibrated dial- or weighted-gauge USDA pressure canner—or commercial retort—for low-acid foods (pH >4.6), and adjust pressure upward for altitude."
+    }
+  },
+  "refrigerated-map-pasta-cold-chain-vs-temperature-abuse": {
+    "materialThermal": {
+      "property": "Continuous Cold-Chain Refrigerated MAP Pasta (≤4°C / 40°F) vs. Temperature-Abused MAP Pasta (>5°C / 41°F)",
+      "threshold": "FDA Food Code TCS: ≤5°C (41°F) | Home target: 2°C–3°C (35°F–38°F) | Recall Lot: T9101926 (Best By 12/18/2026)",
+      "details": "Fresh filled pasta packaged in reduced-oxygen modified-atmosphere (MAP) trays has high moisture, low acid, and little competing aerobic flora—relying entirely on unbroken refrigeration to suppress psychrotrophic/non-proteolytic C. botulinum growth. Temperature-abuse excursions cannot be undone by subsequent home freezing or brief boiling."
+    },
+    "safetyStandard": {
+      "organization": "U.S. FDA / ALDI",
+      "standard": "FDA Food Code TCS Limit (≤41°F / 5°C) & ALDI Priano Tortelloni Recall (Nov 16 / Posted Nov 17, 2026)",
+      "citation": "ALDI recalled 9 oz Priano Protein Carbonara & Herb & Cheese Tortelloni (Lot T9101926, Best By 12/18/2026) sold in AL, GA, NC, and SC over potential temperature-control failure during storage, distribution, or sale (refund via local store or 844-484-0332, Mon–Fri 9–17 EST)."
+    },
+    "applianceSpecs": {
+      "parameter": "Refrigerated MAP Pasta Cold-Chain Verification Rule",
+      "guideline": "Store fresh MAP pasta on middle or lower interior fridge shelves (never door bins), verify 35°F–38°F (2°C–3°C) with a standalone thermometer, unpack chilled groceries immediately, and discard or return recalled Lot T9101926 trays even if previously frozen."
+    }
   }
 };

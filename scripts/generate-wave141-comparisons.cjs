@@ -1,0 +1,1257 @@
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+
+const wave141Slugs = [
+  'saturated-steam-retort-vs-water-immersion-spray-retort',
+  'tinplate-steel-can-vs-aluminum-can-double-seam',
+  'glass-lug-jar-vs-foil-retort-pouch-closure',
+  'pressure-canner-vs-boiling-water-bath-canning',
+  'refrigerated-map-pasta-cold-chain-vs-temperature-abuse',
+];
+
+const compareSpecs = {
+  'saturated-steam-retort-vs-water-immersion-spray-retort': {
+    materialThermal: {
+      property: 'Still Saturated Steam Retort (§ 113.40(a)) vs. Water Immersion (§ 113.40(b)) & Cascading Water Spray (§ 113.40(j))',
+      threshold: 'Steam: 3,500 W/m²K, 8-min vent, 45 psig | Immersion: 2,200 W/m²K, 55 psig | Spray: 2,800 W/m²K, 50 psig',
+      details: 'Pure saturated steam delivers the highest condensing heat-transfer coefficient but demands rigorous open-bleeder venting to purge insulating non-condensable air (Dalton’s Law drops trapped-air zones <450 W/m²K). Water-immersion and cascading water-spray retorts add modulating compressed-air overpressure (10–18 psig) to protect glass jars, retort pouches, and thin aluminum cans from outward ΔP buckling.',
+    },
+    safetyStandard: {
+      organization: 'U.S. FDA / USDA-FSIS / ASME',
+      standard: 'FDA 21 CFR § 113.40(a)/(b)/(e)/(j) & § 113.89, USDA-FSIS 9 CFR Part 431 & ASME BPVC Sec. VIII Div. 1 UG-35.2',
+      citation: 'Cascading water-spray retorts fall under § 113.40(j) ("Other systems"), not § 113.40(e) (discontinuous agitating water). Deviations trigger § 113.89 reprocessing, processing-authority evaluation, or destruction. ASME UG-35.2 requires redundant locks and ≤0.2 psig release (48-in door @ 45 psig = 81,430 lbf / 36.9 t).',
+    },
+    applianceSpecs: {
+      parameter: 'Commercial Retort Architecture Selection Rule',
+      guideline: 'Use still saturated steam (§ 113.40(a)) with verified venting schedules for rigid 3-piece tinplate cans; select water immersion (§ 113.40(b)) or cascading spray (§ 113.40(j)) with dynamic air overpressure for glass lug jars, flexible foil pouches, and 2-piece aluminum cans.',
+    },
+  },
+  'tinplate-steel-can-vs-aluminum-can-double-seam': {
+    materialThermal: {
+      property: '3-Piece Welded Sanitary Tinplate Steel Can (300×407) vs. 2-Piece D&I Aluminum Can (202×504)',
+      threshold: 'Tinplate: 0.22 mm, 34.0 psig buckle, 28.0 psig panel, 58% overlap | Aluminum: 0.11 mm, 19.5 psig buckle, 14.0 psig panel, 48% overlap',
+      details: 'Beaded tinplate steel cans withstand ~74% higher internal peaking pressure than lightweight drawn-and-ironed aluminum beverage-style cans (3104-H19 body / 5182-H48 end). Under an uncompensated 18 psig cooling-lag pressure drop at 124°C, outward ΔP reaches +22.2 psid—exceeding the 19.5 psig aluminum buckle ceiling and compromising double-seam integrity.',
+    },
+    safetyStandard: {
+      organization: 'U.S. FDA / USDA-FSIS',
+      standard: 'FDA 21 CFR Part 113 / § 113.60(a) & USDA-FSIS 9 CFR Part 431 (Consolidating Legacy §§ 318.300 / 381.300)',
+      citation: 'Processors must inspect double-seam teardowns (overlap, tightness, hook dimensions) at least every 4 operating hours and maintain synchronized overpressure margins (4.0 psig tinplate vs. 8.0 psig aluminum recommended) to prevent micro-channel post-process leakage.',
+    },
+    applianceSpecs: {
+      parameter: 'Metal Can Retort Selection & Seam QA Rule',
+      guideline: 'Choose beaded 3-piece tinplate steel for high-temperature saturated steam retorting and demanding transit; when retorting 2-piece aluminum cans (e.g., RTD coffee), run counter-pressure overpressure retorts with controlled cooling ramps so net ΔP stays inside +19.5 / −14.0 psid.',
+    },
+  },
+  'glass-lug-jar-vs-foil-retort-pouch-closure': {
+    materialThermal: {
+      property: 'Flint Glass Jar with Plastisol-Lined Steel Lug Cap vs. 4-Ply Foil Retort Pouch (PET/Alu/OPA/R-CPP)',
+      threshold: 'Glass lug: 3.2 mm wall, 6.5 psig pop-off, 45.0 psig ext. | Foil pouch: 0.13 mm, 10 mm seal, 14.0 psig burst, 50.0 psig ext.',
+      details: 'Rigid glass lug jars tolerate high external compression (45 psig) but lift or leak at just +6.5 psig outward ΔP, losing vacuum and risking Clostridium botulinum ingress—as highlighted by the Dec 24, 2026 Ballerina Farm voluntary FDA recall. Four-ply foil pouches handle +14.0 psig burst load and heat faster thanks to flat geometry, yet require strict overpressure (10.5 psig margin) and puncture-free handling.',
+    },
+    safetyStandard: {
+      organization: 'U.S. FDA',
+      standard: 'FDA 21 CFR Part 113 & Ballerina Farm Voluntary Jar-Seal Recall (Posted Dec 24, 2026)',
+      citation: 'Ballerina Farm recalled all 16 oz Tomato Relish (incl. lot 120426) and Chunky Pear & Apple Sauce (lots 112026, 112526, 120426) jars sold Nov 30–Dec 23, 2026 at Midway Grocery & Kamas Farm Stand, UT due to compromised seals (refund via 385-223-2009 / support@ballerinafarm.com).',
+    },
+    applianceSpecs: {
+      parameter: 'Non-Can Retort Closure Safety Rule',
+      guideline: 'Always process both glass lug jars and 4-ply foil pouches under synchronized air overpressure (10–18 psig). At home, inspect jars for a concave vacuum button and intact rim—never open or taste a bulging, unsealed, or recalled jar; double-bag and discard.',
+    },
+  },
+  'pressure-canner-vs-boiling-water-bath-canning': {
+    materialThermal: {
+      property: 'Pressurized Low-Acid Canning (121.1°C / 250°F) vs. Boiling-Water Bath Canning (100°C / 212°F)',
+      threshold: 'Low-acid (pH >4.6, aw >0.85): 12-D F0 ≥2.52 min theoretical (≥3.0 min floor) | High-acid (pH ≤4.6): 100°C water bath',
+      details: 'Boiling water at sea level never exceeds 100°C (212°F), leaving heat-resistant proteolytic Clostridium botulinum spores (D121.1 = 0.21 min, z = 10°C) alive in low-acid vegetables, meats, broths, and soups. Achieving commercial 12-D sterility requires steam pressure near 15 psig (~121.1°C) in a validated pressure canner or commercial retort.',
+    },
+    safetyStandard: {
+      organization: 'U.S. FDA / USDA / NCHFP',
+      standard: 'FDA 21 CFR § 113.83 (12-D Process Filing), USDA Complete Guide to Home Canning & Part 108',
+      citation: 'Low-acid foods (equilibrium pH >4.6, aw >0.85) demand filed scheduled processes delivering F0 ≥3.0 min operational minimum (4.5–6.0+ min commercial). Electric multi-cookers (Instant Pot) are NOT validated substitutes for USDA pressure canners.',
+    },
+    applianceSpecs: {
+      parameter: 'pH-Gated Home & Artisan Canning Rule',
+      guideline: 'Restrict boiling-water baths strictly to high-acid foods (pH ≤4.6: jams, pickles, properly acidified tomatoes/fruits). Use only a calibrated dial- or weighted-gauge USDA pressure canner—or commercial retort—for low-acid foods (pH >4.6), and adjust pressure upward for altitude.',
+    },
+  },
+  'refrigerated-map-pasta-cold-chain-vs-temperature-abuse': {
+    materialThermal: {
+      property: 'Continuous Cold-Chain Refrigerated MAP Pasta (≤4°C / 40°F) vs. Temperature-Abused MAP Pasta (>5°C / 41°F)',
+      threshold: 'FDA Food Code TCS: ≤5°C (41°F) | Home target: 2°C–3°C (35°F–38°F) | Recall Lot: T9101926 (Best By 12/18/2026)',
+      details: 'Fresh filled pasta packaged in reduced-oxygen modified-atmosphere (MAP) trays has high moisture, low acid, and little competing aerobic flora—relying entirely on unbroken refrigeration to suppress psychrotrophic/non-proteolytic C. botulinum growth. Temperature-abuse excursions cannot be undone by subsequent home freezing or brief boiling.',
+    },
+    safetyStandard: {
+      organization: 'U.S. FDA / ALDI',
+      standard: 'FDA Food Code TCS Limit (≤41°F / 5°C) & ALDI Priano Tortelloni Recall (Nov 16 / Posted Nov 17, 2026)',
+      citation: 'ALDI recalled 9 oz Priano Protein Carbonara & Herb & Cheese Tortelloni (Lot T9101926, Best By 12/18/2026) sold in AL, GA, NC, and SC over potential temperature-control failure during storage, distribution, or sale (refund via local store or 844-484-0332, Mon–Fri 9–17 EST).',
+    },
+    applianceSpecs: {
+      parameter: 'Refrigerated MAP Pasta Cold-Chain Verification Rule',
+      guideline: 'Store fresh MAP pasta on middle or lower interior fridge shelves (never door bins), verify 35°F–38°F (2°C–3°C) with a standalone thermometer, unpack chilled groceries immediately, and discard or return recalled Lot T9101926 trays even if previously frozen.',
+    },
+  },
+};
+
+const enComparisons = [
+  {
+    slug: 'saturated-steam-retort-vs-water-immersion-spray-retort',
+    category: 'appliance-safety',
+    item1: 'Still Saturated Steam Retort (21 CFR § 113.40(a))',
+    item2: 'Water Immersion (§ 113.40(b)) & Cascading Spray (§ 113.40(j))',
+    winner: 'depends',
+    verdict: 'The safest commercial retort architecture depends on your container wall strength and pressure sensitivity. Pure saturated steam (§ 113.40(a)) delivers the fastest condensing heat transfer (3,500 W/m²K) for rigid 3-piece tinplate cans—provided wide-open venting removes all insulating non-condensable air. Water immersion (§ 113.40(b)) and cascading water-spray retorts (§ 113.40(j) "other systems", distinct from agitating water under (e)) add modulating 10–18 psig compressed-air overpressure essential to keep glass lug jars, foil pouches, and thin aluminum cans sealed without buckling.',
+    table: [
+      { aspect: 'FDA 21 CFR § 113.40 Clause', item1Value: '§ 113.40(a) — Still saturated steam', item2Value: '§ 113.40(b) immersion | § 113.40(j) spray ("other systems")' },
+      { aspect: 'Heat Transfer Coefficient (HTC)', item1Value: '3,500 W/m²K (condensing steam; <450 if air trapped)', item2Value: '2,200 W/m²K (immersion) | 2,800 W/m²K (cascading spray)' },
+      { aspect: 'Typical Vessel Volume & MAWP', item1Value: '3,500 L | 45 psig MAWP (~2,400 cans)', item2Value: '3,200–4,200 L | 50–55 psig MAWP' },
+      { aspect: 'Pre-Heat Vent / Purge Cycle', item1Value: '8 min rigorous open-bleeder air purge required', item2Value: '2 min (spray) to 4 min (immersion) recirculation purge' },
+      { aspect: 'Auxiliary Air Overpressure', item1Value: '0 psig (pure steam only; air pockets lower temp)', item2Value: '10–18 psig dynamic air counter-pressure during hold & cool' },
+      { aspect: 'Best Container Compatibility', item1Value: 'Rigid beaded 3-piece welded tinplate steel cans', item2Value: 'Glass lug jars, 4-ply foil pouches & 2-piece aluminum cans' },
+    ],
+    item1Pros: [
+      'Highest latent-heat condensing transfer coefficient (3,500 W/m²K) with minimal water volume',
+      'Straightforward FDA § 113.40(a) scheduled process mechanics when venting is rigorously verified',
+      'Lower auxiliary compressed-air energy and piping complexity for rigid steel sanitary cans',
+    ],
+    item2Pros: [
+      'Dynamic air overpressure protects glass jars (6.5 psig limit), pouches (14 psig), and aluminum (19.5 psig)',
+      'Higher water/spray thermal uniformity reduces risk of stratified cold-air pockets inside tight crates',
+      'Controlled cooling ramps prevent rapid pressure-drop lag and outward double-seam peaking',
+    ],
+    useCases: [
+      'High-volume 3-piece tinplate vegetable, bean, or meat cans: horizontal saturated steam still retort (§ 113.40(a)).',
+      'Glass mason/lug jars and rigid plastic barrier trays: full water immersion with air overpressure (§ 113.40(b)).',
+      'Ready-to-eat 4-ply retort pouches and bowls: cascading water spray / steam-air retort (§ 113.40(j)).',
+    ],
+    safetyNotes: [
+      'Cascading water-spray retorts are evaluated under FDA 21 CFR § 113.40(j) ("Other systems"), not § 113.40(e) (which governs discontinuous agitating water retorts).',
+      'Under Dalton’s Law, 25% trapped non-condensable air at a 15 psig gauge reading drops actual steam temperature to ~113°C—cutting lethality rate from 1.00 to ~0.15 F0 min/min and triggering § 113.89 deviation hold (reprocess, authority review, or destruction; recalls fall under Part 7).',
+      'Meat and poultry commercial sterility rules are consolidated under USDA-FSIS 9 CFR Part 431 (replacing legacy §§ 318.300 / 381.300).',
+      'ASME BPVC Sec. VIII Div. 1 (UG-35.2) interlocks are mandatory: a 48-in door at 45 psig carries 81,430 lbf (36.9 metric tons) of thrust, requiring mechanical locking and ≤0.2 psig residual bleed before opening.',
+    ],
+    faqs: [
+      { question: 'Why is cascading water spray not classified under 21 CFR § 113.40(e)?', answer: 'Under eCFR 21 CFR § 113.40, subsection (e) applies specifically to discontinuous agitating water retorts. Pure cascading water-spray architectures fall under § 113.40(j) ("Other systems") and must maintain validated flow, TID, and air overpressure records.' },
+      { question: 'Can you add compressed air inside a standard still steam retort?', answer: 'No—not without a validated steam-air overpressure scheduled process. Adding non-condensable air to a pure saturated steam retort dilutes steam partial pressure (Dalton’s Law), causing severe cold spots and underprocessing deviations under § 113.89.' },
+      { question: 'How much force hits a commercial 48-inch retort door at 45 psig?', answer: 'Hydrostatic thrust equals 45 psi × π × (24 in)² = 81,430 lbf (approximately 36.9 metric tons), which is why ASME UG-35.2 requires redundant locks and ≤0.2 psig venting before unlocking.' },
+    ],
+    relatedComparisons: ['tinplate-steel-can-vs-aluminum-can-double-seam', 'glass-lug-jar-vs-foil-retort-pouch-closure', 'pressure-canner-vs-boiling-water-bath-canning', 'epdm-vs-silicone-pressure-steamer-gasket'],
+    relatedItems: ['/tools/commercial-retort-autoclave-botulinum-modeler/', '/tools/commercial-pressure-steamer-gasket-modeler/'],
+    technicalSpecs: compareSpecs['saturated-steam-retort-vs-water-immersion-spray-retort'],
+  },
+  {
+    slug: 'tinplate-steel-can-vs-aluminum-can-double-seam',
+    category: 'container-material',
+    item1: '3-Piece Beaded Tinplate Steel Can (300×407)',
+    item2: '2-Piece D&I Lightweight Aluminum Can (202×504)',
+    winner: 'item1',
+    verdict: 'The 3-piece welded, beaded tinplate steel can wins decisively over lightweight 2-piece drawn-and-ironed (D&I) aluminum cans for high-temperature thermal retort durability and double-seam safety margin. With double the wall thickness (0.22 vs. 0.11 mm), 58% seam overlap (vs. 48%), and a 34.0 psig internal buckling ceiling (vs. 19.5 psig), tinplate resists uncompensated cooling-lag spikes that buckle thin aluminum cans (+22.2 psid at 124°C with 18 psig lag) and risk microscopic seam leakage.',
+    table: [
+      { aspect: 'Body & End Material', item1Value: 'Electrolytic tin/chromium-coated steel (3-pc welded)', item2Value: '3104-H19 aluminum body / 5182-H48 end (2-pc D&I)' },
+      { aspect: 'Nominal Wall Thickness', item1Value: '0.22 mm (beaded reinforcing sidewalls)', item2Value: '0.11 mm (engineered for cold carbonated pressure)' },
+      { aspect: 'Max Internal Buckling Limit', item1Value: '34.0 psig (strong peaking resistance)', item2Value: '19.5 psig (fails at +22.2 psid cooling-lag shock)' },
+      { aspect: 'Max External Paneling Limit', item1Value: '28.0 psig', item2Value: '14.0 psig (easy inward collapse under excess air)' },
+      { aspect: 'Double-Seam Overlap Target', item1Value: '58% overlap', item2Value: '48% overlap' },
+      { aspect: 'Recommended Overpressure Margin', item1Value: '4.0 psig margin (tolerates pure steam)', item2Value: '8.0 psig margin (requires modulated air overpressure)' },
+    ],
+    item1Pros: [
+      '74% higher internal dome-buckling resistance (34.0 vs. 19.5 psig) during rapid cooling transitions',
+      'Beaded steel walls resist denting and inward external paneling down to −28.0 psid',
+      'Wider 58% double-seam overlap tolerates rugged distribution and high-speed steam retorts',
+    ],
+    item2Pros: [
+      'Lighter shipping weight and infinitely recyclable mono-metal aluminum scrap stream',
+      'Zero welded side-seam geometry for cold beverages and low-pressure RTD drinks under proper overpressure',
+    ],
+    useCases: [
+      'Low-acid soups, beans, meats, and vegetables at 121°C–125°C: 3-piece beaded tinplate steel sanitary cans.',
+      'Ready-to-drink coffee or teas in 2-piece aluminum cans: overpressure water/spray retort with strict cooling control.',
+      'Home pantry sorting: discard any dented-on-seam, rusted, swollen, or leaking can regardless of steel vs. aluminum.',
+    ],
+    safetyNotes: [
+      'In a 124°C retort run with 0 psig overpressure and an 18 psig vessel cooling-lag drop, net outward ΔP spikes to +22.2 psid—exceeding the 19.5 psig aluminum buckling limit and risking hermetic seam micro-channels.',
+      'FDA 21 CFR Part 113 and USDA-FSIS 9 CFR Part 431 require visual closure checks continuously and destructive double-seam teardowns at least every 4 operating hours.',
+      'Internal food-contact epoxy/BPA-NI polymer liners prevent metallic dissolution into acidic tomato/fruit packs; avoid storing opened acidic foods inside bare cut cans.',
+      'External paneling (excessive air overpressure exceeding −14.0 psid aluminum / −28.0 psid steel) weakens wall stability and can fracture inner barrier coatings.',
+    ],
+    faqs: [
+      { question: 'Why can thin 2-piece aluminum cans buckle during cooling even after passing sterilization?', answer: 'When external vessel pressure drops faster than the hot food core cools (cooling lag), internal vapor pressure stays high and pushes outward. At 124°C with 0 psig overpressure and an 18 psig lag, ΔP hits +22.2 psid—exceeding the 19.5 psig aluminum limit.' },
+      { question: 'How often must commercial canneries perform double-seam teardowns?', answer: 'Under FDA 21 CFR Part 113 and USDA-FSIS 9 CFR Part 431 best-practice standards, destructive double-seam teardown inspections are conducted at least every 4 operating hours and after jams or seamer adjustments.' },
+      { question: 'Are minor body dents as dangerous as seam dents?', answer: 'No—shallow smooth dents in the middle of a can body usually remain sealed, whereas sharp dents, crimps, or swelling right along the top/bottom double seam or welded side seam risk microscopic pathogen entry and require immediate disposal.' },
+    ],
+    relatedComparisons: ['saturated-steam-retort-vs-water-immersion-spray-retort', 'glass-lug-jar-vs-foil-retort-pouch-closure', 'glass-jar-vs-canned-food-packaging', 'tin-can-storage-vs-glass-container-opened-leftovers'],
+    relatedItems: ['/tools/commercial-retort-autoclave-botulinum-modeler/', '/tools/canned-food-bpa-leaching-modeler/'],
+    technicalSpecs: compareSpecs['tinplate-steel-can-vs-aluminum-can-double-seam'],
+  },
+  {
+    slug: 'glass-lug-jar-vs-foil-retort-pouch-closure',
+    category: 'container-material',
+    item1: 'Flint Glass Jar with Plastisol-Lined Steel Lug Cap',
+    item2: '4-Ply Aluminum Foil Retort Pouch (PET/Alu/OPA/R-CPP)',
+    winner: 'depends',
+    verdict: 'Neither closure wins across every kitchen or factory scenario—both demand strict overpressure retorting to avoid catastrophic seal loss. Rigid soda-lime glass jars give crystal-clear visual inspection and chemical inertness, yet mechanical friction lug caps pop at just +6.5 psig outward ΔP (triggering botulism-risk recalls like Ballerina Farm’s Dec 24, 2026 FDA posting). Four-ply foil retort pouches double internal burst tolerance (+14.0 psig) and reach sterility faster thanks to thin flat profiles, but lack rigid wall protection against punctures and flex-crack pinholes.',
+    table: [
+      { aspect: 'Wall Architecture & Thickness', item1Value: '3.2 mm rigid soda-lime silica flint glass', item2Value: '0.13 mm PET / Alu / OPA / R-CPP flexible laminate' },
+      { aspect: 'Closure Mechanism', item1Value: 'Mechanical friction lug cap with plastisol gasket', item2Value: '10 mm hermetic impulse heat-sealed perimeter' },
+      { aspect: 'Max Internal Seal Pop / Burst Limit', item1Value: '6.5 psig (lowest tolerance — pops easily without air)', item2Value: '14.0 psig (hoop stress concentrates along heat seals)' },
+      { aspect: 'Max External Compression Limit', item1Value: '45.0 psig (rigid cylindrical resistance)', item2Value: '50.0 psig (conforms safely under air overpressure)' },
+      { aspect: 'Recommended Overpressure Margin', item1Value: '12.0 psig counter-pressure margin', item2Value: '10.5 psig counter-pressure margin' },
+      { aspect: 'Visual Integrity Inspection', item1Value: 'High — concave vacuum button & clear glass body', item2Value: 'Moderate — check pouch swell, flex cracks & seal peel' },
+    ],
+    item1Pros: [
+      'Chemically inert glass interior eliminates polymer flavor absorption and plasticizer contact on foods',
+      'Built-in safety button provides instant concave vacuum-seal verification before opening',
+      'Superior stack rigidity and puncture immunity throughout warehousing and shipping',
+    ],
+    item2Pros: [
+      'More than 2× the outward pressure ceiling of lug jars (14.0 vs. 6.5 psig) before seal rupture',
+      'Thin flat profile accelerates core heat penetration, cutting cook time and preserving texture',
+      'Drastically lighter freight mass and lower breakage hazard in kitchens and outdoor packs',
+    ],
+    useCases: [
+      'Salsas, sauces, relishes & artisan condiments: glass lug jars processed in water-immersion overpressure retorts with torque verification.',
+      'Shelf-stable RTE curries, tuna, soups & field rations: 4-ply foil pouches in cascading spray retorts with padded outer cartons.',
+      'Recalled or popped-button glass jars: never taste or open—double-bag and discard safely.',
+    ],
+    safetyNotes: [
+      'Dec 24, 2026 FDA voluntary recall — Ballerina Farm (Kamas, UT): ALL 16 oz clear mason-style glass jars of Tomato Relish (incl. lot 120426) and Chunky Pear & Apple Sauce (lots 112026, 112526, 120426) sold Nov 30–Dec 23, 2026 at Midway Grocery (101 W. Main St., Ste. 102, Midway, UT 84049) and Kamas Farm Stand had potential compromised seals / C. botulinum risk.',
+      'Refund without physical jar return via 385-223-2009 (Mon–Fri, 9 a.m.–5 p.m. MST) or support@ballerinafarm.com; place intact jars in two sealed plastic bags and discard in outdoor trash.',
+      'Clostridium botulinum produces zero visible gas, mold, or off-odor in many food matrices—never rely on sniffing or tasting to verify an unsealed jar or puffed pouch.',
+      'Flexible pouches are vulnerable to foil pinholing if creased sharply or stacked loose without rigid sleeves; discard any pouch with swollen panels, damp exterior spots, or delamination.',
+    ],
+    faqs: [
+      { question: 'Why do glass lug jars require higher overpressure margins than steel cans?', answer: 'Because twist-off lug cams rely solely on mechanical friction and plastisol compression, internal vapor pressure above just +6.5 psig lifts the cap off the finish, venting food and destroying the hermetic seal.' },
+      { question: 'What happened in the December 24, 2026 Ballerina Farm jar recall?', answer: 'Employees identified compromised seals on 16 oz Tomato Relish (incl. lot 120426) and Chunky Pear & Apple Sauce (lots 112026, 112526, 120426) sold Nov 30–Dec 23, 2026 in Utah. No illnesses were reported; refunds require no physical return (385-223-2009 / support@ballerinafarm.com).' },
+      { question: 'How do I safely discard a jar with a broken vacuum seal?', answer: 'Do not open or taste it. Double-bag the intact jar in sealed plastic bags, place it in outdoor household waste away from pets, and wash hands and any contacted surfaces with warm soapy water.' },
+    ],
+    relatedComparisons: ['saturated-steam-retort-vs-water-immersion-spray-retort', 'tinplate-steel-can-vs-aluminum-can-double-seam', 'glass-jar-vs-canned-food-packaging', 'pa-pe-vacuum-pouch-vs-ldpe-zipper-bag-sous-vide'],
+    relatedItems: ['/tools/commercial-retort-autoclave-botulinum-modeler/', '/tools/product-recalls-scanner/'],
+    technicalSpecs: compareSpecs['glass-lug-jar-vs-foil-retort-pouch-closure'],
+  },
+  {
+    slug: 'pressure-canner-vs-boiling-water-bath-canning',
+    category: 'cooking-method',
+    item1: 'Pressure Canner / Commercial Retort (121.1°C / 250°F)',
+    item2: 'Boiling-Water Bath Canner (100°C / 212°F)',
+    winner: 'depends',
+    verdict: 'Food equilibrium pH decides the safe canning method—there is zero safe overlap. High-acid foods (pH ≤4.6: jams, jellies, fruit preserves, pickles, and properly acidified tomatoes) cannot support Clostridium botulinum spore outgrowth and are safely preserved in a 100°C (212°F) boiling-water bath. Low-acid foods (pH >4.6, aw >0.85: green beans, corn, meats, broths, and soups) legally and microbiologically require a validated pressure canner or commercial retort reaching 121.1°C (250°F) for 12-D lethality.',
+    table: [
+      { aspect: 'Maximum Processing Temperature', item1Value: '121.1°C (250°F) at ~15 psig (sea level steam)', item2Value: '100°C (212°F) ceiling at atmospheric pressure' },
+      { aspect: 'Safe Equilibrium pH Range', item1Value: 'Low-acid pH >4.6 (aw >0.85) AND high-acid', item2Value: 'STRICTLY high-acid pH ≤4.6 only' },
+      { aspect: 'C. botulinum Spore Inactivation', item1Value: '12-D lethal (F0 ≥2.52 min theoretical; ≥3.0 min floor)', item2Value: 'Does NOT destroy proteolytic botulinum spores' },
+      { aspect: 'Typical Qualifying Foods', item1Value: 'Vegetables, poultry, beef, seafood, broths, chili, stews', item2Value: 'Jams, fruit salsas, pickles, acidified tomatoes' },
+      { aspect: 'Commercial Regulatory Standard', item1Value: 'FDA 21 CFR § 113.83 / USDA-FSIS 9 CFR Part 431', item2Value: 'FDA 21 CFR Part 114 (Acidified Foods)' },
+      { aspect: 'Electric Multi-Cooker Substitute?', item1Value: 'NO — Instant Pot is NOT USDA-validated for canning', item2Value: 'Only tested recipes in full boiling-water immersion' },
+    ],
+    item1Pros: [
+      'Destroys heat-resistant C. botulinum spores (D121.1 = 0.21 min, z = 10°C) in low-acid jars',
+      'Commercially validated thermal lethality (F0 ≥3.0 min floor; 4.5–6.0+ min gold standard)',
+      'Required pathway for safe shelf-stable meat, poultry, soup, bean, and vegetable canning',
+    ],
+    item2Pros: [
+      'Simpler, lower-cost atmospheric equipment with zero pressure-vessel interlock complexity',
+      'Gentler heat preserves delicate jam pectin set, berry color, and crisp pickle texture',
+      'Fast processing for verified high-acid (pH ≤4.6) recipes following USDA/NCHFP ratios',
+    ],
+    useCases: [
+      'Green beans, potatoes, stock, chicken & chili (pH >4.6): USDA dial/weighted pressure canner only.',
+      'Strawberry jam, apple butter & vinegar pickles (pH ≤4.6): tested boiling-water bath recipe.',
+      'Borderline tomatoes or chunky relishes: always acidify per USDA ratios (bottled lemon juice/citric acid) and verify jar vacuum seals.',
+    ],
+    safetyNotes: [
+      'Never use boiling-water bath canning, oven canning, or open-kettle inversion for low-acid foods (pH >4.6)—oxygen exclusion actually creates ideal anaerobic conditions for C. botulinum spores to germinate and form toxin.',
+      'Electric multi-cookers (e.g., Instant Pot) often fail to sustain uniform 121.1°C venting and pressure across jars and are NOT approved by USDA/NCHFP for low-acid pressure canning.',
+      'Always adjust pressure canner gauge weight/PSI upward for elevation above 1,000 ft (305 m) because thinner air lowers boiling points.',
+      'Even properly acid-formulated jar products require intact hermetic seals—the Dec 24, 2026 Ballerina Farm recall covered 16 oz Tomato Relish and Pear & Apple Sauce jars over broken seals.',
+    ],
+    faqs: [
+      { question: 'Can I boil low-acid jars for 3 hours instead of using a pressure canner?', answer: 'No. Boiling water never surpasses 100°C (212°F) at sea level. Proteolytic Clostridium botulinum spores survive hours of boiling and can later germinate inside sealed low-acid jars.' },
+      { question: 'Is an Instant Pot safe for home canning vegetables or meat?', answer: 'No. The USDA and National Center for Home Food Preservation do not validate electric multi-cookers for safe low-acid pressure canning due to smaller thermal mass, unverified venting, and variable pressure regulation.' },
+      { question: 'Why is pH 4.6 the dividing line between canning methods?', answer: 'Below equilibrium pH 4.6, C. botulinum spores cannot germinate or produce botulinum toxin, allowing 100°C water-bath heat to neutralize vegetative bacteria, yeasts, and molds.' },
+    ],
+    relatedComparisons: ['pressure-canner-vs-instant-pot-canning', 'saturated-steam-retort-vs-water-immersion-spray-retort', 'glass-lug-jar-vs-foil-retort-pouch-closure', 'mason-jar-vs-tupperware'],
+    relatedItems: ['/tools/commercial-retort-autoclave-botulinum-modeler/', '/tools/pressure-cooker-instant-pot-safety-simulator/'],
+    technicalSpecs: compareSpecs['pressure-canner-vs-boiling-water-bath-canning'],
+  },
+  {
+    slug: 'refrigerated-map-pasta-cold-chain-vs-temperature-abuse',
+    category: 'food-storage',
+    item1: 'Continuous Cold-Chain MAP Pasta (≤4°C / 40°F)',
+    item2: 'Temperature-Abused MAP Pasta (>5°C / 41°F)',
+    winner: 'item1',
+    verdict: 'Unbroken cold-chain refrigeration (target 2°C–3°C / 35°F–38°F, strictly below the FDA Food Code 5°C / 41°F limit) wins absolutely for fresh filled modified-atmosphere (MAP) pasta. Reduced-oxygen sealed trays of high-moisture, low-acid ravioli or tortelloni lack the sterility of retorted cans—meaning temperature abuse during transit, retail display, or warm door bins enables non-proteolytic C. botulinum growth without visible spoilage, as shown by the Nov 2026 ALDI Priano Tortelloni recall (Lot T9101926).',
+    table: [
+      { aspect: 'Storage Temperature Profile', item1Value: 'Continuous 2°C–4°C (35°F–40°F) from plant to pot', item2Value: 'Excursions >5°C (41°F) in transit, display, or door bin' },
+      { aspect: 'FDA Food Code TCS Threshold', item1Value: 'Compliant (≤41°F / 5°C throughout shelf life)', item2Value: 'Violation — triggers recall / discard directive' },
+      { aspect: 'Packaging Hurdle Chemistry', item1Value: 'Low-O₂ MAP slows aerobic mold while cold halts spores', item2Value: 'Low-O₂ + high moisture + low acid favors anaerobes' },
+      { aspect: 'Spoilage Warning Signs', item1Value: 'Normal shelf life to Best By date when sealed & chilled', item2Value: 'Often zero visible mold, foul odor, or ballooning' },
+      { aspect: 'Does Freezing Undo Abuse?', item1Value: 'Safe if frozen promptly from continuously cold tray', item2Value: 'NO — freezing pauses growth, never fixes prior abuse' },
+      { aspect: 'Recall Benchmark (Nov 2026)', item1Value: 'Not affected when lot/cold-chain verified intact', item2Value: 'ALDI Priano Tortelloni Lot T9101926 (AL, GA, NC, SC)' },
+    ],
+    item1Pros: [
+      'Maintains safety barrier against psychrotrophic C. botulinum and Listeria growth across shelf life',
+      'Preserves tender fresh pasta dough elasticity and dairy/herb filling flavor without drying',
+      'Verified effortlessly at home using an inexpensive dedicated interior-shelf fridge thermometer',
+    ],
+    item2Pros: [
+      'Zero safety advantages — temperature-abused reduced-oxygen pasta must never be served or tasted',
+      'Even boiling or later freezing cannot guarantee safety after undocumented cold-chain failure',
+    ],
+    useCases: [
+      'Home refrigerator storage: place fresh MAP pasta on middle or lower interior shelves at 35°F–38°F (2°C–3°C), never door racks.',
+      'Grocery transport & pickup: pack refrigerated pasta in insulated bags with ice packs and refrigerate within 2 hours (1 hour if >90°F / 32°C).',
+      'Recalled ALDI Priano trays (Lot T9101926): do not cook, thaw, or eat—return or discard immediately.',
+    ],
+    safetyNotes: [
+      'ALDI Priano Tortelloni Recall (announced Nov 16 / FDA posted Nov 17, 2026): 9 oz Priano Protein Carbonara Tortelloni & Herb & Cheese Tortelloni, Lot T9101926, Best If Used By 12/18/2026, sold in AL, GA, NC, and SC over potential temperature-control failure.',
+      'Return unopened or unused recalled trays to any local ALDI for a full refund or discard in sealed trash; customer hotline: 844-484-0332 (Mon–Fri, 9:00 a.m.–5:00 p.m. EST).',
+      'If you froze extra packs of Lot T9101926, do NOT thaw and eat them—home freezers pause bacterial growth but do not reverse prior cold-chain abuse or eliminate pre-formed byproducts.',
+      'Always keep a standalone fridge thermometer visible inside the main compartment to verify ≤40°F (4°C), since built-in dial numbers ("1–5") do not measure real air temperature.',
+    ],
+    faqs: [
+      { question: 'Which ALDI Priano Tortelloni lot was recalled in November 2026?', answer: '9 oz plastic trays of Priano Protein Carbonara Tortelloni and Priano Protein Herb & Cheese Tortelloni marked Lot T9101926 with Best If Used By 12/18/2026, sold at ALDI stores and online in AL, GA, NC, and SC.' },
+      { question: 'If I froze recalled MAP pasta, is it safe to boil and eat later?', answer: 'No. Freezing pauses microbes while frozen, but it does not undo prior temperature abuse or reliably remove byproducts formed before freezing. Discard or return recalled Lot T9101926 trays.' },
+      { question: 'Why is fresh refrigerated pasta higher risk than dried boxed pasta?', answer: 'Fresh filled pasta has high moisture, neutral-to-low acid, and is sealed in reduced-oxygen MAP trays. Without continuous ≤40°F (4°C) cold storage, anaerobic bacteria can grow unseen, whereas dry pasta has very low water activity.' },
+    ],
+    relatedComparisons: ['high-oxygen-map-vs-nitrogen-enriched-map-food-safety', 'fridge-door-shelf-vs-interior-shelf-milk-eggs', 'blast-chiller-vs-standard-refrigerator-cooling', 'cold-plasma-vs-uv-c-thermal-sanitation'],
+    relatedItems: ['/tools/product-recalls-scanner/', '/tools/refrigerator-defrost-safety-modeler/'],
+    technicalSpecs: compareSpecs['refrigerated-map-pasta-cold-chain-vs-temperature-abuse'],
+  },
+];
+
+const esComparisons = [
+  {
+    slug: 'saturated-steam-retort-vs-water-immersion-spray-retort',
+    category: 'appliance-safety',
+    item1: 'Retorta de Vapor Saturado Estático (21 CFR § 113.40(a))',
+    item2: 'Inmersión en Agua (§ 113.40(b)) y Lluvia de Agua (§ 113.40(j))',
+    winner: 'depends',
+    verdict: 'La arquitectura de retorta comercial más segura depende de la rigidez del envase. El vapor saturado puro (§ 113.40(a)) ofrece la mayor transferencia térmica (3.500 W/m²K) para latas rígidas de hojalata de 3 piezas si una purga rigurosa elimina el aire aislante. La inmersión en agua (§ 113.40(b)) y la lluvia de agua (§ 113.40(j) "otros sistemas", distinta de la agitación discontinua (e)) añaden 10–18 psig de sobrepresión de aire esencial para proteger frascos de vidrio, bolsas retorta y aluminio fino.',
+    table: [
+      { aspect: 'Cláusula FDA 21 CFR § 113.40', item1Value: '§ 113.40(a) — Vapor saturado estático', item2Value: '§ 113.40(b) inmersión | § 113.40(j) lluvia ("otros sistemas")' },
+      { aspect: 'Coeficiente de Transferencia (HTC)', item1Value: '3.500 W/m²K (<450 con aire atrapado)', item2Value: '2.200 W/m²K (inmersión) | 2.800 W/m²K (lluvia)' },
+      { aspect: 'Volumen y MAWP Típicos', item1Value: '3.500 L | 45 psig MAWP (~2.400 latas)', item2Value: '3.200–4.200 L | 50–55 psig MAWP' },
+      { aspect: 'Ciclo de Purga / Venteo', item1Value: '8 min de purga abierta obligatoria', item2Value: '2 min (lluvia) a 4 min (inmersión)' },
+      { aspect: 'Sobrepresión de Aire', item1Value: '0 psig (vapor puro; el aire baja la temperatura)', item2Value: '10–18 psig de contrapresión dinámica en cocción y frío' },
+      { aspect: 'Envases Compatibles', item1Value: 'Latas rígidas de hojalata de 3 piezas', item2Value: 'Frascos lug de vidrio, bolsas 4 capas y aluminio 2 piezas' },
+    ],
+    item1Pros: [
+      'Máxima transferencia de calor latente (3.500 W/m²K) con mínimo consumo de agua',
+      'Control térmico sencillo bajo § 113.40(a) cuando el venteo está validado',
+      'Menor complejidad de aire comprimido para latas de acero rígidas',
+    ],
+    item2Pros: [
+      'La sobrepresión dinámica protege vidrio (6,5 psig), bolsas (14 psig) y aluminio (19,5 psig)',
+      'Mayor uniformidad térmica que reduce bolsas frías en cestas densas',
+      'Rampas de enfriamiento controladas evitan pandeo de doble cierre',
+    ],
+    useCases: [
+      'Latas de hojalata de legumbres, salsas o carnes: retorta de vapor saturado (§ 113.40(a)).',
+      'Frascos de vidrio y bandejas rígidas: inmersión en agua con sobrepresión (§ 113.40(b)).',
+      'Bolsas flexibles retorta de 4 capas: lluvia de agua / vapor-aire (§ 113.40(j)).',
+    ],
+    safetyNotes: [
+      'Los sistemas de lluvia de agua en cascada se clasifican bajo FDA 21 CFR § 113.40(j) ("otros sistemas"), no bajo § 113.40(e) (agitación discontinua en agua).',
+      'Según la Ley de Dalton, un 25% de aire atrapado a 15 psig manométricos reduce la temperatura real a ~113 °C, bajando la letalidad de 1,00 a ~0,15 F0 min/min y activando desviación § 113.89.',
+      'USDA-FSIS consolidó las reglas cárnicas en 9 CFR Parte 431 (reemplazando §§ 318.300 / 381.300).',
+      'ASME UG-35.2: una puerta de 48 pulgadas a 45 psig soporta 81.430 lbf (36,9 t) y exige traba mecánica y purga ≤0,2 psig antes de abrir.',
+    ],
+    faqs: [
+      { question: '¿Por qué la lluvia de agua no va en 21 CFR § 113.40(e)?', answer: 'El inciso (e) cubre retortas de agua con agitación discontinua. La lluvia de agua en cascada se evalúa bajo § 113.40(j) ("otros sistemas") con control validado de flujo y sobrepresión.' },
+      { question: '¿Se puede inyectar aire comprimido en una retorta de vapor puro?', answer: 'No sin un proceso programado validado vapor-aire. El aire no condensable reduce la presión parcial del vapor y genera puntos fríos bajo § 113.89.' },
+      { question: '¿Qué fuerza soporta una puerta de retorta de 48 pulgadas a 45 psig?', answer: '81.430 lbf (36,9 toneladas métricas), razón por la cual ASME UG-35.2 exige enclavamientos redundantes y liberación a ≤0,2 psig.' },
+    ],
+    relatedComparisons: ['tinplate-steel-can-vs-aluminum-can-double-seam', 'glass-lug-jar-vs-foil-retort-pouch-closure', 'pressure-canner-vs-boiling-water-bath-canning', 'epdm-vs-silicone-pressure-steamer-gasket'],
+    relatedItems: ['/tools/commercial-retort-autoclave-botulinum-modeler/', '/tools/commercial-pressure-steamer-gasket-modeler/'],
+    technicalSpecs: compareSpecs['saturated-steam-retort-vs-water-immersion-spray-retort'],
+  },
+  {
+    slug: 'tinplate-steel-can-vs-aluminum-can-double-seam',
+    category: 'container-material',
+    item1: 'Lata de Hojalata de Acero 3 Piezas (300×407)',
+    item2: 'Lata Ligera de Aluminio 2 Piezas D&I (202×504)',
+    winner: 'item1',
+    verdict: 'La lata sanitaria acanalada de hojalata de 3 piezas supera claramente a la lata ligera de aluminio de 2 piezas en durabilidad térmica y margen de doble cierre. Con el doble de espesor (0,22 vs. 0,11 mm), 58% de solape de costura y límite de pandeo de 34,0 psig (vs. 19,5 psig), la hojalata resiste desfases de enfriamiento que deforman el aluminio (+22,2 psid a 124 °C con lag de 18 psig).',
+    table: [
+      { aspect: 'Material de Cuerpo y Tapa', item1Value: 'Acero estañado/cromado (3 piezas soldada)', item2Value: 'Aluminio 3104-H19 / tapa 5182-H48 (2 piezas D&I)' },
+      { aspect: 'Espesor Nominal', item1Value: '0,22 mm (cuerpo acanalado)', item2Value: '0,11 mm (diseño para bebidas carbonatadas)' },
+      { aspect: 'Límite de Pandeo Interno', item1Value: '34,0 psig', item2Value: '19,5 psig (falla a +22,2 psid por lag térmico)' },
+      { aspect: 'Límite de Colapso Externo', item1Value: '28,0 psig', item2Value: '14,0 psig (sensible al exceso de aire)' },
+      { aspect: 'Solape de Doble Cierre', item1Value: '58%', item2Value: '48%' },
+      { aspect: 'Margen de Sobrepresión', item1Value: '4,0 psig', item2Value: '8,0 psig (exige contrapresión modulada)' },
+    ],
+    item1Pros: [
+      '74% más resistencia al pandeo interno (34,0 vs. 19,5 psig)',
+      'Paredes acanaladas que resisten abolladuras y colapso externo hasta −28,0 psid',
+      'Mayor solape de costura (58%) ideal para vapor saturado y transporte exigente',
+    ],
+    item2Pros: [
+      'Menor peso logístico y reciclabilidad monomaterial',
+      'Sin costura lateral soldada para bebidas RTD bajo contrapresión controlada',
+    ],
+    useCases: [
+      'Sopas, carnes y legumbres de baja acidez (121–125 °C): hojalata acanalada 3 piezas.',
+      'Café o té RTD en lata de aluminio: retorta de agua/lluvia con rampa de enfriamiento controlada.',
+      'Despensa doméstica: descarte cualquier lata hinchada o abollada justo en la costura.',
+    ],
+    safetyNotes: [
+      'A 124 °C, 0 psig de sobrepresión y 18 psig de caída en enfriamiento, el ΔP sube a +22,2 psid y supera el límite de 19,5 psig del aluminio.',
+      'FDA 21 CFR Parte 113 y USDA-FSIS 9 CFR Parte 431 exigen desmontaje destructivo de doble cierre cada 4 horas operativas.',
+      'Los recubrimientos internos BPA-NI evitan migración metálica; no guarde alimentos ácidos en latas abiertas.',
+      'El exceso de sobrepresión externa daña el revestimiento interno y debilita el cuerpo.',
+    ],
+    faqs: [
+      { question: '¿Por qué el aluminio fino se pandea al enfriar?', answer: 'Si la presión de la retorta cae más rápido de lo que se enfría el núcleo del producto (lag), la presión interna empuja hacia afuera hasta +22,2 psid, superando los 19,5 psig del aluminio.' },
+      { question: '¿Cada cuánto se inspecciona el doble cierre en planta?', answer: 'Al menos cada 4 horas de operación mediante desmontaje destructivo, además de revisiones visuales continuas.' },
+      { question: '¿Una abolladura lateral es igual de riesgosa que una en la costura?', answer: 'No; los golpes suaves en el centro suelen mantener el sello, pero cualquier pliegue u óxido en el borde de doble cierre obliga a desechar la lata.' },
+    ],
+    relatedComparisons: ['saturated-steam-retort-vs-water-immersion-spray-retort', 'glass-lug-jar-vs-foil-retort-pouch-closure', 'glass-jar-vs-canned-food-packaging', 'tin-can-storage-vs-glass-container-opened-leftovers'],
+    relatedItems: ['/tools/commercial-retort-autoclave-botulinum-modeler/', '/tools/canned-food-bpa-leaching-modeler/'],
+    technicalSpecs: compareSpecs['tinplate-steel-can-vs-aluminum-can-double-seam'],
+  },
+  {
+    slug: 'glass-lug-jar-vs-foil-retort-pouch-closure',
+    category: 'container-material',
+    item1: 'Frasco de Vidrio Flint con Tapa Lug de Plastisol',
+    item2: 'Bolsa Retorta de Aluminio de 4 Capas (PET/Alu/OPA/R-CPP)',
+    winner: 'depends',
+    verdict: 'Ambos cierres exigen retortas con sobrepresión sincronizada. El vidrio ofrece inercia química total y botón de vacío verificable, pero su tapa lug cede con apenas +6,5 psig internos (riesgo de pérdida de sello como en el retiro de Ballerina Farm del 24/12/2026). La bolsa de 4 capas soporta +14,0 psig y esteriliza más rápido por su perfil plano, pero requiere protección frente a perforaciones.',
+    table: [
+      { aspect: 'Estructura y Espesor', item1Value: 'Vidrio soda-cal flint de 3,2 mm', item2Value: 'Laminado flexible de 0,13 mm (4 capas)' },
+      { aspect: 'Mecanismo de Cierre', item1Value: 'Tapa lug de fricción con anillo de plastisol', item2Value: 'Termosellado por impulso hermético de 10 mm' },
+      { aspect: 'Límite Interno de Apertura/Rotura', item1Value: '6,5 psig (mínimo margen sin aire)', item2Value: '14,0 psig (tensión en bordes termosellados)' },
+      { aspect: 'Límite de Compresión Externa', item1Value: '45,0 psig', item2Value: '50,0 psig' },
+      { aspect: 'Margen de Sobrepresión Sugerido', item1Value: '12,0 psig', item2Value: '10,5 psig' },
+      { aspect: 'Inspección Visual', item1Value: 'Botón de vacío cóncavo y cuerpo transparente', item2Value: 'Detectar hinchazón, deslaminación o fugas' },
+    ],
+    item1Pros: [
+      'Vidrio químicamente inerte sin contacto con polímeros',
+      'Botón superior cóncavo que confirma visualmente el vacío antes de abrir',
+      'Alta rigidez frente a perforaciones durante el transporte',
+    ],
+    item2Pros: [
+      'Más del doble de resistencia a presión interna (14,0 vs. 6,5 psig)',
+      'Perfil plano que acelera el calentamiento central y cuida la textura',
+      'Menor peso logístico y nulo riesgo de astillas de vidrio',
+    ],
+    useCases: [
+      'Salsas, mermeladas y conservas artesanales: frascos de vidrio con contrapresión validada.',
+      'Comidas listas, sopas y atún: bolsas retorta de 4 capas en lluvia de agua.',
+      'Frascos con sello roto o retirados: no abrir ni probar; doble bolsa y desechar.',
+    ],
+    safetyNotes: [
+      'Retiro voluntario FDA Ballerina Farm (24 dic 2026): TODOS los frascos de vidrio de 16 oz de Tomato Relish (lote 120426) y Chunky Pear & Apple Sauce (lotes 112026, 112526, 120426) vendidos del 30 nov al 23 dic 2026 en Midway Grocery y Kamas Farm Stand, UT por sellos comprometidos y posible riesgo de C. botulinum.',
+      'Reembolso sin devolución física: 385-223-2009 (lun–vie 9–17 MST) o support@ballerinafarm.com; desechar en doble bolsa plástica sellada.',
+      'Clostridium botulinum no siempre produce olor, gas o moho visible: nunca pruebe un frasco sospechoso.',
+      'Inspeccione bolsas flexibles para descartar porosidades, abombamiento o manchas húmedas en los sellos.',
+    ],
+    faqs: [
+      { question: '¿Por qué los frascos lug exigen más contrapresión que las latas?', answer: 'Porque las pestañas metálicas dependen de fricción y plastisol; una presión interna superior a +6,5 psig levanta la tapa y rompe la hermeticidad.' },
+      { question: '¿Qué productos cubrió el retiro de Ballerina Farm del 24/12/2026?', answer: 'Todos los frascos de 16 oz de Tomato Relish (incl. lote 120426) y Chunky Pear & Apple Sauce (lotes 112026, 112526, 120426) vendidos del 30 nov al 23 dic 2026 en Utah. Sin enfermedades reportadas.' },
+      { question: '¿Cómo desechar un frasco con sello comprometido?', answer: 'No lo abra ni lo pruebe. Introdúzcalo intacto en dos bolsas plásticas cerradas, colóquelo en la basura exterior y lávese las manos.' },
+    ],
+    relatedComparisons: ['saturated-steam-retort-vs-water-immersion-spray-retort', 'tinplate-steel-can-vs-aluminum-can-double-seam', 'glass-jar-vs-canned-food-packaging', 'pa-pe-vacuum-pouch-vs-ldpe-zipper-bag-sous-vide'],
+    relatedItems: ['/tools/commercial-retort-autoclave-botulinum-modeler/', '/tools/product-recalls-scanner/'],
+    technicalSpecs: compareSpecs['glass-lug-jar-vs-foil-retort-pouch-closure'],
+  },
+  {
+    slug: 'pressure-canner-vs-boiling-water-bath-canning',
+    category: 'cooking-method',
+    item1: 'Envasadora a Presión / Retorta (121,1 °C / 250 °F)',
+    item2: 'Baño de Agua Hirviendo (100 °C / 212 °F)',
+    winner: 'depends',
+    verdict: 'El pH de equilibrio determina el método seguro. Los alimentos ácidos (pH ≤4,6: mermeladas, encurtidos y tomates acidificados) se conservan de forma segura en baño de agua hirviendo a 100 °C. Los alimentos de baja acidez (pH >4,6 y aw >0,85: verduras, carnes, caldos y sopas) exigen obligatoriamente una envasadora a presión o retorta comercial a 121,1 °C para lograr letalidad 12-D contra esporas de Clostridium botulinum.',
+    table: [
+      { aspect: 'Temperatura Máxima', item1Value: '121,1 °C (250 °F) a ~15 psig (nivel del mar)', item2Value: '100 °C (212 °F) máximo a presión atmosférica' },
+      { aspect: 'Rango de pH Seguro', item1Value: 'Baja acidez pH >4,6 y alta acidez', item2Value: 'ESTRICTAMENTE alta acidez pH ≤4,6' },
+      { aspect: 'Inactivación de C. botulinum', item1Value: '12-D (F0 teórico ≥2,52 min; piso ≥3,0 min)', item2Value: 'NO destruye esporas proteolíticas' },
+      { aspect: 'Alimentos Típicos', item1Value: 'Carnes, caldos, frijoles, verduras, sopas', item2Value: 'Mermeladas, encurtidos, frutas, salsas ácidas' },
+      { aspect: 'Norma de Referencia', item1Value: 'FDA 21 CFR § 113.83 / USDA 9 CFR Parte 431', item2Value: 'FDA 21 CFR Parte 114' },
+      { aspect: '¿Sirve una Instant Pot?', item1Value: 'NO — no está validada por USDA para conservas', item2Value: 'Solo recetas ácidas en inmersión hirviendo' },
+    ],
+    item1Pros: [
+      'Destruye esporas termorresistentes de C. botulinum (D121,1 = 0,21 min, z = 10 °C)',
+      'Cumple el objetivo industrial 12-D (piso ≥3,0 min; 4,5–6,0+ min comercial)',
+      'Única vía segura para conservas de carne, pollo, caldo y vegetales no ácidos',
+    ],
+    item2Pros: [
+      'Equipo sencillo y económico sin requisitos de presión',
+      'Preserva mejor la pectina en mermeladas y textura crujiente en encurtidos',
+      'Rápido para recetas certificadas de pH ≤4,6',
+    ],
+    useCases: [
+      'Judías verdes, patatas, caldos y carnes (pH >4,6): solo envasadora a presión USDA calibrada.',
+      'Mermeladas y encurtidos en vinagre (pH ≤4,6): baño de agua hirviendo.',
+      'Tomates y relishes: acidificar según guías USDA y verificar el botón de vacío.',
+    ],
+    safetyNotes: [
+      'Nunca use baño de agua hirviendo, horno ni inversión en caliente para alimentos de baja acidez (pH >4,6).',
+      'Las ollas eléctricas multifunción (Instant Pot) no están validadas por el USDA para envasado a presión de baja acidez.',
+      'Ajuste siempre la presión según la altitud por encima de 305 m (1.000 pies).',
+      'Incluso con buena acidez, un sello dañado anula la estabilidad comercial (como en Ballerina Farm, 24 dic 2026).',
+    ],
+    faqs: [
+      { question: '¿Puedo hervir frascos de baja acidez 3 horas en lugar de usar presión?', answer: 'No. El agua hirviendo no supera 100 °C al nivel del mar y las esporas de C. botulinum sobreviven horas.' },
+      { question: '¿Es segura una Instant Pot para envasar verduras o carne?', answer: 'No. El USDA y el NCHFP no validan ollas eléctricas multifunción para conservas de baja acidez por menor masa térmica y regulación variable.' },
+      { question: '¿Por qué pH 4,6 es el umbral crítico?', answer: 'Por debajo de pH 4,6 las esporas de C. botulinum no germinan ni producen toxina, permitiendo pasteurización a 100 °C.' },
+    ],
+    relatedComparisons: ['pressure-canner-vs-instant-pot-canning', 'saturated-steam-retort-vs-water-immersion-spray-retort', 'glass-lug-jar-vs-foil-retort-pouch-closure', 'mason-jar-vs-tupperware'],
+    relatedItems: ['/tools/commercial-retort-autoclave-botulinum-modeler/', '/tools/pressure-cooker-instant-pot-safety-simulator/'],
+    technicalSpecs: compareSpecs['pressure-canner-vs-boiling-water-bath-canning'],
+  },
+  {
+    slug: 'refrigerated-map-pasta-cold-chain-vs-temperature-abuse',
+    category: 'food-storage',
+    item1: 'Pasta Fresca MAP en Cadena de Frío Continua (≤4 °C / 40 °F)',
+    item2: 'Pasta Fresca MAP con Abuso Térmico (>5 °C / 41 °F)',
+    winner: 'item1',
+    verdict: 'La cadena de frío ininterrumpida (2 °C–3 °C / 35 °F–38 °F; límite FDA Food Code ≤5 °C / 41 °F) es indispensable para la pasta rellena fresca en atmósfera modificada (MAP). Su alta humedad, baja acidez y poco oxígeno permiten el crecimiento silencioso de C. botulinum ante fallos térmicos—como demostró el retiro de ALDI Priano Tortelloni (Lote T9101926, nov 2026).',
+    table: [
+      { aspect: 'Perfil de Temperatura', item1Value: 'Continuo 2 °C–4 °C (35 °F–40 °F)', item2Value: 'Excursiones >5 °C (41 °F) en tránsito o tienda' },
+      { aspect: 'Límite FDA Food Code TCS', item1Value: 'Cumple (≤5 °C / 41 °F)', item2Value: 'Incumple — exige descarte o retiro' },
+      { aspect: 'Barreras de Seguridad', item1Value: 'Bajo O₂ + frío estricto inhiben esporas', item2Value: 'Bajo O₂ + humedad + baja acidez favorecen anaerobios' },
+      { aspect: 'Señales de Alerta', item1Value: 'Estable hasta la fecha preferente', item2Value: 'Puede no mostrar moho, olor ni hinchazón' },
+      { aspect: '¿Congelar revierte el abuso?', item1Value: 'Seguro si se congeló estando siempre fría', item2Value: 'NO — congelar no corrige abuso previo' },
+      { aspect: 'Referencia de Retiro (Nov 2026)', item1Value: 'No afectada con cadena intacta', item2Value: 'ALDI Priano Tortelloni Lote T9101926 (AL, GA, NC, SC)' },
+    ],
+    item1Pros: [
+      'Suprime crecimiento psicrótrofo de C. botulinum y Listeria',
+      'Conserva elasticidad de la masa fresca y frescura del relleno',
+      'Verificación fácil en casa con termómetro dedicado en estante interior',
+    ],
+    item2Pros: [
+      'Ninguna ventaja de seguridad: debe desecharse o devolverse sin probar',
+      'Ni hervir ni congelar después asegura inocuidad tras fallo previo',
+    ],
+    useCases: [
+      'Nevera doméstica: estantes centrales o inferiores a 2 °C–3 °C (35 °F–38 °F), nunca en la puerta.',
+      'Compra y traslado: usar bolsa térmica y refrigerar en menos de 2 h (1 h si >32 °C).',
+      'Bandejas ALDI Priano Lote T9101926: no consumir aunque se hayan congelado.',
+    ],
+    safetyNotes: [
+      'Retiro ALDI Priano Tortelloni (16 nov / publicado FDA 17 nov 2026): 9 oz Protein Carbonara y Herb & Cheese, Lote T9101926, Best By 12/18/2026, vendido en AL, GA, NC y SC por fallo potencial de refrigeración.',
+      'Devolución para reembolso completo en tienda ALDI o descarte sellado; línea 844-484-0332 (lun–vie 9–17 EST).',
+      'Congelar en casa no revierte el abuso térmico ocurrido antes de la compra.',
+      'Use un termómetro independiente dentro de la nevera para confirmar ≤4 °C (40 °F).',
+    ],
+    faqs: [
+      { question: '¿Qué lote de ALDI Priano Tortelloni fue retirado en nov 2026?', answer: 'Envases de 9 oz de Priano Protein Carbonara y Herb & Cheese Tortelloni, Lote T9101926, Best By 12/18/2026, vendidos en AL, GA, NC y SC.' },
+      { question: '¿Si congelé la pasta retirada es seguro hervirla?', answer: 'No. Congelar detiene el crecimiento pero no elimina fallos previos de cadena de frío. Deséchela o devuélvala.' },
+      { question: '¿Por qué la pasta fresca MAP es más riesgosa que la seca?', answer: 'Tiene alta humedad, baja acidez y poco oxígeno interior; sin refrigeración ≤4 °C pueden crecer bacterias anaerobias invisibles.' },
+    ],
+    relatedComparisons: ['high-oxygen-map-vs-nitrogen-enriched-map-food-safety', 'fridge-door-shelf-vs-interior-shelf-milk-eggs', 'blast-chiller-vs-standard-refrigerator-cooling', 'cold-plasma-vs-uv-c-thermal-sanitation'],
+    relatedItems: ['/tools/product-recalls-scanner/', '/tools/refrigerator-defrost-safety-modeler/'],
+    technicalSpecs: compareSpecs['refrigerated-map-pasta-cold-chain-vs-temperature-abuse'],
+  },
+];
+
+const ptComparisons = [
+  {
+    slug: 'saturated-steam-retort-vs-water-immersion-spray-retort',
+    category: 'appliance-safety',
+    item1: 'Autoclave de Vapor Saturado Estático (21 CFR § 113.40(a))',
+    item2: 'Imersão em Água (§ 113.40(b)) e Spray em Cascata (§ 113.40(j))',
+    winner: 'depends',
+    verdict: 'A arquitetura ideal depende da resistência da embalagem. O vapor saturado puro (§ 113.40(a)) oferece máxima transferência térmica (3.500 W/m²K) para latas rígidas de folha-de-flandres de 3 peças, desde que a purga elimine todo o ar isolante. A imersão em água (§ 113.40(b)) e o spray em cascata (§ 113.40(j) "outros sistemas", distinto da agitação descontínua (e)) adicionam 10–18 psig de contrapressão de ar para proteger vidros, pouches e alumínio fino.',
+    table: [
+      { aspect: 'Cláusula FDA 21 CFR § 113.40', item1Value: '§ 113.40(a) — Vapor saturado estático', item2Value: '§ 113.40(b) imersão | § 113.40(j) spray ("outros sistemas")' },
+      { aspect: 'Coeficiente Térmico (HTC)', item1Value: '3.500 W/m²K (<450 com ar preso)', item2Value: '2.200 W/m²K (imersão) | 2.800 W/m²K (spray)' },
+      { aspect: 'Volume e MAWP Típicos', item1Value: '3.500 L | 45 psig MAWP (~2.400 latas)', item2Value: '3.200–4.200 L | 50–55 psig MAWP' },
+      { aspect: 'Ciclo de Purga / Venteo', item1Value: '8 min de purga aberta obrigatória', item2Value: '2 min (spray) a 4 min (imersão)' },
+      { aspect: 'Sobrepressão de Ar', item1Value: '0 psig (vapor puro)', item2Value: '10–18 psig de contrapressão dinâmica' },
+      { aspect: 'Embalagens Compatíveis', item1Value: 'Latas rígidas de aço 3 peças', item2Value: 'Vidro lug, pouches 4 camadas e alumínio 2 peças' },
+    ],
+    item1Pros: [
+      'Maior transferência de calor latente (3.500 W/m²K) com menor volume de água',
+      'Operação consolidada sob § 113.40(a) com purga validada',
+      'Menor complexidade de ar comprimido para latas rígidas de aço',
+    ],
+    item2Pros: [
+      'Contrapressão protege vidros (6,5 psig), pouches (14 psig) e alumínio (19,5 psig)',
+      'Uniformidade térmica superior que reduz bolsões frios',
+      'Resfriamento controlado evita empenamento da recravação dupla',
+    ],
+    useCases: [
+      'Latas de folha-de-flandres de grãos, sopas e carnes: vapor saturado (§ 113.40(a)).',
+      'Potes de vidro e bandejas rígidas: imersão em água com sobrepressão (§ 113.40(b)).',
+      'Pouches flexíveis de 4 camadas: spray em cascata (§ 113.40(j)).',
+    ],
+    safetyNotes: [
+      'Autoclaves de spray em cascata seguem FDA 21 CFR § 113.40(j), não § 113.40(e) (água com agitação descontínua).',
+      'Pela Lei de Dalton, 25% de ar preso a 15 psig derruba a temperatura real para ~113 °C, acionando desvio § 113.89 (reprocessar, avaliar ou destruir).',
+      'USDA-FSIS consolidou regras de carnes em 9 CFR Parte 431 (substituindo §§ 318.300 / 381.300).',
+      'ASME UG-35.2: porta de 48 pol. a 45 psig sofre 81.430 lbf (36,9 t); exige trava mecânica e alívio ≤0,2 psig.',
+    ],
+    faqs: [
+      { question: 'Por que spray de água não entra em 21 CFR § 113.40(e)?', answer: 'O item (e) cobre água com agitação descontínua. Spray em cascata enquadra-se em § 113.40(j) ("outros sistemas").' },
+      { question: 'Pode-se usar ar comprimido em autoclave de vapor puro?', answer: 'Não sem processo vapor-ar validado; o ar dilui a pressão parcial de vapor e gera subesterilização sob § 113.89.' },
+      { question: 'Qual a força numa porta de 48 pol. a 45 psig?', answer: '81.430 lbf (36,9 toneladas métricas), exigindo intertravamento redundante ASME UG-35.2 até ≤0,2 psig.' },
+    ],
+    relatedComparisons: ['tinplate-steel-can-vs-aluminum-can-double-seam', 'glass-lug-jar-vs-foil-retort-pouch-closure', 'pressure-canner-vs-boiling-water-bath-canning', 'epdm-vs-silicone-pressure-steamer-gasket'],
+    relatedItems: ['/tools/commercial-retort-autoclave-botulinum-modeler/', '/tools/commercial-pressure-steamer-gasket-modeler/'],
+    technicalSpecs: compareSpecs['saturated-steam-retort-vs-water-immersion-spray-retort'],
+  },
+  {
+    slug: 'tinplate-steel-can-vs-aluminum-can-double-seam',
+    category: 'container-material',
+    item1: 'Lata de Folha-de-Flandres de Aço 3 Peças (300×407)',
+    item2: 'Lata Leve de Alumínio 2 Peças D&I (202×504)',
+    winner: 'item1',
+    verdict: 'A lata de aço de 3 peças vence claramente a lata leve de alumínio de 2 peças em resistência térmica e segurança de recravação. Com espessura dobrada (0,22 vs. 0,11 mm), 58% de sobreposição e limite de 34,0 psig (vs. 19,5 psig), suporta quedas rápidas de resfriamento que deformam o alumínio (+22,2 psid a 124 °C com lag de 18 psig).',
+    table: [
+      { aspect: 'Material', item1Value: 'Aço estanhado/cromado (3 peças soldada)', item2Value: 'Alumínio 3104-H19 / tampa 5182-H48 (2 peças)' },
+      { aspect: 'Espessura da Parede', item1Value: '0,22 mm (reforço anelar)', item2Value: '0,11 mm (bebidas carbonatadas)' },
+      { aspect: 'Limite Interno de Flambagem', item1Value: '34,0 psig', item2Value: '19,5 psig (falha a +22,2 psid no resfriamento)' },
+      { aspect: 'Limite Externo de Colapso', item1Value: '28,0 psig', item2Value: '14,0 psig' },
+      { aspect: 'Sobreposição de Recravação', item1Value: '58%', item2Value: '48%' },
+      { aspect: 'Margem de Contrapressão', item1Value: '4,0 psig', item2Value: '8,0 psig' },
+    ],
+    item1Pros: [
+      '74% maior resistência à flambagem interna (34,0 vs. 19,5 psig)',
+      'Corpo reforçado resiste ao colapso externo até −28,0 psid',
+      'Maior sobreposição (58%) suporta vapor saturado e transporte',
+    ],
+    item2Pros: [
+      'Menor peso de frete e reciclabilidade monomaterial',
+      'Sem costura lateral soldada para bebidas RTD com contrapressão',
+    ],
+    useCases: [
+      'Alimentos de baixa acidez a 121–125 °C: folha-de-flandres 3 peças.',
+      'Café ou chá RTD em lata de alumínio: autoclave de contrapressão controlada.',
+      'Uso doméstico: descarte latas estufadas ou amassadas na costura.',
+    ],
+    safetyNotes: [
+      'A 124 °C com 0 psig de sobrepressão e lag de 18 psig, o ΔP atinge +22,2 psid, ultrapassando os 19,5 psig do alumínio.',
+      'FDA 21 CFR Parte 113 e USDA-FSIS 9 CFR Parte 431 exigem inspeção destrutiva de recravação a cada 4 horas.',
+      'Revestimentos BPA-NI evitam migração metálica; não armazene alimentos ácidos em latas abertas.',
+      'Contrapressão excessiva colapsa o corpo e danifica o verniz interno.',
+    ],
+    faqs: [
+      { question: 'Por que latas finas de alumínio deformam no resfriamento?', answer: 'Porque a pressão externa cai antes do núcleo esfriar (lag), levando o ΔP interno a +22,2 psid acima do limite de 19,5 psig.' },
+      { question: 'Qual a frequência mínima de análise da recravação dupla?', answer: 'A cada 4 horas de operação em testes destrutivos, além de checagem visual contínua.' },
+      { question: 'Amostragem de amassado no centro é igual à borda?', answer: 'Não: vincos ou ferrugem na recravação exigem descarte imediato pelo risco de microvazamento.' },
+    ],
+    relatedComparisons: ['saturated-steam-retort-vs-water-immersion-spray-retort', 'glass-lug-jar-vs-foil-retort-pouch-closure', 'glass-jar-vs-canned-food-packaging', 'tin-can-storage-vs-glass-container-opened-leftovers'],
+    relatedItems: ['/tools/commercial-retort-autoclave-botulinum-modeler/', '/tools/canned-food-bpa-leaching-modeler/'],
+    technicalSpecs: compareSpecs['tinplate-steel-can-vs-aluminum-can-double-seam'],
+  },
+  {
+    slug: 'glass-lug-jar-vs-foil-retort-pouch-closure',
+    category: 'container-material',
+    item1: 'Pote de Vidro Flint com Tampa Lug de Plastisol',
+    item2: 'Pouch Retorta de Alumínio 4 Camadas (PET/Alu/OPA/R-CPP)',
+    winner: 'depends',
+    verdict: 'Ambos exigem sobrepressão sincronizada na autoclave. O vidro é quimicamente inerte e exibe botão de vácuo, mas a tampa lug cede com apenas +6,5 psig internos (risco ilustrado no recall Ballerina Farm de 24/12/2026). O pouch de 4 camadas aguenta +14,0 psig e aquece mais depressa, mas exige proteção contra perfurações.',
+    table: [
+      { aspect: 'Estrutura e Espessura', item1Value: 'Vidro flint 3,2 mm', item2Value: 'Laminado flexível 0,13 mm (4 camadas)' },
+      { aspect: 'Sistema de Fechamento', item1Value: 'Tampa lug com vedante plastisol', item2Value: 'Selagem térmica hermética de 10 mm' },
+      { aspect: 'Limite Interno de Abertura', item1Value: '6,5 psig', item2Value: '14,0 psig' },
+      { aspect: 'Limite de Compressão Externa', item1Value: '45,0 psig', item2Value: '50,0 psig' },
+      { aspect: 'Margem de Sobrepressão', item1Value: '12,0 psig', item2Value: '10,5 psig' },
+      { aspect: 'Inspeção Visual', item1Value: 'Botão cóncavo de vácuo', item2Value: 'Estufamento, vincos ou vazamentos' },
+    ],
+    item1Pros: [
+      'Superfície de vidro inerte sem absorção de odores',
+      'Botão metálico confirma vácuo instantaneamente',
+      'Alta resistência a perfurações no transporte',
+    ],
+    item2Pros: [
+      'Mais do dobro do limite de pressão interna (14,0 vs. 6,5 psig)',
+      'Perfil plano reduz o tempo de esterilização térmica',
+      'Leveza logística e zero risco de cacos de vidro',
+    ],
+    useCases: [
+      'Molhos, geleias e conservas: vidro lug sob imersão com sobrepressão.',
+      'Refeições prontas e atum: pouches 4 camadas em spray em cascata.',
+      'Potes com vedação comprometida: nunca abrir nem provar; ensacar duplamente e descartar.',
+    ],
+    safetyNotes: [
+      'Recall voluntário FDA Ballerina Farm (24 dez 2026): TODOS os potes de 16 oz de Tomato Relish (lote 120426) e Chunky Pear & Apple Sauce (lotes 112026, 112526, 120426) vendidos de 30 nov a 23 dez 2026 em Midway Grocery e Kamas Farm Stand, UT por falha de vedação e risco potencial de C. botulinum.',
+      'Reembolso sem devolução física: 385-223-2009 (seg–sex 9–17 MST) ou support@ballerinafarm.com; descartar em dupla embalagem plástica.',
+      'C. botulinum não gera cheiro ou bolor visível em muitos alimentos.',
+      'Descarte pouches estufados, úmidos na costura ou com delaminação.',
+    ],
+    faqs: [
+      { question: 'Por que tampas lug exigem maior contrapressão?', answer: 'Dependem de atrito mecânico e plastisol; acima de +6,5 psig internos a tampa se desloca e perde o vácuo.' },
+      { question: 'O que abrangeu o recall Ballerina Farm de 24/12/2026?', answer: 'Todos os potes de 16 oz de Tomato Relish (lote 120426) e Chunky Pear & Apple Sauce (lotes 112026, 112526, 120426) vendidos em Utah entre 30 nov e 23 dez 2026. Sem casos reportados.' },
+      { question: 'Como descartar um pote com vedação violada?', answer: 'Não abra nem prove. Coloque-o intacto em duas sacolas plásticas fechadas no lixo externo e lave as mãos.' },
+    ],
+    relatedComparisons: ['saturated-steam-retort-vs-water-immersion-spray-retort', 'tinplate-steel-can-vs-aluminum-can-double-seam', 'glass-jar-vs-canned-food-packaging', 'pa-pe-vacuum-pouch-vs-ldpe-zipper-bag-sous-vide'],
+    relatedItems: ['/tools/commercial-retort-autoclave-botulinum-modeler/', '/tools/product-recalls-scanner/'],
+    technicalSpecs: compareSpecs['glass-lug-jar-vs-foil-retort-pouch-closure'],
+  },
+  {
+    slug: 'pressure-canner-vs-boiling-water-bath-canning',
+    category: 'cooking-method',
+    item1: 'Autoclave / Envasadora sob Pressão (121,1 °C / 250 °F)',
+    item2: 'Banho-Maria Fervente (100 °C / 212 °F)',
+    winner: 'depends',
+    verdict: 'O pH define o método seguro. Alimentos ácidos (pH ≤4,6: geleias, picles e tomates acidificados) são seguros em banho-maria a 100 °C. Alimentos de baixa acidez (pH >4,6 e aw >0,85: legumes, carnes, caldos e sopas) exigem obrigatoriamente pressão a 121,1 °C para letalidade 12-D contra esporos de C. botulinum.',
+    table: [
+      { aspect: 'Temperatura Máxima', item1Value: '121,1 °C (250 °F) a ~15 psig', item2Value: '100 °C (212 °F) à pressão ambiente' },
+      { aspect: 'Faixa de pH Segura', item1Value: 'Baixa acidez pH >4,6 e alta acidez', item2Value: 'SOMENTE alta acidez pH ≤4,6' },
+      { aspect: 'Letalidade C. botulinum', item1Value: '12-D (F0 teórico ≥2,52 min; piso ≥3,0 min)', item2Value: 'NÃO destrói esporos proteolíticos' },
+      { aspect: 'Alimentos Típicos', item1Value: 'Carnes, caldos, feijão, legumes, sopas', item2Value: 'Geleias, picles, frutas, molhos ácidos' },
+      { aspect: 'Norma', item1Value: 'FDA 21 CFR § 113.83 / USDA 9 CFR Parte 431', item2Value: 'FDA 21 CFR Parte 114' },
+      { aspect: 'Instant Pot substitui?', item1Value: 'NÃO — não validada pelo USDA', item2Value: 'Apenas receitas ácidas testadas em imersão' },
+    ],
+    item1Pros: [
+      'Destrói esporos termorresistentes de C. botulinum (D121,1 = 0,21 min, z = 10 °C)',
+      'Piso seguro 12-D (F0 ≥3,0 min; 4,5–6,0+ min comercial)',
+      'Única via segura para conservas de carne, caldo e legumes',
+    ],
+    item2Pros: [
+      'Equipamento simples sem vaso pressurizado',
+      'Preserva textura de picles e geleias',
+      'Rápido para receitas acidificadas pH ≤4,6',
+    ],
+    useCases: [
+      'Legumes, caldos e carnes (pH >4,6): apenas envasadora sob pressão USDA calibrada.',
+      'Geleias e picles (pH ≤4,6): banho-maria fervente.',
+      'Tomates: acidificar segundo guias USDA e checar o botão de vácuo.',
+    ],
+    safetyNotes: [
+      'Nunca use banho-maria nem forno para alimentos de baixa acidez (pH >4,6).',
+      'Multi-cookers elétricos (Instant Pot) não são aprovados pelo USDA para conservas sob pressão.',
+      'Corrija a pressão para altitudes acima de 305 m (1.000 pés).',
+      'Mesmo em receitas ácidas, vedação violada compromete a segurança (Ballerina Farm, 24 dez 2026).',
+    ],
+    faqs: [
+      { question: 'Ferver potes de baixa acidez por 3 horas substitui a pressão?', answer: 'Não. A água fervente não passa de 100 °C ao nível do mar, e esporos de C. botulinum resistem.' },
+      { question: 'Instant Pot é segura para envasar legumes ou carne?', answer: 'Não. O USDA e o NCHFP não validam panelas elétricas multifuncionais para conservas de baixa acidez.' },
+      { question: 'Por que pH 4,6 é o limite?', answer: 'Abaixo de pH 4,6 os esporos de C. botulinum não germinam nem geram toxina.' },
+    ],
+    relatedComparisons: ['pressure-canner-vs-instant-pot-canning', 'saturated-steam-retort-vs-water-immersion-spray-retort', 'glass-lug-jar-vs-foil-retort-pouch-closure', 'mason-jar-vs-tupperware'],
+    relatedItems: ['/tools/commercial-retort-autoclave-botulinum-modeler/', '/tools/pressure-cooker-instant-pot-safety-simulator/'],
+    technicalSpecs: compareSpecs['pressure-canner-vs-boiling-water-bath-canning'],
+  },
+  {
+    slug: 'refrigerated-map-pasta-cold-chain-vs-temperature-abuse',
+    category: 'food-storage',
+    item1: 'Massa Fresca MAP em Cadeia Fria Contínua (≤4 °C / 40 °F)',
+    item2: 'Massa Fresca MAP com Abuso Térmico (>5 °C / 41 °F)',
+    winner: 'item1',
+    verdict: 'A cadeia de frio contínua (2 °C–3 °C; limite FDA ≤5 °C / 41 °F) é obrigatória para massas frescas recheadas em embalagem MAP. A combinação de umidade alta, baixa acidez e pouco oxigênio exige frio constante para impedir C. botulinum, conforme o recall ALDI Priano Tortelloni (Lote T9101926, nov 2026).',
+    table: [
+      { aspect: 'Temperatura', item1Value: 'Contínua 2 °C–4 °C (35 °F–40 °F)', item2Value: 'Excursões >5 °C (41 °F)' },
+      { aspect: 'Limite FDA Food Code', item1Value: 'Conforme (≤5 °C)', item2Value: 'Violação — descartar ou devolver' },
+      { aspect: 'Barreiras', item1Value: 'Baixo O₂ + frio contínuo', item2Value: 'Baixo O₂ + umidade favorece anaerobios' },
+      { aspect: 'Sinais Visuais', item1Value: 'Estável até o vencimento', item2Value: 'Pode não apresentar mofo nem cheiro' },
+      { aspect: 'Congelar corrige abuso?', item1Value: 'Seguro se congelado sempre frio', item2Value: 'NÃO — congelar não reverte abuso prévio' },
+      { aspect: 'Recall (Nov 2026)', item1Value: 'Não afetado se cadeia íntegra', item2Value: 'ALDI Priano Lote T9101926 (AL, GA, NC, SC)' },
+    ],
+    item1Pros: [
+      'Impede crescimento psicrótrofo de C. botulinum e Listeria',
+      'Preserva textura da massa fresca e recheio',
+      'Fácil validação com termômetro dedicado interno',
+    ],
+    item2Pros: [
+      'Nenhuma vantagem de segurança — nunca provar ou servir',
+      'Ferver ou congelar depois não garante inocuidade',
+    ],
+    useCases: [
+      'Geladeira: prateleiras centrais/inferiores a 2 °C–3 °C, nunca na porta.',
+      'Transporte: bolsa térmica e refrigeração em até 2 h (1 h se >32 °C).',
+      'Bandejas ALDI Priano Lote T9101926: descartar ou devolver.',
+    ],
+    safetyNotes: [
+      'Recall ALDI Priano Tortelloni (16 nov / FDA 17 nov 2026): 9 oz Protein Carbonara e Herb & Cheese, Lote T9101926, Best By 12/18/2026, AL, GA, NC e SC.',
+      'Reembolso integral na loja ALDI ou linha 844-484-0332 (seg–sex 9–17 EST).',
+      'Congelar em casa não desfaz abuso térmico anterior.',
+      'Mantenha termômetro independente visível na geladeira (≤4 °C).',
+    ],
+    faqs: [
+      { question: 'Qual lote do ALDI Priano Tortelloni sofreu recall?', answer: 'Bandejas de 9 oz de Protein Carbonara e Herb & Cheese, Lote T9101926, Best By 12/18/2026, em AL, GA, NC e SC.' },
+      { question: 'Posso consumir o lote se eu já congelei?', answer: 'Não. Congelar não reverte abuso térmico anterior; descarte ou devolva.' },
+      { question: 'Por que massa fresca MAP exige tanto cuidado?', answer: 'Alta umidade, baixa acidez e pouco oxigênio favorecem bactérias anaerobias se passar de 4 °C.' },
+    ],
+    relatedComparisons: ['high-oxygen-map-vs-nitrogen-enriched-map-food-safety', 'fridge-door-shelf-vs-interior-shelf-milk-eggs', 'blast-chiller-vs-standard-refrigerator-cooling', 'cold-plasma-vs-uv-c-thermal-sanitation'],
+    relatedItems: ['/tools/product-recalls-scanner/', '/tools/refrigerator-defrost-safety-modeler/'],
+    technicalSpecs: compareSpecs['refrigerated-map-pasta-cold-chain-vs-temperature-abuse'],
+  },
+];
+
+const zhComparisons = [
+  {
+    slug: 'saturated-steam-retort-vs-water-immersion-spray-retort',
+    category: 'appliance-safety',
+    item1: '静态饱和蒸汽杀菌釜（FDA 21 CFR § 113.40(a)）',
+    item2: '全水浸式（§ 113.40(b)）与淋水喷雾式（§ 113.40(j)）',
+    winner: 'depends',
+    verdict: '商用杀菌釜架构取决于容器承压能力。纯饱和蒸汽（§ 113.40(a)）对刚性三片马口铁罐具备最高换热系数（3,500 W/m²K），前提是充分排净不凝性空气。全水浸式（§ 113.40(b)）及淋水喷雾式（§ 113.40(j)“其他系统”，区别于 (e) 间歇搅动水釜）可施加 10–18 psig 压缩空气反压，保护玻璃旋盖瓶、铝箔软罐头袋及薄壁铝罐不爆封。',
+    table: [
+      { aspect: 'FDA 21 CFR § 113.40 条款', item1Value: '§ 113.40(a) — 静态饱和蒸汽', item2Value: '§ 113.40(b) 水浸 | § 113.40(j) 淋水喷雾（其他系统）' },
+      { aspect: '传热系数（HTC）', item1Value: '3,500 W/m²K（滞留空气 <450）', item2Value: '2,200 W/m²K（水浸）| 2,800 W/m²K（喷淋）' },
+      { aspect: '容积与 MAWP', item1Value: '3,500 L | 45 psig MAWP（约 2,400 罐）', item2Value: '3,200–4,200 L | 50–55 psig MAWP' },
+      { aspect: '预热排气时间', item1Value: '8 分钟全开排气阀彻底驱气', item2Value: '2 分钟（喷淋）至 4 分钟（水浸）' },
+      { aspect: '压缩空气反压', item1Value: '0 psig（纯蒸汽；混入空气降温）', item2Value: '10–18 psig 动态反压贯穿保温与冷却' },
+      { aspect: '适用包装', item1Value: '刚性压筋三片马口铁罐', item2Value: '玻璃旋盖瓶、4层铝箔蒸煮袋、两片铝罐' },
+    ],
+    item1Pros: [
+      '潜热冷凝传热最强（3,500 W/m²K），用水量少',
+      '排气合规时 § 113.40(a) 热力工艺成熟稳定',
+      '适用于刚性钢罐，辅助气路简单',
+    ],
+    item2Pros: [
+      '动态反压保护玻璃（6.5 psig）、蒸煮袋（14 psig）和铝罐（19.5 psig）',
+      '水流均匀度高，减少密集筐体冷点',
+      '可控冷却降压坡度防止卷边凸起',
+    ],
+    useCases: [
+      '豆类、肉类三片马口铁罐：静态饱和蒸汽釜（§ 113.40(a)）。',
+      '玻璃罐与硬塑托盘：全水浸反压釜（§ 113.40(b)）。',
+      '四层铝箔蒸煮袋：淋水喷雾式反压釜（§ 113.40(j)）。',
+    ],
+    safetyNotes: [
+      '淋水喷雾釜在 FDA 21 CFR 中归入 § 113.40(j)（其他系统），而非 § 113.40(e)（间歇搅动水釜）。',
+      '按道尔顿分压定律，15 psig 表压含 25% 空气时真实温度降至 ~113°C，触发 § 113.89 偏差处置（重新杀菌、权威评估或销毁）。',
+      'USDA-FSIS 肉禽罐头法规已统一整合至 9 CFR Part 431（取代旧 §§ 318.300 / 381.300）。',
+      'ASME UG-35.2：48 英寸釜门在 45 psig 下承受 81,430 lbf（36.9 吨）推力，必须机械双锁且 ≤0.2 psig 才能解锁。',
+    ],
+    faqs: [
+      { question: '为何淋水喷雾釜不属于 21 CFR § 113.40(e)？', answer: '(e) 条专指间歇搅动水杀菌釜；淋水喷雾系统通常归入 § 113.40(j)“其他系统”，需严格记录流量、温度及反压。' },
+      { question: '纯蒸汽杀菌釜能否直接充入压缩空气？', answer: '不行，除非采用经验证的蒸汽-空气工艺。混入空气会降低蒸汽分压产生冷点，构成 § 113.89 工艺偏差。' },
+      { question: '45 psig 下 48 英寸釜门有多大推力？', answer: '约 81,430 lbf（36.9 公吨），因此 ASME UG-35.2 规定必须先泄压至 ≤0.2 psig 才能开启。' },
+    ],
+    relatedComparisons: ['tinplate-steel-can-vs-aluminum-can-double-seam', 'glass-lug-jar-vs-foil-retort-pouch-closure', 'pressure-canner-vs-boiling-water-bath-canning', 'epdm-vs-silicone-pressure-steamer-gasket'],
+    relatedItems: ['/tools/commercial-retort-autoclave-botulinum-modeler/', '/tools/commercial-pressure-steamer-gasket-modeler/'],
+    technicalSpecs: compareSpecs['saturated-steam-retort-vs-water-immersion-spray-retort'],
+  },
+  {
+    slug: 'tinplate-steel-can-vs-aluminum-can-double-seam',
+    category: 'container-material',
+    item1: '三片焊接压筋马口铁钢罐（300×407）',
+    item2: '两片拉拔减薄轻质铝罐（202×504）',
+    winner: 'item1',
+    verdict: '三片马口铁钢罐在高温杀菌耐压和二重卷边余量上明显胜出轻质两片铝罐。其壁厚翻倍（0.22 vs. 0.11 mm）、卷边重叠率更高（58% vs. 48%）、内爆鼓顶上限达 34.0 psig（vs. 19.5 psig），可抵御导致铝罐变形的冷却滞后压差（124°C、18 psig 滞后时 ΔP 达 +22.2 psid）。',
+    table: [
+      { aspect: '材质工艺', item1Value: '电镀锡/铬钢（三片焊缝）', item2Value: '3104-H19 铝身 / 5182-H48 盖（两片 D&I）' },
+      { aspect: '壁厚', item1Value: '0.22 mm（压筋增强）', item2Value: '0.11 mm（面向冷碳酸饮料）' },
+      { aspect: '内压鼓顶极限', item1Value: '34.0 psig', item2Value: '19.5 psig（+22.2 psid 冷却冲击失稳）' },
+      { aspect: '外压瘪罐极限', item1Value: '28.0 psig', item2Value: '14.0 psig' },
+      { aspect: '二重卷边重叠率', item1Value: '58%', item2Value: '48%' },
+      { aspect: '建议反压余量', item1Value: '4.0 psig', item2Value: '8.0 psig' },
+    ],
+    item1Pros: [
+      '抗内压鼓顶能力高出 74%（34.0 vs. 19.5 psig）',
+      '压筋罐壁抗外压瘪罐能力达 −28.0 psid',
+      '58% 卷边重叠率更适合高强度蒸汽杀菌及运输',
+    ],
+    item2Pros: [
+      '重量轻、运输碳足迹低且单一材质易回收',
+      '无侧焊缝，适合配备反压控制线的即饮饮料',
+    ],
+    useCases: [
+      '121–125°C 低酸肉类、豆类、浓汤：三片压筋马口铁罐。',
+      '两片铝罐即饮咖啡/茶：必须采用带冷却反压控制的杀菌釜。',
+      '家庭排查：凡卷边凹陷、生锈或鼓包的罐头一律丢弃。',
+    ],
+    safetyNotes: [
+      '124°C 无反压且冷却滞后 18 psig 时，净外向压差飙升至 +22.2 psid，突破铝罐 19.5 psig 上限并威胁密封。',
+      'FDA 21 CFR Part 113 与 USDA 9 CFR Part 431 要求至少每 4 小时拆解检测一次二重卷边。',
+      '内涂 BPA-NI 保护层防止金属溶出；开罐后的酸性食材勿留原罐存放。',
+      '过度反压会导致瘪罐并损伤内涂层。',
+    ],
+    faqs: [
+      { question: '为什么薄铝罐常在冷却阶段鼓顶变形？', answer: '当釜外降压快于罐内降温（冷却滞后）时，内部蒸汽压会瞬间飙至 +22.2 psid，超过 19.5 psig 极限。' },
+      { question: '商用罐头厂多久做一次卷边拆解检验？', answer: '至少每运行 4 小时执行一次破坏性拆解测量，并配合持续目视检查。' },
+      { question: '罐身小凹坑和卷边凹陷危险相同吗？', answer: '不同。罐身平滑浅坑通常仍密封，但卷边或焊缝处尖锐凹陷、锈蚀或鼓包极易渗菌，必须丢弃。' },
+    ],
+    relatedComparisons: ['saturated-steam-retort-vs-water-immersion-spray-retort', 'glass-lug-jar-vs-foil-retort-pouch-closure', 'glass-jar-vs-canned-food-packaging', 'tin-can-storage-vs-glass-container-opened-leftovers'],
+    relatedItems: ['/tools/commercial-retort-autoclave-botulinum-modeler/', '/tools/canned-food-bpa-leaching-modeler/'],
+    technicalSpecs: compareSpecs['tinplate-steel-can-vs-aluminum-can-double-seam'],
+  },
+  {
+    slug: 'glass-lug-jar-vs-foil-retort-pouch-closure',
+    category: 'container-material',
+    item1: '燧石玻璃罐配塑溶胶旋盖（Lug Cap）',
+    item2: '四层铝箔蒸煮袋（PET/Alu/OPA/R-CPP）',
+    winner: 'depends',
+    verdict: '两种包装都必须采用同步压缩空气反压杀菌。玻璃罐化学惰性极佳且带真空安全钮，但机械旋盖在 +6.5 psig 内压下即可能弹脱失封（见 2026 年 12 月 24 日 Ballerina Farm 召回）。四层蒸煮袋耐内压达 +14.0 psig 且扁平传热快，但需防刺穿与折痕针孔。',
+    table: [
+      { aspect: '壁厚与结构', item1Value: '3.2 mm 刚性钠钙玻璃', item2Value: '0.13 mm 四层复合铝箔膜' },
+      { aspect: '密封方式', item1Value: '旋扣金属盖 + 塑溶胶密封圈', item2Value: '10 mm 热脉冲封边' },
+      { aspect: '最大内压失封极限', item1Value: '6.5 psig（极低，需严控反压）', item2Value: '14.0 psig' },
+      { aspect: '最大外压抗塌极限', item1Value: '45.0 psig', item2Value: '50.0 psig' },
+      { aspect: '建议反压余量', item1Value: '12.0 psig', item2Value: '10.5 psig' },
+      { aspect: '密封检查', item1Value: '凹陷真空安全钮与透明观察', item2Value: '检查鼓袋、分层与封边渗液' },
+    ],
+    item1Pros: [
+      '玻璃内壁惰性极高，无塑料迁移顾虑',
+      '安全钮凹陷状态一眼确认真空密封',
+      '抗刺穿与堆码强度高',
+    ],
+    item2Pros: [
+      '耐内压上限为玻璃旋盖的两倍以上（14.0 vs. 6.5 psig）',
+      '扁平形状缩短杀菌时间，口感更佳',
+      '重量轻、无碎玻璃风险',
+    ],
+    useCases: [
+      '酱料、果酱与调味品：配扭矩检验和反压杀菌的玻璃旋盖瓶。',
+      '即食咖喱、金枪鱼与汤品：加装护纸套的四层铝箔蒸煮袋。',
+      '封口受损或召回玻璃罐：严禁开盖品尝，双层套袋密封丢弃。',
+    ],
+    safetyNotes: [
+      'FDA 2026 年 12 月 24 日 Ballerina Farm 自愿召回：所有 2026/11/30–12/23 在犹他州 Midway Grocery 与 Kamas Farm Stand 售出的 16 oz Tomato Relish（含批号 120426）和 Chunky Pear & Apple Sauce（批号 112026、112526、120426），因封口受损存在肉毒杆菌潜在风险。',
+      '无需退回实物即可退款：致电 385-223-2009（周一至五 MST 9–17）或电邮 support@ballerinafarm.com；双层塑料袋封好丢入室外垃圾桶。',
+      '肉毒杆菌在许多食品中无明显异味、霉斑或产气，切勿闻尝测试。',
+      '蒸煮袋若鼓包、渗油湿边或铝箔折裂，一律丢弃。',
+    ],
+    faqs: [
+      { question: '为何玻璃旋盖罐比金属罐需要更高的反压余量？', answer: '旋盖仅靠金属卡扣与塑溶胶摩擦力密封，内部压差一旦超过 +6.5 psig 就会顶开盖沿漏气。' },
+      { question: '2026 年 12 月 Ballerina Farm 召回涉及哪些产品？', answer: '犹他州两处门店 11/30–12/23 售出的全部 16 oz Tomato Relish（120426）及 Chunky Pear & Apple Sauce（112026/112526/120426），暂无患病报告。' },
+      { question: '如何安全丢弃失封玻璃罐？', answer: '不要打开或品尝，保持封闭装入两层塑料袋封口后投入室外垃圾桶，并彻底洗手。' },
+    ],
+    relatedComparisons: ['saturated-steam-retort-vs-water-immersion-spray-retort', 'tinplate-steel-can-vs-aluminum-can-double-seam', 'glass-jar-vs-canned-food-packaging', 'pa-pe-vacuum-pouch-vs-ldpe-zipper-bag-sous-vide'],
+    relatedItems: ['/tools/commercial-retort-autoclave-botulinum-modeler/', '/tools/product-recalls-scanner/'],
+    technicalSpecs: compareSpecs['glass-lug-jar-vs-foil-retort-pouch-closure'],
+  },
+  {
+    slug: 'pressure-canner-vs-boiling-water-bath-canning',
+    category: 'cooking-method',
+    item1: '压力罐头杀菌锅 / 商用杀菌釜（121.1°C / 250°F）',
+    item2: '沸水浴装罐法（100°C / 212°F）',
+    winner: 'depends',
+    verdict: '食品平衡 pH 值唯一决定安全方式。高酸食品（pH ≤4.6：果酱、泡菜、规范酸化番茄）可用 100°C 沸水浴安全保存。低酸食品（pH >4.6、aw >0.85：蔬菜、肉类、高汤、浓汤）必须使用 121.1°C 压力罐头锅或商用杀菌釜，实现 12-D 肉毒杆菌芽孢灭活。',
+    table: [
+      { aspect: '最高杀菌温度', item1Value: '121.1°C（约 15 psig，海平面）', item2Value: '100°C（常压沸点上限）' },
+      { aspect: '安全 pH 范围', item1Value: '低酸 pH >4.6 及高酸均适用', item2Value: '仅限高酸 pH ≤4.6' },
+      { aspect: '肉毒杆菌芽孢灭活', item1Value: '12-D（理论 F0 ≥2.52 min；底线 ≥3.0 min）', item2Value: '无法杀灭耐热蛋白分解型芽孢' },
+      { aspect: '代表食材', item1Value: '肉禽、豆类、蔬菜、高汤', item2Value: '果酱、醋泡菜、酸化水果与番茄' },
+      { aspect: '参考标准', item1Value: 'FDA 21 CFR § 113.83 / USDA 9 CFR Part 431', item2Value: 'FDA 21 CFR Part 114' },
+      { aspect: '电压力锅能否替代？', item1Value: '不能 — Instant Pot 未获 USDA 认证', item2Value: '仅限经验证高酸沸水浴食谱' },
+    ],
+    item1Pros: [
+      '彻底杀灭耐热肉毒杆菌芽孢（D121.1 = 0.21 min, z = 10°C）',
+      '满足工业 12-D 标准（操作底线 F0 ≥3.0 min）',
+      '肉类、蔬菜和高汤常温罐装的唯一安全途径',
+    ],
+    item2Pros: [
+      '常压设备操作简单、成本低',
+      '更好保留果酱果胶和泡菜脆感',
+      '适用于经验证的高酸（pH ≤4.6）配方',
+    ],
+    useCases: [
+      '豆角、土豆、鸡汤与肉酱（pH >4.6）：仅使用经校准的 USDA 压力罐头锅。',
+      '草莓酱、苹果酱与醋泡黄瓜（pH ≤4.6）：规范沸水浴。',
+      '番茄类：按 USDA 要求足量酸化并检查真空安全钮。',
+    ],
+    safetyNotes: [
+      '严禁对低酸食品（pH >4.6）使用沸水浴、烤箱或倒扣热装。',
+      '多功能电压力锅（如 Instant Pot）未通过 USDA/NCHFP 低酸罐头认证，不可替代专用压力罐头锅。',
+      '海拔超过 305 米（1,000 英尺）必须上调压力值。',
+      '高酸产品同样依赖完整真空密封（参考 2026/12/24 Ballerina Farm 封口召回）。',
+    ],
+    faqs: [
+      { question: '低酸罐头多煮 3 小时沸水能替代压力锅吗？', answer: '不能。常压沸水最高仅 100°C，无法有效灭活肉毒杆菌芽孢。' },
+      { question: '能用 Instant Pot 制作蔬菜或肉类罐头吗？', answer: '不能。USDA 和 NCHFP 均不批准家用多功能电压力锅进行低酸压力装罐。' },
+      { question: '为什么 pH 4.6 是安全分界线？', answer: '在 pH ≤4.6 的酸性环境中，肉毒杆菌芽孢无法萌发或产毒，因此 100°C 沸水浴即可保障安全。' },
+    ],
+    relatedComparisons: ['pressure-canner-vs-instant-pot-canning', 'saturated-steam-retort-vs-water-immersion-spray-retort', 'glass-lug-jar-vs-foil-retort-pouch-closure', 'mason-jar-vs-tupperware'],
+    relatedItems: ['/tools/commercial-retort-autoclave-botulinum-modeler/', '/tools/pressure-cooker-instant-pot-safety-simulator/'],
+    technicalSpecs: compareSpecs['pressure-canner-vs-boiling-water-bath-canning'],
+  },
+  {
+    slug: 'refrigerated-map-pasta-cold-chain-vs-temperature-abuse',
+    category: 'food-storage',
+    item1: '全程冷链冷藏气调意面（≤4°C / 40°F）',
+    item2: '失温滥用冷藏气调意面（>5°C / 41°F）',
+    winner: 'item1',
+    verdict: '全程不断链冷藏（目标 2°C–3°C，严格低于 FDA Food Code 5°C / 41°F 上限）对鲜制气调（MAP）夹心意面至关重要。其高水分、低酸和低氧封膜环境一旦在运输或门架处失温，可能滋生无明显异味的肉毒杆菌（参见 2026 年 11 月 ALDI Priano 批号 T9101926 召回）。',
+    table: [
+      { aspect: '储存温度曲线', item1Value: '全程 2°C–4°C（35°F–40°F）', item2Value: '曾高于 5°C（41°F）失温' },
+      { aspect: 'FDA Food Code TCS 标准', item1Value: '合规（≤5°C）', item2Value: '违规 — 须召回或丢弃' },
+      { aspect: '包装风险因素', item1Value: '低氧配合低温抑制芽孢', item2Value: '低氧高湿低酸易滋生厌氧菌' },
+      { aspect: '变质迹象', item1Value: '保质期内品质稳定', item2Value: '通常无发霉、臭味或涨袋' },
+      { aspect: '后续冷冻能否补救？', item1Value: '一直冷藏达标时可安全冷冻', item2Value: '不能 — 冷冻无法逆转此前失温' },
+      { aspect: '2026 年 11 月召回基准', item1Value: '批号核验合格且冷链完整', item2Value: 'ALDI Priano 批号 T9101926（AL/GA/NC/SC）' },
+    ],
+    item1Pros: [
+      '持续抑制嗜冷肉毒杆菌与李斯特菌增殖',
+      '保持鲜面皮弹性与奶酪草本馅料风味',
+      '冰箱中下层放置独立温度计即可轻松核验',
+    ],
+    item2Pros: [
+      '没有任何安全优势 — 失温产品绝不可试吃',
+      '事后煮沸或冷冻均不能保证绝对安全',
+    ],
+    useCases: [
+      '家用冰箱：放入中部或下层内格（2°C–3°C），切勿放冰箱门架。',
+      '采买运输：使用保温袋并确保 2 小时内冷藏（高温 >32°C 时 1 小时内）。',
+      'ALDI Priano 批号 T9101926：即便已冷冻也请直接退货或丢弃。',
+    ],
+    safetyNotes: [
+      'ALDI Priano 意面召回（2026/11/16 宣布，FDA 11/17 发布）：9 oz Protein Carbonara 与 Herb & Cheese Tortelloni，批号 T9101926，Best By 12/18/2026，涉及 AL、GA、NC、SC 四州。',
+      '可退回当地 ALDI 全额退款或封袋丢弃；客服 844-484-0332（周一至五 EST 9–17）。',
+      '家用冷冻仅能暂停微生物生长，无法消除购买前失温带来的风险。',
+      '冰箱内建议常备独立温度计确认 ≤4°C。',
+    ],
+    faqs: [
+      { question: '2026 年 11 月 ALDI Priano 意面召回涉及哪个批号？', answer: '9 oz 装 Protein Carbonara 及 Herb & Cheese Tortelloni，批号 T9101926，Best By 12/18/2026（AL/GA/NC/SC）。' },
+      { question: '如果我把召回的意面冷冻了，解冻煮熟能吃吗？', answer: '不能。冷冻不会消除先前冷链失温造成的风险，请立即丢弃或退货。' },
+      { question: '为什么鲜制 MAP 意面比干意面风险高得多？', answer: '鲜面含水量高、低酸且低氧密封，失温超过 4°C 时厌氧致病菌可能在无异味的情况下生长。' },
+    ],
+    relatedComparisons: ['high-oxygen-map-vs-nitrogen-enriched-map-food-safety', 'fridge-door-shelf-vs-interior-shelf-milk-eggs', 'blast-chiller-vs-standard-refrigerator-cooling', 'cold-plasma-vs-uv-c-thermal-sanitation'],
+    relatedItems: ['/tools/product-recalls-scanner/', '/tools/refrigerator-defrost-safety-modeler/'],
+    technicalSpecs: compareSpecs['refrigerated-map-pasta-cold-chain-vs-temperature-abuse'],
+  },
+];
+
+const jaComparisons = [
+  {
+    slug: 'saturated-steam-retort-vs-water-immersion-spray-retort',
+    category: 'appliance-safety',
+    item1: '静止飽和蒸気レトルト（FDA 21 CFR § 113.40(a)）',
+    item2: '水浸式（§ 113.40(b)）およびシャワー式（§ 113.40(j)）',
+    winner: 'depends',
+    verdict: '最適な商用レトルト方式は容器の耐圧性能で決まります。純飽和蒸気（§ 113.40(a)）は剛性の高い3ピースブリキ缶に対し最高水準の伝熱（3,500 W/m²K）を発揮しますが、確実な空気排気（ベンティング）が必須です。水浸式（§ 113.40(b)）やシャワー式（§ 113.40(j)「その他方式」、攪拌式(e)とは別区分）は 10–18 psig の空気加圧でガラス瓶・パウチ・薄肉アルミ缶を守ります。',
+    table: [
+      { aspect: 'FDA 21 CFR § 113.40 区分', item1Value: '§ 113.40(a) — 静止飽和蒸気', item2Value: '§ 113.40(b) 水浸 | § 113.40(j) シャワー' },
+      { aspect: '伝熱係数（HTC）', item1Value: '3,500 W/m²K（空気残留時は <450）', item2Value: '2,200 W/m²K（水浸）| 2,800 W/m²K（シャワー）' },
+      { aspect: '標準容量と MAWP', item1Value: '3,500 L | 45 psig MAWP', item2Value: '3,200–4,200 L | 50–55 psig MAWP' },
+      { aspect: '予熱ベンティング時間', item1Value: '8 分間の完全開放パージ必須', item2Value: '2 分（シャワー）〜 4 分（水浸）' },
+      { aspect: '補助空気加圧（オーバープレッシャー）', item1Value: '0 psig（純蒸気のみ）', item2Value: '10–18 psig の動的カウンタープレッシャー' },
+      { aspect: '適合容器', item1Value: '剛性3ピース溶接ブリキ缶', item2Value: 'ガラスラグ瓶・4層アルミパウチ・2ピースアルミ缶' },
+    ],
+    item1Pros: [
+      '潜熱凝縮による最高の伝熱係数（3,500 W/m²K）と少水量運転',
+      'ベンティング管理が確立された § 113.40(a) の定番方式',
+      '剛性スチール缶向けに配管がシンプル',
+    ],
+    item2Pros: [
+      '動的空気加圧でガラス（6.5 psig）・パウチ（14 psig）・アルミ（19.5 psig）を保護',
+      '温度均一性が高くコールドスポットを抑制',
+      '冷却時の緩やかな減圧制御で巻締変形を防止',
+    ],
+    useCases: [
+      '豆・スープ・肉の3ピースブリキ缶：静止飽和蒸気釜（§ 113.40(a)）。',
+      'ガラス瓶・耐熱プラスチックトレー：水浸加圧レトルト（§ 113.40(b)）。',
+      '4層アルミレトルトパウチ：シャワー式レトルト（§ 113.40(j)）。',
+    ],
+    safetyNotes: [
+      'シャワー（散水）式レトルトは § 113.40(e)（間欠攪拌水式）ではなく § 113.40(j)（その他システム）で評価されます。',
+      'ドルトンの法則により 15 psig で空気25%残留すると実蒸気温度は ~113°C に低下し、§ 113.89 逸脱措置（再殺菌・権威機関評価・廃棄）対象となります。',
+      'USDA-FSIS の食肉・家きん缶詰規則は旧 §§ 318.300 / 381.300 から 9 CFR Part 431 へ統合されました。',
+      'ASME UG-35.2：48 インチ扉・45 psig では 81,430 lbf（36.9 t）の推力が働くため、≤0.2 psig でのロック解除が必須です。',
+    ],
+    faqs: [
+      { question: 'シャワー式レトルトが 21 CFR § 113.40(e) でない理由は？', answer: '(e) は間欠攪拌水式レトルト専用の区分です。シャワー散水方式は § 113.40(j)（その他システム）に含まれます。' },
+      { question: '純蒸気レトルトに圧縮空気を直接入れてよいですか？', answer: '不可（検証済み蒸気-空気方式を除く）。空気分圧によりコールドスポットが生じ § 113.89 違反となります。' },
+      { question: '45 psig で 48 インチ扉にかかる力は？', answer: '81,430 lbf（約 36.9 トン）です。ASME UG-35.2 により二重ロックと ≤0.2 psig 確認が義務付けられます。' },
+    ],
+    relatedComparisons: ['tinplate-steel-can-vs-aluminum-can-double-seam', 'glass-lug-jar-vs-foil-retort-pouch-closure', 'pressure-canner-vs-boiling-water-bath-canning', 'epdm-vs-silicone-pressure-steamer-gasket'],
+    relatedItems: ['/tools/commercial-retort-autoclave-botulinum-modeler/', '/tools/commercial-pressure-steamer-gasket-modeler/'],
+    technicalSpecs: compareSpecs['saturated-steam-retort-vs-water-immersion-spray-retort'],
+  },
+  {
+    slug: 'tinplate-steel-can-vs-aluminum-can-double-seam',
+    category: 'container-material',
+    item1: '3ピース溶接ビード入りブリキ鋼缶（300×407）',
+    item2: '2ピース D&I 軽量アルミ缶（202×504）',
+    winner: 'item1',
+    verdict: '高温レトルト耐久性と二重巻締（ダブルシーム）余裕度では3ピースブリキ鋼缶が2ピース軽量アルミ缶を圧倒します。壁厚2倍（0.22 vs. 0.11 mm）、オーバーラップ 58%（vs. 48%）、バックリング限界 34.0 psig（vs. 19.5 psig）により、アルミ缶が座屈する冷却遅れ差圧（124°C・18 psig ラグ時 +22.2 psid）にも耐えます。',
+    table: [
+      { aspect: '材料・構造', item1Value: '電気錫/クロムめっき鋼（3ピース溶接）', item2Value: '3104-H19 アルミ胴 / 5182-H48 蓋（2ピース）' },
+      { aspect: '壁厚', item1Value: '0.22 mm（ビード補強）', item2Value: '0.11 mm（冷炭酸飲料向け）' },
+      { aspect: '内圧座屈限界', item1Value: '34.0 psig', item2Value: '19.5 psig（+22.2 psid 冷却衝撃で変形）' },
+      { aspect: '外圧パネリング限界', item1Value: '28.0 psig', item2Value: '14.0 psig' },
+      { aspect: '二重巻締ラップ率', item1Value: '58%', item2Value: '48%' },
+      { aspect: '推奨オーバープレッシャー余力', item1Value: '4.0 psig', item2Value: '8.0 psig' },
+    ],
+    item1Pros: [
+      '内圧バックリング耐性が 74% 高い（34.0 vs. 19.5 psig）',
+      'ビード構造で −28.0 psid までの外圧凹みに耐える',
+      '58% ラップ率で高速蒸気殺菌や輸送衝撃に強い',
+    ],
+    item2Pros: [
+      '軽量で物流負荷が少なく単一素材でリサイクルしやすい',
+      'サイドシームがなく適切な加圧下の RTD 飲料に適する',
+    ],
+    useCases: [
+      '121–125°C の低酸性スープ・肉・豆：3ピースブリキ鋼缶。',
+      'RTD コーヒー等の2ピースアルミ缶：加圧冷却制御付きレトルト必須。',
+      '家庭点検：巻締部の凹み・錆・膨張缶は材質問わず廃棄。',
+    ],
+    safetyNotes: [
+      '124°C・加圧 0 psig・冷却遅れ 18 psig では正味 ΔP が +22.2 psid となり、アルミ缶限界（19.5 psig）を超えます。',
+      'FDA 21 CFR Part 113 / USDA 9 CFR Part 431 に基づき 4 時間ごとの破壊巻締検査が求められます。',
+      '内面 BPA-NI ライナーで金属溶出を防ぎますが、開缶後の酸性食品は別容器へ移してください。',
+      '過剰加圧による外圧凹みも内面塗膜損傷の原因となります。',
+    ],
+    faqs: [
+      { question: 'なぜ薄肉アルミ缶は冷却時に変形しやすいのですか？', answer: '缶中心部が熱いうちに釜外圧が下がる（冷却ラグ）と内圧差が +22.2 psid まで跳ね上がり、19.5 psig 上限を超えるためです。' },
+      { question: '商用工場での巻締解体検査の頻度は？', answer: '少なくとも稼働 4 時間ごとの破壊検査と連続目視確認が標準です。' },
+      { question: '胴体の軽い凹みと巻締部の凹みの違いは？', answer: '胴体の滑らかな浅い凹みは密封維持されることが多いですが、巻締部や溶接部の傷・膨張は即廃棄が必要です。' },
+    ],
+    relatedComparisons: ['saturated-steam-retort-vs-water-immersion-spray-retort', 'glass-lug-jar-vs-foil-retort-pouch-closure', 'glass-jar-vs-canned-food-packaging', 'tin-can-storage-vs-glass-container-opened-leftovers'],
+    relatedItems: ['/tools/commercial-retort-autoclave-botulinum-modeler/', '/tools/canned-food-bpa-leaching-modeler/'],
+    technicalSpecs: compareSpecs['tinplate-steel-can-vs-aluminum-can-double-seam'],
+  },
+  {
+    slug: 'glass-lug-jar-vs-foil-retort-pouch-closure',
+    category: 'container-material',
+    item1: 'フリントガラス瓶＋プラスチゾルラグキャップ',
+    item2: '4層アルミ箔レトルトパウチ（PET/Alu/OPA/R-CPP）',
+    winner: 'depends',
+    verdict: 'どちらも同期空気加圧レトルトが必須です。ガラス瓶は不活性で真空ボタン確認ができますが、ラグキャップは +6.5 psig で外れやすく密封喪失リスクがあります（2026年12月24日 Ballerina Farm FDA リコール参照）。4層パウチは +14.0 psig まで耐え短時間加熱が可能ですが、ピンホール・折れ保護が必要です。',
+    table: [
+      { aspect: '壁厚・構造', item1Value: '3.2 mm ソーダ石灰ガラス', item2Value: '0.13 mm 4層ラミネート箔' },
+      { aspect: '密封機構', item1Value: '金属ラグ蓋＋プラスチゾルガスケット', item2Value: '10 mm ヒートシール' },
+      { aspect: '最大内圧破裂／離脱限界', item1Value: '6.5 psig（最も低い）', item2Value: '14.0 psig' },
+      { aspect: '最大外圧圧縮限界', item1Value: '45.0 psig', item2Value: '50.0 psig' },
+      { aspect: '推奨オーバープレッシャー余力', item1Value: '12.0 psig', item2Value: '10.5 psig' },
+      { aspect: '目視確認性', item1Value: '凹型真空ボタンで即座に確認可', item2Value: '膨張・剥離・湿りを確認' },
+    ],
+    item1Pros: [
+      'ガラス内面が化学的に不活性で樹脂移行リスクなし',
+      'セーフティボタンで開封前の真空維持を確認可能',
+      '突刺し・積み重ね耐性が高い',
+    ],
+    item2Pros: [
+      'ラグ瓶の2倍超の内圧耐性（14.0 vs. 6.5 psig）',
+      '薄型で中心昇温が速く食感劣化を抑制',
+      '軽量で割れの心配がない',
+    ],
+    useCases: [
+      'ソース・ジャム・レリッシュ：加圧水浸殺菌＋トルク管理のガラス瓶。',
+      '常温レトルトカレー・ツナ・スープ：外装保護付き4層アルミパウチ。',
+      '密封破損・リコール瓶：開封・味見厳禁、二重袋で廃棄。',
+    ],
+    safetyNotes: [
+      'FDA 2026年12月24日 Ballerina Farm 自主回収：ユタ州 Midway Grocery・Kamas Farm Stand で 11/30–12/23 に販売された 16 oz Tomato Relish（ロット 120426）と Chunky Pear & Apple Sauce（ロット 112026, 112526, 120426）の全瓶。封口不良によるボツリヌス菌リスク。',
+      '現物返送不要で返金：385-223-2009（月–金 MST 9–17）または support@ballerinafarm.com。未開封のまま二重ポリ袋で屋外廃棄。',
+      'ボツリヌス菌は無臭・無変色でも増殖することがあります。',
+      '膨張・剥離・滲みのあるパウチは即廃棄してください。',
+    ],
+    faqs: [
+      { question: 'なぜガラスラグ瓶は金属缶より強い加圧が必要ですか？', answer: '機械的な摩擦とプラスチゾル圧着のみで密閉しているため、+6.5 psig を超えると蓋が浮いて密封が破れます。' },
+      { question: '2026年12月の Ballerina Farm リコール対象は？', answer: 'ユタ州2店舗で 11/30–12/23 販売の 16 oz Tomato Relish（120426）および Chunky Pear & Apple Sauce（112026/112526/120426）全瓶です。発症報告はなし。' },
+      { question: '密封不良の瓶の安全な廃棄方法は？', answer: '開封や味見をせず、そのままポリ袋二重で密封して屋外ゴミへ捨て、石けんで手を洗ってください。' },
+    ],
+    relatedComparisons: ['saturated-steam-retort-vs-water-immersion-spray-retort', 'tinplate-steel-can-vs-aluminum-can-double-seam', 'glass-jar-vs-canned-food-packaging', 'pa-pe-vacuum-pouch-vs-ldpe-zipper-bag-sous-vide'],
+    relatedItems: ['/tools/commercial-retort-autoclave-botulinum-modeler/', '/tools/product-recalls-scanner/'],
+    technicalSpecs: compareSpecs['glass-lug-jar-vs-foil-retort-pouch-closure'],
+  },
+  {
+    slug: 'pressure-canner-vs-boiling-water-bath-canning',
+    category: 'cooking-method',
+    item1: '圧力缶詰鍋／商用レトルト（121.1°C / 250°F）',
+    item2: '煮沸ウォーターバス（100°C / 212°F）',
+    winner: 'depends',
+    verdict: '食品の平衡 pH で安全な殺菌法が決まります。高酸性食品（pH ≤4.6：ジャム・ピクルス・酸性化トマト）は 100°C の煮沸で安全に保存可能です。低酸性食品（pH >4.6・aw >0.85：野菜・肉・スープ・出汁）はボツリヌス菌芽胞を 12-D 殺菌できる 121.1°C の圧力殺菌が不可欠です。',
+    table: [
+      { aspect: '最高殺菌温度', item1Value: '121.1°C（約 15 psig、海面）', item2Value: '100°C（常圧沸騰上限）' },
+      { aspect: '適合 pH 範囲', item1Value: '低酸性 pH >4.6 および高酸性', item2Value: '高酸性 pH ≤4.6 専用' },
+      { aspect: 'ボツリヌス菌芽胞不活化', item1Value: '12-D（理論 F0 ≥2.52 min、下限 ≥3.0 min）', item2Value: '耐熱性芽胞は死滅しない' },
+      { aspect: '主な対象食品', item1Value: '肉類・豆・野菜・スープ', item2Value: 'ジャム・ピクルス・果物・酸性化トマト' },
+      { aspect: '参照基準', item1Value: 'FDA 21 CFR § 113.83 / USDA 9 CFR Part 431', item2Value: 'FDA 21 CFR Part 114' },
+      { aspect: '電気圧力鍋で代替可？', item1Value: '不可 — Instant Pot は USDA 非承認', item2Value: '検証済み高酸性レシピのみ煮沸可' },
+    ],
+    item1Pros: [
+      '耐熱性ボツリヌス菌芽胞（D121.1 = 0.21 min, z = 10°C）を確実に殺菌',
+      '商用基準 12-D（F0 ≥3.0 min）を満たす',
+      '肉・野菜・スープの常温保存における唯一の安全手順',
+    ],
+    item2Pros: [
+      '常圧で構造がシンプル・低コスト',
+      'ジャムやピクルスの風味・食感を保ちやすい',
+      'pH ≤4.6 の検証済みレシピに迅速',
+    ],
+    useCases: [
+      'いんげん・肉・ブイヨン（pH >4.6）：校正済み USDA 圧力缶詰鍋のみ使用。',
+      'ジャム・ピクルス（pH ≤4.6）：検証済み煮沸ウォーターバス。',
+      'トマト：USDA 指示どおり酸性化し真空ボタンを確認。',
+    ],
+    safetyNotes: [
+      '低酸性食品（pH >4.6）に煮沸・オーブン加熱・熱間倒立は厳禁です。',
+      '電気マルチクッカー（Instant Pot）は USDA/NCHFP の低酸性保存認証を受けていません。',
+      '標高 305 m（1,000 フィート）以上では圧力設定を引き上げてください。',
+      '高酸性瓶でも封口不良は安全性を損ないます（Ballerina Farm 2026/12/24）。',
+    ],
+    faqs: [
+      { question: '低酸性瓶を3時間煮沸すれば圧力鍋の代わりになりますか？', answer: 'いいえ。常圧沸騰は 100°C を超えないためボツリヌス菌芽胞は死滅しません。' },
+      { question: 'Instant Pot で野菜や肉の瓶詰めができますか？', answer: 'いいえ。USDA および NCHFP は低酸性圧力保存用として電気マルチクッカーを承認していません。' },
+      { question: 'なぜ pH 4.6 が境界なのですか？', answer: 'pH ≤4.6 ではボツリヌス菌芽胞が発芽・毒素産生できないため 100°C 殺菌で足ります。' },
+    ],
+    relatedComparisons: ['pressure-canner-vs-instant-pot-canning', 'saturated-steam-retort-vs-water-immersion-spray-retort', 'glass-lug-jar-vs-foil-retort-pouch-closure', 'mason-jar-vs-tupperware'],
+    relatedItems: ['/tools/commercial-retort-autoclave-botulinum-modeler/', '/tools/pressure-cooker-instant-pot-safety-simulator/'],
+    technicalSpecs: compareSpecs['pressure-canner-vs-boiling-water-bath-canning'],
+  },
+  {
+    slug: 'refrigerated-map-pasta-cold-chain-vs-temperature-abuse',
+    category: 'food-storage',
+    item1: '連続コールドチェーン冷蔵 MAP パスタ（≤4°C / 40°F）',
+    item2: '温度管理逸脱 MAP パスタ（>5°C / 41°F）',
+    winner: 'item1',
+    verdict: '生詰め MAP パスタには途切れない冷蔵管理（目安 2°C–3°C、FDA Food Code 上限 ≤5°C / 41°F）が絶対条件です。高水分・低酸性・低酸素トレーでは、輸送やドアポケットでの温度逸脱で見た目や臭いの異常なしにボツリヌス菌が増殖し得ます（2026年11月 ALDI Priano ロット T9101926 リコール参照）。',
+    table: [
+      { aspect: '温度履歴', item1Value: '一貫して 2°C–4°C（35°F–40°F）', item2Value: '輸送・売場で >5°C（41°F）逸脱' },
+      { aspect: 'FDA Food Code TCS 基準', item1Value: '適合（≤5°C）', item2Value: '違反 — 返品または廃棄必須' },
+      { aspect: '包装バリア特性', item1Value: '低酸素＋低温で芽胞を抑制', item2Value: '低酸素・高水分・低酸で嫌気性菌に有利' },
+      { aspect: '変質サイン', item1Value: '期限まで安定', item2Value: 'カビ・異臭・膨張が出ないことも多い' },
+      { aspect: '冷凍で回復できるか？', item1Value: '健全な冷蔵品なら安全に冷凍可', item2Value: '不可 — 事前の温度逸脱は回復しない' },
+      { aspect: '2026年11月リコール事例', item1Value: 'ロット確認済・低温維持品は対象外', item2Value: 'ALDI Priano ロット T9101926（AL/GA/NC/SC）' },
+    ],
+    item1Pros: [
+      '低温性ボツリヌス菌やリステリアの増殖を抑止',
+      '生パスタ生地と具材の鮮度・食感を維持',
+      '冷蔵庫内棚の独立温度計で簡単に確認可能',
+    ],
+    item2Pros: [
+      '安全性上の利点なし — 絶対に味見・喫食不可',
+      '後から沸騰加熱や冷凍しても安全は回復しない',
+    ],
+    useCases: [
+      '家庭冷蔵庫：ドアポケットではなく中〜下段の内棚（2°C–3°C）で保管。',
+      '買物時：保冷バッグを使用し 2 時間以内（32°C 超は 1 時間以内）に冷蔵。',
+      'ALDI Priano ロット T9101926：冷凍済でも必ず廃棄または返品。',
+    ],
+    safetyNotes: [
+      'ALDI Priano トルテローニ リコール（2026/11/16 発表・FDA 11/17 掲載）：9 oz Protein Carbonara / Herb & Cheese、ロット T9101926、Best By 12/18/2026、AL/GA/NC/SC 州販売。',
+      '最寄りの ALDI で全額返金または密封廃棄。窓口：844-484-0332（月–金 EST 9–17）。',
+      '冷凍庫は増殖を一時停止させるだけで、購入前の温度逸脱は解消できません。',
+      '冷蔵庫内に独立温度計を設置し ≤4°C を確認してください。',
+    ],
+    faqs: [
+      { question: '2026年11月の ALDI Priano リコール対象ロットは？', answer: '9 oz 入り Protein Carbonara / Herb & Cheese Tortelloni、ロット T9101926、Best By 12/18/2026（AL/GA/NC/SC 販売分）。' },
+      { question: 'すでに冷凍したリコール品は茹でて食べられますか？', answer: 'いいえ。冷凍しても購入前の温度逸脱リスクは消えません。廃棄または返品してください。' },
+      { question: 'なぜ冷蔵生パスタは乾燥パスタより高リスクなのですか？', answer: '高水分・低酸性で低酸素 MAP 包装されているため、4°C を超えると嫌気性菌が無臭で増殖する恐れがあるためです。' },
+    ],
+    relatedComparisons: ['high-oxygen-map-vs-nitrogen-enriched-map-food-safety', 'fridge-door-shelf-vs-interior-shelf-milk-eggs', 'blast-chiller-vs-standard-refrigerator-cooling', 'cold-plasma-vs-uv-c-thermal-sanitation'],
+    relatedItems: ['/tools/product-recalls-scanner/', '/tools/refrigerator-defrost-safety-modeler/'],
+    technicalSpecs: compareSpecs['refrigerated-map-pasta-cold-chain-vs-temperature-abuse'],
+  },
+];
+
+function upsertBatch(fileRel, additions) {
+  const filePath = path.resolve(__dirname, '..', fileRel);
+  const data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  const filtered = data.filter((item) => !wave141Slugs.includes(item.slug));
+  const updated = [...filtered, ...additions];
+  fs.writeFileSync(filePath, JSON.stringify(updated, null, 2) + '\n', 'utf8');
+  console.log(`Updated ${fileRel}: ${data.length} -> ${updated.length}`);
+}
+
+function updateCompareSpecsCjs() {
+  const specPath = path.resolve(__dirname, '../src/data/specs/compare.cjs');
+  const existing = require(specPath);
+  const merged = { ...existing, ...compareSpecs };
+  const out = `module.exports = ${JSON.stringify(merged, null, 2)};\n`;
+  fs.writeFileSync(specPath, out, 'utf8');
+  console.log(`Updated src/data/specs/compare.cjs: ${Object.keys(existing).length} -> ${Object.keys(merged).length}`);
+}
+
+if (require.main === module) {
+  upsertBatch('src/data/comparisons.json', enComparisons);
+  upsertBatch('src/data/comparisons.es.json', esComparisons);
+  upsertBatch('src/data/comparisons.pt.json', ptComparisons);
+  upsertBatch('src/data/comparisons.zh-cn.json', zhComparisons);
+  upsertBatch('src/data/comparisons.ja.json', jaComparisons);
+  updateCompareSpecsCjs();
+}
+
+module.exports = {
+  wave141Slugs,
+  compareSpecs,
+};
