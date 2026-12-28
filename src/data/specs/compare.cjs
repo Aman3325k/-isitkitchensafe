@@ -5726,5 +5726,85 @@ module.exports = {
       "parameter": "Cookware Handle Inspection & Recall Check",
       "guideline": "Verify UPC 0-80313-08131-6 immediately and retire affected pans; prefer solid dual-riveted or full-weld stainless handles for high-heat sautéing, and periodically inspect handle tightness on all everyday cookware."
     }
+  },
+  "cold-plasma-vs-uv-c-thermal-sanitation": {
+    "materialThermal": {
+      "property": "In-Package Atmospheric Cold Plasma (DBD/RONS) vs. UV-C (254 nm) vs. Thermal Pasteurization",
+      "threshold": "Cold Plasma: 1.0–5.0+ log (near-ambient) | UV-C: 1.0–4.0 log (line-of-sight) | Thermal: core ≥71°C–74°C",
+      "details": "In-package cold plasma diffuses O₃, NO₂, and reactive oxygen/nitrogen species throughout sealed tray headspaces to bypass surface shadows without heat, whereas UV-C requires unobstructed direct light and thermal pasteurization heats bulk food cores."
+    },
+    "safetyStandard": {
+      "organization": "U.S. FDA / USDA-FSIS / OSHA / NIOSH / EU",
+      "standard": "FDA 21 CFR § 173.368 & § 170.39, USDA-FSIS 9 CFR § 430, OSHA 29 CFR 1910.1000 & Reg. (EU) 2015/2283",
+      "citation": "Ozone is a secondary direct food additive (GMP, 21 CFR 173.368). OSHA limits ozone to 0.1 ppm 8-hr TWA (0.2 mg/m³) and NO₂ to 5.0 ppm Ceiling; NIOSH sets NO₂ 1.0 ppm STEL (ACGIH 0.2 ppm TLV-TWA). EU Novel Foods (2015/2283) has no blanket EFSA authorization."
+    },
+    "applianceSpecs": {
+      "parameter": "Non-Thermal vs. Thermal Sanitation Selection Rule",
+      "guideline": "Use thermal cooking/retort for bulk internal pathogens in meats and soups; use UV-C for clear liquids and pre-packaging surfaces; reserve in-package cold plasma for validated post-packaging surface/headspace sanitation under catalytic exhaust and O₃/NO₂ sensors."
+    }
+  },
+  "pet-ldpe-laminate-vs-thin-ldpe-plasma-barrier": {
+    "materialThermal": {
+      "property": "Multi-Layer PET/LDPE (75 µm) vs. Single-Layer Thin LDPE (30 µm) Dielectric Barrier",
+      "threshold": "PET/LDPE: 180 kV/mm | OTR 45 cc/m²·day | WVTR 5.2 g/m²·day || Thin LDPE: 65 kV/mm | OTR 4,200 | WVTR 45",
+      "details": "Sealed-tray DBD plasma lines treat the lid film as a dielectric barrier. Commercial 70–90 kV discharges puncture thin 30 µm LDPE (10–50 µm micro-pinholes), leaking ozone and oxidizing plasticizers, whereas 75 µm PET/LDPE withstands ~85 kV and ≤2,500 ppm O₃ (110 µm OPP/EVOH/PE reaches 220 kV/mm / 100 kV)."
+    },
+    "safetyStandard": {
+      "organization": "U.S. FDA / OSHA / European Commission",
+      "standard": "FDA 21 CFR § 170.39 (TOR ≤0.5 ppb), Reg. (EU) No 10/2011 & OSHA 29 CFR 1910.1000",
+      "citation": "Plasma-etched or punctured packaging must not introduce toxic oligomers, plasticizers, or breached barrier re-contamination under FDA 21 CFR 170.39 or release workplace ozone above OSHA 0.1 ppm (8-hr TWA)."
+    },
+    "applianceSpecs": {
+      "parameter": "In-Package Plasma Barrier Film Specification Rule",
+      "guideline": "Specify ≥75 µm PET/LDPE (12 µm BOPET / 63 µm LDPE) for ≤85 kV commercial DBD lines or ≥110 µm OPP/EVOH/PE (OTR 1.5 cc/m²·day) up to 100 kV; never run single-layer 30 µm LDPE under high-voltage electrodes and verify seal integrity after discharge."
+    }
+  },
+  "lead-free-vitrified-porcelain-vs-glazed-ceramic-dinner-plate": {
+    "materialThermal": {
+      "property": "High-Fire Vitrified Porcelain (1,250°C–1,300°C) vs. Low-Fire Lead-Glazed Ceramic (900°C–1,050°C)",
+      "threshold": "EU 84/500/EEC Cat. 1 flatware: Pb ≤0.8 mg/dm², Cd ≤0.07 | RASFF #2026.10791: 3.44 mg/dm² (4.3× limit)",
+      "details": "High-fire kaolin/feldspar/quartz porcelain vitrifies to <0.5% water absorption with hard, non-porous glazes. Low-fire earthenware glazes historically rely on lead oxide fluxes that leach soluble Pb²⁺ ions into acidic foods (pH 2.5–4.5), especially when crazed or etched."
+    },
+    "safetyStandard": {
+      "organization": "EU RASFF / European Commission / U.S. FDA",
+      "standard": "EU RASFF #2026.10791 (Dec 4, 2026, PL), Dir. 84/500/EEC & 2005/31/EC, FDA CPG Sec. 7117.07",
+      "citation": "Poland flagged China-origin ceramic dinner plates leaching 3.44 mg/dm² lead across 5 markets (PL, CZ, EE, LT, SK) under 4% acetic acid (22°C, 24 h). U.S. FDA CPG 7117.07 limits flatware (6-unit avg) to ≤3.0 µg/mL Pb (cups/mugs 0.5 µg/mL)."
+    },
+    "applianceSpecs": {
+      "parameter": "Everyday Dinnerware Selection & Quarantine Rule",
+      "guideline": "Choose undecorated, lead-free vitrified porcelain, tempered opal/soda-lime glass, or 304 stainless steel with written Directive 2005/31/EC DoC or FDA/Prop 65 testing. Quarantine crazed, chipped, antique, or brightly painted interior glazed plates from hot or acidic meals."
+    }
+  },
+  "manual-ceramic-burr-mill-vs-battery-powered-salt-pepper-mill": {
+    "materialThermal": {
+      "property": "Zero-Battery Manual Zirconia-Ceramic (ZrO₂) / Steel Burr vs. AAA Battery-Powered Electric Mill",
+      "threshold": "CPSC #27-121: ~9,235 units | 18 overheating reports | ZrO₂ Mohs 8.5–9 (immune to NaCl pitting)",
+      "details": "When moist salt dust or oily peppercorns jam compact AAA-powered mills, stalled DC motors draw sustained locked-rotor current through thin contacts, heating shells and batteries. Manual zirconia-ceramic burrs eliminate electrical stall heat and resist NaCl chloride corrosion indefinitely."
+    },
+    "safetyStandard": {
+      "organization": "U.S. CPSC",
+      "standard": "CPSC Recall #27-121 (Dec 10, 2026 — Quince Electric Stainless-Steel Salt & Pepper Mills)",
+      "citation": "Covers ~9,235 stainless mills (8.42\" × 2.16\", AAA batteries, clear oval front window, copper-colored top button, \"S\"/\"P\" on top), sold exclusively on Quince.com (Jan 2025–Oct 2026, $35–$60, China). 18 overheating reports, 0 injuries."
+    },
+    "applianceSpecs": {
+      "parameter": "Safe Salt & Pepper Mill Selection & Recall Remedy",
+      "guideline": "Remove AAA batteries immediately from recalled Quince mills, write \"RECALL\", disassemble, and upload a photo in the trash at Quince.com/recalls (888-658-8875 / recalls@quince.com) for a full refund. Switch to manual zirconia-ceramic burrs for salt and hardened steel/ceramic for dry pepper."
+    }
+  },
+  "high-oxygen-map-vs-nitrogen-enriched-map-food-safety": {
+    "materialThermal": {
+      "property": "High-Oxygen MAP (65%–80% O₂) vs. Nitrogen-Enriched Low-O₂ MAP (90% N₂ / 10% O₂ or 100% N₂)",
+      "threshold": "HiOx: 2.45× O₃ yield (>1,500 ppm) | TBARS: meat <1.0, poultry 1.2, RTE <1.5 mg MDA/kg || Nuts: PV >10 meq/kg",
+      "details": "High-O₂ MAP preserves cherry-red oxymyoglobin in beef and yields intense ozone for fast 30–60 s pathogen lysis in low-fat leafy greens, but accelerates PUFA autoxidation into malondialdehyde (MDA) and rancid hexanal in fatty meats and nuts. Nitrogen-enriched MAP shifts plasma chemistry toward RNS (2.15× yield, 0.28× O₃) and protects dry nuts at <1% O₂."
+    },
+    "safetyStandard": {
+      "organization": "European Commission / U.S. FDA / USDA-FSIS",
+      "standard": "Regulation (EC) No 1935/2004 Art. 3, Reg. (EU) No 10/2011 & Reg. (EU) No 231/2012",
+      "citation": "Food-grade MAP gases must meet purity standards (EU 231/2012) while barrier films remain inert under Article 3 of EU 1935/2004—preventing oxidative polymer degradation or organoleptic rancidity in contact with high-fat matrices."
+    },
+    "applianceSpecs": {
+      "parameter": "Matrix-Matched MAP Gas Selection Rule",
+      "guideline": "Match gas blend to fat content: high-O₂ MAP (65%–80% O₂) fits short-display lean red meat or low-fat leafy greens; switch fatty chicken skin, cured RTE deli meats, and raw walnuts/almonds (65.2% fat) to nitrogen-enriched (90% N₂ / 10% O₂) or 100% N₂ flushing."
+    }
   }
 };

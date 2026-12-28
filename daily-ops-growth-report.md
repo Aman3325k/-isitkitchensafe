@@ -2,46 +2,45 @@
 
 **Run Date:** 2026-12-28 (UTC / IST)  
 **Engine Cadence:** Single-Task Focus (WIP=1) & Zero-Defect Protocol  
-**Completed Task:** **Wave 138 (`TOOL-CONSUMER-165`)** — **Consumer Tool #113 Elevation (`commercial-cold-plasma-decontamination-modeler`) & 3 High-Impact Safety Guides** (`206 -> 209` / 5 languages = **1,045 localized articles**, `+15` pages -> **`13,387` pages**)  
-**Production Release Commit:** `0659525`
+**Completed Task:** **Wave 139 (`TOOL-CONSUMER-166`)** — **High-Intent Material & Appliance Comparisons** (`358 -> 363` / 5 languages = **1,815 localized comparisons**, `+25` pages -> **`13,412` pages**)  
+**Production Release Commit:** `PENDING`
 
 ---
 
 ## Track 1: Live Health & SRE Audit
-- **Endpoint:** `https://isitkitchensafe.com` -> **HTTP 200 OK**, **SSL Valid** (`CN=isitkitchensafe.com`, issuer `CN=WE1, O=Google Trust Services, C=US`, valid `2026-12-14 00:26:20Z` to `2027-02-11 23:26:13Z`, **`45.4` days remaining**), **TTFB: `1,861 ms`** (`Invoke-WebRequest` from local host)
-- **Cloudflare Edge:** `Server: cloudflare`, `CF-RAY: a70f12037b392ee9-MRS`, `cf-cache-status: DYNAMIC`
+- **Endpoint:** `https://isitkitchensafe.com` -> **HTTP 200 OK**, **SSL Valid** (`CN=isitkitchensafe.com`, issuer `CN=WE1, O=Google Trust Services, C=US`, valid `2026-12-13 18:56:20Z` to `2027-02-11 17:56:13Z`, **`45.4` days remaining**), **TTFB: `925 ms`** (`curl.exe`), **Total: `2,180 ms`**, Remote IP: `104.21.83.176`
+- **Cloudflare Edge:** `Server: cloudflare`, `CF-RAY: a70f69e748b324df-SIN`, `cf-cache-status: DYNAMIC`
 - **Security Headers Verified:**
   - `Strict-Transport-Security: max-age=31536000; includeSubDomains; preload`
   - `Referrer-Policy: strict-origin-when-cross-origin`
   - `X-Content-Type-Options: nosniff`
   - `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), display-capture=()`
   - *(Note: `Content-Security-Policy` and `X-Frame-Options` remain absent in live edge responses; flagged for a dedicated security-headers hardening wave.)*
-- **Production Dependency Audit (`npm audit --omit=dev --json`):** `info: 0`, `low: 0`, `moderate: 5`, `high: 9`, `critical: 1`, `total: 15` *(unchanged vs. Wave 137 baseline; zero dependencies added in this wave.)*
+- **Production Dependency Audit (`npm audit --omit=dev --json`):** `info: 0`, `low: 0`, `moderate: 5`, `high: 9`, `critical: 1`, `total: 15` *(unchanged vs. Wave 138 baseline; zero dependencies added in this wave.)*
 
 ---
 
-## Track 2: Scientific Fact-Checking & Recall Monitoring
-- **Cold Plasma Regulatory Fact-Check Fixes (Tool #113 + Guide #1):**
-  - **Removed misattributed EFSA citation:** Caught and deleted `EFSA Journal 2023;21(4):7958` (actually an FEEDAP opinion on disodium 5′-inosinate feed additive, unrelated to cold plasma). Replaced with accurate **Regulation (EU) 2015/2283** (Novel Foods pre-market framework; no standalone blanket EFSA authorization exists for in-package cold plasma).
-  - **FDA `21 CFR § 173.368` classification corrected:** Ozone is formally codified as a **secondary direct food additive** (antimicrobial agent under GMP, 2001 final rule), not merely a generic "GRAS" claim; indirect packaging migration uses **`21 CFR § 170.39`** (`≤ 0.5 ppb` dietary threshold).
-  - **OSHA / NIOSH / ACGIH limits corrected:** `OSHA 29 CFR 1910.1000 Table Z-1` ozone = **`0.1 ppm` (`0.2 mg/m³`) 8-hour TWA** (corrected from "ceiling"); NO₂ = **`5.0 ppm` (`9 mg/m³`) Ceiling**; **NIOSH REL NO₂ = `1.0 ppm` (`1.8 mg/m³`) STEL**; **ACGIH TLV-TWA = `0.2 ppm`**.
-  - **UI clamp bug fixed:** Voltage slider `max="95"` silently clamped the `arc` stress preset (`v: 98`); updated to `max="100"`.
-- **EU RASFF `#2026.10791` Ceramic Dinner Plate Lead Alert (Dec 4, 2026):** Poland notifying country (origin China); interior lead migration measured at **`3.44 mg/dm²`** vs. **`0.8 mg/dm²`** EU Directive `84/500/EEC` Category 1 flatware limit (**4.3× over limit**), distributed to **PL, CZ, EE, LT, SK**. Cross-checked with **Directive `2005/31/EC`** DoC & **U.S. FDA CPG Sec. `7117.07`** (`3.0 µg/mL` avg of 6 flatware units).
-- **U.S. CPSC Recall `#27-121` (Dec 10, 2026):** **~9,235 units** of **Quince Electric Stainless-Steel Salt and Pepper Mills** (`8.42" × 2.16"`, AAA batteries, clear oval front window, copper-colored top grind button, `"S"`/`"P"` printed on top), sold exclusively on `Quince.com` (Jan 2025 – Oct 2026, `$35–$60`, made in China). **18 overheating reports**, 0 injuries. Full refund via **`888-658-8875`**, `recalls@quince.com`, or `Quince.com/recalls` (mark `"RECALL"`, disassemble, upload photo in trash).
+## Track 2: Scientific Fact-Checking & Recall Grounding
+- **Cold Plasma vs. UV-C & Thermal Pasteurization:** Grounded in FDA `21 CFR § 173.368` (ozone secondary direct food additive, GMP), `21 CFR § 170.39` (`≤ 0.5 ppb` dietary threshold), USDA-FSIS `9 CFR § 430` (`1–5 log` *Listeria* control), OSHA `29 CFR 1910.1000` Table Z-1 (`0.1 ppm` 8-hr TWA O₃, `5.0 ppm` Ceiling NO₂), NIOSH REL (`1.0 ppm` STEL NO₂), ACGIH (`0.2 ppm` TLV-TWA), and **Regulation (EU) 2015/2283** (no standalone blanket EFSA cold plasma authorization; zero misattributed EFSA `7958` citation).
+- **Dielectric Barrier Packaging Films:** Grounded in `src/data/cold-plasma-decontamination-data.json` (`75 µm` PET/LDPE: **`180 kV/mm`**, OTR **`45 cc/m²·day`**, WVTR **`5.2 g/m²·day`**, `≤ 2,500 ppm` O₃ vs. `30 µm` thin LDPE: **`65 kV/mm`**, OTR **`4,200`**, WVTR **`45.0`**, `< 50 µm` micro-pinhole arcing; upgrade benchmark `110 µm` OPP/EVOH/PE: **`220 kV/mm`**, OTR **`1.5`**).
+- **EU RASFF `#2026.10791` Ceramic Dinner Plate Lead Alert (Dec 4, 2026):** Poland notifying (origin China); **`3.44 mg/dm²`** lead vs. **`0.8 mg/dm²`** EU Directive `84/500/EEC` flatware limit (**4.3× over**) across PL, CZ, EE, LT, SK; Directive `2005/31/EC` DoC & U.S. FDA CPG Sec. `7117.07` (`3.0 µg/mL` 6-unit avg flatware); high-fire vitrified porcelain (`1,250°C–1,300°C`, `<0.5%` absorption) vs. low-fire glazed ceramic (`900°C–1,050°C`).
+- **U.S. CPSC Recall `#27-121` (Dec 10, 2026):** **~9,235** Quince Electric Stainless-Steel Salt & Pepper Mills (`8.42" × 2.16"`, AAA batteries, clear oval window, copper-colored top button, `"S"`/`"P"`), sold exclusively on `Quince.com` (Jan 2025 – Oct 2026, `$35–$60`), **18 overheating reports** (0 injuries), full refund via `Quince.com/recalls` / `888-658-8875` / `recalls@quince.com` vs. zero-battery manual **zirconia ceramic (`ZrO₂`, Mohs 8.5–9)** burrs immune to `NaCl` chloride pitting.
+- **High-Oxygen vs. Nitrogen-Enriched MAP:** HiOx (`65%–80% O₂`: **`2.45×`** O₃ yield `>1,500 ppm`, cherry-red oxymyoglobin) vs. TBARS limits (fresh meat `<1.0`, poultry `1.2`, RTE `<1.5 mg MDA/kg`; raw nuts PV `>10 meq/kg` at `>400 ppm` O₃) vs. nitrogen-enriched (`90% N₂ / 10% O₂`: **`2.15×`** RNS / **`0.28×`** O₃; nuts `~100% N₂`, `<1% O₂`), under **Reg. (EC) 1935/2004 Art. 3**, **EU 10/2011**, and **EU 231/2012**.
 
 ---
 
-## Track 3 & 4: Wave 138 Engineering Deliverables (`13,372 -> 13,387` Pages)
-1. **Elevated Consumer Tool #113 (`commercial-cold-plasma-decontamination-modeler`, `112 -> 113`):**
-   - Allowlisted in [`src/data/consumer-tools-allowlist.json`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/data/consumer-tools-allowlist.json) (`113` unique slugs).
-   - Upgraded [`CommercialColdPlasmaModeler.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/components/CommercialColdPlasmaModeler.astro) with full 5-language `ITEM_I18N` & `JS_STATUS_I18N`, static `BADGE_CLASSES`/`CALLOUT_CLASSES`, `dataset.initialized` guard, `max="100"` slider fix, localized science/comparison tables, and **6 allowlisted locale-aware related tool links**.
-   - Upgraded EN and `[lang]` wrappers with `excludeArticleSchema`/`excludeFaqSchema`/`excludeBreadcrumbSchema`, explicit `WebApplication` / `BreadcrumbList` / `FAQPage` JSON-LD, companion guide cards, and **6 visible FAQs/lang**.
-2. **Published 3 Safety Guides Across All 5 Languages (`206 -> 209`, `1,045` Localized Articles via [`scripts/build-wave138-guides.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/build-wave138-guides.cjs)):**
-   - `commercial-cold-plasma-ozone-no2-fda-osha-safety-guide`
-   - `eu-rasff-2026-10791-dinner-plate-lead-migration-guide`
-   - `quince-electric-salt-pepper-mills-cpsc-recall-27-121-guide`
-3. **Hubs, Contextual Routing, RSS & Discovery Sync ([`scripts/wire-wave138-elevation.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/wire-wave138-elevation.cjs)):**
-   - Elevated in EN + ES + ZH-CN + JA Tools Hubs, wired `commercialColdPlasma` across blog & compare `[slug].astro` routes, updated [`src/pages/rss.xml.ts`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/rss.xml.ts), [`public/llms.txt`](file:///E:/Desktop/isitkitchensafe.com/safecheck/public/llms.txt), and [`README.md`](file:///E:/Desktop/isitkitchensafe.com/safecheck/README.md).
+## Track 3 & 4: Wave 139 Engineering Deliverables (`13,387 -> 13,412` Pages)
+1. **Published 5 Peer-Reviewed & Regulatory-Grounded Comparisons Across 5 Languages (`358 -> 363`, `1,815` Localized Pages via [`scripts/generate-wave139-comparisons.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/generate-wave139-comparisons.cjs)):**
+   - `cold-plasma-vs-uv-c-thermal-sanitation`
+   - `pet-ldpe-laminate-vs-thin-ldpe-plasma-barrier`
+   - `lead-free-vitrified-porcelain-vs-glazed-ceramic-dinner-plate`
+   - `manual-ceramic-burr-mill-vs-battery-powered-salt-pepper-mill`
+   - `high-oxygen-map-vs-nitrogen-enriched-map-food-safety`
+2. **Canonical Specs & Contextual Tool Routing:**
+   - Populated `technicalSpecs` in [`src/data/specs/compare.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/data/specs/compare.cjs) (`358 -> 363`).
+   - Wired EN + `[lang]` `compare/[slug].astro` routes to `commercialColdPlasma` and `recallsScanner`.
+3. **Discovery & Documentation Sync:**
+   - Updated [`public/llms.txt`](file:///E:/Desktop/isitkitchensafe.com/safecheck/public/llms.txt) and [`README.md`](file:///E:/Desktop/isitkitchensafe.com/safecheck/README.md) to reflect **`13412+`** static pages, **`113`** consumer tools, **`209`** guides (`1,045` articles), and **`363`** comparisons (`1,815` pages).
 
 ---
 
@@ -49,17 +48,17 @@
 
 | Audit Suite | Verified Result | Status |
 | :--- | :--- | :--- |
-| Static Production Build (`npm run build` + `postbuild`) | **13,387** pages built in `2m 37s`, **0 errors**; `dist/sitemap.xml` synced | PASS |
-| Link Integrity (`check-broken-links.js`) | **1,628,061** hrefs audited across **13,387** HTML files, **0 dead links** | PASS |
+| Static Production Build (`npm run build` + `postbuild`) | **13,412** pages built in `2m 39s`, **0 errors**; `dist/sitemap.xml` synced | PASS |
+| Link Integrity (`check-broken-links.js`) | **1,631,223** hrefs audited across **13,412** HTML files, **0 dead links** | PASS |
 | Slug Parity Across 11 Verticals | **1,907** items per language (**100% symmetric**) | PASS |
 | Redirects Budget (`generate-redirects.js`) | **1,980 / 2,000** lines (`20` headroom), **1,427** Edge entries | PASS |
-| Wave 138 Schema & Dist ([`test-wave138-schema.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/test-wave138-schema.cjs)) | **315 passed, 0 failed** (`--dist`: 5-lang parity, `WebApplication`/`FAQPage`/`BreadcrumbList` JSON-LD, `hreflang`, sitemap, zero EFSA `7958`, zero raw LaTeX) | PASS |
-| Multilingual i18n Parity (`test:i18n -- --all --allow-legacy-2-faqs`) | **204,187 checks, 0 failures**, 764 legacy warnings | PASS |
-| Sitemap Audit (`npm run ops:sitemaps`) | **11,719 URLs** (`7,954.0 KB`), status `OPTIMAL` | PASS |
-| IndexNow Dry-Run (`npm run ops:indexnow -- --dry-run`) | **11,807** deduplicated URLs (`12` batches, `756.6 KB`, `3,702` priority consumer URLs, `113/113` tools, `209×5` blogs, `358` comparisons, exit `0`) | PASS |
-| Engine Health (`npm run ops:quick`) | `210/210` tools registered (`1,050/1,050` pages), **`79.5%` (835/1,050)** SEO compliant (`+5` vs. Wave 137), 0 orphans, JS `568.5 KB` total (`23.8 KB` max, `OPTIMAL`), CSS `356.7 KB` (`341.8 KB` max, pre-existing `EXCEEDED`) | PASS |
+| Wave 139 Schema & Dist ([`test-wave139-schema.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/test-wave139-schema.cjs)) | **699 passed, 0 failed** (`--dist`: 5-lang parity, `FAQPage`/`BreadcrumbList`/`Article`/`WebPage` JSON-LD, `hreflang`, sitemap, zero EFSA `7958`, zero raw LaTeX) | PASS |
+| Multilingual i18n Parity (`test:i18n -- --all --allow-legacy-2-faqs`) | **204,202 checks, 0 failures**, 764 legacy warnings | PASS |
+| Sitemap Audit (`npm run ops:sitemaps`) | **11,744 URLs** (`7,975.2 KB`), status `OPTIMAL` | PASS |
+| IndexNow Dry-Run (`npm run ops:indexnow -- --dry-run`) | **11,832** deduplicated URLs (`12` batches, `758.9 KB`, `3,707` priority consumer URLs, `113/113` tools, `209×5` blogs, `363` comparisons, exit `0`) | PASS |
+| Engine Health (`npm run ops:quick`) | `210/210` tools registered (`1,050/1,050` pages), **`79.5%` (835/1,050)** SEO compliant, JS `568.5 KB` total (`23.8 KB` max, `OPTIMAL`), CSS `356.7 KB` (`341.8 KB` max, pre-existing `EXCEEDED`) | PASS |
 
 ---
 
-## Next Objective (`Wave 139 / TOOL-CONSUMER-166`)
-- Execute **Wave 139**: expand high-intent comparisons **`358 -> 363`** across all 5 languages (`1,815` localized comparisons, `+25` pages -> **`13,412` pages**) anchored to cold plasma vs. thermal/UV-C sanitation, PET/LDPE vs. thin LDPE dielectric barriers, lead-free vitrified porcelain vs. glazed ceramic plates (`RASFF #2026.10791`), manual ceramic-burr vs. battery-powered mills (`CPSC #27-121`), and high-O₂ vs. nitrogen-enriched MAP.
+## Next Objective (`Wave 140 / TOOL-CONSUMER-167`)
+- Execute **Wave 140**: elevate **Consumer Tool #114 (`commercial-retort-autoclave-botulinum-modeler`)** into the Consumer Tools allowlist across all 5 languages (`113 -> 114`) and publish **3 fact-checked safety guides** (`209 -> 212`, `1,060` localized articles, `+15` pages -> **`13,427` pages**).
