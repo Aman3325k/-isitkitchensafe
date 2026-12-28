@@ -44,6 +44,12 @@ const curatedTools: Array<{
   date: string;
 }> = [
   {
+    path: '/tools/commercial-cold-plasma-decontamination-modeler/',
+    title: 'Commercial Continuous Cold-Plasma (CP) In-Package Decontamination & RNS Modeler',
+    description: 'Model in-package ACP/DBD O3 & NOx (OSHA 0.1 ppm TWA, NIOSH 1.0 ppm STEL), TBARS lipid oxidation, barrier film breakdown, FDA 21 CFR 173.368 & EU 2015/2283.',
+    date: '2026-12-28'
+  },
+  {
     path: '/tools/commercial-conveyor-toaster-modeler/',
     title: 'Commercial Conveyor Toaster Nichrome Filament Cr(VI) & Acrylamide Surface Modeler',
     description: 'Model bare NiCr 80/20 oxide spallation (OSHA PEL 5.0 µg/m³), Maillard acrylamide vs. EU 2017/2158 soft-bread benchmarks (50/100 µg/kg), and NFPA 96 crumb-tray pyrolysis.',
