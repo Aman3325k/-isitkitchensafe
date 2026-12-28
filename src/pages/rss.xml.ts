@@ -44,6 +44,12 @@ const curatedTools: Array<{
   date: string;
 }> = [
   {
+    path: '/tools/commercial-conveyor-toaster-modeler/',
+    title: 'Commercial Conveyor Toaster Nichrome Filament Cr(VI) & Acrylamide Surface Modeler',
+    description: 'Model bare NiCr 80/20 oxide spallation (OSHA PEL 5.0 µg/m³), Maillard acrylamide vs. EU 2017/2158 soft-bread benchmarks (50/100 µg/kg), and NFPA 96 crumb-tray pyrolysis.',
+    date: '2026-12-28'
+  },
+  {
     path: '/tools/commercial-pressure-steamer-gasket-modeler/',
     title: 'Commercial Pressure Steamer Door Gasket Hydrolytic Rupture & Scald Jet Modeler',
     description: 'Model VMQ/EPDM door gasket thermal embrittlement, Saint-Venant choked sonic jets (k = 1.30, critical ratio 0.546), ASME BPVC Sec. VIII door thrust, FDA 21 CFR § 177.2600 seals, NSF/ANSI 4 interlocks, and OSHA 29 CFR 1910.212 safety.',
