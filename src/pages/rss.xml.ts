@@ -44,6 +44,12 @@ const curatedTools: Array<{
   date: string;
 }> = [
   {
+    path: '/tools/commercial-retort-autoclave-botulinum-modeler/',
+    title: 'Commercial Retort Autoclave F0 Sterilization & Can Seam Stress Modeler',
+    description: 'Model 12-D F0 thermal sterilization, steam venting, water-immersion overpressure, cooling-lag buckling, FDA 21 CFR Part 113, USDA 9 CFR Part 431 & ASME UG-35.2.',
+    date: '2026-12-28'
+  },
+  {
     path: '/tools/commercial-cold-plasma-decontamination-modeler/',
     title: 'Commercial Continuous Cold-Plasma (CP) In-Package Decontamination & RNS Modeler',
     description: 'Model in-package ACP/DBD O3 & NOx (OSHA 0.1 ppm TWA, NIOSH 1.0 ppm STEL), TBARS lipid oxidation, barrier film breakdown, FDA 21 CFR 173.368 & EU 2015/2283.',
