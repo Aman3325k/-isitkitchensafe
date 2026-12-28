@@ -5566,5 +5566,85 @@ module.exports = {
           "parameter": "Safe Takeout Packaging & Reheating Rule",
           "guideline": "Verify PFAS-free barrier certification or PPWR DoC for food service; transfer hot greasy takeout to glass, ceramic, or stainless steel before microwaving."
       }
+  },
+  "epdm-vs-silicone-pressure-steamer-gasket": {
+      "materialThermal": {
+          "property": "Peroxide-Cured EPDM vs. Platinum-Cured Silicone (VMQ) in Saturated Steam",
+          "threshold": "Critical steam ratio: 0.546 (k = 1.30) | Latent heat: 2,200 kJ/kg @ 121°C | NSF 4 unlock ≤0.05 psi",
+          "details": "Continuous wet saturated steam accelerates hydrolytic reversion in VMQ silicone over time, whereas peroxide-cured EPDM maintains lower compression set; however, both swell when repeatedly exposed to heavy cooking fats."
+      },
+      "safetyStandard": {
+          "organization": "ASME / U.S. FDA / NSF / UL / OSHA",
+          "standard": "ASME BPVC Sec. VIII Div. 1, FDA 21 CFR § 177.2600, NSF/ANSI 4, UL 197, OSHA 29 CFR 1910.212",
+          "citation": "Requires food-contact repeated-use elastomer certification (CoC), positive interlock release ≤0.05 psi before door opening, and routine gasket compression-set replacement to prevent choked sonic steam-jet leaks."
+      },
+      "applianceSpecs": {
+          "parameter": "Commercial Steamer Gasket Maintenance Rule",
+          "guideline": "Verify FDA 21 CFR § 177.2600 peroxide-cured EPDM for dedicated steam cavities, wipe cooking grease off seals every shift, avoid harsh chlorine bleaches, and replace immediately if flattened, glazed, or cracked."
+      }
+  },
+  "positive-lock-electric-pressure-cooker-vs-unsecured-lid-cooker": {
+      "materialThermal": {
+          "property": "Verified UL 1026 Interlocked Lid vs. Premature-Release Recalled Lid",
+          "threshold": "Operating steam: 10–12 psi (>100°C) | CPSC #26-007: ~46,660 units | 11 incidents / 8 severe burns",
+          "details": "Mechanical float-pin failure allows twisting the lid off while pressurized water sits above its atmospheric boiling point, flashing into superheated steam and ejecting scalding food instantly."
+      },
+      "safetyStandard": {
+          "organization": "U.S. CPSC / ANSI-UL",
+          "standard": "CPSC Recall #26-007 (Oct 9, 2025 — Ambiano 93550/96775/98527), CPSC #27-030, ANSI/UL 1026",
+          "citation": "Tempo International / ALDI recall covers 6-qt & 8-qt models (Jan 2016–Dec 2019, ~$40): return intact to ALDI or email cut-cord & model/date photos to serviceusa@tempo.org (ALDI: 800-325-7894)."
+      },
+      "applianceSpecs": {
+          "parameter": "Electric Pressure Cooker Lid-Safety Check",
+          "guideline": "Inspect bottom model labels against CPSC recalls, clean float-pin silicone grommets before every batch, never exceed 1/2 fill for foaming foods or 2/3 max fill, and verify complete depressurization before unlocking."
+      }
+  },
+  "304-stainless-brazier-grill-vs-uncoated-carbon-steel-brazier": {
+      "materialThermal": {
+          "property": "Passivated 304 (18/8) Stainless Steel vs. Uncertified Brazier Stand & Grill",
+          "threshold": "CoE SRLs — Fe: 40 mg/kg | Mn: 0.55 mg/kg | As: 0.002 mg/kg | Ni: 0.14 mg/kg | Cr(III): 1.0 mg/kg",
+          "details": "Acidic marinades, thermal scaling, and corrosion on uncertified brazier coatings dramatically accelerate iron, manganese, and trace arsenic transfer directly into grilled food."
+      },
+      "safetyStandard": {
+          "organization": "EU RASFF / EDQM / Council of Europe",
+          "standard": "EU RASFF #2026.10716 (Dec 2, 2026, FR), EDQM 2nd Ed. (2024) / CoE CM/Res(2020)9, Reg. (EC) 1935/2004",
+          "citation": "Serious-risk alert notification flagged excessive Fe, Mn (tightened from 1.8 to 0.55 mg/kg SRL), and As (2 µg/kg SRL) migration from a brazier stand and elevated grill imported from China."
+      },
+      "applianceSpecs": {
+          "parameter": "High-Heat Outdoor Brazier & Grill Selection",
+          "guideline": "Choose traceable food-grade 304/316L stainless grates with zero painted food-contact surfaces; discard flaking or rusted elevated racks and avoid marinating acidic foods directly on reactive steel."
+      }
+  },
+  "unbleached-cotton-butchers-twine-vs-polyester-cooking-twine": {
+      "materialThermal": {
+          "property": "100% Unbleached Cotton / Hemp Twine vs. Polyester / rPET Cooking Twine",
+          "threshold": "Cotton roasting safe: ≤230°C–245°C (chars) | PET melt: ~250°C–260°C | EU BPA ban active Jul 2026",
+          "details": "Heat and roasting fats accelerate leaching of bisphenols and oligomer additives from dyed or recycled polyester twine, while natural cellulose fibers char without melting into meat."
+      },
+      "safetyStandard": {
+          "organization": "EU RASFF / European Commission",
+          "standard": "EU RASFF #2026.10313 (Nov 19, 2026, FR DGCCRF), Reg. (EU) 2024/3190 & Reg. (EU) 2026/250",
+          "citation": "Alert flagged BPA in food-contact polyester twine. Reg. (EU) 2024/3190 ended single-use BPA transition Jul 20, 2026 (repeat-use sell-through Jul 20, 2027; heavy pro equipment Jan 20, 2029)."
+      },
+      "applianceSpecs": {
+          "parameter": "Roasting & Truss Twine Safety Protocol",
+          "guideline": "Use only certified unbleached, wax-free 100% cotton or hemp butcher’s twine; keep knots clear of open broiler flames and never truss meats with dyed craft string, nylon, or polyester twine."
+      }
+  },
+  "420-stainless-knife-vs-rust-prone-carbon-steel-knife": {
+      "materialThermal": {
+          "property": "Corrosion-Resistant 420 / X50CrMoV15 Stainless vs. Unprotected Carbon Steel",
+          "threshold": "CoE SRLs — Fe: 40 mg/kg | Cr(III): 1.0 mg/kg | Ni: 0.14 mg/kg | Mn: 0.55 mg/kg",
+          "details": "Active red rust pits break smooth cleanable geometry, shed iron-oxide debris into acidic tomatoes and citrus, and trap persistent microbial biofilms; dishwasher salts corrode both steels."
+      },
+      "safetyStandard": {
+          "organization": "EU RASFF / FDA / EDQM",
+          "standard": "EU RASFF #2026.10719 (Dec 2, 2026, HR), Reg. (EC) 1935/2004 Art. 3, FDA Food Code § 4-101.11",
+          "citation": "Border rejection detained rusty kitchen knives for failing safe food-contact condition under Art. 3. High-carbon steel remains safe only when kept rust-free via immediate hand-washing, drying, and oiling."
+      },
+      "applianceSpecs": {
+          "parameter": "Kitchen Blade Corrosion & Storage Rule",
+          "guideline": "Hand-wash and towel-dry knives immediately after acidic cuts; apply food-grade mineral oil to carbon steel, never run blades through dishwashers, and retire deeply pitted or flaking blades."
+      }
   }
 };

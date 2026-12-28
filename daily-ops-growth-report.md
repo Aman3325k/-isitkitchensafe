@@ -1,15 +1,15 @@
 # IsItKitchenSafe Autonomous Growth & Ops Engine — Daily Report
 
-**Run Date:** 2026-12-25 (UTC / IST)  
+**Run Date:** 2026-12-28 (UTC / IST)  
 **Engine Cadence:** Single-Task Focus (WIP=1) & Zero-Defect Protocol  
-**Completed Task:** **Wave 134 (`TOOL-CONSUMER-161`)** — **Consumer Tool #111 Elevation (`commercial-pressure-steamer-gasket-modeler`) & 3 High-Impact Safety Guides** (`200 -> 203` / 5 languages = **1,015 localized articles**, `+15` pages -> **`13,307` pages**)  
-**Production Release Commit:** `6f6df2f`
+**Completed Task:** **Wave 135 (`TOOL-CONSUMER-162`)** — **High-Intent Material & Appliance Comparisons** (`348 -> 353` / 5 languages = **1,765 localized comparisons**, `+25` pages -> **`13,332` pages**)  
+**Production Release Commit:** `PENDING_COMMIT`
 
 ---
 
 ## Track 1: Live Health & SRE Audit
-- **Endpoint:** `https://isitkitchensafe.com` -> **HTTP 200 OK**, **SSL Valid** (`curl` `SSL: 0`, `CN=isitkitchensafe.com`, issuer `WE1 / Google Trust Services`, valid `2026-12-14` – `2027-02-11`), **TTFB: `1,138 ms`** (`curl`, total `1,138 ms`, `HEAD`); `Invoke-WebRequest` cold `2,227 ms`
-- **Cloudflare Edge:** `Server: cloudflare`, `CF-RAY: a6f659a06b0cfd74-SIN`, `cf-cache-status: DYNAMIC`, `x-region-cache-status: MISS`, `alt-svc: h3=":443"; ma=86400`, `Server-Timing: cfCacheStatus;desc="DYNAMIC",cfEdge;dur=27,cfOrigin;dur=81`
+- **Endpoint:** `https://isitkitchensafe.com` -> **HTTP 200 OK**, **SSL Valid** (`curl` `SSL_VERIFY=0`, `CN=isitkitchensafe.com`, issuer `WE1 / Google Trust Services`, valid `2026-12-14` – `2027-02-11`), **TTFB: `718 ms`** (`curl`, total `905 ms`, `REMOTE_IP=104.21.83.176`)
+- **Cloudflare Edge:** `Server: cloudflare`, `CF-RAY: a70e0a5a3b5fdd11-SIN`, `cf-cache-status: DYNAMIC`, `x-region-cache-status: MISS`, `alt-svc: h3=":443"; ma=86400`
 - **Security Headers Verified:**
   - `Strict-Transport-Security: max-age=31536000; includeSubDomains; preload`
   - `referrer-policy: strict-origin-when-cross-origin`
@@ -17,31 +17,36 @@
   - `permissions-policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), display-capture=()`
   - `x-xss-protection: 0`
   - *(Note: `Content-Security-Policy` and `X-Frame-Options` remain absent in live edge responses; flagged for a dedicated security-headers hardening wave.)*
-- **Production Dependency Audit (`npm audit --omit=dev --json`):** `info: 0`, `low: 0`, `moderate: 5`, `high: 9`, `critical: 1`, `total: 15` *(unchanged vs. Wave 133 baseline; zero dependencies added in this wave.)*
+- **Production Dependency Audit (`npm audit --omit=dev --json`):** `info: 0`, `low: 0`, `moderate: 5`, `high: 9`, `critical: 1`, `total: 15` *(unchanged vs. Wave 134 baseline; zero dependencies added in this wave.)*
 
 ---
 
 ## Track 2: Scientific Fact-Checking & Live Recall Verification
-- **Commercial Pressure Steamer Standards:** **ASME BPVC Section VIII Div. 1**, **FDA 21 CFR § 177.2600**, **NSF/ANSI 4** (`≤0.05 psi` door release threshold), **UL 197**, and **OSHA 29 CFR 1910.212**; corrected saturated-steam critical pressure ratio from `0.577` (wet steam `k=1.135`) to **`0.546`** (`[2/(k+1)]^(k/(k-1))` for `k = 1.30`).
-- **U.S. CPSC Recall `#26-007` (Oct 9, 2025):** Tempo International (USA) Inc. — ~46,660 **Ambiano Electric Pressure Cookers** (6-qt & 8-qt + inner pots, ALDI Jan 2016–Dec 2019, ~$40; Models `93550 / KY-318B`, `96775 / KY-318A`, `98527 / 6L-PC`), 11 pressure-expulsion incidents and 8 severe burns. Remedy: return intact to ALDI or submit cut-cord + model/date label photos to `serviceusa@tempo.org`.
-- **EU RASFF `#2026.10716` (Dec 2, 2026, France; origin: China):** Alert notification (serious risk) — iron, manganese, and arsenic migration from brazier stand & elevated grill. **EDQM 2nd Ed. (2024) / CoE `CM/Res(2020)9`** SRLs: Fe `40 mg/kg`, Mn `0.55 mg/kg` (tightened from `1.8`), As `0.002 mg/kg` (`2 µg/kg`).
-- **EU RASFF `#2026.10313` (Nov 19, 2026, France DGCCRF; origin: China):** Alert notification (serious risk) — BPA in food-contact polyester twine. **Commission Regulation (EU) 2024/3190** entered into force Jan 20, 2025 (single-use transition ended July 20, 2026; repeat-use July 20, 2027 / heavy professional equipment Jan 20, 2029 per Reg. (EU) 2026/250).
-- **EU RASFF `#2026.10719` (Dec 2, 2026, Croatia; origin: China via Türkiye):** Border rejection — rusty knives detained under **Reg. (EC) No 1935/2004 Art. 3**.
+- **Wave 135 Anchors Verified:**
+  - **Commercial Pressure Steamer Elastomers:** **ASME BPVC Sec. VIII Div. 1**, **FDA 21 CFR § 177.2600**, **NSF/ANSI 4** (`≤0.05 psi` unlock threshold), **UL 197**, **OSHA 29 CFR 1910.212**; saturated-steam critical pressure ratio verified mathematically for `k = 1.30`: `[2/(k+1)]^(k/(k-1)) = 0.545728 ≈ 0.546` (zero stale `0.577` values).
+  - **U.S. CPSC Recall `#26-007` (Oct 9, 2025):** ~46,660 **Ambiano Electric Pressure Cookers** (6-qt & 8-qt, ALDI Jan 2016–Dec 2019, Models `93550 / KY-318B`, `96775 / KY-318A`, `98527 / 6L-PC`), 11 pressure-expulsion incidents, 8 severe burns; intact store return or cut-cord + label photo refund via `serviceusa@tempo.org`. Also cross-checked live **CPSC Warnings `#27-030`** (Tristar Power Quick Pot `Y6D-36`, Oct 2026) and **`#26-280`** (Gourmia `GPC625`, Feb 2026).
+  - **EU RASFF `#2026.10716` (Dec 2, 2026, France; origin: China):** Confirmed live serious-risk alert — iron, manganese, and arsenic migration from brazier stand & elevated grill (**EDQM 2nd Ed. (2024) / CoE `CM/Res(2020)9`** SRLs: Fe `40 mg/kg`, Mn `0.55 mg/kg`, As `0.002 mg/kg`).
+  - **EU RASFF `#2026.10313` (Nov 19, 2026, France DGCCRF; origin: China):** BPA in food-contact polyester twine (**Reg. (EU) 2024/3190** & **Reg. (EU) 2026/250**: single-use ended Jul 20, 2026; repeat-use Jul 20, 2027; heavy professional equipment Jan 20, 2029).
+  - **EU RASFF `#2026.10719` (Dec 2, 2026, Croatia; origin: China via Türkiye):** Confirmed live border rejection — rusty knives detained under **Reg. (EC) No 1935/2004 Art. 3**.
+- **Fresh Alerts Captured for Wave 136 Queue:**
+  - **EU RASFF `#2026.11025` (Dec 10, 2026, France; origin: Romania):** Serious market alert — high **lead** + migrating phthalates (**DBP, DEHP, DIBP**) in paper/cardboard pizza boxes.
+  - **EU RASFF `#2026.10974` (Dec 9, 2026; origin: China):** High **iron** in metal food-contact components.
+  - **U.S. CPSC Granitestone Diamond Pro Blue Stainless-Steel Sauté Pans (Apr 2026):** ~740,000 units recalled for detachable handle screw cap impact/burn hazard.
 
 ---
 
-## Track 3 & 4: Wave 134 Engineering Deliverables (`13,292 -> 13,307` Pages)
-1. **Elevated Consumer Tool #111 Across All 5 Languages (`110 -> 111` Allowlisted Tools):**
-   - Added `commercial-pressure-steamer-gasket-modeler` to [`src/data/consumer-tools-allowlist.json`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/data/consumer-tools-allowlist.json).
-   - Updated [`src/data/pressure-steamer-gasket-data.json`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/data/pressure-steamer-gasket-data.json) with `latentHeatOfSteamAt121CKjPerKg: 2200.0`, `isentropicExponentSteam: 1.30`, `criticalPressureRatioK130: 0.546`, and `nsf4MaxDoorReleasePressurePsi: 0.05`.
-   - Rewrote [`src/components/CommercialPressureSteamerGasketModeler.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/components/CommercialPressureSteamerGasketModeler.astro) with full 5-language `ITEM_I18N` and `JS_STATUS_I18N`, `dataset.initialized` guard, static Tailwind badge/text/bar classes, locale-aware `toolPrefix`, 6 allowlisted cross-links, and the **`0.546`** choked-flow critical pressure ratio fix.
-   - Rewrote [`src/pages/tools/commercial-pressure-steamer-gasket-modeler.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/tools/commercial-pressure-steamer-gasket-modeler.astro) and [`src/pages/[lang]/tools/commercial-pressure-steamer-gasket-modeler.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/[lang]/tools/commercial-pressure-steamer-gasket-modeler.astro) with explicit `WebApplication`, `BreadcrumbList`, and `FAQPage` JSON-LD, 3 companion guide cards, and 6 visible `<details>` FAQs per language.
-2. **Published 3 Fact-Checked Safety Guides Across All 5 Languages (`200 -> 203`, `1,015` Localized Articles via [`scripts/build-wave134-guides.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/build-wave134-guides.cjs)):**
-   - `commercial-pressure-steamer-gasket-asme-osha-safety-guide`
-   - `ambiano-electric-pressure-cooker-cpsc-recall-26-007-safety-guide`
-   - `brazier-grill-arsenic-manganese-rasff-2026-10716-bpa-twine-guide`
-3. **Hub Wiring, Contextual Routers & Discovery Sync ([`scripts/wire-wave134-elevation.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/wire-wave134-elevation.cjs)):**
-   - Wired Tools Hubs (`tools/index.astro`, `[lang]/tools/index.astro`), blog/compare contextual routers (`blog/[slug].astro`, `[lang]/blog/[slug].astro`, `compare/[slug].astro`, `[lang]/compare/[slug].astro`), [`src/pages/rss.xml.ts`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/rss.xml.ts), [`public/llms.txt`](file:///E:/Desktop/isitkitchensafe.com/safecheck/public/llms.txt), and [`README.md`](file:///E:/Desktop/isitkitchensafe.com/safecheck/README.md) (`13,307+` pages, `111` tools, `203` guides, `348` comparisons).
+## Track 3 & 4: Wave 135 Engineering Deliverables (`13,307 -> 13,332` Pages)
+1. **Published 5 High-Intent Material & Appliance Comparisons Across All 5 Languages (`348 -> 353`, `1,765` Localized Comparisons via [`scripts/generate-wave135-comparisons.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/generate-wave135-comparisons.cjs)):**
+   - `epdm-vs-silicone-pressure-steamer-gasket`
+   - `positive-lock-electric-pressure-cooker-vs-unsecured-lid-cooker`
+   - `304-stainless-brazier-grill-vs-uncoated-carbon-steel-brazier`
+   - `unbleached-cotton-butchers-twine-vs-polyester-cooking-twine`
+   - `420-stainless-knife-vs-rust-prone-carbon-steel-knife`
+2. **Populated Canonical E-E-A-T Technical Specs (`src/data/specs/compare.cjs`):** `348 -> 353` canonical entries across all 5 locales with zero placeholders, zero untranslated strings, and 3 populated FAQ Schema entries per comparison per language.
+3. **Contextual Interactive Tool Routing & Discovery Sync:**
+   - Wired `commercialPressureSteamerGasket`, `recallsScanner`, `stainlessHeavyMetal`, `plasticLeaching`, and `knifeCare` inside [`src/pages/compare/[slug].astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/compare/[slug].astro) and [`src/pages/[lang]/compare/[slug].astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/[lang]/compare/[slug].astro).
+   - Synced [`public/llms.txt`](file:///E:/Desktop/isitkitchensafe.com/safecheck/public/llms.txt) and [`README.md`](file:///E:/Desktop/isitkitchensafe.com/safecheck/README.md) (`13332+` pages, `111` tools, `203` guides / `1,015` articles, `353` comparisons / `1,765` pages).
+   - Verified Wave 135 schema & built HTML via [`scripts/test-wave135-schema.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/test-wave135-schema.cjs).
 
 ---
 
@@ -49,17 +54,17 @@
 
 | Audit Suite | Verified Result | Status |
 | :--- | :--- | :--- |
-| Static Production Build (`astro build` + `postbuild`) | **13,307** pages built in `3m 27s`, **0 errors**; `dist/sitemap.xml` synced | PASS |
-| Link Integrity (`npm run check-links`) | **1,617,621** hrefs audited across **13,307** HTML files, **0 dead links** | PASS |
+| Static Production Build (`npm run build` + `postbuild`) | **13,332** pages built in `2m 28s` (`3m 51s` total w/ link audit), **0 errors**; `dist/sitemap.xml` synced | PASS |
+| Link Integrity (`check-broken-links.js`) | **1,620,817** hrefs audited across **13,332** HTML files, **0 dead links** | PASS |
 | Slug Parity Across 11 Verticals | **1,907** items per language (**100% symmetric**) | PASS |
 | Redirects Budget (`generate-redirects.js`) | **1,980 / 2,000** lines (`20` headroom), **1,427** Edge entries | PASS |
-| Wave 134 Schema & Dist ([`test-wave134-schema.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/test-wave134-schema.cjs)) | **357 passed, 0 failed** (`--dist`: 5-lang parity, `0.546` ratio, JSON-LD, FAQs, hubs) | PASS |
-| Multilingual i18n Parity (`test:i18n -- --all --allow-legacy-2-faqs`) | **204,139 checks, 0 failures**, 764 legacy warnings | PASS |
-| Sitemap Audit (`npm run ops:sitemaps`) | **11,629 URLs** (`7,877.6 KB`), status `OPTIMAL` | PASS |
-| IndexNow Dry-Run (`npm run ops:indexnow -- --dry-run`) | **11,717** deduplicated URLs (`12` batches, `748.3 KB`, `3,652` priority consumer URLs, `111/111` tools, exit `0`) | PASS |
-| Engine Health (`npm run ops:quick`) | `210/210` tools registered (`1050/1050` locales), `79.0%` (**830/1050**) SEO compliant, 0 orphans, JS `568.0 KB` total (`23.8 KB` max, `OPTIMAL`), CSS `355.7 KB` (`340.8 KB` max, pre-existing) | PASS |
+| Wave 135 Schema & Dist ([`test-wave135-schema.cjs`](file:///E:/Desktop/isitkitchensafe.com/safecheck/scripts/test-wave135-schema.cjs)) | **649 passed, 0 failed** (`--dist`: 5-lang parity, `FAQPage`/`BreadcrumbList`/`Article`/`WebPage` JSON-LD, `hreflang`, sitemap) | PASS |
+| Multilingual i18n Parity (`test:i18n -- --all --allow-legacy-2-faqs`) | **204,154 checks, 0 failures**, 764 legacy warnings | PASS |
+| Sitemap Audit (`npm run ops:sitemaps`) | **11,654 URLs** (`7,899.3 KB`), status `OPTIMAL` | PASS |
+| IndexNow Dry-Run (`npm run ops:indexnow -- --dry-run`) | **11,742** deduplicated URLs (`12` batches, `750.7 KB`, `3,657` priority consumer URLs, `111/111` tools, exit `0`) | PASS |
+| Engine Health (`npm run ops:quick`) | `210/210` tools registered (`1050/1050` locales), `79.0%` (**830/1050**) SEO compliant, 0 orphans, JS `568.0 KB` total (`23.8 KB` max, `OPTIMAL`), CSS `355.7 KB` (`340.8 KB` max, pre-existing `EXCEEDED`), CWV `85%` | PASS |
 
 ---
 
-## Next Objective (`Wave 135 / TOOL-CONSUMER-162`)
-- Execute **Wave 135**: publish **5 high-intent material & appliance comparisons** across all 5 languages (`348 -> 353` / 5 languages = `1,765` localized comparisons, `+25` pages -> **`13,332` pages**) anchored to ASME/pressure-steamer elastomer gaskets, CPSC Recall `#26-007` (Ambiano), and EU RASFF `#2026.10716` / `#2026.10313` / `#2026.10719`.
+## Next Objective (`Wave 136 / TOOL-CONSUMER-163`)
+- Execute **Wave 136**: elevate **Consumer Tool #112 (`commercial-conveyor-toaster-modeler`)** into the Consumer Tools allowlist across all 5 languages and publish **3 high-impact safety guides** (`203 -> 206` / 5 languages = `1,030` localized articles, `+15` pages -> **`13,347` pages**) grounded in commercial conveyor toaster safety, **EU RASFF `#2026.11025`** (pizza boxes: lead + DBP/DEHP/DIBP phthalates), **EU RASFF `#2026.10974`** (iron migration), and **CPSC Granitestone Diamond Pro Blue Sauté Pan Recall**.
