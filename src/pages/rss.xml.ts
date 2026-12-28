@@ -44,6 +44,12 @@ const curatedTools: Array<{
   date: string;
 }> = [
   {
+    path: '/tools/commercial-continuous-puvc-disinfection-modeler/',
+    title: 'Commercial Continuous Pulsed UV-C Fluid Disinfection & Pyrimidine Dimer Modeler',
+    description: 'Model continuous UV-C (253.7 nm, FDA 21 CFR § 179.39, Re ≥ 2,200) and pulsed xenon (§ 179.41, ≤2 ms / ≤12 J/cm²) liquid food disinfection, Beer-Lambert d_90 = 10/α, CPD photolysis & 3-A 74-07/63-04 hardware.',
+    date: '2026-12-28'
+  },
+  {
     path: '/tools/commercial-continuous-cold-gaseous-ozone-modeler/',
     title: 'Commercial Continuous Cold Gaseous Ozone (O₃) Conveyor Spore Sterilization & Off-Gas Modeler',
     description: 'Model 50–250 ppm gaseous ozone CT kinetics, >80% RH endospore hydration, Hopcalite MnO₂-CuO destruction, FDA 21 CFR § 173.368, OSHA 0.10 ppm TWA, NIOSH (IDLH 5 ppm) & ACGIH TLVs.',
