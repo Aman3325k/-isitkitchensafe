@@ -44,6 +44,12 @@ const curatedTools: Array<{
   date: string;
 }> = [
   {
+    path: '/tools/commercial-continuous-cold-gaseous-ozone-modeler/',
+    title: 'Commercial Continuous Cold Gaseous Ozone (O₃) Conveyor Spore Sterilization & Off-Gas Modeler',
+    description: 'Model 50–250 ppm gaseous ozone CT kinetics, >80% RH endospore hydration, Hopcalite MnO₂-CuO destruction, FDA 21 CFR § 173.368, OSHA 0.10 ppm TWA, NIOSH (IDLH 5 ppm) & ACGIH TLVs.',
+    date: '2026-12-28'
+  },
+  {
     path: '/tools/commercial-retort-autoclave-botulinum-modeler/',
     title: 'Commercial Retort Autoclave F0 Sterilization & Can Seam Stress Modeler',
     description: 'Model 12-D F0 thermal sterilization, steam venting, water-immersion overpressure, cooling-lag buckling, FDA 21 CFR Part 113, USDA 9 CFR Part 431 & ASME UG-35.2.',
