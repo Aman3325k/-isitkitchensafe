@@ -3,7 +3,7 @@
 **Run Date:** 2026-12-28 (UTC / IST)  
 **Engine Cadence:** Single-Task Focus (WIP=1) & Zero-Defect Protocol  
 **Completed Task:** **Wave 141 (`TOOL-CONSUMER-168`)** — **5 High-Intent Retort, Canning & Cold-Chain Comparisons** (`363 -> 368` / 5 languages = **1,840 localized comparisons**, `+25` pages -> **`13,452` pages**)  
-**Production Release Commit:** `PENDING_WAVE141_COMMIT`
+**Production Release Commit:** `15f5bf1`
 
 ---
 
