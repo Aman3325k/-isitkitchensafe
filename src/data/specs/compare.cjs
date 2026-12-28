@@ -4688,963 +4688,1043 @@ module.exports = {
     }
   },
   "tilting-braising-pan-vs-steam-jacketed-kettle-commercial-safety": {
-      "materialThermal": {
-          "property": "Direct Clad Deck (250–450°F) vs. Saturated Steam Jacket (15–50 PSI / 250–298°F)",
-          "threshold": "Tilt cutoff at 5°–10° tilt | Kettle PRV calibrated to MAWP (15–50 PSI)",
-          "details": "Direct braising decks enable Maillard browning above 300°F; ASME Section VIII steam jackets cap wall temp at saturation for zero-scorch simmering."
-      },
-      "safetyStandard": {
-          "organization": "ASME / NSF International / UL",
-          "standard": "ASME BPVC Section VIII Div 1, NSF/ANSI 4 & UL 197",
-          "citation": "Governs pressure-vessel relief valves, 304/316L food-contact metallurgy, and tilt-interlock thermal shutoffs."
-      },
-      "applianceSpecs": {
-          "parameter": "Batch Transfer & FDA § 3-501.14 Cooling Protocol",
-          "guideline": "Verify tilt-cutoff switch daily, inspect kettle PRV & condensate trap, and cool cooked food 135°F→70°F in ≤2h and →41°F in ≤6h."
-      }
+    "materialThermal": {
+      "property": "Direct Clad Deck (250–450°F) vs. Saturated Steam Jacket (15–50 PSI / 250–298°F)",
+      "threshold": "Tilt cutoff at 5°–10° tilt | Kettle PRV calibrated to MAWP (15–50 PSI)",
+      "details": "Direct braising decks enable Maillard browning above 300°F; ASME Section VIII steam jackets cap wall temp at saturation for zero-scorch simmering."
+    },
+    "safetyStandard": {
+      "organization": "ASME / NSF International / UL",
+      "standard": "ASME BPVC Section VIII Div 1, NSF/ANSI 4 & UL 197",
+      "citation": "Governs pressure-vessel relief valves, 304/316L food-contact metallurgy, and tilt-interlock thermal shutoffs."
+    },
+    "applianceSpecs": {
+      "parameter": "Batch Transfer & FDA § 3-501.14 Cooling Protocol",
+      "guideline": "Verify tilt-cutoff switch daily, inspect kettle PRV & condensate trap, and cool cooked food 135°F→70°F in ≤2h and →41°F in ≤6h."
+    }
   },
   "ro-reverse-osmosis-vs-activated-carbon-pitcher-pfas-lead": {
-      "materialThermal": {
-          "property": "0.0001 µm TFC RO Membrane vs. Granular Activated Carbon / Ion-Exchange Media",
-          "threshold": "EPA PFAS MCL: 4.0 ppt (PFOA/PFOS) | EPA Lead Action Level: 10 ppb",
-          "details": "RO rejects dissolved ions, short-chain PFAS, arsenic V, and microplastics; GAC pitchers rely on adsorption kinetics and saturate rapidly under high TDS."
-      },
-      "safetyStandard": {
-          "organization": "US EPA / NSF International",
-          "standard": "NSF/ANSI 58 (RO), NSF/ANSI 53 (Health Effects) & NSF/ANSI 42 (Aesthetic)",
-          "citation": "Distinguishes true heavy-metal/PFAS reduction (NSF 58 & 53) from taste/odor-only carbon filtration (NSF 42)."
-      },
-      "applianceSpecs": {
-          "parameter": "Filter Replacement & Biofilm Control Schedule",
-          "guideline": "Replace RO pre-filters every 6–12 mo & membrane every 2–3 yr; replace pitcher cartridges every 40 gal / 2 mo and store chilled."
-      }
+    "materialThermal": {
+      "property": "0.0001 µm TFC RO Membrane vs. Granular Activated Carbon / Ion-Exchange Media",
+      "threshold": "EPA PFAS MCL: 4.0 ppt (PFOA/PFOS) | EPA Lead Action Level: 10 ppb",
+      "details": "RO rejects dissolved ions, short-chain PFAS, arsenic V, and microplastics; GAC pitchers rely on adsorption kinetics and saturate rapidly under high TDS."
+    },
+    "safetyStandard": {
+      "organization": "US EPA / NSF International",
+      "standard": "NSF/ANSI 58 (RO), NSF/ANSI 53 (Health Effects) & NSF/ANSI 42 (Aesthetic)",
+      "citation": "Distinguishes true heavy-metal/PFAS reduction (NSF 58 & 53) from taste/odor-only carbon filtration (NSF 42)."
+    },
+    "applianceSpecs": {
+      "parameter": "Filter Replacement & Biofilm Control Schedule",
+      "guideline": "Replace RO pre-filters every 6–12 mo & membrane every 2–3 yr; replace pitcher cartridges every 40 gal / 2 mo and store chilled."
+    }
   },
   "carbon-steel-wok-vs-nonstick-wok-high-heat-stir-fry": {
-      "materialThermal": {
-          "property": "1.5–2.0 mm Carbon Steel (750°F+ Safe) vs. PTFE/Sol-Gel Coating (450–500°F Ceiling)",
-          "threshold": "PTFE pyrolysis onset: >500°F (260°C) | Refined avocado oil smoke point: ~520°F (271°C)",
-          "details": "High-BTU stir-frying exceeds fluoropolymer thermal ceilings in <90 seconds dry; bare carbon steel forms an inert polymerized lipid patina."
-      },
-      "safetyStandard": {
-          "organization": "FDA / ACGIH / NSF",
-          "standard": "21 CFR 175.300 (Resinous/Polymeric Coatings) & ASHRAE 62.2 Exhaust Ventilation",
-          "citation": "Establishes thermal stability limits for fluoropolymer coatings and mandatory kitchen exhaust capture for high-heat oil aerosols."
-      },
-      "applianceSpecs": {
-          "parameter": "High-Heat Stir-Fry & Ventilation Protocol",
-          "guideline": "Blue and season bare carbon steel once, cook with ≥450°F smoke-point oil, run vented range hood, and never dry-preheat PTFE >450°F."
-      }
+    "materialThermal": {
+      "property": "1.5–2.0 mm Carbon Steel (750°F+ Safe) vs. PTFE/Sol-Gel Coating (450–500°F Ceiling)",
+      "threshold": "PTFE pyrolysis onset: >500°F (260°C) | Refined avocado oil smoke point: ~520°F (271°C)",
+      "details": "High-BTU stir-frying exceeds fluoropolymer thermal ceilings in <90 seconds dry; bare carbon steel forms an inert polymerized lipid patina."
+    },
+    "safetyStandard": {
+      "organization": "FDA / ACGIH / NSF",
+      "standard": "21 CFR 175.300 (Resinous/Polymeric Coatings) & ASHRAE 62.2 Exhaust Ventilation",
+      "citation": "Establishes thermal stability limits for fluoropolymer coatings and mandatory kitchen exhaust capture for high-heat oil aerosols."
+    },
+    "applianceSpecs": {
+      "parameter": "High-Heat Stir-Fry & Ventilation Protocol",
+      "guideline": "Blue and season bare carbon steel once, cook with ≥450°F smoke-point oil, run vented range hood, and never dry-preheat PTFE >450°F."
+    }
   },
   "hard-anodized-aluminum-vs-clad-stainless-steel-cookware": {
-      "materialThermal": {
-          "property": "Sealed 304/316L Stainless Cladding vs. Type III Anodized Al₂O₃ (~25–50 µm)",
-          "threshold": "EFSA Aluminum TWI: 1 mg/kg bw/week | Stainless safe >600°F vs. PTFE-lined anodized ≤500°F",
-          "details": "Clad stainless isolates the conductive aluminum core from acidic foods and alkaline detergents; anodized aluminum fails under high-pH dishwasher cycles."
-      },
-      "safetyStandard": {
-          "organization": "EFSA / Council of Europe / NSF",
-          "standard": "EFSA 2008 Aluminum TWI, CoE Metals & Alloys Resolution CM/Res(2013)9 & NSF/ANSI 51",
-          "citation": "Sets tolerable weekly aluminum intake (1 mg/kg bw) and specific release limits (SRLs) for nickel/chromium in food-contact stainless alloys."
-      },
-      "applianceSpecs": {
-          "parameter": "Acidic Simmer & Cleaning Protocol",
-          "guideline": "Use clad 304/316 stainless for tomato/vinegar reductions and dishwasher cycles; hand-wash hard-anodized aluminum with neutral pH soap."
-      }
+    "materialThermal": {
+      "property": "Sealed 304/316L Stainless Cladding vs. Type III Anodized Al₂O₃ (~25–50 µm)",
+      "threshold": "EFSA Aluminum TWI: 1 mg/kg bw/week | Stainless safe >600°F vs. PTFE-lined anodized ≤500°F",
+      "details": "Clad stainless isolates the conductive aluminum core from acidic foods and alkaline detergents; anodized aluminum fails under high-pH dishwasher cycles."
+    },
+    "safetyStandard": {
+      "organization": "EFSA / Council of Europe / NSF",
+      "standard": "EFSA 2008 Aluminum TWI, CoE Metals & Alloys Resolution CM/Res(2013)9 & NSF/ANSI 51",
+      "citation": "Sets tolerable weekly aluminum intake (1 mg/kg bw) and specific release limits (SRLs) for nickel/chromium in food-contact stainless alloys."
+    },
+    "applianceSpecs": {
+      "parameter": "Acidic Simmer & Cleaning Protocol",
+      "guideline": "Use clad 304/316 stainless for tomato/vinegar reductions and dishwasher cycles; hand-wash hard-anodized aluminum with neutral pH soap."
+    }
   },
   "quartz-countertop-vs-granite-countertop-silicosis-radon-safety": {
-      "materialThermal": {
-          "property": "Natural Granite (20–45% Silica, >1,200°F) vs. Engineered Quartz (85–93% Silica, ~300°F Resin Limit)",
-          "threshold": "OSHA Silica PEL: 50 µg/m³ (8-hr TWA) | EPA Radon Action Level: 4.0 pCi/L",
-          "details": "Finished slabs are safe for food contact; high silica dust risk occurs during dry fabrication, while quartz resin yellows/cracks under >300°F radiant heat."
-      },
-      "safetyStandard": {
-          "organization": "OSHA / US EPA / NSF International",
-          "standard": "OSHA 29 CFR 1926.1153 / Cal/OSHA ETS, EPA Radon 4.0 pCi/L & NSF/ANSI 51",
-          "citation": "Regulates respirable crystalline silica exposure during fabrication, indoor radon action thresholds, and non-porous food-zone sanitation."
-      },
-      "applianceSpecs": {
-          "parameter": "Countertop Heat & Sealing Protocol",
-          "guideline": "Use trivets under hot appliances on quartz, seal granite every 1–2 years with pH-neutral care, and forbid dry-cutting indoors."
-      }
+    "materialThermal": {
+      "property": "Natural Granite (20–45% Silica, >1,200°F) vs. Engineered Quartz (85–93% Silica, ~300°F Resin Limit)",
+      "threshold": "OSHA Silica PEL: 50 µg/m³ (8-hr TWA) | EPA Radon Action Level: 4.0 pCi/L",
+      "details": "Finished slabs are safe for food contact; high silica dust risk occurs during dry fabrication, while quartz resin yellows/cracks under >300°F radiant heat."
+    },
+    "safetyStandard": {
+      "organization": "OSHA / US EPA / NSF International",
+      "standard": "OSHA 29 CFR 1926.1153 / Cal/OSHA ETS, EPA Radon 4.0 pCi/L & NSF/ANSI 51",
+      "citation": "Regulates respirable crystalline silica exposure during fabrication, indoor radon action thresholds, and non-porous food-zone sanitation."
+    },
+    "applianceSpecs": {
+      "parameter": "Countertop Heat & Sealing Protocol",
+      "guideline": "Use trivets under hot appliances on quartz, seal granite every 1–2 years with pH-neutral care, and forbid dry-cutting indoors."
+    }
   },
   "steam-kettle-prv-vs-vacuum-breaker-safety": {
-      "materialThermal": {
-          "property": "Outward Positive-Pressure Relief (15–50 PSI) vs. Inward Negative-Pressure Check (< 0 PSIG)",
-          "threshold": "MAWP 15–50 PSI (250–298°F saturated steam) | Vacuum onset below atmospheric (14.7 PSIA)",
-          "details": "PRVs prevent vessel rupture under overpressure; vacuum breakers admit air during rapid post-cook condensation to prevent 316L bowl implosion."
-      },
-      "safetyStandard": {
-          "organization": "ASME / National Board (NBIC) / NSF International",
-          "standard": "ASME BPVC Section VIII Div 1 (UV/HV Stamp) & NBIC Part 2 Inspection",
-          "citation": "Mandates certified overpressure relief capacity, unobstructed discharge piping, and periodic valve testing on jacketed vessels."
-      },
-      "applianceSpecs": {
-          "parameter": "Dual-Valve Inspection & Lockout Protocol",
-          "guideline": "Verify both PRV and vacuum breaker are installed with zero intermediate shutoff valves; test monthly and tag out weeping valves immediately."
-      }
+    "materialThermal": {
+      "property": "Outward Positive-Pressure Relief (15–50 PSI) vs. Inward Negative-Pressure Check (< 0 PSIG)",
+      "threshold": "MAWP 15–50 PSI (250–298°F saturated steam) | Vacuum onset below atmospheric (14.7 PSIA)",
+      "details": "PRVs prevent vessel rupture under overpressure; vacuum breakers admit air during rapid post-cook condensation to prevent 316L bowl implosion."
+    },
+    "safetyStandard": {
+      "organization": "ASME / National Board (NBIC) / NSF International",
+      "standard": "ASME BPVC Section VIII Div 1 (UV/HV Stamp) & NBIC Part 2 Inspection",
+      "citation": "Mandates certified overpressure relief capacity, unobstructed discharge piping, and periodic valve testing on jacketed vessels."
+    },
+    "applianceSpecs": {
+      "parameter": "Dual-Valve Inspection & Lockout Protocol",
+      "guideline": "Verify both PRV and vacuum breaker are installed with zero intermediate shutoff valves; test monthly and tag out weeping valves immediately."
+    }
   },
   "pfas-free-pizza-box-vs-greaseproof-lined-cardboard": {
-      "materialThermal": {
-          "property": "Virgin Uncoated Corrugated Kraft vs. PFAS / Recycled Ink-Contaminated Board",
-          "threshold": "Paper ignition >425°F (218°C) | Zero intentional PFAS (FDA 2024–2025 revocation)",
-          "details": "Hot fatty foods (140–185°F) maximize lipophilic migration of fluorotelomers, DBP/DEHP/DIBP phthalates, and residual printing-ink heavy metals."
-      },
-      "safetyStandard": {
-          "organization": "US FDA / EU RASFF / EC 1935/2004",
-          "standard": "FDA 21 CFR 176.170, Jan 2025 FCN Revocation (35 FCNs) & RASFF 2026.11025",
-          "citation": "Documents cessation of U.S. PFAS paper grease-proofers and EU enforcement against lead and phthalate migration in pizza cartons."
-      },
-      "applianceSpecs": {
-          "parameter": "Takeout Box Storage & Reheating Safety Protocol",
-          "guideline": "Transfer slices to glass/steel within 2 hours, never bake or microwave the box, and use unbleached parchment under greasy pies."
-      }
+    "materialThermal": {
+      "property": "Virgin Uncoated Corrugated Kraft vs. PFAS / Recycled Ink-Contaminated Board",
+      "threshold": "Paper ignition >425°F (218°C) | Zero intentional PFAS (FDA 2024–2025 revocation)",
+      "details": "Hot fatty foods (140–185°F) maximize lipophilic migration of fluorotelomers, DBP/DEHP/DIBP phthalates, and residual printing-ink heavy metals."
+    },
+    "safetyStandard": {
+      "organization": "US FDA / EU RASFF / EC 1935/2004",
+      "standard": "FDA 21 CFR 176.170, Jan 2025 FCN Revocation (35 FCNs) & RASFF 2026.11025",
+      "citation": "Documents cessation of U.S. PFAS paper grease-proofers and EU enforcement against lead and phthalate migration in pizza cartons."
+    },
+    "applianceSpecs": {
+      "parameter": "Takeout Box Storage & Reheating Safety Protocol",
+      "guideline": "Transfer slices to glass/steel within 2 hours, never bake or microwave the box, and use unbleached parchment under greasy pies."
+    }
   },
   "front-control-gas-range-vs-rear-control-gas-range-safety": {
-      "materialThermal": {
-          "property": "Front Waist-Height Valves vs. Elevated Backguard Valves (Shared Gas Combustion)",
-          "threshold": "WHO NO₂: 25 µg/m³ (24-hr) & 200 µg/m³ (1-hr) | EPA Outdoor NAAQS: 100 ppb (1-hr)",
-          "details": "Rear controls minimize accidental mechanical activation; both layouts require ducted exhaust capture to prevent indoor NO₂ accumulation."
-      },
-      "safetyStandard": {
-          "organization": "ANSI / CSA / US CPSC / WHO",
-          "standard": "ANSI Z21.1 / CSA 1.1, CPSC Recalls #26-606 & #26-756, WHO 2021 IAQ Guidelines",
-          "citation": "Establishes push-and-turn mechanical knob standards, recall benchmarks for fire/leak hazards, and health-based NO₂ limits."
-      },
-      "applianceSpecs": {
-          "parameter": "Cooktop Accidental-Ignition & Ventilation Protocol",
-          "guideline": "Install locking covers on front knobs with kids/pets, verify serial against CPSC recalls, and run exterior-ducted exhaust on every cook."
-      }
+    "materialThermal": {
+      "property": "Front Waist-Height Valves vs. Elevated Backguard Valves (Shared Gas Combustion)",
+      "threshold": "WHO NO₂: 25 µg/m³ (24-hr) & 200 µg/m³ (1-hr) | EPA Outdoor NAAQS: 100 ppb (1-hr)",
+      "details": "Rear controls minimize accidental mechanical activation; both layouts require ducted exhaust capture to prevent indoor NO₂ accumulation."
+    },
+    "safetyStandard": {
+      "organization": "ANSI / CSA / US CPSC / WHO",
+      "standard": "ANSI Z21.1 / CSA 1.1, CPSC Recalls #26-606 & #26-756, WHO 2021 IAQ Guidelines",
+      "citation": "Establishes push-and-turn mechanical knob standards, recall benchmarks for fire/leak hazards, and health-based NO₂ limits."
+    },
+    "applianceSpecs": {
+      "parameter": "Cooktop Accidental-Ignition & Ventilation Protocol",
+      "guideline": "Install locking covers on front knobs with kids/pets, verify serial against CPSC recalls, and run exterior-ducted exhaust on every cook."
+    }
   },
   "wheat-straw-tableware-vs-stainless-steel-kids-plates": {
-      "materialThermal": {
-          "property": "Plant-Fiber Polymer Composite (PP/MF Resin) vs. Monolithic 304/316L Stainless Steel",
-          "threshold": "EU SML: Melamine 2.5 mg/kg, Formaldehyde 15 mg/kg | CoE 2024 Stainless Ni: 0.14 mg/kg",
-          "details": "Composite plates risk resin hydrolysis and microplastic shedding under heat/acid; stainless steel offers zero organic binder migration."
-      },
-      "safetyStandard": {
-          "organization": "European Commission / German BfR / CoE EDQM / FDA",
-          "standard": "Reg (EU) No 10/2011, RASFF 2026.7922 & CoE CM/Res(2020)9 (2024 Ed.)",
-          "citation": "Restricts unauthorized plant-fiber plastic additives and defines specific release limits for metals in food-contact stainless alloys."
-      },
-      "applianceSpecs": {
-          "parameter": "Kids Tableware Microwave & Sanitation Protocol",
-          "guideline": "Use 304/316L stainless for dishwasher sanitizing, avoid microwaving metal or composite plates, and reheat in borosilicate glass."
-      }
+    "materialThermal": {
+      "property": "Plant-Fiber Polymer Composite (PP/MF Resin) vs. Monolithic 304/316L Stainless Steel",
+      "threshold": "EU SML: Melamine 2.5 mg/kg, Formaldehyde 15 mg/kg | CoE 2024 Stainless Ni: 0.14 mg/kg",
+      "details": "Composite plates risk resin hydrolysis and microplastic shedding under heat/acid; stainless steel offers zero organic binder migration."
+    },
+    "safetyStandard": {
+      "organization": "European Commission / German BfR / CoE EDQM / FDA",
+      "standard": "Reg (EU) No 10/2011, RASFF 2026.7922 & CoE CM/Res(2020)9 (2024 Ed.)",
+      "citation": "Restricts unauthorized plant-fiber plastic additives and defines specific release limits for metals in food-contact stainless alloys."
+    },
+    "applianceSpecs": {
+      "parameter": "Kids Tableware Microwave & Sanitation Protocol",
+      "guideline": "Use 304/316L stainless for dishwasher sanitizing, avoid microwaving metal or composite plates, and reheat in borosilicate glass."
+    }
   },
   "copper-water-bottle-vs-stainless-steel-water-bottle": {
-      "materialThermal": {
-          "property": "Bare Unlined Copper (pH ≥ 6.0 Only) vs. Passivated 18/8 (304) Stainless Steel",
-          "threshold": "EPA Copper Action Level: 1.3 mg/L | WHO Guideline: 2.0 mg/L | FDA Copper Cutoff: pH < 6.0",
-          "details": "Low-pH drinks (lemon pH 2–3) oxidize bare copper rapidly; Cr₂O₃ passivation on 304 stainless blocks acid corrosion."
-      },
-      "safetyStandard": {
-          "organization": "US FDA / US EPA / WHO / CoE EDQM",
-          "standard": "FDA Food Code § 4-101.14, EPA Lead & Copper Rule (1.3 mg/L), WHO 2.0 mg/L & CoE CM/Res(2020)9",
-          "citation": "Restricts bare copper with acidic beverages below pH 6.0 and sets health-protective drinking-water copper ceilings."
-      },
-      "applianceSpecs": {
-          "parameter": "Safe Hydration Vessel Usage Protocol",
-          "guideline": "Use 304/316 stainless for acidic, hot, or carbonated drinks; restrict bare copper solely to plain neutral-pH cool water."
-      }
+    "materialThermal": {
+      "property": "Bare Unlined Copper (pH ≥ 6.0 Only) vs. Passivated 18/8 (304) Stainless Steel",
+      "threshold": "EPA Copper Action Level: 1.3 mg/L | WHO Guideline: 2.0 mg/L | FDA Copper Cutoff: pH < 6.0",
+      "details": "Low-pH drinks (lemon pH 2–3) oxidize bare copper rapidly; Cr₂O₃ passivation on 304 stainless blocks acid corrosion."
+    },
+    "safetyStandard": {
+      "organization": "US FDA / US EPA / WHO / CoE EDQM",
+      "standard": "FDA Food Code § 4-101.14, EPA Lead & Copper Rule (1.3 mg/L), WHO 2.0 mg/L & CoE CM/Res(2020)9",
+      "citation": "Restricts bare copper with acidic beverages below pH 6.0 and sets health-protective drinking-water copper ceilings."
+    },
+    "applianceSpecs": {
+      "parameter": "Safe Hydration Vessel Usage Protocol",
+      "guideline": "Use 304/316 stainless for acidic, hot, or carbonated drinks; restrict bare copper solely to plain neutral-pH cool water."
+    }
   },
   "hdpe-vs-hard-maple-commercial-cutting-board": {
-      "materialThermal": {
-          "property": "Non-Porous NSF 51 HDPE (Heat-Sanitizable) vs. Close-Grained Hard Maple (Hand-Care Only)",
-          "threshold": "HDPE Dishwasher Rinse: up to 180°F (82°C) | Hard Maple: Manual wash, zero immersion",
-          "details": "HDPE tolerates commercial thermal and chemical sanitizing but sheds microplastics when deeply grooved; hard maple eliminates plastic shedding yet cracks if dishwashed."
-      },
-      "safetyStandard": {
-          "organization": "US FDA / NSF International",
-          "standard": "NSF/ANSI 2 & 51, FDA Food Code 2022 § 4-101.17 & § 4-501.12",
-          "citation": "Governs food-zone polymer purity, restricts wood to hard close-grained species, and mandates resurfacing or discarding scored boards."
-      },
-      "applianceSpecs": {
-          "parameter": "Dual-Board Prep & Sanitation Protocol",
-          "guideline": "Use color-coded HDPE for raw proteins (dishwasher sanitize) and hard maple for produce/bread (hand-wash, dry upright, oil with food-grade mineral oil)."
-      }
+    "materialThermal": {
+      "property": "Non-Porous NSF 51 HDPE (Heat-Sanitizable) vs. Close-Grained Hard Maple (Hand-Care Only)",
+      "threshold": "HDPE Dishwasher Rinse: up to 180°F (82°C) | Hard Maple: Manual wash, zero immersion",
+      "details": "HDPE tolerates commercial thermal and chemical sanitizing but sheds microplastics when deeply grooved; hard maple eliminates plastic shedding yet cracks if dishwashed."
+    },
+    "safetyStandard": {
+      "organization": "US FDA / NSF International",
+      "standard": "NSF/ANSI 2 & 51, FDA Food Code 2022 § 4-101.17 & § 4-501.12",
+      "citation": "Governs food-zone polymer purity, restricts wood to hard close-grained species, and mandates resurfacing or discarding scored boards."
+    },
+    "applianceSpecs": {
+      "parameter": "Dual-Board Prep & Sanitation Protocol",
+      "guideline": "Use color-coded HDPE for raw proteins (dishwasher sanitize) and hard maple for produce/bread (hand-wash, dry upright, oil with food-grade mineral oil)."
+    }
   },
   "commercial-high-temp-vs-chemical-sanitizing-dishwasher": {
-      "materialThermal": {
-          "property": "180°F Manifold / ≥160°F Surface Thermal Rinse vs. ≥120°F Chlorine (50–100 ppm)",
-          "threshold": "High-Temp Surface: ≥160°F (71°C) | Low-Temp Chlorine: 50–100 ppm free Cl₂",
-          "details": "Both achieve 5-log sanitization when calibrated; high-temp eliminates bleach residue while low-temp reduces steam and energy load."
-      },
-      "safetyStandard": {
-          "organization": "NSF International / US FDA",
-          "standard": "NSF/ANSI 3 & FDA Food Code 2022 § 4-703.11(B), § 4-501.114, § 4-501.116",
-          "citation": "Establishes mechanical warewashing surface temperatures, sanitizer concentration bands, and mandatory daily test-strip verification."
-      },
-      "applianceSpecs": {
-          "parameter": "Warewashing Verification & Material Exclusion",
-          "guideline": "Verify with 160°F thermal labels or ppm test strips every shift; strictly exclude cast iron, carbon steel, hardwood, and reactive unlined aluminum."
-      }
+    "materialThermal": {
+      "property": "180°F Manifold / ≥160°F Surface Thermal Rinse vs. ≥120°F Chlorine (50–100 ppm)",
+      "threshold": "High-Temp Surface: ≥160°F (71°C) | Low-Temp Chlorine: 50–100 ppm free Cl₂",
+      "details": "Both achieve 5-log sanitization when calibrated; high-temp eliminates bleach residue while low-temp reduces steam and energy load."
+    },
+    "safetyStandard": {
+      "organization": "NSF International / US FDA",
+      "standard": "NSF/ANSI 3 & FDA Food Code 2022 § 4-703.11(B), § 4-501.114, § 4-501.116",
+      "citation": "Establishes mechanical warewashing surface temperatures, sanitizer concentration bands, and mandatory daily test-strip verification."
+    },
+    "applianceSpecs": {
+      "parameter": "Warewashing Verification & Material Exclusion",
+      "guideline": "Verify with 160°F thermal labels or ppm test strips every shift; strictly exclude cast iron, carbon steel, hardwood, and reactive unlined aluminum."
+    }
   },
   "polycarbonate-vs-stainless-steel-hotel-pan": {
-      "materialThermal": {
-          "property": "BPA-Based #7 Polycarbonate (-40°F to 210°F Max) vs. 18-8 / 304 Stainless Steel (500°F+)",
-          "threshold": "PC Hydrolysis / Crazing: >180°F wash or steam | 304 Stainless: ≥16% Cr, NSF 51 compliant",
-          "details": "Stainless steel conducts heat rapidly for blast chilling and eliminates BPA/microplastic migration under hot, fatty, or acidic foods."
-      },
-      "safetyStandard": {
-          "organization": "NSF International / European Commission / US FDA",
-          "standard": "NSF/ANSI 2 & 51, Reg. (EU) 2024/3190 & (EU) 2026/250, FDA 21 CFR § 177.1580",
-          "citation": "Mandates BPA elimination in EU food-contact plastics and ≥16% Cr corrosion-resistant alloys with ≥1/4 in. cleanable corner radii."
-      },
-      "applianceSpecs": {
-          "parameter": "Hot-Hold & Blast-Chill Pan Standard",
-          "guideline": "Mandate 304 stainless hotel pans for hot holding, ovens, acidic sauces, and rapid cooling; discard crazed or cloudy #7 PC pans immediately."
-      }
+    "materialThermal": {
+      "property": "BPA-Based #7 Polycarbonate (-40°F to 210°F Max) vs. 18-8 / 304 Stainless Steel (500°F+)",
+      "threshold": "PC Hydrolysis / Crazing: >180°F wash or steam | 304 Stainless: ≥16% Cr, NSF 51 compliant",
+      "details": "Stainless steel conducts heat rapidly for blast chilling and eliminates BPA/microplastic migration under hot, fatty, or acidic foods."
+    },
+    "safetyStandard": {
+      "organization": "NSF International / European Commission / US FDA",
+      "standard": "NSF/ANSI 2 & 51, Reg. (EU) 2024/3190 & (EU) 2026/250, FDA 21 CFR § 177.1580",
+      "citation": "Mandates BPA elimination in EU food-contact plastics and ≥16% Cr corrosion-resistant alloys with ≥1/4 in. cleanable corner radii."
+    },
+    "applianceSpecs": {
+      "parameter": "Hot-Hold & Blast-Chill Pan Standard",
+      "guideline": "Mandate 304 stainless hotel pans for hot holding, ovens, acidic sauces, and rapid cooling; discard crazed or cloudy #7 PC pans immediately."
+    }
   },
   "nitrile-vs-vinyl-food-handling-gloves": {
-      "materialThermal": {
-          "property": "Plasticizer-Free Acrylonitrile-Butadiene Nitrile vs. 30–40%+ Plasticized PVC Vinyl",
-          "threshold": "Vinyl Fatty Contact: High DEHP/DINP migration | Nitrile: Negligible plasticizer leaching",
-          "details": "Nitrile provides intrinsic elasticity and oil resistance without unbound ortho-phthalates; vinyl readily sheds plasticizers into fatty foods and tears under stress."
-      },
-      "safetyStandard": {
-          "organization": "US FDA / European Commission",
-          "standard": "FDA 21 CFR § 177.2600, FDA Food Code § 2-301.16 & Reg. (EU) No 10/2011",
-          "citation": "Regulates food-contact elastomers, prohibits bare-hand contact with RTE foods, and sets fatty-simulant phthalate SML thresholds."
-      },
-      "applianceSpecs": {
-          "parameter": "Safe Single-Use Glove Selection Protocol",
-          "guideline": "Mandate powder-free food-grade nitrile for oily, acidic, or raw protein tasks; wash hands before donning and change gloves after every task switch."
-      }
+    "materialThermal": {
+      "property": "Plasticizer-Free Acrylonitrile-Butadiene Nitrile vs. 30–40%+ Plasticized PVC Vinyl",
+      "threshold": "Vinyl Fatty Contact: High DEHP/DINP migration | Nitrile: Negligible plasticizer leaching",
+      "details": "Nitrile provides intrinsic elasticity and oil resistance without unbound ortho-phthalates; vinyl readily sheds plasticizers into fatty foods and tears under stress."
+    },
+    "safetyStandard": {
+      "organization": "US FDA / European Commission",
+      "standard": "FDA 21 CFR § 177.2600, FDA Food Code § 2-301.16 & Reg. (EU) No 10/2011",
+      "citation": "Regulates food-contact elastomers, prohibits bare-hand contact with RTE foods, and sets fatty-simulant phthalate SML thresholds."
+    },
+    "applianceSpecs": {
+      "parameter": "Safe Single-Use Glove Selection Protocol",
+      "guideline": "Mandate powder-free food-grade nitrile for oily, acidic, or raw protein tasks; wash hands before donning and change gloves after every task switch."
+    }
   },
   "nylon-slotted-turner-vs-stainless-steel-turner": {
-      "materialThermal": {
-          "property": "Polyamide PA66 Nylon (~200–218°C max) vs. 304 Stainless Steel (>538°C+)",
-          "threshold": "EU PAA / MDA SML: ≤0.01 mg/kg (ND) | Nylon Softening: ~200°C | Steel: Zero organic melt",
-          "details": "Hot frying oils and pan rims degrade nylon, accelerating PAA/MDA release and microplastic fragmentation; 304 stainless steel eliminates thermal chemical leaching."
-      },
-      "safetyStandard": {
-          "organization": "European Commission / EU RASFF / CoE EDQM",
-          "standard": "Reg. (EU) No 10/2011, EU RASFF Alert 2026.10256 (MDA) & CoE CM/Res(2020)9",
-          "citation": "Enforces 0.01 mg/kg non-detectable PAA thresholds on nylon kitchenware and defines metal release limits for 304/316L stainless utensils."
-      },
-      "applianceSpecs": {
-          "parameter": "Cookware-Matched Turner Selection Protocol",
-          "guideline": "Use 304 stainless on cast iron/carbon/steel pans; use BfR XV platinum silicone or solid hardwood on coated nonstick; discard melted nylon immediately."
-      }
+    "materialThermal": {
+      "property": "Polyamide PA66 Nylon (~200–218°C max) vs. 304 Stainless Steel (>538°C+)",
+      "threshold": "EU PAA / MDA SML: ≤0.01 mg/kg (ND) | Nylon Softening: ~200°C | Steel: Zero organic melt",
+      "details": "Hot frying oils and pan rims degrade nylon, accelerating PAA/MDA release and microplastic fragmentation; 304 stainless steel eliminates thermal chemical leaching."
+    },
+    "safetyStandard": {
+      "organization": "European Commission / EU RASFF / CoE EDQM",
+      "standard": "Reg. (EU) No 10/2011, EU RASFF Alert 2026.10256 (MDA) & CoE CM/Res(2020)9",
+      "citation": "Enforces 0.01 mg/kg non-detectable PAA thresholds on nylon kitchenware and defines metal release limits for 304/316L stainless utensils."
+    },
+    "applianceSpecs": {
+      "parameter": "Cookware-Matched Turner Selection Protocol",
+      "guideline": "Use 304 stainless on cast iron/carbon/steel pans; use BfR XV platinum silicone or solid hardwood on coated nonstick; discard melted nylon immediately."
+    }
   },
   "commercial-rinse-aid-vs-plain-hot-water-rinse": {
-      "materialThermal": {
-          "property": "Alcohol Ethoxylate Surfactant Carryover vs. Pure 180°F (82°C) Thermal Final Rinse",
-          "threshold": "In-Vitro Organoid TEER Disruption: ~1:20,000–1:40,000 | NSF 3 Surface Temp: ≥160°F (71°C)",
-          "details": "Rapid 60–90 s commercial cycles leave trace non-ionic surfactants when dosing pumps drift; plain hot-water final rinsing eliminates surfactant film while achieving 5-log thermal sanitization."
-      },
-      "safetyStandard": {
-          "organization": "JACI / NSF International / US FDA / EU",
-          "standard": "Ogulur et al. (2023, PMID: 36464527), NSF/ANSI 3, FDA 21 CFR § 178.1010 & EC 648/2004",
-          "citation": "Establishes epithelial barrier disruption dilutions for alcohol ethoxylates alongside commercial warewashing sanitation temperature standards."
-      },
-      "applianceSpecs": {
-          "parameter": "Low-Residue Dishwashing Protocol",
-          "guideline": "Use plain hot-water final rinsing for baby gear, silicone, and home plates; in commercial machines calibrate injectors to minimum OEM dose with softened water."
-      }
+    "materialThermal": {
+      "property": "Alcohol Ethoxylate Surfactant Carryover vs. Pure 180°F (82°C) Thermal Final Rinse",
+      "threshold": "In-Vitro Organoid TEER Disruption: ~1:20,000–1:40,000 | NSF 3 Surface Temp: ≥160°F (71°C)",
+      "details": "Rapid 60–90 s commercial cycles leave trace non-ionic surfactants when dosing pumps drift; plain hot-water final rinsing eliminates surfactant film while achieving 5-log thermal sanitization."
+    },
+    "safetyStandard": {
+      "organization": "JACI / NSF International / US FDA / EU",
+      "standard": "Ogulur et al. (2023, PMID: 36464527), NSF/ANSI 3, FDA 21 CFR § 178.1010 & EC 648/2004",
+      "citation": "Establishes epithelial barrier disruption dilutions for alcohol ethoxylates alongside commercial warewashing sanitation temperature standards."
+    },
+    "applianceSpecs": {
+      "parameter": "Low-Residue Dishwashing Protocol",
+      "guideline": "Use plain hot-water final rinsing for baby gear, silicone, and home plates; in commercial machines calibrate injectors to minimum OEM dose with softened water."
+    }
   },
   "bone-china-vs-porcelain-dinnerware-lead-cadmium": {
-      "materialThermal": {
-          "property": "Bone China (~1,250–1,280°C, Bone Ash) vs. Hard-Paste Porcelain (~1,300–1,400°C)",
-          "threshold": "FDA CPG 7117.07/06: Cups/Mugs 0.5 µg/mL Pb/Cd | EU 84/500/EEC Cat 1: 0.8/0.07 mg/dm²",
-          "details": "Heavy-metal migration originates primarily from low-fire decorative overglaze pigments (700–850°C) and rim enamels rather than plain white vitrified bodies."
-      },
-      "safetyStandard": {
-          "organization": "US FDA / European Commission / EU RASFF",
-          "standard": "FDA CPG 7117.06 & 7117.07 (ASTM C738/C927), Dir. 84/500/EEC & 2005/31/EC, RASFF 2026.6316/4680",
-          "citation": "Defines acetic-acid migration action limits for ceramic flatware, hollowware, mugs, and 20 mm drinking rims."
-      },
-      "applianceSpecs": {
-          "parameter": "Low-Lead Dinnerware Selection Rule",
-          "guideline": "Select plain, undecorated white porcelain/bone china with current ASTM C738/Prop 65 testing; exclude metallic-trimmed or crazed vintage pieces from microwaves and acidic foods."
-      }
+    "materialThermal": {
+      "property": "Bone China (~1,250–1,280°C, Bone Ash) vs. Hard-Paste Porcelain (~1,300–1,400°C)",
+      "threshold": "FDA CPG 7117.07/06: Cups/Mugs 0.5 µg/mL Pb/Cd | EU 84/500/EEC Cat 1: 0.8/0.07 mg/dm²",
+      "details": "Heavy-metal migration originates primarily from low-fire decorative overglaze pigments (700–850°C) and rim enamels rather than plain white vitrified bodies."
+    },
+    "safetyStandard": {
+      "organization": "US FDA / European Commission / EU RASFF",
+      "standard": "FDA CPG 7117.06 & 7117.07 (ASTM C738/C927), Dir. 84/500/EEC & 2005/31/EC, RASFF 2026.6316/4680",
+      "citation": "Defines acetic-acid migration action limits for ceramic flatware, hollowware, mugs, and 20 mm drinking rims."
+    },
+    "applianceSpecs": {
+      "parameter": "Low-Lead Dinnerware Selection Rule",
+      "guideline": "Select plain, undecorated white porcelain/bone china with current ASTM C738/Prop 65 testing; exclude metallic-trimmed or crazed vintage pieces from microwaves and acidic foods."
+    }
   },
   "hard-anodized-vs-bare-aluminum-cookware": {
-      "materialThermal": {
-          "property": "Sealed Hard-Anodized Al₂O₃ Layer vs. Thin Native Bare Aluminum Oxide (~2–5 nm)",
-          "threshold": "Acidic Al³⁺ Leaching Reduction: ~95%–97% lower | Nonstick Limit (if coated): ≤260°C (500°F)",
-          "details": "Organic acids and chlorides break down bare aluminum’s native film rapidly, whereas electrochemical hard-anodization stabilizes the surface unless deeply scratched or alkaline-etched."
-      },
-      "safetyStandard": {
-          "organization": "US FDA / EFSA / Published Food Chemistry",
-          "standard": "FDA Food Code § 4-101.11, EFSA TWI 1 mg Al/kg bw/week & Dec 2025 FDA Saucepan Lead Recall",
-          "citation": "Benchmarks reactive food-contact aluminum leaching limits and highlights alloy-impurity lead risks in uncertified cookware."
-      },
-      "applianceSpecs": {
-          "parameter": "Cookware Care & Acidic-Cooking Protocol",
-          "guideline": "Hand-wash only with neutral dish soap; avoid long acidic simmers in bare aluminum and verify whether hard-anodized interiors contain PTFE before high-heat searing."
-      }
+    "materialThermal": {
+      "property": "Sealed Hard-Anodized Al₂O₃ Layer vs. Thin Native Bare Aluminum Oxide (~2–5 nm)",
+      "threshold": "Acidic Al³⁺ Leaching Reduction: ~95%–97% lower | Nonstick Limit (if coated): ≤260°C (500°F)",
+      "details": "Organic acids and chlorides break down bare aluminum’s native film rapidly, whereas electrochemical hard-anodization stabilizes the surface unless deeply scratched or alkaline-etched."
+    },
+    "safetyStandard": {
+      "organization": "US FDA / EFSA / Published Food Chemistry",
+      "standard": "FDA Food Code § 4-101.11, EFSA TWI 1 mg Al/kg bw/week & Dec 2025 FDA Saucepan Lead Recall",
+      "citation": "Benchmarks reactive food-contact aluminum leaching limits and highlights alloy-impurity lead risks in uncertified cookware."
+    },
+    "applianceSpecs": {
+      "parameter": "Cookware Care & Acidic-Cooking Protocol",
+      "guideline": "Hand-wash only with neutral dish soap; avoid long acidic simmers in bare aluminum and verify whether hard-anodized interiors contain PTFE before high-heat searing."
+    }
   },
   "cotton-dish-towel-vs-paper-towels-sanitation": {
-      "materialThermal": {
-          "property": "Multi-Use Damp Cotton Fiber Matrix vs. Single-Use Disposable Cellulose",
-          "threshold": "Laundry Thermal Kill Target: ≥60°C (140°F) | Positive Domestic Towels: 49% (n=100)",
-          "details": "Moisture retention and multi-task wiping convert cotton towels into cross-contamination vectors, whereas disposable sheets eliminate microbial carryover for raw-protein cleanup."
-      },
-      "safetyStandard": {
-          "organization": "ASM Microbe (2018) / USDA FSIS",
-          "standard": "Biranjia-Hurdoyal & Moodelly (2018) & USDA Cross-Contamination Guidelines",
-          "citation": "Quantifies household towel coliform, Enterococcus, and S. aureus prevalence linked to dampness and non-vegetarian prep."
-      },
-      "applianceSpecs": {
-          "parameter": "Dual-Zone Kitchen Towel Sanitation Protocol",
-          "guideline": "Dedicate disposable paper towels to raw meat/eggs/allergens; separate hand vs. dish cotton towels, hang fully dry, swap every 24–48 h, and launder at ≥60°C."
-      }
+    "materialThermal": {
+      "property": "Multi-Use Damp Cotton Fiber Matrix vs. Single-Use Disposable Cellulose",
+      "threshold": "Laundry Thermal Kill Target: ≥60°C (140°F) | Positive Domestic Towels: 49% (n=100)",
+      "details": "Moisture retention and multi-task wiping convert cotton towels into cross-contamination vectors, whereas disposable sheets eliminate microbial carryover for raw-protein cleanup."
+    },
+    "safetyStandard": {
+      "organization": "ASM Microbe (2018) / USDA FSIS",
+      "standard": "Biranjia-Hurdoyal & Moodelly (2018) & USDA Cross-Contamination Guidelines",
+      "citation": "Quantifies household towel coliform, Enterococcus, and S. aureus prevalence linked to dampness and non-vegetarian prep."
+    },
+    "applianceSpecs": {
+      "parameter": "Dual-Zone Kitchen Towel Sanitation Protocol",
+      "guideline": "Dedicate disposable paper towels to raw meat/eggs/allergens; separate hand vs. dish cotton towels, hang fully dry, swap every 24–48 h, and launder at ≥60°C."
+    }
   },
   "freezer-paper-vs-parchment-paper-meat-freezing": {
-      "materialThermal": {
-          "property": "One-Sided PE-Coated Kraft Vapor Barrier vs. Silicone-Coated Breathable Parchment",
-          "threshold": "Freezer Target: ≤0°F (-18°C) | PE Melt Risk: ~220°F–240°F | Parchment Max: ~420°F–450°F",
-          "details": "Continuous polyethylene suppresses ice sublimation and lipid oxidation across 6–12 months; breathable parchment cannot prevent freezer burn when used as a standalone outer wrap."
-      },
-      "safetyStandard": {
-          "organization": "USDA FSIS / US FDA",
-          "standard": "USDA FSIS Freezing & Food Safety Guidance, FDA 21 CFR § 176.170",
-          "citation": "Distinguishes moisture-vapor-barrier freezer wraps from heat-resistant silicone baking papers for safe cold storage."
-      },
-      "applianceSpecs": {
-          "parameter": "Optimal Meat Freezing Stack Protocol",
-          "guideline": "Place parchment squares between patties for non-stick separation, then seal tightly in shiny-side-in PE freezer paper or heavy-duty freezer bags at ≤0°F."
-      }
+    "materialThermal": {
+      "property": "One-Sided PE-Coated Kraft Vapor Barrier vs. Silicone-Coated Breathable Parchment",
+      "threshold": "Freezer Target: ≤0°F (-18°C) | PE Melt Risk: ~220°F–240°F | Parchment Max: ~420°F–450°F",
+      "details": "Continuous polyethylene suppresses ice sublimation and lipid oxidation across 6–12 months; breathable parchment cannot prevent freezer burn when used as a standalone outer wrap."
+    },
+    "safetyStandard": {
+      "organization": "USDA FSIS / US FDA",
+      "standard": "USDA FSIS Freezing & Food Safety Guidance, FDA 21 CFR § 176.170",
+      "citation": "Distinguishes moisture-vapor-barrier freezer wraps from heat-resistant silicone baking papers for safe cold storage."
+    },
+    "applianceSpecs": {
+      "parameter": "Optimal Meat Freezing Stack Protocol",
+      "guideline": "Place parchment squares between patties for non-stick separation, then seal tightly in shiny-side-in PE freezer paper or heavy-duty freezer bags at ≤0°F."
+    }
   },
   "phosphoric-acid-vs-citric-acid-dishwasher-descaling": {
-      "materialThermal": {
-          "property": "Inhibited Phosphoric Acid (H₃PO₄) vs. Food-Grade Citric Acid (C₆H₈O₇)",
-          "threshold": "Safe Delime Bath: 50°C–55°C (122°F–131°F) | OSHA TWA: 1.0 mg/m³ | NIOSH STEL: 3.0 mg/m³",
-          "details": "Heater-OFF temperature control suppresses mist volatility and limits CO₂ cavitation spikes; citric acid chelates light scale safely in residential stainless tubs."
-      },
-      "safetyStandard": {
-          "organization": "OSHA / NIOSH / US FDA / NSF",
-          "standard": "OSHA 29 CFR 1910.1000 Table Z-1, NIOSH REL/STEL, FDA 21 CFR § 184.1033 & NSF/ANSI 3",
-          "citation": "Separates regulated commercial phosphoric acid deliming limits from GRAS citric acid descaling for residential appliances."
-      },
-      "applianceSpecs": {
-          "parameter": "Safe Warewasher Deliming & Flush Protocol",
-          "guideline": "Verify detergent/chlorine reservoirs disconnected, shut heaters OFF (≤55°C), run exhaust ventilation, then flush twice to neutral pH before dishware enters."
-      }
+    "materialThermal": {
+      "property": "Inhibited Phosphoric Acid (H₃PO₄) vs. Food-Grade Citric Acid (C₆H₈O₇)",
+      "threshold": "Safe Delime Bath: 50°C–55°C (122°F–131°F) | OSHA TWA: 1.0 mg/m³ | NIOSH STEL: 3.0 mg/m³",
+      "details": "Heater-OFF temperature control suppresses mist volatility and limits CO₂ cavitation spikes; citric acid chelates light scale safely in residential stainless tubs."
+    },
+    "safetyStandard": {
+      "organization": "OSHA / NIOSH / US FDA / NSF",
+      "standard": "OSHA 29 CFR 1910.1000 Table Z-1, NIOSH REL/STEL, FDA 21 CFR § 184.1033 & NSF/ANSI 3",
+      "citation": "Separates regulated commercial phosphoric acid deliming limits from GRAS citric acid descaling for residential appliances."
+    },
+    "applianceSpecs": {
+      "parameter": "Safe Warewasher Deliming & Flush Protocol",
+      "guideline": "Verify detergent/chlorine reservoirs disconnected, shut heaters OFF (≤55°C), run exhaust ventilation, then flush twice to neutral pH before dishware enters."
+    }
   },
   "304-stainless-vs-aluminum-serving-utensils": {
-      "materialThermal": {
-          "property": "Passivated 304 (18/8) Cr₂O₃ Stainless Steel vs. Bare/Plated Aluminum Alloy",
-          "threshold": "EDQM 2024 SRLs: Al ≤5.0 mg/kg · Ni ≤0.14 mg/kg · Cr(III) ≤1.0 mg/kg · Mn ≤0.55 mg/kg",
-          "details": "Hot acidic foods (pH < 4.5) and chlorides strip aluminum oxide rapidly; verified 304/316 steel maintains inertness across dishwasher sanitize cycles."
-      },
-      "safetyStandard": {
-          "organization": "EDQM / Council of Europe / EU RASFF / EFSA",
-          "standard": "EDQM 2nd Ed. (2024), CoE CM/Res(2020)9, EU RASFF 2026.7016 & EFSA Al TWI (1 mg/kg bw/wk)",
-          "citation": "Benchmarks triple-contact metal release thresholds after Slovakia/Germany serving spoon recalls for aluminium and nickel migration."
-      },
-      "applianceSpecs": {
-          "parameter": "Safe Serving Utensil Selection Protocol",
-          "guideline": "Use stamped one-piece 304/316 stainless (or 18/0 for nickel allergy) for hot acidic food; restrict aluminum scoops strictly to dry cold pantry staples."
-      }
+    "materialThermal": {
+      "property": "Passivated 304 (18/8) Cr₂O₃ Stainless Steel vs. Bare/Plated Aluminum Alloy",
+      "threshold": "EDQM 2024 SRLs: Al ≤5.0 mg/kg · Ni ≤0.14 mg/kg · Cr(III) ≤1.0 mg/kg · Mn ≤0.55 mg/kg",
+      "details": "Hot acidic foods (pH < 4.5) and chlorides strip aluminum oxide rapidly; verified 304/316 steel maintains inertness across dishwasher sanitize cycles."
+    },
+    "safetyStandard": {
+      "organization": "EDQM / Council of Europe / EU RASFF / EFSA",
+      "standard": "EDQM 2nd Ed. (2024), CoE CM/Res(2020)9, EU RASFF 2026.7016 & EFSA Al TWI (1 mg/kg bw/wk)",
+      "citation": "Benchmarks triple-contact metal release thresholds after Slovakia/Germany serving spoon recalls for aluminium and nickel migration."
+    },
+    "applianceSpecs": {
+      "parameter": "Safe Serving Utensil Selection Protocol",
+      "guideline": "Use stamped one-piece 304/316 stainless (or 18/0 for nickel allergy) for hot acidic food; restrict aluminum scoops strictly to dry cold pantry staples."
+    }
   },
   "borosilicate-glass-vs-glazed-ceramic-baking-dish": {
-      "materialThermal": {
-          "property": "ISO 3585 Type 3.3 Borosilicate Glass vs. Glazed Ceramic/Earthenware",
-          "threshold": "Type 3.3 ΔT: ~150°C–160°C | EU 84/500 Cat. 3: Pb 1.5 mg/L, Cd 0.1 mg/L",
-          "details": "Uncoated borosilicate glass eliminates glaze crazing and flux migration; sustained 180°C–220°C acidic roasting intensifies metal diffusion from defective ceramic glazes."
-      },
-      "safetyStandard": {
-          "organization": "ISO / European Commission / US FDA / EU RASFF",
-          "standard": "ISO 3585, Dir. 84/500/EEC & 2005/31/EC, Reg. (EC) 1935/2004 Art. 3, RASFF 2026.6556 & FDA CPG 7117.06/07",
-          "citation": "Contrasts inert silicate baking glass against multi-metal ceramic bakeware migration risks documented in July 2026."
-      },
-      "applianceSpecs": {
-          "parameter": "Safe Oven Roasting & Storage Rule",
-          "guideline": "Bake acidic dishes in uncoated Type 3.3 borosilicate or DoC-certified uncrazed ceramic; cool on dry wood trivets and retire crazed stoneware from hot food."
-      }
+    "materialThermal": {
+      "property": "ISO 3585 Type 3.3 Borosilicate Glass vs. Glazed Ceramic/Earthenware",
+      "threshold": "Type 3.3 ΔT: ~150°C–160°C | EU 84/500 Cat. 3: Pb 1.5 mg/L, Cd 0.1 mg/L",
+      "details": "Uncoated borosilicate glass eliminates glaze crazing and flux migration; sustained 180°C–220°C acidic roasting intensifies metal diffusion from defective ceramic glazes."
+    },
+    "safetyStandard": {
+      "organization": "ISO / European Commission / US FDA / EU RASFF",
+      "standard": "ISO 3585, Dir. 84/500/EEC & 2005/31/EC, Reg. (EC) 1935/2004 Art. 3, RASFF 2026.6556 & FDA CPG 7117.06/07",
+      "citation": "Contrasts inert silicate baking glass against multi-metal ceramic bakeware migration risks documented in July 2026."
+    },
+    "applianceSpecs": {
+      "parameter": "Safe Oven Roasting & Storage Rule",
+      "guideline": "Bake acidic dishes in uncoated Type 3.3 borosilicate or DoC-certified uncrazed ceramic; cool on dry wood trivets and retire crazed stoneware from hot food."
+    }
   },
   "disposable-aluminum-bbq-plate-vs-304-stainless-grill-tray": {
-      "materialThermal": {
-          "property": "Heavy-Gauge 304 Stainless Steel Tray vs. Thin Bare Aluminum Foil Pan",
-          "threshold": "EDQM 2024 Al SRL: ≤5.0 mg/kg | EFSA TWI: 1 mg/kg bw/wk | Al Melt: ~660°C",
-          "details": "Acidic marinades and NaCl strip thin aluminum oxide rapidly at 200°C–260°C grilling temperatures; stainless 304 remains inert and rigid."
-      },
-      "safetyStandard": {
-          "organization": "EDQM / CoE / EFSA / EU RASFF",
-          "standard": "EU RASFF 2026.3907, EDQM 2nd Ed. (2024) CM/Res(2020)9 & EFSA Al TWI (2008)",
-          "citation": "Documented multi-country European aluminum migration alert across disposable barbecue trays."
-      },
-      "applianceSpecs": {
-          "parameter": "Acid-Safe Outdoor Grilling Protocol",
-          "guideline": "Grill acidic/marinated proteins on perforated 304 stainless trays; use foil pans only below grates as non-food drip catchers."
-      }
+    "materialThermal": {
+      "property": "Heavy-Gauge 304 Stainless Steel Tray vs. Thin Bare Aluminum Foil Pan",
+      "threshold": "EDQM 2024 Al SRL: ≤5.0 mg/kg | EFSA TWI: 1 mg/kg bw/wk | Al Melt: ~660°C",
+      "details": "Acidic marinades and NaCl strip thin aluminum oxide rapidly at 200°C–260°C grilling temperatures; stainless 304 remains inert and rigid."
+    },
+    "safetyStandard": {
+      "organization": "EDQM / CoE / EFSA / EU RASFF",
+      "standard": "EU RASFF 2026.3907, EDQM 2nd Ed. (2024) CM/Res(2020)9 & EFSA Al TWI (2008)",
+      "citation": "Documented multi-country European aluminum migration alert across disposable barbecue trays."
+    },
+    "applianceSpecs": {
+      "parameter": "Acid-Safe Outdoor Grilling Protocol",
+      "guideline": "Grill acidic/marinated proteins on perforated 304 stainless trays; use foil pans only below grates as non-food drip catchers."
+    }
   },
   "silicone-induction-mat-vs-bare-glass-cooktop": {
-      "materialThermal": {
-          "property": "Silicone + Fiberglass Core Induction Mat vs. Bare Glass-Ceramic (SCHOTT/EuroKera)",
-          "threshold": "Mat Max: ~230°C–250°C (450°F–480°F) | Bare Glass Thermal Gradient: ~700°C",
-          "details": "Non-magnetic silicone permits induction coupling for wet cooking yet creates thermistor sensor lag and melts rapidly under empty or searing pans."
-      },
-      "safetyStandard": {
-          "organization": "UL / IEC / Cooktop OEMs",
-          "standard": "UL 858, IEC 60335-2-6 & Manufacturer Glass-Ceramic Operating Manuals",
-          "citation": "Highlights strict induction-only compatibility, thermal-sensor feedback limits, and prohibitions on radiant electric glass."
-      },
-      "applianceSpecs": {
-          "parameter": "Safe Induction Glass Protection Protocol",
-          "guideline": "Use mats solely for low-medium wet induction cooking (≤230°C); lift (never slide) dry clean pots on bare glass for searing, Boost, or warranty compliance."
-      }
+    "materialThermal": {
+      "property": "Silicone + Fiberglass Core Induction Mat vs. Bare Glass-Ceramic (SCHOTT/EuroKera)",
+      "threshold": "Mat Max: ~230°C–250°C (450°F–480°F) | Bare Glass Thermal Gradient: ~700°C",
+      "details": "Non-magnetic silicone permits induction coupling for wet cooking yet creates thermistor sensor lag and melts rapidly under empty or searing pans."
+    },
+    "safetyStandard": {
+      "organization": "UL / IEC / Cooktop OEMs",
+      "standard": "UL 858, IEC 60335-2-6 & Manufacturer Glass-Ceramic Operating Manuals",
+      "citation": "Highlights strict induction-only compatibility, thermal-sensor feedback limits, and prohibitions on radiant electric glass."
+    },
+    "applianceSpecs": {
+      "parameter": "Safe Induction Glass Protection Protocol",
+      "guideline": "Use mats solely for low-medium wet induction cooking (≤230°C); lift (never slide) dry clean pots on bare glass for searing, Boost, or warranty compliance."
+    }
   },
   "infrared-charbroiler-vs-radiant-gas-charbroiler-pah": {
-      "materialThermal": {
-          "property": "Infrared Ceramic/Mesh Emitter vs. Gas Radiant/Lava-Rock Charbroiler",
-          "threshold": "EU 2023/915 Grilled Meat: ≤5.0 µg/kg BaP, ≤30.0 µg/kg PAH4 | Smoked: 2.0 / 12.0 µg/kg",
-          "details": "Infrared systems reduce direct fat-on-flame flare-ups yet still require lipid management and clean emitter shields to limit IARC Group 1 BaP aerosols."
-      },
-      "safetyStandard": {
-          "organization": "IARC / EU / OSHA / NIOSH / NFPA",
-          "standard": "Reg. (EU) 2023/915, OSHA 29 CFR 1910.1000 Table Z-1, NIOSH REL & NFPA 96 / UL 710",
-          "citation": "Benchmarks occupational coal-tar-pitch-volatile equivalents (0.10 mg/m³ NIOSH REL; 0.20 mg/m³ OSHA PEL) and commercial grease exhaust controls."
-      },
-      "applianceSpecs": {
-          "parameter": "Commercial Charbroiler Smoke & PAH Protocol",
-          "guideline": "Operate Type I NFPA 96 exhaust with UL 1046 stainless baffles, trim excess fat, never spray water on flare-ups, and replace grease-soaked lava rocks."
-      }
+    "materialThermal": {
+      "property": "Infrared Ceramic/Mesh Emitter vs. Gas Radiant/Lava-Rock Charbroiler",
+      "threshold": "EU 2023/915 Grilled Meat: ≤5.0 µg/kg BaP, ≤30.0 µg/kg PAH4 | Smoked: 2.0 / 12.0 µg/kg",
+      "details": "Infrared systems reduce direct fat-on-flame flare-ups yet still require lipid management and clean emitter shields to limit IARC Group 1 BaP aerosols."
+    },
+    "safetyStandard": {
+      "organization": "IARC / EU / OSHA / NIOSH / NFPA",
+      "standard": "Reg. (EU) 2023/915, OSHA 29 CFR 1910.1000 Table Z-1, NIOSH REL & NFPA 96 / UL 710",
+      "citation": "Benchmarks occupational coal-tar-pitch-volatile equivalents (0.10 mg/m³ NIOSH REL; 0.20 mg/m³ OSHA PEL) and commercial grease exhaust controls."
+    },
+    "applianceSpecs": {
+      "parameter": "Commercial Charbroiler Smoke & PAH Protocol",
+      "guideline": "Operate Type I NFPA 96 exhaust with UL 1046 stainless baffles, trim excess fat, never spray water on flare-ups, and replace grease-soaked lava rocks."
+    }
   },
   "bristle-free-helix-grill-brush-vs-nylon-grill-brush": {
-      "materialThermal": {
-          "property": "Continuous 316L Stainless Helix Coil vs. PA6 / PA66 Nylon Bristles",
-          "threshold": "Nylon Melt: ~175°C–220°C (PA6) / ~260°C (PA66) | 316L Safe: >500°C",
-          "details": "Eliminates loose wire-bristle detachment while separating hot-grate stainless cleaning from strictly cold-grate (<90°C) nylon polymer brushing."
-      },
-      "safetyStandard": {
-          "organization": "US CPSC",
-          "standard": "CPSC Recalls #26-339 (Nexgrill, ~10.2M), #26-601 & #26-717 (Cuisinart, ~3.6M)",
-          "citation": "2026 federal recall actions targeting wire-bristle grill brush detachment and GI perforation injuries."
-      },
-      "applianceSpecs": {
-          "parameter": "Safe Grill Grate Cleaning Protocol",
-          "guideline": "Use welded bristle-free stainless coils or wood scrapers for warm grates; reserve bright nylon brushes strictly for completely cold grates and inspect before cooking."
-      }
+    "materialThermal": {
+      "property": "Continuous 316L Stainless Helix Coil vs. PA6 / PA66 Nylon Bristles",
+      "threshold": "Nylon Melt: ~175°C–220°C (PA6) / ~260°C (PA66) | 316L Safe: >500°C",
+      "details": "Eliminates loose wire-bristle detachment while separating hot-grate stainless cleaning from strictly cold-grate (<90°C) nylon polymer brushing."
+    },
+    "safetyStandard": {
+      "organization": "US CPSC",
+      "standard": "CPSC Recalls #26-339 (Nexgrill, ~10.2M), #26-601 & #26-717 (Cuisinart, ~3.6M)",
+      "citation": "2026 federal recall actions targeting wire-bristle grill brush detachment and GI perforation injuries."
+    },
+    "applianceSpecs": {
+      "parameter": "Safe Grill Grate Cleaning Protocol",
+      "guideline": "Use welded bristle-free stainless coils or wood scrapers for warm grates; reserve bright nylon brushes strictly for completely cold grates and inspect before cooking."
+    }
   },
   "stainless-baffle-filter-vs-aluminum-mesh-range-hood-filter": {
-      "materialThermal": {
-          "property": "Heavy-Gauge Stainless Steel Baffle vs. Knitted Bare Aluminum Mesh",
-          "threshold": "UL 1046 Flame Arrestance & Grease Extraction | Commercial pH-Safe Dishwasher Care",
-          "details": "Smooth stainless baffle channels drain liquid grease continuously away from flames; aluminum mesh holds fuel internally and corrodes in alkaline wash."
-      },
-      "safetyStandard": {
-          "organization": "NFPA / UL",
-          "standard": "NFPA 96 (Ventilation Control & Fire Protection) & UL 1046 Grease Filter Standard",
-          "citation": "Mandates listed flame-arresting grease filters in commercial hoods and prohibits standalone primary mesh panels."
-      },
-      "applianceSpecs": {
-          "parameter": "Hood Filter Maintenance & Fire Barrier Rule",
-          "guideline": "Keep UL 1046 stainless baffles snugly installed with zero gaps, empty grease cups regularly, and wash bare aluminum home mesh by hand in mild soap."
-      }
+    "materialThermal": {
+      "property": "Heavy-Gauge Stainless Steel Baffle vs. Knitted Bare Aluminum Mesh",
+      "threshold": "UL 1046 Flame Arrestance & Grease Extraction | Commercial pH-Safe Dishwasher Care",
+      "details": "Smooth stainless baffle channels drain liquid grease continuously away from flames; aluminum mesh holds fuel internally and corrodes in alkaline wash."
+    },
+    "safetyStandard": {
+      "organization": "NFPA / UL",
+      "standard": "NFPA 96 (Ventilation Control & Fire Protection) & UL 1046 Grease Filter Standard",
+      "citation": "Mandates listed flame-arresting grease filters in commercial hoods and prohibits standalone primary mesh panels."
+    },
+    "applianceSpecs": {
+      "parameter": "Hood Filter Maintenance & Fire Barrier Rule",
+      "guideline": "Keep UL 1046 stainless baffles snugly installed with zero gaps, empty grease cups regularly, and wash bare aluminum home mesh by hand in mild soap."
+    }
   },
   "imported-aluminum-milk-pan-vs-304-stainless-milk-pan-lead": {
-      "materialThermal": {
-          "property": "Uncertified Imported Aluminum / Hindalium Alloy vs. Certified 18/8 (304) Stainless Steel",
-          "threshold": "FDA Lead: Zero Safe Exposure Level | EFSA Al TWI: 1 mg/kg bw/wk | EDQM 2024 Ni: 0.14 mg/kg",
-          "details": "Encapsulated 304 stainless steel eliminates direct alloy contact and scrap-metal lead leaching while resisting acidic milk, tomato, and tamarind simmers."
-      },
-      "safetyStandard": {
-          "organization": "US FDA / EDQM / CoE",
-          "standard": "US FDA 2025–2026 Imported Cookware Lead Alerts & EDQM 2nd Ed. (2024) CM/Res(2020)9",
-          "citation": "Covers FDA safety alerts/recalls involving Sonex, Silver Horse, Chef Brand, IKM, Tiger White, A-Cook, Dolphin, and JK Vallabhdas."
-      },
-      "applianceSpecs": {
-          "parameter": "Cookware Recall Disposal & Replacement Protocol",
-          "guideline": "Stop using flagged aluminum/Hindalium pans immediately, dispose securely (never donate), and replace with certified 304/316L stainless steel or borosilicate glass."
-      }
+    "materialThermal": {
+      "property": "Uncertified Imported Aluminum / Hindalium Alloy vs. Certified 18/8 (304) Stainless Steel",
+      "threshold": "FDA Lead: Zero Safe Exposure Level | EFSA Al TWI: 1 mg/kg bw/wk | EDQM 2024 Ni: 0.14 mg/kg",
+      "details": "Encapsulated 304 stainless steel eliminates direct alloy contact and scrap-metal lead leaching while resisting acidic milk, tomato, and tamarind simmers."
+    },
+    "safetyStandard": {
+      "organization": "US FDA / EDQM / CoE",
+      "standard": "US FDA 2025–2026 Imported Cookware Lead Alerts & EDQM 2nd Ed. (2024) CM/Res(2020)9",
+      "citation": "Covers FDA safety alerts/recalls involving Sonex, Silver Horse, Chef Brand, IKM, Tiger White, A-Cook, Dolphin, and JK Vallabhdas."
+    },
+    "applianceSpecs": {
+      "parameter": "Cookware Recall Disposal & Replacement Protocol",
+      "guideline": "Stop using flagged aluminum/Hindalium pans immediately, dispose securely (never donate), and replace with certified 304/316L stainless steel or borosilicate glass."
+    }
   },
   "lump-charcoal-vs-charcoal-briquettes-pah-safety": {
-      "materialThermal": {
-          "property": "Certified Hardwood Lump Charcoal vs. Binder-Formulated Charcoal Briquettes",
-          "threshold": "EN 1860-2: Lump ≥75% C / ≤8% ash | Briquettes ≥60% C / ≤18% ash | EU BaP ≤5.0 µg/kg",
-          "details": "Pure carbonized wood avoids coal/resin binder contaminants; fat pyrolysis onto hot coals remains the dominant driver of food-surface BaP/PAH4."
-      },
-      "safetyStandard": {
-          "organization": "CEN / EU / PubMed Literature",
-          "standard": "EN 1860-2:2023 & Commission Regulation (EU) 2023/915 (BaP 5.0 / PAH4 30.0 µg/kg)",
-          "citation": "Synthesizes EN 1860-2 charcoal purity limits and comparative PubMed Σ16PAH inhalation/binder impurity audits."
-      },
-      "applianceSpecs": {
-          "parameter": "Low-PAH Outdoor Charcoal Grilling Protocol",
-          "guideline": "Ignite certified lump charcoal in a steel chimney (zero lighter fluid), wait until fully ashed, grill over indirect two-zone heat with a drip pan, and keep strictly outdoors."
-      }
+    "materialThermal": {
+      "property": "Certified Hardwood Lump Charcoal vs. Binder-Formulated Charcoal Briquettes",
+      "threshold": "EN 1860-2: Lump ≥75% C / ≤8% ash | Briquettes ≥60% C / ≤18% ash | EU BaP ≤5.0 µg/kg",
+      "details": "Pure carbonized wood avoids coal/resin binder contaminants; fat pyrolysis onto hot coals remains the dominant driver of food-surface BaP/PAH4."
+    },
+    "safetyStandard": {
+      "organization": "CEN / EU / PubMed Literature",
+      "standard": "EN 1860-2:2023 & Commission Regulation (EU) 2023/915 (BaP 5.0 / PAH4 30.0 µg/kg)",
+      "citation": "Synthesizes EN 1860-2 charcoal purity limits and comparative PubMed Σ16PAH inhalation/binder impurity audits."
+    },
+    "applianceSpecs": {
+      "parameter": "Low-PAH Outdoor Charcoal Grilling Protocol",
+      "guideline": "Ignite certified lump charcoal in a steel chimney (zero lighter fluid), wait until fully ashed, grill over indirect two-zone heat with a drip pan, and keep strictly outdoors."
+    }
   },
   "gas-conveyor-pizza-oven-vs-electric-deck-pizza-oven": {
-      "materialThermal": {
-          "property": "Open-Portal Gas Impingement Conveyor vs. Sealed Electric Deck Stone Oven",
-          "threshold": "ANSI Z83.11: ≤800 ppm Air-Free CO | OSHA 50 / NIOSH 35 (10-hr) / ACGIH 25 ppm | UL 710B: ≤5.0 mg/m³",
-          "details": "Gas conveyor ovens vent 100,000–195,000+ BTU/hr continuously through open ends; electric deck ovens eliminate combustion gases and retain radiant heat behind sealed doors."
-      },
-      "safetyStandard": {
-          "organization": "NFPA / ANSI / CSA / UL / OSHA / NIOSH",
-          "standard": "NFPA 96, ANSI Z83.11 / CSA 1.8, UL 710B (EPA Method 202) & 29 CFR 1910.1000",
-          "citation": "Benchmarks flue-gas air-free CO certification, kitchen grease exhaust rules, and occupational carbon monoxide TWA limits."
-      },
-      "applianceSpecs": {
-          "parameter": "Commercial Pizza Oven Ventilation & Hygiene Protocol",
-          "guideline": "Pair gas conveyors with 12-in overhang Type I hoods, ≥80% interlocked MUA, bi-weekly shutter cleaning, daily crumb-pan emptying, and wall CO monitors."
-      }
+    "materialThermal": {
+      "property": "Open-Portal Gas Impingement Conveyor vs. Sealed Electric Deck Stone Oven",
+      "threshold": "ANSI Z83.11: ≤800 ppm Air-Free CO | OSHA 50 / NIOSH 35 (10-hr) / ACGIH 25 ppm | UL 710B: ≤5.0 mg/m³",
+      "details": "Gas conveyor ovens vent 100,000–195,000+ BTU/hr continuously through open ends; electric deck ovens eliminate combustion gases and retain radiant heat behind sealed doors."
+    },
+    "safetyStandard": {
+      "organization": "NFPA / ANSI / CSA / UL / OSHA / NIOSH",
+      "standard": "NFPA 96, ANSI Z83.11 / CSA 1.8, UL 710B (EPA Method 202) & 29 CFR 1910.1000",
+      "citation": "Benchmarks flue-gas air-free CO certification, kitchen grease exhaust rules, and occupational carbon monoxide TWA limits."
+    },
+    "applianceSpecs": {
+      "parameter": "Commercial Pizza Oven Ventilation & Hygiene Protocol",
+      "guideline": "Pair gas conveyors with 12-in overhang Type I hoods, ≥80% interlocked MUA, bi-weekly shutter cleaning, daily crumb-pan emptying, and wall CO monitors."
+    }
   },
   "type-1-hood-vs-ventless-ul-710b-pizza-oven-hood": {
-      "materialThermal": {
-          "property": "Ducted Welded Type I Grease Hood vs. Electric UL 710B Catalytic Recirculator",
-          "threshold": "UL 710B / EPA Method 202: ≤5.0 mg/m³ @ 500 CFM | NFPA 96 MUA: ≥80% Replacement Air",
-          "details": "Type I exhaust removes combustion gases, heat, and grease outdoors; UL 710B treats grease aerosols on approved electric ovens only and recirculates room heat."
-      },
-      "safetyStandard": {
-          "organization": "NFPA / UL / ICC / EPA",
-          "standard": "NFPA 96 § 5.1, IMC § 507, UL 710 / UL 710B, UL 1046, UL 300 & EPA Method 202",
-          "citation": "Governs grease-laden vapor classification, ventless electric exemptions, baffle flame arrestance, and automatic fire suppression."
-      },
-      "applianceSpecs": {
-          "parameter": "Commercial Kitchen Hood Selection Rule",
-          "guideline": "Mandate Type I hoods for all gas/solid-fuel ovens and unexempted fatty meats; verify written UL 710B listing + AHJ approval before installing electric ventless units."
-      }
+    "materialThermal": {
+      "property": "Ducted Welded Type I Grease Hood vs. Electric UL 710B Catalytic Recirculator",
+      "threshold": "UL 710B / EPA Method 202: ≤5.0 mg/m³ @ 500 CFM | NFPA 96 MUA: ≥80% Replacement Air",
+      "details": "Type I exhaust removes combustion gases, heat, and grease outdoors; UL 710B treats grease aerosols on approved electric ovens only and recirculates room heat."
+    },
+    "safetyStandard": {
+      "organization": "NFPA / UL / ICC / EPA",
+      "standard": "NFPA 96 § 5.1, IMC § 507, UL 710 / UL 710B, UL 1046, UL 300 & EPA Method 202",
+      "citation": "Governs grease-laden vapor classification, ventless electric exemptions, baffle flame arrestance, and automatic fire suppression."
+    },
+    "applianceSpecs": {
+      "parameter": "Commercial Kitchen Hood Selection Rule",
+      "guideline": "Mandate Type I hoods for all gas/solid-fuel ovens and unexempted fatty meats; verify written UL 710B listing + AHJ approval before installing electric ventless units."
+    }
   },
   "hot-surface-igniter-vs-spark-ignition-gas-oven": {
-      "materialThermal": {
-          "property": "Silicon Carbide/Nitride HSI (>1,000°C) vs. Direct Spark Electrode (DSI)",
-          "threshold": "CPSC #26-419: ~433 US + 70 CA RGV3 Units | 18 Delayed-Ignition Reports | 1 Minor Burn",
-          "details": "Aging HSIs lag below snap-ignition temperature while partially energizing bimetal valves; dirty or bent DSI electrodes can misfire before flame-sensor lockout."
-      },
-      "safetyStandard": {
-          "organization": "US CPSC / ANSI / CSA",
-          "standard": "CPSC Recall #26-419 (Apr 16, 2026) & ANSI Z21.1 / CSA 1.1 Gas Range Standards",
-          "citation": "Covers Fisher & Paykel RGV3 serial prefixes EEV, ERV, EAV, EYV, EUV, ELV, RFV and delayed oven ignition burn prevention."
-      },
-      "applianceSpecs": {
-          "parameter": "Gas Oven Delayed-Ignition Action Protocol",
-          "guideline": "Stop oven use immediately on any \"whoosh,\" door pop, or >5s gas odor; verify RGV3 serial plates and schedule free authorized ignitor repair."
-      }
+    "materialThermal": {
+      "property": "Silicon Carbide/Nitride HSI (>1,000°C) vs. Direct Spark Electrode (DSI)",
+      "threshold": "CPSC #26-419: ~433 US + 70 CA RGV3 Units | 18 Delayed-Ignition Reports | 1 Minor Burn",
+      "details": "Aging HSIs lag below snap-ignition temperature while partially energizing bimetal valves; dirty or bent DSI electrodes can misfire before flame-sensor lockout."
+    },
+    "safetyStandard": {
+      "organization": "US CPSC / ANSI / CSA",
+      "standard": "CPSC Recall #26-419 (Apr 16, 2026) & ANSI Z21.1 / CSA 1.1 Gas Range Standards",
+      "citation": "Covers Fisher & Paykel RGV3 serial prefixes EEV, ERV, EAV, EYV, EUV, ELV, RFV and delayed oven ignition burn prevention."
+    },
+    "applianceSpecs": {
+      "parameter": "Gas Oven Delayed-Ignition Action Protocol",
+      "guideline": "Stop oven use immediately on any \"whoosh,\" door pop, or >5s gas odor; verify RGV3 serial plates and schedule free authorized ignitor repair."
+    }
   },
   "concealed-float-valve-vs-visible-lid-lock-pressure-cooker": {
-      "materialThermal": {
-          "property": "Concealed Handle Float Valve vs. UL 1026 Exposed Top-Lid Interlock Pin",
-          "threshold": "CPSC #26-280: ~43,500 GPC625 Units | MAX Fill: ≤2/3 Solids, ≤1/2 Foaming Foods",
-          "details": "Superheated liquid >100°C (212°F) flash-boils instantly if a lid unlocks under pressure; exposed float pins and accurate pot markings prevent premature opening and vent fouling."
-      },
-      "safetyStandard": {
-          "organization": "US CPSC / UL",
-          "standard": "CPSC Safety Warning #26-280 (Feb 24, 2026), UL 1026 (Electric) & UL 136 (Stovetop)",
-          "citation": "Documents Steelstone Group LLC / Best Buy Gourmia GPC625 unilateral warning (distinct from GTF7530 recall #27-069) and third-party interlock standards."
-      },
-      "applianceSpecs": {
-          "parameter": "Electric Pressure Cooker Inspection & Replacement Rule",
-          "guideline": "Retire and safely dispose of GPC625 immediately (do not donate); buy UL 1026 models with exposed top float pins, anti-block shields, and etched fill lines."
-      }
+    "materialThermal": {
+      "property": "Concealed Handle Float Valve vs. UL 1026 Exposed Top-Lid Interlock Pin",
+      "threshold": "CPSC #26-280: ~43,500 GPC625 Units | MAX Fill: ≤2/3 Solids, ≤1/2 Foaming Foods",
+      "details": "Superheated liquid >100°C (212°F) flash-boils instantly if a lid unlocks under pressure; exposed float pins and accurate pot markings prevent premature opening and vent fouling."
+    },
+    "safetyStandard": {
+      "organization": "US CPSC / UL",
+      "standard": "CPSC Safety Warning #26-280 (Feb 24, 2026), UL 1026 (Electric) & UL 136 (Stovetop)",
+      "citation": "Documents Steelstone Group LLC / Best Buy Gourmia GPC625 unilateral warning (distinct from GTF7530 recall #27-069) and third-party interlock standards."
+    },
+    "applianceSpecs": {
+      "parameter": "Electric Pressure Cooker Inspection & Replacement Rule",
+      "guideline": "Retire and safely dispose of GPC625 immediately (do not donate); buy UL 1026 models with exposed top float pins, anti-block shields, and etched fill lines."
+    }
   },
   "dual-fuel-range-vs-all-gas-range-safety": {
-      "materialThermal": {
-          "property": "Gas Cooktop + Electric Oven (Dual-Fuel) vs. 15k–30k BTU All-Gas Range",
-          "threshold": "WHO 24-hr NO₂: 25 µg/m³ | EPA 1-hr NO₂: 100 ppb | ASHRAE 62.2 Exhaust: ≥100 CFM",
-          "details": "Dual-fuel eliminates oven combustion NO₂, CO, benzene, and oven delayed ignition while retaining gas cooktop emissions that still require outdoor venting."
-      },
-      "safetyStandard": {
-          "organization": "WHO / US EPA / ASHRAE / US CPSC",
-          "standard": "WHO 2021 AQG, EPA NAAQS, ASHRAE 62.2 & ANSI Z21.1 / CPSC #26-419 Context",
-          "citation": "Synthesizes Stanford / PSE Healthy Energy indoor gas combustion findings with oven delayed-ignition recall engineering controls."
-      },
-      "applianceSpecs": {
-          "parameter": "Residential Range Air-Quality & Venting Rule",
-          "guideline": "Install outdoor-ducted exhaust whenever gas burners fire; favor 240V dual-fuel (or full induction) to cut oven NO₂/benzene and remove oven gas-valve hazards."
-      }
+    "materialThermal": {
+      "property": "Gas Cooktop + Electric Oven (Dual-Fuel) vs. 15k–30k BTU All-Gas Range",
+      "threshold": "WHO 24-hr NO₂: 25 µg/m³ | EPA 1-hr NO₂: 100 ppb | ASHRAE 62.2 Exhaust: ≥100 CFM",
+      "details": "Dual-fuel eliminates oven combustion NO₂, CO, benzene, and oven delayed ignition while retaining gas cooktop emissions that still require outdoor venting."
+    },
+    "safetyStandard": {
+      "organization": "WHO / US EPA / ASHRAE / US CPSC",
+      "standard": "WHO 2021 AQG, EPA NAAQS, ASHRAE 62.2 & ANSI Z21.1 / CPSC #26-419 Context",
+      "citation": "Synthesizes Stanford / PSE Healthy Energy indoor gas combustion findings with oven delayed-ignition recall engineering controls."
+    },
+    "applianceSpecs": {
+      "parameter": "Residential Range Air-Quality & Venting Rule",
+      "guideline": "Install outdoor-ducted exhaust whenever gas burners fire; favor 240V dual-fuel (or full induction) to cut oven NO₂/benzene and remove oven gas-valve hazards."
+    }
   },
   "esp-ventless-hood-vs-catalytic-ventless-hood": {
-      "materialThermal": {
-          "property": "2-Stage +10–14 kV ESP Cell vs. Heated Catalytic + MERV/HEPA/Carbon Media",
-          "threshold": "UL 710B / EPA 202: ≤5.0 mg/m³ | O₃: OSHA 0.10 / NIOSH 0.10 C / ACGIH 0.05 ppm (heavy)",
-          "details": "ESP captures 0.05–2.5 µm droplets with washable cells (240–380 sq ft) but requires MnO₂ ozone control; catalytic media avoids HV ozone and arc-over at higher filter cost."
-      },
-      "safetyStandard": {
-          "organization": "NFPA / UL / EPA / OSHA / NIOSH / ACGIH",
-          "standard": "NFPA 96 Ch. 14 (2021/2024), ANSI/UL 710B, UL 1046, UL 300 & EPA Method 202",
-          "citation": "Governs recirculating electric grease-laden vapor capture, interlocks, automatic suppression, and occupational ozone exposure ceilings."
-      },
-      "applianceSpecs": {
-          "parameter": "Commercial Ventless Filtration Selection & Servicing",
-          "guideline": "Verify written AHJ approval and electric-only UL 710B listing; soak-wash/dry ESP cells on schedule, log MnO₂ ozone bed life, and honor filter-lockout alarms."
-      }
+    "materialThermal": {
+      "property": "2-Stage +10–14 kV ESP Cell vs. Heated Catalytic + MERV/HEPA/Carbon Media",
+      "threshold": "UL 710B / EPA 202: ≤5.0 mg/m³ | O₃: OSHA 0.10 / NIOSH 0.10 C / ACGIH 0.05 ppm (heavy)",
+      "details": "ESP captures 0.05–2.5 µm droplets with washable cells (240–380 sq ft) but requires MnO₂ ozone control; catalytic media avoids HV ozone and arc-over at higher filter cost."
+    },
+    "safetyStandard": {
+      "organization": "NFPA / UL / EPA / OSHA / NIOSH / ACGIH",
+      "standard": "NFPA 96 Ch. 14 (2021/2024), ANSI/UL 710B, UL 1046, UL 300 & EPA Method 202",
+      "citation": "Governs recirculating electric grease-laden vapor capture, interlocks, automatic suppression, and occupational ozone exposure ceilings."
+    },
+    "applianceSpecs": {
+      "parameter": "Commercial Ventless Filtration Selection & Servicing",
+      "guideline": "Verify written AHJ approval and electric-only UL 710B listing; soak-wash/dry ESP cells on schedule, log MnO₂ ozone bed life, and honor filter-lockout alarms."
+    }
   },
   "insulated-304-stainless-tumbler-vs-led-battery-plastic-tumbler": {
-      "materialThermal": {
-          "property": "Vacuum-Insulated 18/8 (304) Stainless Steel vs. LED Battery-Powered Plastic",
-          "threshold": "CPSC #26-331: ~75,700 BUILT LUUM Units | 16 CFR 1263 / UL 4200A Secure Compartment",
-          "details": "Battery-free stainless steel removes ingestion and caustic esophageal burn risk; cracked plastic LED bases expose button cells and degrade under wash moisture."
-      },
-      "safetyStandard": {
-          "organization": "US CPSC / UL / Congress",
-          "standard": "CPSC Recall #26-331 (Mar 19, 2026), Reese’s Law (P.L. 117-171), 16 CFR Part 1263 & ANSI/UL 4200A",
-          "citation": "Establishes secure coin/button cell compartment construction, mechanical abuse testing, warning labels, and recall disposal guidance."
-      },
-      "applianceSpecs": {
-          "parameter": "Safe Family Drinkware & Recall Disposal Rule",
-          "guideline": "Stop using recalled BUILT LUUM tumblers immediately, recycle button cells separately, and switch households with young children to battery-free 304 stainless steel."
-      }
+    "materialThermal": {
+      "property": "Vacuum-Insulated 18/8 (304) Stainless Steel vs. LED Battery-Powered Plastic",
+      "threshold": "CPSC #26-331: ~75,700 BUILT LUUM Units | 16 CFR 1263 / UL 4200A Secure Compartment",
+      "details": "Battery-free stainless steel removes ingestion and caustic esophageal burn risk; cracked plastic LED bases expose button cells and degrade under wash moisture."
+    },
+    "safetyStandard": {
+      "organization": "US CPSC / UL / Congress",
+      "standard": "CPSC Recall #26-331 (Mar 19, 2026), Reese’s Law (P.L. 117-171), 16 CFR Part 1263 & ANSI/UL 4200A",
+      "citation": "Establishes secure coin/button cell compartment construction, mechanical abuse testing, warning labels, and recall disposal guidance."
+    },
+    "applianceSpecs": {
+      "parameter": "Safe Family Drinkware & Recall Disposal Rule",
+      "guideline": "Stop using recalled BUILT LUUM tumblers immediately, recycle button cells separately, and switch households with young children to battery-free 304 stainless steel."
+    }
   },
   "solid-hardwood-utensils-vs-black-nylon-utensils-paa": {
-      "materialThermal": {
-          "property": "One-Piece Solid Hardwood vs. Polyamide (PA6/PA66) Nylon Utensils",
-          "threshold": "EU 10/2011 + 2020/1245: ≤0.002 mg/kg REACH PAA / ≤0.01 mg/kg Sum | Nylon Melt: ~175–260°C",
-          "details": "Natural hardwood avoids PAA migration and melting droplets; RASFF #2026.4172 and #2026.10256 highlight recurring polyamide failures in uncertified imports."
-      },
-      "safetyStandard": {
-          "organization": "EU RASFF / European Commission",
-          "standard": "Reg. (EU) No 10/2011, (EU) 2020/1245, Reg. (EU) No 284/2011 & RASFF #2026.4172 / #2026.10256",
-          "citation": "Mandates border lab testing on China/HK polyamide utensils and sets strict non-detectable/trace PAA migration limits."
-      },
-      "applianceSpecs": {
-          "parameter": "Nonstick & High-Heat Utensil Replacement Protocol",
-          "guideline": "Discard melted, blistered, or uncertified black nylon utensils; use solid one-piece hardwood or BfR XV platinum silicone for nonstick, and 304 steel for metal pans."
-      }
+    "materialThermal": {
+      "property": "One-Piece Solid Hardwood vs. Polyamide (PA6/PA66) Nylon Utensils",
+      "threshold": "EU 10/2011 + 2020/1245: ≤0.002 mg/kg REACH PAA / ≤0.01 mg/kg Sum | Nylon Melt: ~175–260°C",
+      "details": "Natural hardwood avoids PAA migration and melting droplets; RASFF #2026.4172 and #2026.10256 highlight recurring polyamide failures in uncertified imports."
+    },
+    "safetyStandard": {
+      "organization": "EU RASFF / European Commission",
+      "standard": "Reg. (EU) No 10/2011, (EU) 2020/1245, Reg. (EU) No 284/2011 & RASFF #2026.4172 / #2026.10256",
+      "citation": "Mandates border lab testing on China/HK polyamide utensils and sets strict non-detectable/trace PAA migration limits."
+    },
+    "applianceSpecs": {
+      "parameter": "Nonstick & High-Heat Utensil Replacement Protocol",
+      "guideline": "Discard melted, blistered, or uncertified black nylon utensils; use solid one-piece hardwood or BfR XV platinum silicone for nonstick, and 304 steel for metal pans."
+    }
   },
   "lined-aluminum-water-bottle-vs-unlined-304-stainless-bottle": {
-      "materialThermal": {
-          "property": "Polymer-Lined Soft Aluminum vs. Unlined Passivated 18/8 (304) Stainless Steel",
-          "threshold": "CoE CM/Res(2020)9 Al SRL: 5 mg/kg | EFSA TWI: 1 mg/kg bw/wk | Ni SRL: 0.14 mg/kg",
-          "details": "Dents crack thin aluminum liners, accelerating pH < 4.5 leaching (RASFF #2026.4141); liner-free 304/316L stainless eliminates coating failure and BPA epoxy."
-      },
-      "safetyStandard": {
-          "organization": "EU RASFF / CoE EDQM / EFSA",
-          "standard": "RASFF #2026.4141 (May 12, 2026), CoE CM/Res(2020)9 (2nd Ed. 2024) & Reg. (EU) 2024/3190",
-          "citation": "Establishes specific release limits for food-contact metals/alloys and prohibits BPA in new food-contact epoxy/plastic coatings."
-      },
-      "applianceSpecs": {
-          "parameter": "Safe Reusable Bottle Selection & Audit Rule",
-          "guideline": "Retire dented, peeling, or metallic-tasting aluminum bottles immediately; use liner-free 304/316L stainless steel or borosilicate glass and hand-clean gaskets regularly."
-      }
+    "materialThermal": {
+      "property": "Polymer-Lined Soft Aluminum vs. Unlined Passivated 18/8 (304) Stainless Steel",
+      "threshold": "CoE CM/Res(2020)9 Al SRL: 5 mg/kg | EFSA TWI: 1 mg/kg bw/wk | Ni SRL: 0.14 mg/kg",
+      "details": "Dents crack thin aluminum liners, accelerating pH < 4.5 leaching (RASFF #2026.4141); liner-free 304/316L stainless eliminates coating failure and BPA epoxy."
+    },
+    "safetyStandard": {
+      "organization": "EU RASFF / CoE EDQM / EFSA",
+      "standard": "RASFF #2026.4141 (May 12, 2026), CoE CM/Res(2020)9 (2nd Ed. 2024) & Reg. (EU) 2024/3190",
+      "citation": "Establishes specific release limits for food-contact metals/alloys and prohibits BPA in new food-contact epoxy/plastic coatings."
+    },
+    "applianceSpecs": {
+      "parameter": "Safe Reusable Bottle Selection & Audit Rule",
+      "guideline": "Retire dented, peeling, or metallic-tasting aluminum bottles immediately; use liner-free 304/316L stainless steel or borosilicate glass and hand-clean gaskets regularly."
+    }
   },
   "ductless-charcoal-hood-vs-ul-710b-esp-ventless-hood": {
-      "materialThermal": {
-          "property": "Residential Carbon-Pad Recirculator vs. Commercial UL 710B ESP Hood",
-          "threshold": "UL 710B: ≤5.0 mg/m³ (EPA 202) | WHO NO₂: 25 µg/m³ (24h) | ASHRAE 62.2: ≥100 CFM Ducted",
-          "details": "Home carbon pads offer light odor relief without fine-smoke or NO₂ removal; UL 710B ESP traps grease aerosols on electric commercial units only with UL 300 suppression."
-      },
-      "safetyStandard": {
-          "organization": "NFPA / UL / EPA / WHO / ASHRAE",
-          "standard": "NFPA 96 Ch. 14, ANSI/UL 710B, EPA Method 202, UL 300, ASHRAE 62.2 & WHO 2021 AQG",
-          "citation": "Contrasts residential recirculating air-quality limits against certified commercial electric grease-vapor abatement and ducted combustion requirements."
-      },
-      "applianceSpecs": {
-          "parameter": "Home vs. Commercial Ventless Hood Compliance",
-          "guideline": "Use exterior-ducted hoods for all gas stoves; never substitute home carbon hoods for commercial UL 710B/Type I fire-code equipment."
-      }
+    "materialThermal": {
+      "property": "Residential Carbon-Pad Recirculator vs. Commercial UL 710B ESP Hood",
+      "threshold": "UL 710B: ≤5.0 mg/m³ (EPA 202) | WHO NO₂: 25 µg/m³ (24h) | ASHRAE 62.2: ≥100 CFM Ducted",
+      "details": "Home carbon pads offer light odor relief without fine-smoke or NO₂ removal; UL 710B ESP traps grease aerosols on electric commercial units only with UL 300 suppression."
+    },
+    "safetyStandard": {
+      "organization": "NFPA / UL / EPA / WHO / ASHRAE",
+      "standard": "NFPA 96 Ch. 14, ANSI/UL 710B, EPA Method 202, UL 300, ASHRAE 62.2 & WHO 2021 AQG",
+      "citation": "Contrasts residential recirculating air-quality limits against certified commercial electric grease-vapor abatement and ducted combustion requirements."
+    },
+    "applianceSpecs": {
+      "parameter": "Home vs. Commercial Ventless Hood Compliance",
+      "guideline": "Use exterior-ducted hoods for all gas stoves; never substitute home carbon hoods for commercial UL 710B/Type I fire-code equipment."
+    }
   },
   "catalytic-conveyor-broiler-vs-traditional-chain-broiler": {
-      "materialThermal": {
-          "property": "Pt/Pd Gamma-Alumina Catalyst vs. Unfiltered Chain Flue",
-          "threshold": "Active: 315°C–538°C | Sintering: >800°C | Choke Limit: >0.18 in. w.g. ΔP",
-          "details": "100–250 CPSI monoliths oxidize 92%–98% of smoke when clean; soot occlusion stalls Venturi burners and raises CO above OSHA 50 / NIOSH 35 / ACGIH 25 ppm."
-      },
-      "safetyStandard": {
-          "organization": "NFPA / UL / EPA / SCAQMD / OSHA",
-          "standard": "NFPA 96 Sec 8.2 & 10.2, UL 197, EPA Method 5G, SCAQMD Rule 1138 & OSHA CO PEL",
-          "citation": "Governs grease-laden exhaust abatement, differential pressure interlocks, Ansul R-102 fire suppression, and kitchen worker CO/acrolein limits (0.10 ppm)."
-      },
-      "applianceSpecs": {
-          "parameter": "Conveyor Broiler Preventive Maintenance Schedule",
-          "guideline": "Run a 20-minute empty-conveyor thermal burnout daily, log differential pressure readings, and perform quarterly ultrasonic alkaline catalyst cleaning."
-      }
+    "materialThermal": {
+      "property": "Pt/Pd Gamma-Alumina Catalyst vs. Unfiltered Chain Flue",
+      "threshold": "Active: 315°C–538°C | Sintering: >800°C | Choke Limit: >0.18 in. w.g. ΔP",
+      "details": "100–250 CPSI monoliths oxidize 92%–98% of smoke when clean; soot occlusion stalls Venturi burners and raises CO above OSHA 50 / NIOSH 35 / ACGIH 25 ppm."
+    },
+    "safetyStandard": {
+      "organization": "NFPA / UL / EPA / SCAQMD / OSHA",
+      "standard": "NFPA 96 Sec 8.2 & 10.2, UL 197, EPA Method 5G, SCAQMD Rule 1138 & OSHA CO PEL",
+      "citation": "Governs grease-laden exhaust abatement, differential pressure interlocks, Ansul R-102 fire suppression, and kitchen worker CO/acrolein limits (0.10 ppm)."
+    },
+    "applianceSpecs": {
+      "parameter": "Conveyor Broiler Preventive Maintenance Schedule",
+      "guideline": "Run a 20-minute empty-conveyor thermal burnout daily, log differential pressure readings, and perform quarterly ultrasonic alkaline catalyst cleaning."
+    }
   },
   "silicone-pouch-baby-bottle-vs-plastic-shell-baby-bottle": {
-      "materialThermal": {
-          "property": "Platinum-Cured LSR Pouch vs. Single-Wall Polypropylene (PP #5)",
-          "threshold": "PP Shedding: up to 16.2M particles/L (70°C–95°C) | LSR: FDA 21 CFR 177.2600",
-          "details": "Silicone liners isolate milk from rigid PP walls; decorated plastic outer shells risk bubbling/peeling film hazards (CPSC #26-530)."
-      },
-      "safetyStandard": {
-          "organization": "FDA / CPSC / Nature Food",
-          "standard": "FDA 21 CFR 177.2600, CPSC Recall #26-530 (June 4, 2026) & 16 CFR Part 1501",
-          "citation": "Regulates repeated-use food-contact silicone extractables, exterior shell peeling choking alerts (B11654), and infant small-parts hazard screening."
-      },
-      "applianceSpecs": {
-          "parameter": "Safe Baby Bottle Prep & Inspection Protocol",
-          "guideline": "Mix formula in glass/steel before cooling and transferring; inspect shells after every wash and retire bubbling, peeling, or torn parts immediately."
-      }
+    "materialThermal": {
+      "property": "Platinum-Cured LSR Pouch vs. Single-Wall Polypropylene (PP #5)",
+      "threshold": "PP Shedding: up to 16.2M particles/L (70°C–95°C) | LSR: FDA 21 CFR 177.2600",
+      "details": "Silicone liners isolate milk from rigid PP walls; decorated plastic outer shells risk bubbling/peeling film hazards (CPSC #26-530)."
+    },
+    "safetyStandard": {
+      "organization": "FDA / CPSC / Nature Food",
+      "standard": "FDA 21 CFR 177.2600, CPSC Recall #26-530 (June 4, 2026) & 16 CFR Part 1501",
+      "citation": "Regulates repeated-use food-contact silicone extractables, exterior shell peeling choking alerts (B11654), and infant small-parts hazard screening."
+    },
+    "applianceSpecs": {
+      "parameter": "Safe Baby Bottle Prep & Inspection Protocol",
+      "guideline": "Mix formula in glass/steel before cooling and transferring; inspect shells after every wash and retire bubbling, peeling, or torn parts immediately."
+    }
   },
   "glass-lined-insulated-bottle-vs-unlined-304-stainless-bottle": {
-      "materialThermal": {
-          "property": "Concealed Glass Liner vs. Monolithic 304 (18/8) Stainless Steel",
-          "threshold": "CPSC #26-475: 20 breaks, 1 oral injury | CoE CM/Res(2020)9 Ni SRL: 0.14 mg/kg",
-          "details": "Opaque stainless sleeves hide inner glass fractures from drops or lid torque; unlined 304/316L steel eliminates shatter and ingestion hazards."
-      },
-      "safetyStandard": {
-          "organization": "CPSC / CoE EDQM",
-          "standard": "CPSC Recall #26-475 (May 7, 2026) & CoE CM/Res(2020)9 (2nd Ed. 2024)",
-          "citation": "Documents hidden glass-liner laceration recalls (~800 Analemma 24 oz bottles) and metal food-contact specific release limits."
-      },
-      "applianceSpecs": {
-          "parameter": "Hidden-Breakage Prevention Rule",
-          "guideline": "Prefer unlined 304/316L steel for travel; if choosing glass, always select transparent borosilicate so hairline cracks are immediately visible."
-      }
+    "materialThermal": {
+      "property": "Concealed Glass Liner vs. Monolithic 304 (18/8) Stainless Steel",
+      "threshold": "CPSC #26-475: 20 breaks, 1 oral injury | CoE CM/Res(2020)9 Ni SRL: 0.14 mg/kg",
+      "details": "Opaque stainless sleeves hide inner glass fractures from drops or lid torque; unlined 304/316L steel eliminates shatter and ingestion hazards."
+    },
+    "safetyStandard": {
+      "organization": "CPSC / CoE EDQM",
+      "standard": "CPSC Recall #26-475 (May 7, 2026) & CoE CM/Res(2020)9 (2nd Ed. 2024)",
+      "citation": "Documents hidden glass-liner laceration recalls (~800 Analemma 24 oz bottles) and metal food-contact specific release limits."
+    },
+    "applianceSpecs": {
+      "parameter": "Hidden-Breakage Prevention Rule",
+      "guideline": "Prefer unlined 304/316L steel for travel; if choosing glass, always select transparent borosilicate so hairline cracks are immediately visible."
+    }
   },
   "solid-304-stainless-baby-bottle-vs-ppsu-baby-bottle": {
-      "materialThermal": {
-          "property": "304 Stainless Steel vs. PPSU (Polyphenylsulfone, Tg ~220°C)",
-          "threshold": "Steam Autoclave: 121°C–134°C (1,000+ cycles) | PP Baseline: 16.2M particles/L",
-          "details": "Stainless guarantees zero microplastic release; PPSU offers high-Tg autoclave durability with translucent ounce visibility."
-      },
-      "safetyStandard": {
-          "organization": "FDA / Nature Food / CoE EDQM",
-          "standard": "FDA 21 CFR 177.1655 (Polysulfone), FDA 21 CFR 177.2600 (Silicone) & Li et al. (2020)",
-          "citation": "Covers extraction limits for repeated-use polysulfone food articles, platinum-cured silicone nipples, and heat-driven PP shedding context."
-      },
-      "applianceSpecs": {
-          "parameter": "Safe Infant Bottle Warming & Hygiene Standard",
-          "guideline": "Use warm water baths (never microwaves), wrist-test formula temp, inspect nipples for tears, and replace scratched PPSU bottles annually."
-      }
+    "materialThermal": {
+      "property": "304 Stainless Steel vs. PPSU (Polyphenylsulfone, Tg ~220°C)",
+      "threshold": "Steam Autoclave: 121°C–134°C (1,000+ cycles) | PP Baseline: 16.2M particles/L",
+      "details": "Stainless guarantees zero microplastic release; PPSU offers high-Tg autoclave durability with translucent ounce visibility."
+    },
+    "safetyStandard": {
+      "organization": "FDA / Nature Food / CoE EDQM",
+      "standard": "FDA 21 CFR 177.1655 (Polysulfone), FDA 21 CFR 177.2600 (Silicone) & Li et al. (2020)",
+      "citation": "Covers extraction limits for repeated-use polysulfone food articles, platinum-cured silicone nipples, and heat-driven PP shedding context."
+    },
+    "applianceSpecs": {
+      "parameter": "Safe Infant Bottle Warming & Hygiene Standard",
+      "guideline": "Use warm water baths (never microwaves), wrist-test formula temp, inspect nipples for tears, and replace scratched PPSU bottles annually."
+    }
   },
   "ptfe-coated-broiler-grate-vs-304-stainless-broiler-grate": {
-      "materialThermal": {
-          "property": "PTFE Fluoropolymer Coating vs. Bare 304 Stainless Steel",
-          "threshold": "PTFE Max: 260°C (500°F) | Rapid Pyrolysis: ≥350°C (662°F) | Broilers: 500°C–800°C+",
-          "details": "Direct radiant broiler heat overwhelms PTFE limits, triggering polymer fume fever fumes; bare 304 steel remains inert with zero coating off-gassing."
-      },
-      "safetyStandard": {
-          "organization": "FDA / NSF / CDC",
-          "standard": "FDA 21 CFR 177.1550, NSF/ANSI 51 & CDC Polymer Fume Fever Guidance",
-          "citation": "Defines food-contact perfluorocarbon resin limits under intended temperatures vs. high-heat thermal decomposition hazards."
-      },
-      "applianceSpecs": {
-          "parameter": "Direct Broiler & High-Heat Grate Selection Rule",
-          "guideline": "Use bare 304/316 stainless steel or cast iron under broilers and direct flames; never place PTFE mats/grates above 260°C (500°F)."
-      }
+    "materialThermal": {
+      "property": "PTFE Fluoropolymer Coating vs. Bare 304 Stainless Steel",
+      "threshold": "PTFE Max: 260°C (500°F) | Rapid Pyrolysis: ≥350°C (662°F) | Broilers: 500°C–800°C+",
+      "details": "Direct radiant broiler heat overwhelms PTFE limits, triggering polymer fume fever fumes; bare 304 steel remains inert with zero coating off-gassing."
+    },
+    "safetyStandard": {
+      "organization": "FDA / NSF / CDC",
+      "standard": "FDA 21 CFR 177.1550, NSF/ANSI 51 & CDC Polymer Fume Fever Guidance",
+      "citation": "Defines food-contact perfluorocarbon resin limits under intended temperatures vs. high-heat thermal decomposition hazards."
+    },
+    "applianceSpecs": {
+      "parameter": "Direct Broiler & High-Heat Grate Selection Rule",
+      "guideline": "Use bare 304/316 stainless steel or cast iron under broilers and direct flames; never place PTFE mats/grates above 260°C (500°F)."
+    }
   },
   "gas-rotisserie-oven-vs-electric-rotisserie-oven-pah": {
-      "materialThermal": {
-          "property": "Gas Infrared Radiant Flame vs. Shielded Electric Convection",
-          "threshold": "Fat Autoignition: 360°C–390°C | NFPA 96 Duct: 0.078 in (2,000 µm) | ≥1,500 FPM",
-          "details": "Direct lipid contact on >500°C gas emitters accelerates PAH pyrolysis and thermophoretic duct creosote below 1,500 FPM; electric units cut combustion NO2/CO."
-      },
-      "safetyStandard": {
-          "organization": "NFPA / EU / OSHA / NIOSH / FDA",
-          "standard": "NFPA 96 (2024) Table 12.4, Reg. (EU) 2023/915, UL 300 & FDA § 4-301.14 / 4-204.11 / 4-202.18",
-          "citation": "Governs grease depth triggers (≤50 µm residual), standard smoked meat BaP/PAH4 limits (2.0 / 12.0 µg/kg), and CTPV/acrolein worker limits."
-      },
-      "applianceSpecs": {
-          "parameter": "Commercial Rotisserie Exhaust & Inspection Standard",
-          "guideline": "Maintain ≥1,500 FPM Type I capture, daily drain flushing, seated UL 1046 baffles, and active UL 300 suppression; swap cracked ceramic emitters promptly."
-      }
+    "materialThermal": {
+      "property": "Gas Infrared Radiant Flame vs. Shielded Electric Convection",
+      "threshold": "Fat Autoignition: 360°C–390°C | NFPA 96 Duct: 0.078 in (2,000 µm) | ≥1,500 FPM",
+      "details": "Direct lipid contact on >500°C gas emitters accelerates PAH pyrolysis and thermophoretic duct creosote below 1,500 FPM; electric units cut combustion NO2/CO."
+    },
+    "safetyStandard": {
+      "organization": "NFPA / EU / OSHA / NIOSH / FDA",
+      "standard": "NFPA 96 (2024) Table 12.4, Reg. (EU) 2023/915, UL 300 & FDA § 4-301.14 / 4-204.11 / 4-202.18",
+      "citation": "Governs grease depth triggers (≤50 µm residual), standard smoked meat BaP/PAH4 limits (2.0 / 12.0 µg/kg), and CTPV/acrolein worker limits."
+    },
+    "applianceSpecs": {
+      "parameter": "Commercial Rotisserie Exhaust & Inspection Standard",
+      "guideline": "Maintain ≥1,500 FPM Type I capture, daily drain flushing, seated UL 1046 baffles, and active UL 300 suppression; swap cracked ceramic emitters promptly."
+    }
   },
   "sealed-personal-blender-cup-vs-vented-pitcher-blender": {
-      "materialThermal": {
-          "property": "Unvented Sealed Pressure Vessel vs. Atmospheric Vented Pitcher",
-          "threshold": "≤1 min blend limit | ZERO hot/warm/CO2 liquids | 330+ injuries (CPSC #27-122)",
-          "details": "Friction heat and rim dents/chips/notches on sealed screw-on cups cause over-pressurization and forcible blade-cup separation during operation."
-      },
-      "safetyStandard": {
-          "organization": "CPSC / Capital Brands",
-          "standard": "CPSC Recall #27-122 (Dec 10, 2026) — Nutribullet 600W & 900W",
-          "citation": "Covers ~31.5M U.S. (+~782,914 Canada) units sold Mar 2012–Nov 2026; 1,350+ incident reports and 330+ cut/burn injuries."
-      },
-      "applianceSpecs": {
-          "parameter": "Safe Personal Blender Inspection & Claim Protocol",
-          "guideline": "Inspect rims under bright light, blend cold ingredients ≤1 min, keep damaged cups for photo claim at Nutribullet.com / 866-204-6110."
-      }
+    "materialThermal": {
+      "property": "Unvented Sealed Pressure Vessel vs. Atmospheric Vented Pitcher",
+      "threshold": "≤1 min blend limit | ZERO hot/warm/CO2 liquids | 330+ injuries (CPSC #27-122)",
+      "details": "Friction heat and rim dents/chips/notches on sealed screw-on cups cause over-pressurization and forcible blade-cup separation during operation."
+    },
+    "safetyStandard": {
+      "organization": "CPSC / Capital Brands",
+      "standard": "CPSC Recall #27-122 (Dec 10, 2026) — Nutribullet 600W & 900W",
+      "citation": "Covers ~31.5M U.S. (+~782,914 Canada) units sold Mar 2012–Nov 2026; 1,350+ incident reports and 330+ cut/burn injuries."
+    },
+    "applianceSpecs": {
+      "parameter": "Safe Personal Blender Inspection & Claim Protocol",
+      "guideline": "Inspect rims under bright light, blend cold ingredients ≤1 min, keep damaged cups for photo claim at Nutribullet.com / 866-204-6110."
+    }
   },
   "spring-loaded-french-door-oven-vs-drop-down-air-fryer-oven": {
-      "materialThermal": {
-          "property": "Spring-Loaded Dual French Hinge vs. Gravity-Assisted Bottom Hinge",
-          "threshold": "Operating Temp: ~200°C (400°F) | GTF7530: 57 incidents / 40 wrist-hand burns",
-          "details": "Slight elbow/utensil bump past spring detent snaps hot glass edges across forearms; bottom-hinged stops resist accidental horizontal closure."
-      },
-      "safetyStandard": {
-          "organization": "CPSC / Gourmia",
-          "standard": "CPSC Recall #27-069 (Nov 2026) — Model GTF7530 (UPC 810002862779)",
-          "citation": "Covers ~176,000 (175,951) Target-exclusive units (Oct 2021–June 2026); free mail-in doorstop kit vs. Oct 2026 Kalorik MAXX disposal warning."
-      },
-      "applianceSpecs": {
-          "parameter": "Countertop Oven Burn-Prevention & Remedy Protocol",
-          "guideline": "Order free kit at gourmia.com/recall.asp or 888-834-0092; use forearm-length oven mitts and verify open-door detents before reaching in."
-      }
+    "materialThermal": {
+      "property": "Spring-Loaded Dual French Hinge vs. Gravity-Assisted Bottom Hinge",
+      "threshold": "Operating Temp: ~200°C (400°F) | GTF7530: 57 incidents / 40 wrist-hand burns",
+      "details": "Slight elbow/utensil bump past spring detent snaps hot glass edges across forearms; bottom-hinged stops resist accidental horizontal closure."
+    },
+    "safetyStandard": {
+      "organization": "CPSC / Gourmia",
+      "standard": "CPSC Recall #27-069 (Nov 2026) — Model GTF7530 (UPC 810002862779)",
+      "citation": "Covers ~176,000 (175,951) Target-exclusive units (Oct 2021–June 2026); free mail-in doorstop kit vs. Oct 2026 Kalorik MAXX disposal warning."
+    },
+    "applianceSpecs": {
+      "parameter": "Countertop Oven Burn-Prevention & Remedy Protocol",
+      "guideline": "Order free kit at gourmia.com/recall.asp or 888-834-0092; use forearm-length oven mitts and verify open-door detents before reaching in."
+    }
   },
   "water-bath-grease-trough-vs-dry-drip-pan-rotisserie": {
-      "materialThermal": {
-          "property": "Water-Buffered Draining Trough vs. Static Radiant Dry Fat Pool",
-          "threshold": "Flash: 315°C–330°C | Autoignition: 360°C–390°C | Drain Volume Risk: 10–20 L",
-          "details": "Cooling and draining rendered fat keeps lipids well below flashover while suppressing acrolein and thermophoretic duct creosote aerosols."
-      },
-      "safetyStandard": {
-          "organization": "NFPA / UL / OSHA / FDA",
-          "standard": "NFPA 96 (2024) Table 12.4, UL 300, FDA § 4-204.11 & OSHA/NIOSH Acrolein 0.1 ppm",
-          "citation": "Frames Class K grease pool fire mitigation, bare-metal ≤50 µm duct cleaning thresholds, and safe shift-end drain flushing protocols."
-      },
-      "applianceSpecs": {
-          "parameter": "Rotisserie Grease Basin Daily SOP",
-          "guideline": "Verify water level before ignition, clear bone/skin strainers, drain and flush basins every shift, and maintain active UL 300 suppression."
-      }
+    "materialThermal": {
+      "property": "Water-Buffered Draining Trough vs. Static Radiant Dry Fat Pool",
+      "threshold": "Flash: 315°C–330°C | Autoignition: 360°C–390°C | Drain Volume Risk: 10–20 L",
+      "details": "Cooling and draining rendered fat keeps lipids well below flashover while suppressing acrolein and thermophoretic duct creosote aerosols."
+    },
+    "safetyStandard": {
+      "organization": "NFPA / UL / OSHA / FDA",
+      "standard": "NFPA 96 (2024) Table 12.4, UL 300, FDA § 4-204.11 & OSHA/NIOSH Acrolein 0.1 ppm",
+      "citation": "Frames Class K grease pool fire mitigation, bare-metal ≤50 µm duct cleaning thresholds, and safe shift-end drain flushing protocols."
+    },
+    "applianceSpecs": {
+      "parameter": "Rotisserie Grease Basin Daily SOP",
+      "guideline": "Verify water level before ignition, clear bone/skin strainers, drain and flush basins every shift, and maintain active UL 300 suppression."
+    }
   },
   "304-stainless-rotisserie-drip-pan-vs-disposable-aluminum-pan": {
-      "materialThermal": {
-          "property": "Heavy-Gauge 304 Stainless Steel vs. Thin Disposable Aluminum Foil",
-          "threshold": "Al TWI: 1 mg/kg bw/wk | CoE Al SRL: 5.0 mg/kg | Al Melt: ~660°C vs. SS >1,400°C",
-          "details": "Bare Al2O3 corrodes in pH <4.5 salty/acidic bastes and collapses under heavy 180°C fat loads; passivated 304 steel stays rigid and inert."
-      },
-      "safetyStandard": {
-          "organization": "EFSA / EU RASFF / CoE EDQM / NSF",
-          "standard": "EFSA 1 mg/kg bw/wk TWI, EU RASFF #2026.3907, CoE CM/Res(2020)9 & NSF/ANSI 51",
-          "citation": "Connects May 2026 disposable aluminum migration alerts with commercial cleanability and Class K hot-fat spill prevention."
-      },
-      "applianceSpecs": {
-          "parameter": "Safe Rotisserie Drip-Pan Selection Rule",
-          "guideline": "Use fitted heavy-gauge 304/316L pans directly under radiant burners; always support disposable foil pans on rigid sheet trays when used at home."
-      }
+    "materialThermal": {
+      "property": "Heavy-Gauge 304 Stainless Steel vs. Thin Disposable Aluminum Foil",
+      "threshold": "Al TWI: 1 mg/kg bw/wk | CoE Al SRL: 5.0 mg/kg | Al Melt: ~660°C vs. SS >1,400°C",
+      "details": "Bare Al2O3 corrodes in pH <4.5 salty/acidic bastes and collapses under heavy 180°C fat loads; passivated 304 steel stays rigid and inert."
+    },
+    "safetyStandard": {
+      "organization": "EFSA / EU RASFF / CoE EDQM / NSF",
+      "standard": "EFSA 1 mg/kg bw/wk TWI, EU RASFF #2026.3907, CoE CM/Res(2020)9 & NSF/ANSI 51",
+      "citation": "Connects May 2026 disposable aluminum migration alerts with commercial cleanability and Class K hot-fat spill prevention."
+    },
+    "applianceSpecs": {
+      "parameter": "Safe Rotisserie Drip-Pan Selection Rule",
+      "guideline": "Use fitted heavy-gauge 304/316L pans directly under radiant burners; always support disposable foil pans on rigid sheet trays when used at home."
+    }
   },
   "pellet-conveyor-smoker-vs-electric-smoker-pah": {
-      "materialThermal": {
-          "property": "Solid-Fuel Pellet HACA Pyrolysis vs. Indirect Thermostated Electric Smoke",
-          "threshold": "EU 2023/915 BaP: 2.0 µg/kg | PAH4: 12.0 µg/kg (Trad. derogation: 5.0 / 30.0 µg/kg)",
-          "details": "Sub-stoichiometric pellet smoldering (λ < 0.9, 350°C–550°C) accelerates HACA ring growth and Junge-Pankow condensation onto lipophilic bark fat caps."
-      },
-      "safetyStandard": {
-          "organization": "European Commission / NFPA / OSHA / NIOSH",
-          "standard": "Reg. (EU) 2023/915, NFPA 96 (2024) Ch. 15 & Table 12.4, OSHA 0.2 / NIOSH 0.1 mg/m³ CTPV",
-          "citation": "Consolidated EU PAH limits (replacing EU 1881/2006 & 2015/1125) paired with dedicated solid-fuel exhaust and worker breathing-zone controls."
-      },
-      "applianceSpecs": {
-          "parameter": "Low-PAH Wood-Smoking Operation Protocol",
-          "guideline": "Maintain lean forced draft (λ ≥ 1.05), burn pure hardwoods (Post Oak/Applewood; never softwoods), trim exterior fat caps, and inspect ducts monthly."
-      }
+    "materialThermal": {
+      "property": "Solid-Fuel Pellet HACA Pyrolysis vs. Indirect Thermostated Electric Smoke",
+      "threshold": "EU 2023/915 BaP: 2.0 µg/kg | PAH4: 12.0 µg/kg (Trad. derogation: 5.0 / 30.0 µg/kg)",
+      "details": "Sub-stoichiometric pellet smoldering (λ < 0.9, 350°C–550°C) accelerates HACA ring growth and Junge-Pankow condensation onto lipophilic bark fat caps."
+    },
+    "safetyStandard": {
+      "organization": "European Commission / NFPA / OSHA / NIOSH",
+      "standard": "Reg. (EU) 2023/915, NFPA 96 (2024) Ch. 15 & Table 12.4, OSHA 0.2 / NIOSH 0.1 mg/m³ CTPV",
+      "citation": "Consolidated EU PAH limits (replacing EU 1881/2006 & 2015/1125) paired with dedicated solid-fuel exhaust and worker breathing-zone controls."
+    },
+    "applianceSpecs": {
+      "parameter": "Low-PAH Wood-Smoking Operation Protocol",
+      "guideline": "Maintain lean forced draft (λ ≥ 1.05), burn pure hardwoods (Post Oak/Applewood; never softwoods), trim exterior fat caps, and inspect ducts monthly."
+    }
   },
   "dedicated-solid-fuel-exhaust-vs-shared-grease-duct-smoker": {
-      "materialThermal": {
-          "property": "Dedicated Solid-Fuel Exhaust Duct vs. Shared Standard Grease Duct",
-          "threshold": "Duct trigger: 0.078 in (2,000 µm) | Fan: 0.125 in (3,175 µm) | Stage 3 ignition: ~450°C (≥3.18 mm)",
-          "details": "Uncontrolled Stage 3 glazed creosote fires can exceed 1,100°C; sparks carried into shared gas/electric grease ducts ignite neighboring fryer films."
-      },
-      "safetyStandard": {
-          "organization": "NFPA / UL / AHJ",
-          "standard": "NFPA 96 (2024 Ed.) Chapter 15 (ex-Ch. 14) & Table 12.4, UL 1046 Spark Arrestor, UL 300",
-          "citation": "Mandates completely independent solid-fuel exhaust routing, spark arrestors ahead of grease filters, monthly inspections, and ≤50 µm bare-metal scraping."
-      },
-      "applianceSpecs": {
-          "parameter": "Solid-Fuel Exhaust Inspection Cadence",
-          "guideline": "Inspect monthly regardless of sales volume, clean to ≤50 µm bare metal at 2.0 mm duct thickness, and verify interlocked UL 300 or water-spray suppression."
-      }
+    "materialThermal": {
+      "property": "Dedicated Solid-Fuel Exhaust Duct vs. Shared Standard Grease Duct",
+      "threshold": "Duct trigger: 0.078 in (2,000 µm) | Fan: 0.125 in (3,175 µm) | Stage 3 ignition: ~450°C (≥3.18 mm)",
+      "details": "Uncontrolled Stage 3 glazed creosote fires can exceed 1,100°C; sparks carried into shared gas/electric grease ducts ignite neighboring fryer films."
+    },
+    "safetyStandard": {
+      "organization": "NFPA / UL / AHJ",
+      "standard": "NFPA 96 (2024 Ed.) Chapter 15 (ex-Ch. 14) & Table 12.4, UL 1046 Spark Arrestor, UL 300",
+      "citation": "Mandates completely independent solid-fuel exhaust routing, spark arrestors ahead of grease filters, monthly inspections, and ≤50 µm bare-metal scraping."
+    },
+    "applianceSpecs": {
+      "parameter": "Solid-Fuel Exhaust Inspection Cadence",
+      "guideline": "Inspect monthly regardless of sales volume, clean to ≤50 µm bare metal at 2.0 mm duct thickness, and verify interlocked UL 300 or water-spray suppression."
+    }
   },
   "remote-push-button-pressure-cooker-vs-legacy-twist-valve-cooker": {
-      "materialThermal": {
-          "property": "UL 1026 Interlocked Remote-Release Cooker vs. Legacy Obscured-Valve Lid",
-          "threshold": "Steam pressure: 10–12 psi (>100°C) | Warning #27-030: ~393,000 Y6D-36 units (24 burns)",
-          "details": "Premature lid rotation while superheated liquid remains pressurized causes instant steam flashing and severe face, chest, and arm scald eruptions."
-      },
-      "safetyStandard": {
-          "organization": "U.S. CPSC / UL",
-          "standard": "CPSC Warning #27-030 (Oct 15, 2026), CPSC Warning #26-280 (Feb 24, 2026), ANSI/UL 1026",
-          "citation": "Unilateral warnings indicate zero importer recall remedy (Power Quick Pot Y6D-36; Gourmia GPC625) requiring immediate disposal—never donate or resell."
-      },
-      "applianceSpecs": {
-          "parameter": "Safe Electric Pressure Cooker Checklist",
-          "guideline": "Verify active UL 1026 listing, visible metallic float pin, engraved 1/2 (foaming) & 2/3 max-fill lines, and remote release keeping hands clear of the vent."
-      }
+    "materialThermal": {
+      "property": "UL 1026 Interlocked Remote-Release Cooker vs. Legacy Obscured-Valve Lid",
+      "threshold": "Steam pressure: 10–12 psi (>100°C) | Warning #27-030: ~393,000 Y6D-36 units (24 burns)",
+      "details": "Premature lid rotation while superheated liquid remains pressurized causes instant steam flashing and severe face, chest, and arm scald eruptions."
+    },
+    "safetyStandard": {
+      "organization": "U.S. CPSC / UL",
+      "standard": "CPSC Warning #27-030 (Oct 15, 2026), CPSC Warning #26-280 (Feb 24, 2026), ANSI/UL 1026",
+      "citation": "Unilateral warnings indicate zero importer recall remedy (Power Quick Pot Y6D-36; Gourmia GPC625) requiring immediate disposal—never donate or resell."
+    },
+    "applianceSpecs": {
+      "parameter": "Safe Electric Pressure Cooker Checklist",
+      "guideline": "Verify active UL 1026 listing, visible metallic float pin, engraved 1/2 (foaming) & 2/3 max-fill lines, and remote release keeping hands clear of the vent."
+    }
   },
   "bamboo-melamine-composite-bowl-vs-304-stainless-kids-bowl": {
-      "materialThermal": {
-          "property": "Bamboo-Melamine Thermoset Composite vs. Monolithic 304/316L Stainless Steel",
-          "threshold": "EU Melamine SML: 2.5 mg/kg | Formaldehyde SML: 15 mg/kg | Hydrolysis accel: >70°C & acidic pH",
-          "details": "Ground bamboo flour bonded with melamine-formaldehyde resin is an unauthorized filler under Reg. (EU) No 10/2011 and degrades faster in hot soup or citrus."
-      },
-      "safetyStandard": {
-          "organization": "EU RASFF / European Commission / IARC / NSF",
-          "standard": "EU RASFF #2026.2152 (Mar 13, 2026), Reg. (EU) No 10/2011, IARC Group 1 (Formaldehyde)",
-          "citation": "Swiss notification flagged melamine migration from bamboo bowls; chronic melamine targets kidney tubules while 304/316L steel remains inert and dishwasher-safe."
-      },
-      "applianceSpecs": {
-          "parameter": "Kids & Hot-Soup Bowl Selection Rule",
-          "guideline": "Never microwave or dishwasher-wash bamboo-melamine bowls; discard chalky or scratched units and standardize 304/316L stainless, borosilicate, or plain opal glass."
-      }
+    "materialThermal": {
+      "property": "Bamboo-Melamine Thermoset Composite vs. Monolithic 304/316L Stainless Steel",
+      "threshold": "EU Melamine SML: 2.5 mg/kg | Formaldehyde SML: 15 mg/kg | Hydrolysis accel: >70°C & acidic pH",
+      "details": "Ground bamboo flour bonded with melamine-formaldehyde resin is an unauthorized filler under Reg. (EU) No 10/2011 and degrades faster in hot soup or citrus."
+    },
+    "safetyStandard": {
+      "organization": "EU RASFF / European Commission / IARC / NSF",
+      "standard": "EU RASFF #2026.2152 (Mar 13, 2026), Reg. (EU) No 10/2011, IARC Group 1 (Formaldehyde)",
+      "citation": "Swiss notification flagged melamine migration from bamboo bowls; chronic melamine targets kidney tubules while 304/316L steel remains inert and dishwasher-safe."
+    },
+    "applianceSpecs": {
+      "parameter": "Kids & Hot-Soup Bowl Selection Rule",
+      "guideline": "Never microwave or dishwasher-wash bamboo-melamine bowls; discard chalky or scratched units and standardize 304/316L stainless, borosilicate, or plain opal glass."
+    }
   },
   "pfas-free-aqueous-coated-bowl-vs-fluorinated-bagasse-bowl": {
-      "materialThermal": {
-          "property": "PFAS-Free Aqueous-Barrier Fiber vs. Fluorinated (PFAS) Bagasse Molded Fiber",
-          "threshold": "EU PPWR Art. 5(5): ≥25 ppb single | ≥250 ppb sum targeted | ≥50 ppm total PFAS (incl. polymeric)",
-          "details": "Hot, fatty, and acidic takeout accelerates fluorotelomer and side-chain polymer release; EU PPWR entered full force Aug 12, 2026 with zero sell-through grace period."
-      },
-      "safetyStandard": {
-          "organization": "European Commission / U.S. FDA",
-          "standard": "Reg. (EU) 2025/40 (PPWR Art. 5(5), Aug 12, 2026), FDA 2024 Phase-Out & 35 Revoked FCNs",
-          "citation": "Requires tiered total-fluorine screening (≥50 mg/kg triggers LC-MS/MS or pyrolysis-GC/MS) and mandatory EU Declaration of Conformity (DoC) documentation."
-      },
-      "applianceSpecs": {
-          "parameter": "Safe Takeout Packaging & Reheating Rule",
-          "guideline": "Verify PFAS-free barrier certification or PPWR DoC for food service; transfer hot greasy takeout to glass, ceramic, or stainless steel before microwaving."
-      }
+    "materialThermal": {
+      "property": "PFAS-Free Aqueous-Barrier Fiber vs. Fluorinated (PFAS) Bagasse Molded Fiber",
+      "threshold": "EU PPWR Art. 5(5): ≥25 ppb single | ≥250 ppb sum targeted | ≥50 ppm total PFAS (incl. polymeric)",
+      "details": "Hot, fatty, and acidic takeout accelerates fluorotelomer and side-chain polymer release; EU PPWR entered full force Aug 12, 2026 with zero sell-through grace period."
+    },
+    "safetyStandard": {
+      "organization": "European Commission / U.S. FDA",
+      "standard": "Reg. (EU) 2025/40 (PPWR Art. 5(5), Aug 12, 2026), FDA 2024 Phase-Out & 35 Revoked FCNs",
+      "citation": "Requires tiered total-fluorine screening (≥50 mg/kg triggers LC-MS/MS or pyrolysis-GC/MS) and mandatory EU Declaration of Conformity (DoC) documentation."
+    },
+    "applianceSpecs": {
+      "parameter": "Safe Takeout Packaging & Reheating Rule",
+      "guideline": "Verify PFAS-free barrier certification or PPWR DoC for food service; transfer hot greasy takeout to glass, ceramic, or stainless steel before microwaving."
+    }
   },
   "epdm-vs-silicone-pressure-steamer-gasket": {
-      "materialThermal": {
-          "property": "Peroxide-Cured EPDM vs. Platinum-Cured Silicone (VMQ) in Saturated Steam",
-          "threshold": "Critical steam ratio: 0.546 (k = 1.30) | Latent heat: 2,200 kJ/kg @ 121°C | NSF 4 unlock ≤0.05 psi",
-          "details": "Continuous wet saturated steam accelerates hydrolytic reversion in VMQ silicone over time, whereas peroxide-cured EPDM maintains lower compression set; however, both swell when repeatedly exposed to heavy cooking fats."
-      },
-      "safetyStandard": {
-          "organization": "ASME / U.S. FDA / NSF / UL / OSHA",
-          "standard": "ASME BPVC Sec. VIII Div. 1, FDA 21 CFR § 177.2600, NSF/ANSI 4, UL 197, OSHA 29 CFR 1910.212",
-          "citation": "Requires food-contact repeated-use elastomer certification (CoC), positive interlock release ≤0.05 psi before door opening, and routine gasket compression-set replacement to prevent choked sonic steam-jet leaks."
-      },
-      "applianceSpecs": {
-          "parameter": "Commercial Steamer Gasket Maintenance Rule",
-          "guideline": "Verify FDA 21 CFR § 177.2600 peroxide-cured EPDM for dedicated steam cavities, wipe cooking grease off seals every shift, avoid harsh chlorine bleaches, and replace immediately if flattened, glazed, or cracked."
-      }
+    "materialThermal": {
+      "property": "Peroxide-Cured EPDM vs. Platinum-Cured Silicone (VMQ) in Saturated Steam",
+      "threshold": "Critical steam ratio: 0.546 (k = 1.30) | Latent heat: 2,200 kJ/kg @ 121°C | NSF 4 unlock ≤0.05 psi",
+      "details": "Continuous wet saturated steam accelerates hydrolytic reversion in VMQ silicone over time, whereas peroxide-cured EPDM maintains lower compression set; however, both swell when repeatedly exposed to heavy cooking fats."
+    },
+    "safetyStandard": {
+      "organization": "ASME / U.S. FDA / NSF / UL / OSHA",
+      "standard": "ASME BPVC Sec. VIII Div. 1, FDA 21 CFR § 177.2600, NSF/ANSI 4, UL 197, OSHA 29 CFR 1910.212",
+      "citation": "Requires food-contact repeated-use elastomer certification (CoC), positive interlock release ≤0.05 psi before door opening, and routine gasket compression-set replacement to prevent choked sonic steam-jet leaks."
+    },
+    "applianceSpecs": {
+      "parameter": "Commercial Steamer Gasket Maintenance Rule",
+      "guideline": "Verify FDA 21 CFR § 177.2600 peroxide-cured EPDM for dedicated steam cavities, wipe cooking grease off seals every shift, avoid harsh chlorine bleaches, and replace immediately if flattened, glazed, or cracked."
+    }
   },
   "positive-lock-electric-pressure-cooker-vs-unsecured-lid-cooker": {
-      "materialThermal": {
-          "property": "Verified UL 1026 Interlocked Lid vs. Premature-Release Recalled Lid",
-          "threshold": "Operating steam: 10–12 psi (>100°C) | CPSC #26-007: ~46,660 units | 11 incidents / 8 severe burns",
-          "details": "Mechanical float-pin failure allows twisting the lid off while pressurized water sits above its atmospheric boiling point, flashing into superheated steam and ejecting scalding food instantly."
-      },
-      "safetyStandard": {
-          "organization": "U.S. CPSC / ANSI-UL",
-          "standard": "CPSC Recall #26-007 (Oct 9, 2025 — Ambiano 93550/96775/98527), CPSC #27-030, ANSI/UL 1026",
-          "citation": "Tempo International / ALDI recall covers 6-qt & 8-qt models (Jan 2016–Dec 2019, ~$40): return intact to ALDI or email cut-cord & model/date photos to serviceusa@tempo.org (ALDI: 800-325-7894)."
-      },
-      "applianceSpecs": {
-          "parameter": "Electric Pressure Cooker Lid-Safety Check",
-          "guideline": "Inspect bottom model labels against CPSC recalls, clean float-pin silicone grommets before every batch, never exceed 1/2 fill for foaming foods or 2/3 max fill, and verify complete depressurization before unlocking."
-      }
+    "materialThermal": {
+      "property": "Verified UL 1026 Interlocked Lid vs. Premature-Release Recalled Lid",
+      "threshold": "Operating steam: 10–12 psi (>100°C) | CPSC #26-007: ~46,660 units | 11 incidents / 8 severe burns",
+      "details": "Mechanical float-pin failure allows twisting the lid off while pressurized water sits above its atmospheric boiling point, flashing into superheated steam and ejecting scalding food instantly."
+    },
+    "safetyStandard": {
+      "organization": "U.S. CPSC / ANSI-UL",
+      "standard": "CPSC Recall #26-007 (Oct 9, 2025 — Ambiano 93550/96775/98527), CPSC #27-030, ANSI/UL 1026",
+      "citation": "Tempo International / ALDI recall covers 6-qt & 8-qt models (Jan 2016–Dec 2019, ~$40): return intact to ALDI or email cut-cord & model/date photos to serviceusa@tempo.org (ALDI: 800-325-7894)."
+    },
+    "applianceSpecs": {
+      "parameter": "Electric Pressure Cooker Lid-Safety Check",
+      "guideline": "Inspect bottom model labels against CPSC recalls, clean float-pin silicone grommets before every batch, never exceed 1/2 fill for foaming foods or 2/3 max fill, and verify complete depressurization before unlocking."
+    }
   },
   "304-stainless-brazier-grill-vs-uncoated-carbon-steel-brazier": {
-      "materialThermal": {
-          "property": "Passivated 304 (18/8) Stainless Steel vs. Uncertified Brazier Stand & Grill",
-          "threshold": "CoE SRLs — Fe: 40 mg/kg | Mn: 0.55 mg/kg | As: 0.002 mg/kg | Ni: 0.14 mg/kg | Cr(III): 1.0 mg/kg",
-          "details": "Acidic marinades, thermal scaling, and corrosion on uncertified brazier coatings dramatically accelerate iron, manganese, and trace arsenic transfer directly into grilled food."
-      },
-      "safetyStandard": {
-          "organization": "EU RASFF / EDQM / Council of Europe",
-          "standard": "EU RASFF #2026.10716 (Dec 2, 2026, FR), EDQM 2nd Ed. (2024) / CoE CM/Res(2020)9, Reg. (EC) 1935/2004",
-          "citation": "Serious-risk alert notification flagged excessive Fe, Mn (tightened from 1.8 to 0.55 mg/kg SRL), and As (2 µg/kg SRL) migration from a brazier stand and elevated grill imported from China."
-      },
-      "applianceSpecs": {
-          "parameter": "High-Heat Outdoor Brazier & Grill Selection",
-          "guideline": "Choose traceable food-grade 304/316L stainless grates with zero painted food-contact surfaces; discard flaking or rusted elevated racks and avoid marinating acidic foods directly on reactive steel."
-      }
+    "materialThermal": {
+      "property": "Passivated 304 (18/8) Stainless Steel vs. Uncertified Brazier Stand & Grill",
+      "threshold": "CoE SRLs — Fe: 40 mg/kg | Mn: 0.55 mg/kg | As: 0.002 mg/kg | Ni: 0.14 mg/kg | Cr(III): 1.0 mg/kg",
+      "details": "Acidic marinades, thermal scaling, and corrosion on uncertified brazier coatings dramatically accelerate iron, manganese, and trace arsenic transfer directly into grilled food."
+    },
+    "safetyStandard": {
+      "organization": "EU RASFF / EDQM / Council of Europe",
+      "standard": "EU RASFF #2026.10716 (Dec 2, 2026, FR), EDQM 2nd Ed. (2024) / CoE CM/Res(2020)9, Reg. (EC) 1935/2004",
+      "citation": "Serious-risk alert notification flagged excessive Fe, Mn (tightened from 1.8 to 0.55 mg/kg SRL), and As (2 µg/kg SRL) migration from a brazier stand and elevated grill imported from China."
+    },
+    "applianceSpecs": {
+      "parameter": "High-Heat Outdoor Brazier & Grill Selection",
+      "guideline": "Choose traceable food-grade 304/316L stainless grates with zero painted food-contact surfaces; discard flaking or rusted elevated racks and avoid marinating acidic foods directly on reactive steel."
+    }
   },
   "unbleached-cotton-butchers-twine-vs-polyester-cooking-twine": {
-      "materialThermal": {
-          "property": "100% Unbleached Cotton / Hemp Twine vs. Polyester / rPET Cooking Twine",
-          "threshold": "Cotton roasting safe: ≤230°C–245°C (chars) | PET melt: ~250°C–260°C | EU BPA ban active Jul 2026",
-          "details": "Heat and roasting fats accelerate leaching of bisphenols and oligomer additives from dyed or recycled polyester twine, while natural cellulose fibers char without melting into meat."
-      },
-      "safetyStandard": {
-          "organization": "EU RASFF / European Commission",
-          "standard": "EU RASFF #2026.10313 (Nov 19, 2026, FR DGCCRF), Reg. (EU) 2024/3190 & Reg. (EU) 2026/250",
-          "citation": "Alert flagged BPA in food-contact polyester twine. Reg. (EU) 2024/3190 ended single-use BPA transition Jul 20, 2026 (repeat-use sell-through Jul 20, 2027; heavy pro equipment Jan 20, 2029)."
-      },
-      "applianceSpecs": {
-          "parameter": "Roasting & Truss Twine Safety Protocol",
-          "guideline": "Use only certified unbleached, wax-free 100% cotton or hemp butcher’s twine; keep knots clear of open broiler flames and never truss meats with dyed craft string, nylon, or polyester twine."
-      }
+    "materialThermal": {
+      "property": "100% Unbleached Cotton / Hemp Twine vs. Polyester / rPET Cooking Twine",
+      "threshold": "Cotton roasting safe: ≤230°C–245°C (chars) | PET melt: ~250°C–260°C | EU BPA ban active Jul 2026",
+      "details": "Heat and roasting fats accelerate leaching of bisphenols and oligomer additives from dyed or recycled polyester twine, while natural cellulose fibers char without melting into meat."
+    },
+    "safetyStandard": {
+      "organization": "EU RASFF / European Commission",
+      "standard": "EU RASFF #2026.10313 (Nov 19, 2026, FR DGCCRF), Reg. (EU) 2024/3190 & Reg. (EU) 2026/250",
+      "citation": "Alert flagged BPA in food-contact polyester twine. Reg. (EU) 2024/3190 ended single-use BPA transition Jul 20, 2026 (repeat-use sell-through Jul 20, 2027; heavy pro equipment Jan 20, 2029)."
+    },
+    "applianceSpecs": {
+      "parameter": "Roasting & Truss Twine Safety Protocol",
+      "guideline": "Use only certified unbleached, wax-free 100% cotton or hemp butcher’s twine; keep knots clear of open broiler flames and never truss meats with dyed craft string, nylon, or polyester twine."
+    }
   },
   "420-stainless-knife-vs-rust-prone-carbon-steel-knife": {
-      "materialThermal": {
-          "property": "Corrosion-Resistant 420 / X50CrMoV15 Stainless vs. Unprotected Carbon Steel",
-          "threshold": "CoE SRLs — Fe: 40 mg/kg | Cr(III): 1.0 mg/kg | Ni: 0.14 mg/kg | Mn: 0.55 mg/kg",
-          "details": "Active red rust pits break smooth cleanable geometry, shed iron-oxide debris into acidic tomatoes and citrus, and trap persistent microbial biofilms; dishwasher salts corrode both steels."
-      },
-      "safetyStandard": {
-          "organization": "EU RASFF / FDA / EDQM",
-          "standard": "EU RASFF #2026.10719 (Dec 2, 2026, HR), Reg. (EC) 1935/2004 Art. 3, FDA Food Code § 4-101.11",
-          "citation": "Border rejection detained rusty kitchen knives for failing safe food-contact condition under Art. 3. High-carbon steel remains safe only when kept rust-free via immediate hand-washing, drying, and oiling."
-      },
-      "applianceSpecs": {
-          "parameter": "Kitchen Blade Corrosion & Storage Rule",
-          "guideline": "Hand-wash and towel-dry knives immediately after acidic cuts; apply food-grade mineral oil to carbon steel, never run blades through dishwashers, and retire deeply pitted or flaking blades."
-      }
+    "materialThermal": {
+      "property": "Corrosion-Resistant 420 / X50CrMoV15 Stainless vs. Unprotected Carbon Steel",
+      "threshold": "CoE SRLs — Fe: 40 mg/kg | Cr(III): 1.0 mg/kg | Ni: 0.14 mg/kg | Mn: 0.55 mg/kg",
+      "details": "Active red rust pits break smooth cleanable geometry, shed iron-oxide debris into acidic tomatoes and citrus, and trap persistent microbial biofilms; dishwasher salts corrode both steels."
+    },
+    "safetyStandard": {
+      "organization": "EU RASFF / FDA / EDQM",
+      "standard": "EU RASFF #2026.10719 (Dec 2, 2026, HR), Reg. (EC) 1935/2004 Art. 3, FDA Food Code § 4-101.11",
+      "citation": "Border rejection detained rusty kitchen knives for failing safe food-contact condition under Art. 3. High-carbon steel remains safe only when kept rust-free via immediate hand-washing, drying, and oiling."
+    },
+    "applianceSpecs": {
+      "parameter": "Kitchen Blade Corrosion & Storage Rule",
+      "guideline": "Hand-wash and towel-dry knives immediately after acidic cuts; apply food-grade mineral oil to carbon steel, never run blades through dishwashers, and retire deeply pitted or flaking blades."
+    }
+  },
+  "bare-nichrome-vs-sheathed-quartz-conveyor-toaster": {
+    "materialThermal": {
+      "property": "Exposed NiCr 80/20 Open Coil vs. Sealed Calrod Incoloy 800 / Quartz Infrared",
+      "threshold": "NiCr: ~780°C (42.5 kW/m², 3,500 hr) | Calrod: ~620°C (12,000 hr) | Quartz: ~950°C (58 kW/m²)",
+      "details": "Exposed nichrome wire cycles undergo Cr₂O₃ oxide-scale micro-spallation above the belt, whereas compacted MgO-sheathed Calrod tubes and hermetically sealed quartz envelopes isolate the glowing resistance filament from airflow and bread crumbs."
+    },
+    "safetyStandard": {
+      "organization": "OSHA / EPA / IARC / NFPA / NSF",
+      "standard": "OSHA 29 CFR 1910.1026, EPA IRIS Cr(VI), IARC Group 1, NFPA 96 & NSF/ANSI 4",
+      "citation": "OSHA sets Cr(VI) PEL at 5.0 µg/m³ (AL 2.5 µg/m³); EPA IRIS lists chronic inhalation RfCs of 0.008 µg/m³ (mists/aerosols) and 0.1 µg/m³ (particulates). Crumb beds above 200°C smolder regardless of emitter type."
+    },
+    "applianceSpecs": {
+      "parameter": "Commercial Conveyor Toaster Selection & Venting Rule",
+      "guideline": "Specify sheathed Calrod Incoloy 800 for long-life uniform toasting or calibrated quartz tubes for high-speed browning; empty crumb trays hourly (<5 g) and provide dedicated Type II exhaust (350+ CFM) for heavy-duty lines."
+    }
+  },
+  "light-golden-toast-vs-dark-charred-toast-acrylamide": {
+    "materialThermal": {
+      "property": "Golden Maillard Browning (~140°C–182°C) vs. Dark Pyrolysis Charring (>200°C–265°C)",
+      "threshold": "EU 2017/2158 soft bread: 50 µg/kg (wheat) | 100 µg/kg (other soft bread) | Stalled dwell: ~265°C",
+      "details": "Acrylamide forms exponentially from free asparagine and reducing sugars during prolonged high-heat dehydration; slowing or jamming a conveyor toaster to 120 s drives surface temperatures toward 265°C, sharply elevating acrylamide and bitter pyrolysis compounds."
+    },
+    "safetyStandard": {
+      "organization": "European Commission / IARC / U.S. FDA",
+      "standard": "Commission Regulation (EU) 2017/2158 Annex IV & IARC Group 2A (Acrylamide)",
+      "citation": "Annex IV sets soft-bread benchmark levels at 50 µg/kg (wheat-based) and 100 µg/kg (other soft bread), distinct from crispbread/biscuits (350 µg/kg) and crackers/roast coffee (400 µg/kg)."
+    },
+    "applianceSpecs": {
+      "parameter": "Home & Commercial Toasting Mitigation Rule",
+      "guideline": "Toast to a light-golden shade, scrape or discard charred black edges, store raw bread out of the fridge to avoid excess drying, and consider long-fermented sourdough (low pH 4.2–4.5) to cut acrylamide formation by ~55%–65%."
+    }
+  },
+  "304-316l-stainless-vs-decorative-metal-food-contact": {
+    "materialThermal": {
+      "property": "Passivated 304 (18/8) & 316L Stainless vs. Uncertified Decorative Coated Metal",
+      "threshold": "EDQM/CoE SRLs — Fe: 40 mg/kg | Ni: 0.14 mg/kg | Cr(III): 1.0 mg/kg | Mn: 0.55 mg/kg | As: 0.002 mg/kg",
+      "details": "EU RASFF #2026.10974 measured 143.9 mg/kg iron leaching from decorative metal balls (3.6× the 40 mg/kg ALARA ceiling); passivated 304/316L maintains an inert Cr₂O₃ barrier even in mildly acidic food prep."
+    },
+    "safetyStandard": {
+      "organization": "EU RASFF / EDQM / Council of Europe / NSF",
+      "standard": "EU RASFF #2026.10974 (Dec 9, 2026, FR), EDQM 2nd Ed. (2024) / CoE CM/Res(2020)9 & NSF/ANSI 51",
+      "citation": "Alert covered decorative metal balls from China distributed across 10 markets (BE, BG, FR, DE, PL, PT, RO, ES, CH, Côte d’Ivoire), triggering market withdrawal, relabeling, and tracing under Reg. (EC) 1935/2004."
+    },
+    "applianceSpecs": {
+      "parameter": "Food-Contact Metal & Garnish Verification Rule",
+      "guideline": "Never place unlabeled decorative metal spheres, cocktail picks, or novelty toppers directly into hot, acidic, or alcoholic foods; insist on documented 304/316L food-contact declarations of conformity."
+    }
+  },
+  "virgin-fiber-pizza-box-vs-recycled-cardboard-pizza-box": {
+    "materialThermal": {
+      "property": "Virgin-Fiber Food-Grade Corrugated Board vs. Unlined Recycled Paperboard",
+      "threshold": "BfR XXXVI cold-water extract: Pb ≤10 µg/L, Cd ≤5 µg/L | EU 2023/1442: DBP 0.12, DEHP 0.6 mg/kg",
+      "details": "Hot grease (65°C–85°C+) accelerates transfer of residual printing inks, adhesives, lead, and ortho-phthalates (DBP, DEHP, DIBP) from recycled pulp streams into pizza crust unless separated by a certified functional barrier."
+    },
+    "safetyStandard": {
+      "organization": "EU RASFF / German BfR / European Commission",
+      "standard": "EU RASFF #2026.11025 (Dec 10, 2026, FR), BfR Rec. XXXVI & Reg. (EU) 2023/1442 (plastics SML benchmark)",
+      "citation": "Serious alert flagged lead plus high DBP, DEHP, and DIBP in pizza boxes from Romania. BfR XXXVI mandates phthalate/heavy-metal screening for recycled fibers; EU 2023/1442 tightens cumulative Group 36 phthalate limits for plastics."
+    },
+    "applianceSpecs": {
+      "parameter": "Hot Takeout Pizza Carton & Reheating Rule",
+      "guideline": "Use virgin-fiber BfR XXXVI / FDA 21 CFR § 176.170 liners or PFAS-free virgin inner sheets for direct hot-pizza contact, keep recycled board strictly for outer boxes, and transfer leftovers to glass or stainless steel before reheating."
+    }
+  },
+  "riveted-pan-handle-vs-screw-cap-pan-handle": {
+    "materialThermal": {
+      "property": "Solid Stainless Rivets / Full-Weld Tang vs. Hollow Screw-Cap Handle Assembly",
+      "threshold": "CPSC #26-377: ~740,000 sets | 98 detachment/ejection reports | UPC 0-80313-08131-6",
+      "details": "Differential thermal expansion and trapped moisture/steam behind decorative screw caps can pop metal end caps off under stovetop heat, causing burns and impact injuries; solid rivets and welds contain no pressurized hollow cap."
+    },
+    "safetyStandard": {
+      "organization": "U.S. CPSC / NSF International",
+      "standard": "CPSC Recall #26-377 (Apr 2, 2026 — Granitestone Diamond Pro Blue 10\" & 11.5\") & NSF/ANSI 51",
+      "citation": "Imported by E Mishan & Sons (EMSON), sold at Costco, Costco.com, Walmart.com & Amazon.com (Aug 2021–Feb 2026, ~$40). Full refund via 888-230-6698 or granitestone.com (\"RECALL INFORMATION\", return required)."
+    },
+    "applianceSpecs": {
+      "parameter": "Cookware Handle Inspection & Recall Check",
+      "guideline": "Verify UPC 0-80313-08131-6 immediately and retire affected pans; prefer solid dual-riveted or full-weld stainless handles for high-heat sautéing, and periodically inspect handle tightness on all everyday cookware."
+    }
   }
 };
