@@ -44,6 +44,12 @@ const curatedTools: Array<{
   date: string;
 }> = [
   {
+    path: '/tools/commercial-continuous-cold-atmospheric-plasma-activated-water-modeler/',
+    title: 'Commercial Continuous Cold Atmospheric Plasma-Activated Water (PAW) Hydrodynamic Reactor Modeler',
+    description: 'Illustrative screening model of continuous PAW generation, venturi cavitation mass transfer, ONOOH kinetics (pKa ≈ 6.8, t½ ≈ 0.55 s), synthetic-additive-free in-situ nitrite curing & OSHA/NIOSH O3/NO2 limits.',
+    date: '2026-12-29'
+  },
+  {
     path: '/tools/commercial-continuous-puvc-disinfection-modeler/',
     title: 'Commercial Continuous Pulsed UV-C Fluid Disinfection & Pyrimidine Dimer Modeler',
     description: 'Model continuous UV-C (253.7 nm, FDA 21 CFR § 179.39, Re ≥ 2,200) and pulsed xenon (§ 179.41, ≤2 ms / ≤12 J/cm²) liquid food disinfection, Beer-Lambert d_90 = 10/α, CPD photolysis & 3-A 74-07/63-04 hardware.',
