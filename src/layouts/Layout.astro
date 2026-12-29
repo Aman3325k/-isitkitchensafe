@@ -290,12 +290,14 @@ const appliances = [
       function gtag(){ window.dataLayer.push(arguments); }
       var storedConsent = null;
       try { storedConsent = localStorage.getItem('cookie-consent'); } catch (_) {}
-      var isDeclined = storedConsent === 'declined';
+      var isEuVisitor = window.__VISITOR_REGION__ === 'eu';
+      var hasGpc = navigator.globalPrivacyControl === true;
+      var shouldDenyByDefault = storedConsent === 'declined' || (storedConsent !== 'accepted' && (isEuVisitor || hasGpc));
       gtag('consent', 'default', {
-        'ad_storage': isDeclined ? 'denied' : 'granted',
-        'ad_user_data': isDeclined ? 'denied' : 'granted',
-        'ad_personalization': isDeclined ? 'denied' : 'granted',
-        'analytics_storage': isDeclined ? 'denied' : 'granted',
+        'ad_storage': shouldDenyByDefault ? 'denied' : 'granted',
+        'ad_user_data': shouldDenyByDefault ? 'denied' : 'granted',
+        'ad_personalization': shouldDenyByDefault ? 'denied' : 'granted',
+        'analytics_storage': shouldDenyByDefault ? 'denied' : 'granted',
         'wait_for_update': 500
       });
     </script>
@@ -374,9 +376,11 @@ const appliances = [
 
         var consent = null;
         try { consent = localStorage.getItem('cookie-consent'); } catch (_) {}
+        var isEuRegion = window.__VISITOR_REGION__ === 'eu';
+        var hasGpcSignal = navigator.globalPrivacyControl === true;
 
-        // Schedule GA4 unless visitor explicitly declined cookies
-        if (consent !== 'declined') {
+        // Schedule GA4 only when permitted (require opt-in for EEA/UK visitors and respect GPC/decline)
+        if (consent === 'accepted' || (!isEuRegion && consent !== 'declined' && !hasGpcSignal)) {
           window.dataLayer = window.dataLayer || [];
           window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
           scheduleGA4();
@@ -1736,7 +1740,7 @@ const appliances = [
     <div id="cookie-consent-banner" class="no-print fixed bottom-4 left-4 right-4 md:left-auto md:max-w-md bg-canvas border border-hairline shadow-lg rounded-lg p-6 z-[100] hidden transition-all duration-300 transform translate-y-4 opacity-0">
       <p class="text-title-sm text-ink font-semibold mb-2">{t('cookie.title')}</p>
       <p class="text-[13px] text-body mb-4 leading-relaxed">
-        {t('cookie.message')} <a href="/privacy/" class="text-link underline hover:underline">{t('footer.privacy')}</a>.
+        {t('cookie.message')} <a href={translatePath('/privacy/')} class="text-link underline hover:underline">{t('footer.privacy')}</a>.
       </p>
       <div class="flex justify-end gap-3 text-xs">
         <button id="cookie-decline-btn" class="min-h-[44px] px-5 py-2.5 bg-canvas text-ink border border-hairline rounded-md hover:bg-surface-soft cursor-pointer transition-colors font-medium inline-flex items-center justify-center text-sm">

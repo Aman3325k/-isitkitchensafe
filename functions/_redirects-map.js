@@ -1430,4 +1430,9 @@ export const redirectsMap = new Map([
   ["/refrigerator/pacifiers-silicone", "/refrigerator/"],
   ["/es/refrigerator/pacifiers-silicone", "/es/refrigerator/"],
   ["/pt/refrigerator/pacifiers-silicone", "/pt/refrigerator/"],
+  ["/privacy-policy", "/privacy/"],
+  ["/es/privacy-policy", "/es/privacy/"],
+  ["/pt/privacy-policy", "/pt/privacy/"],
+  ["/zh-cn/privacy-policy", "/zh-cn/privacy/"],
+  ["/ja/privacy-policy", "/ja/privacy/"],
 ]);
