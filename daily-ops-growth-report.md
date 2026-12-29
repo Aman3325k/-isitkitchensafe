@@ -3,7 +3,7 @@
 **Run Date:** 2026-12-29 (UTC / IST)  
 **Engine Cadence:** Single-Task Focus (WIP=1) & Zero-Defect Protocol  
 **Completed Task:** **Wave 149 (`TOOL-CONSUMER-176`)** — **High-Intent CHC, EU 2026/2695 MOAH & EFSA `e10368` Comparisons** (`383 -> 388` / 5 languages = **`1,940` localized comparisons**, `+25` pages -> **`13,612` pages**)  
-**Production Release Commit:** `PENDING_COMMIT_HASH`
+**Production Release Commit:** `8526a31`
 
 ---
 
