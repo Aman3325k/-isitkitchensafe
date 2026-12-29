@@ -1,0 +1,1257 @@
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+
+const wave145Slugs = [
+  'lp-hg-uvc-254nm-vs-pulsed-xenon-food-safety',
+  'thin-film-uvc-reactor-vs-htst-thermal-pasteurization',
+  'suprasil-311-quartz-vs-fep-shatterproof-uvc-sleeve',
+  '304-stainless-wood-vs-black-nylon-pa66-spatula',
+  'tempered-glass-porcelain-vs-melamine-serving-tray',
+];
+
+const compareSpecs = {
+  'lp-hg-uvc-254nm-vs-pulsed-xenon-food-safety': {
+    materialThermal: {
+      property: 'Low-Pressure Mercury UV-C (253.7 nm) vs. Broadband Pulsed Xenon Flashlamp (200–1,100 nm)',
+      threshold: 'LP Hg (§ 179.39): 90% @ 253.7 nm, juice Re ≥ 2,200 | Pulsed xenon (§ 179.41): ≤ 2 ms pulse, ≤ 12.0 J/cm²',
+      details: 'LP Hg emitters concentrate output narrowly at 253.7 nm for germicidal CPD DNA dimer formation inside turbulent thin-film juice reactors, containing elemental mercury inside fused-silica sleeves. Broadband pulsed xenon lamps are mercury-free and deliver intense 200–1,100 nm flashes for surface microbial control, though cumulative heat, ozone below 200 nm, and capacitor peak loads require dedicated engineering controls.',
+    },
+    safetyStandard: {
+      organization: 'U.S. FDA / 3-A / EHEDG / NSF',
+      standard: 'FDA 21 CFR § 179.39, § 179.41, 21 CFR Part 120 (5-log Juice HACCP), 3-A 74-07 / 63-04 & EHEDG Doc. 8',
+      citation: '21 CFR § 179.39 strictly governs LP Hg 253.7 nm fluid reactors (Re ≥ 2,200 for juice), while § 179.41 separately regulates pulsed xenon surface light (≤ 2 ms pulse, ≤ 12.0 J/cm² cumulative). NSF/ANSI 55 Class A (40 mJ/cm²) applies to clear drinking water ONLY—never opaque juices. 3-A 74-07 covers sensors and 63-04 covers fittings (3-A 54-02 covers diaphragm valves only, not UV reactors).',
+    },
+    applianceSpecs: {
+      parameter: 'Commercial Germicidal Light Selection Rule',
+      guideline: 'Use validated LP Hg 253.7 nm continuous thin-film reactors for FDA § 179.39 juice lines (Re ≥ 2,200) backed by 21 CFR Part 120 5-log biodosimetry; choose mercury-free pulsed xenon under § 179.41 (≤ 2 ms, ≤ 12.0 J/cm²) for rapid surface decontamination of packaging and foods, always paired with post-UV dark chilled holding.',
+    },
+  },
+  'thin-film-uvc-reactor-vs-htst-thermal-pasteurization': {
+    materialThermal: {
+      property: 'Thin-Film Annular / Dean-Vortex UV-C Reactor vs. HTST Thermal Pasteurization',
+      threshold: 'UV-C: d₉₀ = 10 / α₂₅₄ mm (0.35 mm cider, 0.24 mm milk permeate), +0.81°C pilot ΔT | HTST milk: 72°C (161°F) / 15 s',
+      details: 'Decadic Beer-Lambert attenuation I(x) = I₀ · 10^(−α₂₅₄ · x) removes 90% of UV-C photons within 0.35 mm of cloudy apple cider (α₂₅₄ = 28.5 cm⁻¹) and 0.24 mm of dairy permeate (α₂₅₄ = 42.0 cm⁻¹). Thin-film annular gaps (0.8 mm) and helical Dean-vortex coils (3.2 mm) counter self-shielding with minimal thermal rise, preserving raw flavor. HTST thermal pasteurization heats bulk streams uniformly regardless of opacity or riboflavin absorption.',
+    },
+    safetyStandard: {
+      organization: 'U.S. FDA / PMO / 3-A',
+      standard: 'FDA 21 CFR Part 120 (Juice HACCP 5-log), § 179.39 (Re ≥ 2,200) & FDA Pasteurized Milk Ordinance (PMO)',
+      citation: 'Challenge-study biodosimetry—not theoretical models alone—is required to prove 5-log pathogen reduction under 21 CFR Part 120. Grade "A" milk and liquid dairy fall under the FDA PMO, where UV-C is NOT a blanket substitute for HTST thermal pasteurization (72°C / 15 s).',
+    },
+    applianceSpecs: {
+      parameter: 'Non-Thermal UV-C vs. HTST Process Rule',
+      guideline: 'Select thin-film annular or Dean-vortex UV-C for heat-sensitive acidic juices, grape must, kombucha, and clear syrups when paired with CIP wipers, online 3-A 74-07 UV sensors, and dark chilled storage (blocking phr photolyase repair). Keep HTST thermal pasteurization for opaque dairy under FDA PMO, particle-laden liquids, and streams lacking validated biodosimetry.',
+    },
+  },
+  'suprasil-311-quartz-vs-fep-shatterproof-uvc-sleeve': {
+    materialThermal: {
+      property: 'Synthetic Fused Silica (Suprasil 311) vs. FEP Fluoropolymer Shatterproof Sleeve',
+      threshold: 'Suprasil 311: T₂₅₄ = 92.5%, 1,050°C shock, OH < 1 ppm | FEP Sleeve: T₂₅₄ = 78.5%, 205°C max, glass-contained',
+      details: 'Optical-grade Suprasil 311 delivers ~92.5% UV-C transmittance at 254 nm with < 3% solarization loss over > 12,000 hours (vs. Type 214 natural quartz at ~84% and 8–12% drop after 4,000 hours), but bare quartz fractures under water hammer. FEP-encapsulated sleeves drop T₂₅₄ to ~78.5% (~15% relative optical loss, requiring higher lamp power or slower flow) while trapping silica shards if a lamp breaks.',
+    },
+    safetyStandard: {
+      organization: 'U.S. FDA / BRCGS / SQF / 3-A',
+      standard: 'FDA 21 CFR § 177.1550 (FEP Fluoropolymer), 3-A 74-07 / 63-04 & BRCGS/SQF Glass-Free CCP Audits',
+      citation: 'FEP fluoropolymer sleeves comply with FDA 21 CFR § 177.1550 and support glass-free HACCP Critical Control Points (CCPs) in food plants. Heavily scaled sleeves (calcium-phosphate milk-stone / protein film, T₂₅₄ ≤ 31%) block > 68% of germicidal photons and represent a critical non-compliance regardless of quartz grade.',
+    },
+    applianceSpecs: {
+      parameter: 'UV-C Lamp Sleeve Specification Rule',
+      guideline: 'Specify Suprasil 311 bare fused silica when peak UV-C efficiency, > 12,000-hr life, or high thermal shock tolerance (up to 1,050°C) is required behind certified glass-breakage screens/sensors. Specify FEP-encapsulated shatterproof sleeves (≤ 205°C) for BRCGS/SQF glass-free production zones and oversized lamps to compensate for T₂₅₄ ≈ 78.5%.',
+    },
+  },
+  '304-stainless-wood-vs-black-nylon-pa66-spatula': {
+    materialThermal: {
+      property: '18/8 (304) Stainless Steel & Solid Hardwood vs. Black Nylon (PA66) Serving Spatula',
+      threshold: '304 Steel: zero PAA, > 500°C | Solid Wood: zero PAA, hand-wash | Black Nylon: > 200°C rim melt & MDA risk',
+      details: 'EU RASFF #2026.9386 (Oct 21, 2026; validated Oct 30, 2026, Belgium FASFC; China origin) flagged 4,4′-diaminodiphenylmethane (MDA) migration from a nylon serving spatula, leading to market withdrawal in Belgium and consumer recall in Slovenia. Uncoated 304 stainless steel and one-piece hardwood (maple, beech, olive wood) eliminate primary aromatic amine (PAA) hazards entirely.',
+    },
+    safetyStandard: {
+      organization: 'European Commission / Belgium FASFC / CoE',
+      standard: 'EU RASFF #2026.9386, Reg. (EU) No 10/2011, Reg. (EU) 2020/1245 (0.002 mg/kg LOD) & Reg. (EU) No 284/2011',
+      citation: 'Reg. (EU) 2020/1245 requires zero detectable migration (LOD 0.002 mg/kg) for REACH Annex XVII Entry 43 Appendix 8 PAAs (including MDA) and ≤ 0.01 mg/kg sum for other PAAs. Reg. (EU) No 284/2011 mandates border documentation and sampling for polyamide and melamine kitchenware from China and Hong Kong.',
+    },
+    applianceSpecs: {
+      parameter: 'Safe High-Heat Spatula & Turner Rule',
+      guideline: 'Use 18/8 (304) stainless steel for cast iron, carbon steel, and stainless pans, and one-piece solid hardwood (or verified BfR Rec. XV / FDA 21 CFR § 177.2600 platinum-cured silicone ≥ 230°C) for nonstick cookware. Never leave nylon resting on hot pan rims or simmering acidic sauces; discard melted, flaking, or odorous black nylon immediately.',
+    },
+  },
+  'tempered-glass-porcelain-vs-melamine-serving-tray': {
+    materialThermal: {
+      property: 'Tempered Glass & Lead-Free Vitrified Porcelain vs. Melamine / Resin Serving Trays',
+      threshold: 'Reg. (EU) No 10/2011 OML: ≤ 10 mg/dm² (RASFF #2026.7582 measured 15 mg/dm² in resin tray)',
+      details: 'EU RASFF #2026.7582 (Aug 27, 2026, Italy; origin Türkiye) flagged overall migration of 15 mg/dm² vs. the 10 mg/dm² legal cap—50% over limit. Overall Migration Limit (OML) weighs all non-volatile extractables (oligomers, fillers, colorants, plasticizers, degradation fragments). Tempered glass and lead-free vitrified porcelain exhibit near-zero organic migration under acidic, boiling, and repeated wash conditions.',
+    },
+    safetyStandard: {
+      organization: 'European Commission / Italian Health Authorities / U.S. FDA',
+      standard: 'EU RASFF #2026.7582, Reg. (EU) No 10/2011 Art. 12 (OML 10 mg/dm²) & Annex III/V 3-Cycle Extraction',
+      citation: 'Repeated-use plastic tableware must stay ≤ 10 mg/dm² across worst-case food-simulant tests (e.g., 2 h @ 70°C or 100°C) including three consecutive extractions (3rd extraction ≤ 10 mg/dm²). Check ceramic/porcelain glazes against EU Directive 84/500/EEC and FDA CPG 7117.07 for lead and cadmium compliance.',
+    },
+    applianceSpecs: {
+      parameter: 'Hot & Acidic Serving Tray Selection Rule',
+      guideline: 'Use tempered glass, certified lead-free vitrified porcelain, or 18/8 (304) stainless steel for hot soups, acidic curries, citrus dressings, kids’ daily meals, and microwave reheating. Restrict melamine/resin trays strictly to cool or warm solid foods—never microwave them—and discard chalky, stained, odorous, or crazed pieces immediately.',
+    },
+  },
+};
+
+const enComparisons = [
+  {
+    slug: 'lp-hg-uvc-254nm-vs-pulsed-xenon-food-safety',
+    category: 'appliance-safety',
+    item1: 'Low-Pressure Mercury UV-C (253.7 nm, § 179.39)',
+    item2: 'Broadband Pulsed Xenon Light (200–1,100 nm, § 179.41)',
+    winner: 'depends',
+    verdict: 'Both germicidal light technologies satisfy distinct U.S. FDA regulations and excel at different food-safety jobs. Low-pressure mercury (LP Hg) emitters concentrating 90% of output at 253.7 nm are the regulated workhorse for continuous turbulent liquid juice disinfection (Re ≥ 2,200 under 21 CFR § 179.39). Mercury-free broadband pulsed xenon (200–1,100 nm) excels at rapid surface decontamination of packaging and food surfaces under 21 CFR § 179.41 (≤ 2 ms pulse, ≤ 12.0 J/cm² cumulative).',
+    table: [
+      { aspect: 'FDA Regulation', item1Value: '21 CFR § 179.39 (continuous food-processing UV)', item2Value: '21 CFR § 179.41 (pulsed light surface control)' },
+      { aspect: 'Emission Spectrum', item1Value: 'Narrowband: 90% output at 253.7 nm', item2Value: 'Broadband flash: 200–1,100 nm (UV-C to IR)' },
+      { aspect: 'Mandatory Flow / Dose Limit', item1Value: 'Turbulent juice flow Re ≥ 2,200; 5-log (Part 120)', item2Value: 'Pulse duration ≤ 2 ms; cumulative ≤ 12.0 J/cm²' },
+      { aspect: 'Mercury & Breakage Risk', item1Value: 'Contains elemental Hg (needs quartz/FEP containment)', item2Value: 'Mercury-free inert xenon gas fill' },
+      { aspect: 'Photoreactivation Risk', item1Value: 'DNA CPD dimers repairable via phr blue light (300–500 nm)', item2Value: 'Also causes protein/membrane damage; dark hold still advised' },
+      { aspect: 'Potable Water Standard Boundary', item1Value: 'NSF/ANSI 55 Class A (40 mJ/cm²) = clear water only', item2Value: 'Not an NSF/ANSI 55 drinking-water certification class' },
+    ],
+    item1Pros: [
+      'Direct legal alignment with FDA 21 CFR § 179.39 for turbulent thin-film juice processing (Re ≥ 2,200)',
+      'High wall-plug efficiency precisely tuned to the DNA pyrimidine dimer peak near 253.7 nm',
+      'Mature online 3-A 74-07 UV sensor calibration and continuous low-heat liquid reactor designs',
+    ],
+    item2Pros: [
+      'Zero elemental mercury content—eliminating Hg spill risk in glass-sensitive packaging lines',
+      'Ultra-high instantaneous peak irradiance achieves rapid surface kill on caps, films, and foods',
+      'Broadband 200–1,100 nm flashes inflict multi-target protein and membrane damage alongside DNA dimers',
+    ],
+    useCases: [
+      'Continuous acidic juices, clarified must, and liquid syrups: LP Hg 253.7 nm thin-film/Dean-vortex reactors meeting § 179.39 (Re ≥ 2,200) + Part 120 5-log challenge validation.',
+      'High-speed packaging films, lids, bakery crusts, and surface food treatments: pulsed xenon flashlamps capped at ≤ 2 ms pulse and ≤ 12.0 J/cm² under § 179.41.',
+      'Clear potable plant water only: certified NSF/ANSI 55 Class A (40 mJ/cm²) systems—never substitute them for opaque juice or Grade "A" dairy.',
+    ],
+    safetyNotes: [
+      'Always separate FDA 21 CFR § 179.39 (LP Hg 253.7 nm fluid/juice flow) from § 179.41 (pulsed xenon ≤ 2 ms / ≤ 12.0 J/cm² surface control); theoretical calculator models never replace Part 120 biodosimetric challenge tests.',
+      'Prevent blue-light photolyase (phr) repair in E. coli and Salmonella by transferring treated liquids straight into light-shielded chilled tanks.',
+      'Enclose all UV-C emitters in interlocked stainless housings with 3-A 74-07 intensity sensors and 3-A 63-04 sanitary fittings (note: 3-A 54-02 covers diaphragm valves only, never UV reactors).',
+      'Monitor vacuum-UV wavelengths below 200 nm on xenon flashlamps to prevent unintended ozone accumulation in enclosed operator spaces.',
+    ],
+    faqs: [
+      { question: 'Does NSF/ANSI 55 Class A (40 mJ/cm²) certify a UV reactor for apple cider or milk?', answer: 'No. NSF/ANSI 55 Class A covers clear drinking water only. Cloudy apple cider requires validated FDA 21 CFR § 179.39 / Part 120 5-log challenge testing, and Grade "A" milk falls under the FDA PMO.' },
+      { question: 'What is the maximum legal pulse length and cumulative dose for FDA 21 CFR § 179.41 pulsed light?', answer: 'Under 21 CFR § 179.41, broadband pulsed xenon systems (200–1,100 nm) must limit individual pulse duration to ≤ 2 ms and total cumulative treatment to ≤ 12.0 J/cm².' },
+      { question: 'Why does 3-A 54-02 not certify commercial UV-C food reactors?', answer: '3-A Sanitary Standard 54-02 applies solely to diaphragm-type valves. UV-C fluid reactors reference 3-A 74-07 (inline sensors and fittings), 3-A 63-04 (sanitary pipe fittings), and EHEDG Doc. 8 for cleanability.' },
+    ],
+    relatedComparisons: ['thin-film-uvc-reactor-vs-htst-thermal-pasteurization', 'suprasil-311-quartz-vs-fep-shatterproof-uvc-sleeve', 'gaseous-ozone-vs-aqueous-ozone-uv-c-sanitation', 'cold-plasma-vs-uv-c-thermal-sanitation'],
+    relatedItems: ['/tools/commercial-continuous-puvc-disinfection-modeler/', '/tools/commercial-cold-plasma-decontamination-modeler/'],
+    technicalSpecs: compareSpecs['lp-hg-uvc-254nm-vs-pulsed-xenon-food-safety'],
+  },
+  {
+    slug: 'thin-film-uvc-reactor-vs-htst-thermal-pasteurization',
+    category: 'cooking-method',
+    item1: 'Thin-Film Annular / Dean-Vortex UV-C Reactor',
+    item2: 'HTST Thermal Pasteurization (72°C / 15 s Milk Standard)',
+    winner: 'depends',
+    verdict: 'Choose based on optical absorbance (α₂₅₄), particle size, and regulatory category. Thin-film annular (0.8 mm gap) and helical Dean-vortex (3.2 mm coil) UV-C reactors preserve delicate aromas and vitamins with near-ambient heating (+0.81°C pilot ΔT), making them ideal for validated juices and syrups. However, high-opacity riboflavin-rich dairy (α₂₅₄ = 42.0 cm⁻¹, d₉₀ = 0.24 mm) and Grade "A" milk remain governed by HTST thermal pasteurization (72°C / 15 s under the FDA PMO).',
+    table: [
+      { aspect: 'Penetration Physics', item1Value: 'Beer-Lambert d₉₀ = 10 / α₂₅₄ mm (0.35 mm cider, 0.24 mm whey)', item2Value: 'Bulk conductive/convective heat penetrates opaque foods' },
+      { aspect: 'Typical Temperature Rise', item1Value: 'Non-thermal (~+0.81°C pilot ΔT at 900 W, 3.0 L/min)', item2Value: '72°C (161°F) for 15 s (milk PMO) or juice thermal curve' },
+      { aspect: 'FDA Regulatory Pathway', item1Value: '21 CFR § 179.39 (Re ≥ 2,200) + Part 120 5-log validation', item2Value: 'FDA PMO (Grade "A" milk) & Part 120 juice standard' },
+      { aspect: 'Flavor & Nutrient Retention', item1Value: 'Preserves fresh polyphenols, heat-labile acids & volatile esters', item2Value: 'Minor cooked notes and slight ascorbic acid loss' },
+      { aspect: 'Fouling & Scaling Sensitivity', item1Value: 'High — calcium-phosphate/protein scale blocks > 68% UV-C', item2Value: 'Plate burn-on managed via scheduled caustic/acid CIP' },
+      { aspect: 'Photoreactivation / Recovery', item1Value: 'Requires dark chilled storage to halt phr DNA repair', item2Value: 'Zero photoreactivation (irreversible thermal denaturation)' },
+    ],
+    item1Pros: [
+      'Near-ambient processing (~+0.81°C at pilot defaults) prevents cooked flavors in fresh cider, grape must, and kombucha',
+      'Sub-millimeter annular gaps (0.8 mm) and helical Dean vortices (3.2 mm) mix opaque layers past the quartz window',
+      'Dramatically lower thermal steam and chilled-water energy load than plate heat exchangers',
+    ],
+    item2Pros: [
+      'Uniform pathogen kill inside turbid, fibrous, or riboflavin-rich liquids regardless of α₂₅₄ absorbance',
+      'Legally accepted Grade "A" dairy kill step under the FDA Pasteurized Milk Ordinance (PMO)',
+      'Zero risk of blue-light photolyase (phr) DNA repair during downstream transparent bottling',
+    ],
+    useCases: [
+      'Fresh cloudy apple cider (α₂₅₄ = 28.5 cm⁻¹), clarified white grape must (8.2 cm⁻¹), kombucha (16.5 cm⁻¹), and liquid sucrose syrup (3.4 cm⁻¹): thin-film annular or Dean-vortex UV-C with Re ≥ 2,200 and biodosimetry.',
+      'Grade "A" fluid milk, cream, and milk permeate/whey (α₂₅₄ = 42.0 cm⁻¹): FDA PMO HTST thermal pasteurization (72°C / 15 s) or validated thermal equivalence.',
+      'High-acid pulpy purees with large suspended solids (> 1 mm): HTST thermal tubular pasteurization prevents shadow-shielded microbial bypass.',
+    ],
+    safetyNotes: [
+      'In decadic Beer-Lambert attenuation I(x) = I₀ · 10^(−α₂₅₄ · x), 90% of UV-C photons vanish at d₉₀ = 10 / α₂₅₄ mm (0.35 mm for cloudy cider; 0.24 mm for milk permeate)—wide pipe chambers severely under-dose opaque fluids.',
+      'Calcium-phosphate ("milk-stone") and denatured protein fouling can drop sleeve transmittance to ≤ 31% (> 68% blocked); run automated wipers, calibrated 3-A 74-07 UV intensity probes, and acid CIP cycles.',
+      'Never rely on theoretical UV fluence (e.g., pilot 75.5 mJ/cm² / 8.50 Log10 modeled) as regulatory compliance without pathogen challenge biodosimetry under 21 CFR Part 120.',
+      'Grade "A" milk cannot legally substitute UV-C for HTST pasteurization under the FDA PMO without formal regulatory acceptance and validated equivalence.',
+    ],
+    faqs: [
+      { question: 'Why is d₉₀ = 10 / α₂₅₄ mm critical when sizing a juice UV-C reactor?', answer: 'Because 90% of 254 nm photons disappear at depth x = 1 / α₂₅₄ cm (10 / α₂₅₄ mm). Cloudy apple cider (α₂₅₄ = 28.5 cm⁻¹) absorbs 90% within just 0.35 mm, proving wide open tubes fail without thin-film gaps or Dean-vortex mixing.' },
+      { question: 'Can thin-film UV-C replace HTST pasteurization for Grade "A" milk in the U.S.?', answer: 'No. Grade "A" milk and dairy are regulated by the FDA Pasteurized Milk Ordinance (PMO), where UV-C is not a blanket substitute for HTST thermal pasteurization (72°C / 15 s).' },
+      { question: 'Does UV-C-treated apple cider still need cold dark storage?', answer: 'Yes. E. coli O157:H7 and Salmonella carry photolyase (phr) repair enzymes triggered by 300–500 nm light. Immediate chilled opaque storage halts photoreactivation and protects quality.' },
+    ],
+    relatedComparisons: ['lp-hg-uvc-254nm-vs-pulsed-xenon-food-safety', 'suprasil-311-quartz-vs-fep-shatterproof-uvc-sleeve', 'pressure-canner-vs-boiling-water-bath-canning', 'cold-plasma-vs-uv-c-thermal-sanitation'],
+    relatedItems: ['/tools/commercial-continuous-puvc-disinfection-modeler/', '/tools/commercial-retort-autoclave-botulinum-modeler/'],
+    technicalSpecs: compareSpecs['thin-film-uvc-reactor-vs-htst-thermal-pasteurization'],
+  },
+  {
+    slug: 'suprasil-311-quartz-vs-fep-shatterproof-uvc-sleeve',
+    category: 'container-material',
+    item1: 'Suprasil 311 Synthetic Fused Silica Sleeve (T₂₅₄ = 92.5%)',
+    item2: 'FEP Fluoropolymer Shatterproof Sleeve (T₂₅₄ = 78.5%)',
+    winner: 'depends',
+    verdict: 'The right UV-C lamp sleeve trades maximum optical efficiency against glass-breakage HACCP protection. Bare Suprasil 311 synthetic fused silica maximizes 254 nm transmission (92.5%), resists solarization for > 12,000 hours (< 3% drop), and tolerates 1,050°C thermal shock—ideal for peak energy efficiency. FEP-encapsulated shatterproof sleeves lower T₂₅₄ to 78.5% (capped at 205°C), yet contain broken glass shards during water hammer to pass BRCGS and SQF glass-free audits.',
+    table: [
+      { aspect: '254 nm Transmittance (T₂₅₄)', item1Value: '92.5% (vs. ~84% Type 214 natural quartz)', item2Value: '78.5% (~15% relative drop vs. Suprasil 311)' },
+      { aspect: 'Refractive Index', item1Value: '1.505 (ultra-pure fused silica, OH < 1 ppm)', item2Value: '1.34 (FEP heat-shrunk outer fluoropolymer)' },
+      { aspect: 'Thermal Shock / Max Rating', item1Value: '1,050°C thermal shock resistance', item2Value: '205°C maximum continuous polymer limit' },
+      { aspect: 'Solarization Longevity', item1Value: '> 12,000 hrs (< 3% loss; Type 214 loses 8–12% @ 4k hrs)', item2Value: 'Good — non-yellowing FEP inert to CIP sanitizers' },
+      { aspect: 'Glass-Breakage HACCP Containment', item1Value: 'Brittle bare silica — needs pressure-hammer protection', item2Value: 'Shatterproof sleeve contains shards (glass-free CCP)' },
+      { aspect: 'Regulatory / Sanitary Status', item1Value: 'FDA 21 CFR § 177 contact-safe / 3-A 74-07 & 63-04', item2Value: 'FDA 21 CFR § 177.1550 fluorocarbon polymer' },
+    ],
+    item1Pros: [
+      'Highest UV-C photon transmission (92.5% @ 254 nm) lowers required lamp wattage and pump residence time',
+      'Ultra-low hydroxyl content (< 1 ppm OH) delivers > 12,000 operating hours with < 3% solarization darkening',
+      'Extreme 1,050°C thermal shock resilience tolerates hot CIP sanitation cycles effortlessly',
+    ],
+    item2Pros: [
+      'Contains quartz fragments inside heat-shrunk FEP if water hammer or mechanical stress fractures the tube',
+      'Satisfies BRCGS/SQF glass-free production zone audits and HACCP foreign-body CCP controls',
+      'Fluoropolymer outer surface complies with FDA 21 CFR § 177.1550 and resists fouling adhesion and CIP acids',
+    ],
+    useCases: [
+      'High-absorbance juice reactors prioritizing maximum delivered fluence per watt: Suprasil 311 bare quartz paired with downstream strainers and pressure-surge arrestors.',
+      'Ready-to-eat beverage plants audited under BRCGS/SQF glass-free CCP policies: FEP-encapsulated shatterproof sleeves sized with ~18% lamp power headroom to offset T₂₅₄ = 78.5%.',
+      'Hot caustic/acid CIP loops exceeding 205°C steam-in-place peaks: bare Suprasil 311 only—never exceed FEP polymer ratings.',
+    ],
+    safetyNotes: [
+      'A heavily scaled sleeve (calcium phosphate & protein milk-stone, T₂₅₄ ≤ 31%) blocks > 68% of germicidal photons and causes critical HACCP under-dosing regardless of whether Suprasil 311 or FEP is installed.',
+      'Account for optical derating when retrofitting an FEP sleeve onto an existing reactor: swapping from 92.5% to 78.5% cuts UV-C flux by ~15.1%, lowering delivered mJ/cm² unless flow rate or lamp count is adjusted.',
+      'Compare natural Type 214 fused quartz (~84% T₂₅₄) carefully—it loses 8–12% transmittance after ~4,000 hours, demanding more frequent 3-A 74-07 sensor recalibration than Suprasil 311.',
+      'Never run dry lamps inside an FEP-sleeved air pocket; stagnant surface heat exceeding 205°C can soften, blister, or delaminate the fluoropolymer jacket.',
+    ],
+    faqs: [
+      { question: 'How much UV-C output is lost when switching from Suprasil 311 to an FEP shatterproof sleeve?', answer: 'Transmittance at 254 nm drops from 92.5% to about 78.5%—roughly a 15.1% relative reduction in germicidal flux. Reactor flow or lamp power must be re-validated accordingly.' },
+      { question: 'Why choose FEP encapsulation if it absorbs more UV-C light?', answer: 'If water hammer fractures a quartz sleeve, heat-shrunk FEP contains sharp silica shards and prevents line contamination, helping food plants satisfy BRCGS/SQF glass-free HACCP CCP rules.' },
+      { question: 'What happens if mineral milk-stone coats a Suprasil 311 sleeve?', answer: 'Fouling cuts transmittance to ≤ 31% (blocking > 68% of UV-C photons) and shields microbes behind mineral scale, triggering non-compliance until acid CIP and automated wiping restore clean optics.' },
+    ],
+    relatedComparisons: ['lp-hg-uvc-254nm-vs-pulsed-xenon-food-safety', 'thin-film-uvc-reactor-vs-htst-thermal-pasteurization', 'ptfe-316l-stainless-vs-neoprene-ozone-conveyor-belt', 'pet-ldpe-laminate-vs-thin-ldpe-plasma-barrier'],
+    relatedItems: ['/tools/commercial-continuous-puvc-disinfection-modeler/', '/tools/commercial-cookware-nsf-inspector/'],
+    technicalSpecs: compareSpecs['suprasil-311-quartz-vs-fep-shatterproof-uvc-sleeve'],
+  },
+  {
+    slug: '304-stainless-wood-vs-black-nylon-pa66-spatula',
+    category: 'container-material',
+    item1: '18/8 (304) Stainless Steel & Solid Hardwood Spatulas',
+    item2: 'Black / Dark-Dyed Nylon (PA66) Serving Spatula',
+    winner: 'item1',
+    verdict: '18/8 (304) stainless steel and unfinished one-piece hardwood win decisively over black nylon (PA66) serving spatulas for food safety. EU RASFF Alert #2026.9386 (Oct 21, 2026, Belgium FASFC) flagged 4,4′-diaminodiphenylmethane (MDA)—a carcinogenic-suspect primary aromatic amine (PAA)—migrating from a nylon serving spatula, echoing recurring EU border warnings. Stainless steel handles searing metal pans while hardwood (or verified platinum silicone) protects nonstick coatings with zero PAA risk.',
+    table: [
+      { aspect: 'PAA / MDA Migration Risk', item1Value: 'Zero primary aromatic amines (no polyamide monomer/dye)', item2Value: 'Recurring EU RASFF risk (e.g., #2026.9386 MDA alert)' },
+      { aspect: 'EU 2020/1245 Legal Threshold', item1Value: 'Exempt from plastic PAA testing (inert metal/wood)', item2Value: '0.002 mg/kg LOD (Annex XVII PAAs); ≤ 0.01 mg/kg sum others' },
+      { aspect: 'Pan Rim & Oil Heat Tolerance', item1Value: '304 Steel: > 500°C | Hardwood: brief sauté contact safe', item2Value: 'Degrades / melts against ~250°C rims & hot acidic oils' },
+      { aspect: 'Nonstick Coating Compatibility', item1Value: 'Hardwood safe; bare 304 steel scratches PTFE/ceramic', item2Value: 'Soft on nonstick only while intact & unmelted' },
+      { aspect: 'Dishwasher & Sanitation', item1Value: '304 Steel: dishwasher-safe | Hardwood: hand-wash & oil', item2Value: 'Repeated hot wash accelerates aging & odor retention' },
+      { aspect: 'End-of-Life Safety Indicator', item1Value: 'Steel lasts decades; replace cracked/splintered wood', item2Value: 'Discard any melted, flaking, or sharp-smelling edge' },
+    ],
+    item1Pros: [
+      'Completely eliminates MDA and primary aromatic amine (PAA) leaching into hot soups, acidic sauces, and frying oils',
+      'Passivated 18/8 (304) stainless steel endures cast iron, carbon steel, dishwashers, and decades of daily heat',
+      'One-piece solid maple, beech, or olive hardwood protects nonstick pans without shedding dark plastic particles',
+    ],
+    item2Pros: [
+      'Low upfront purchase cost and lightweight flexibility for cool serving',
+      'Won’t scratch delicate PTFE coatings if strictly kept away from high pan heat (superseded by certified platinum silicone)',
+    ],
+    useCases: [
+      'High-heat searing on cast iron, carbon steel, and stainless pans: 18/8 (304) stainless steel turners and ladles.',
+      'Gentle stirring in PTFE or ceramic nonstick skillets: unfinished one-piece hardwood (maple, beech, olive wood) or verified BfR Rec. XV / FDA 21 CFR § 177.2600 platinum-cured silicone (≥ 230°C).',
+      'Existing kitchen audit: replace unbranded black nylon spatulas showing melted rims, chipped edges, or chemical odor when warm.',
+    ],
+    safetyNotes: [
+      'EU RASFF Notification #2026.9386 (Oct 21, 2026; validated Oct 30, 2026 by Belgium FASFC; origin China): MDA migration from a nylon serving spatula (risk decision: not serious / follow-up), causing market withdrawal in Belgium, consumer recall in Slovenia, and tracing in IE, IT, AT, and PL.',
+      'Under Commission Regulation (EU) 2020/1245 (15th amendment to Reg. (EU) No 10/2011), REACH Annex XVII Entry 43 Appendix 8 PAAs must not be detectable above 0.002 mg/kg LOD, and other non-listed PAAs may not exceed 0.01 mg/kg total.',
+      'Reg. (EU) No 284/2011 mandates consignment Declarations of Compliance and heightened border checks for polyamide and melamine kitchenware from China and Hong Kong.',
+      'Never rest any nylon utensil on a 250°C skillet rim or leave it submerged in simmering acidic tomato sauce; heat drives faster oligomer, dye, and amine migration.',
+    ],
+    faqs: [
+      { question: 'What happened in EU RASFF Alert #2026.9386 involving a black nylon spatula?', answer: 'On Oct 21, 2026 (validated Oct 30, 2026), Belgium FASFC notified RASFF of 4,4′-diaminodiphenylmethane (MDA) migration from a Chinese-origin nylon serving spatula, leading to market withdrawal in Belgium and consumer recall in Slovenia.' },
+      { question: 'What is the legal EU limit for MDA and other primary aromatic amines in nylon utensils?', answer: 'Under Reg. (EU) 2020/1245, listed carcinogenic-suspect PAAs (including MDA) must be non-detectable at a 0.002 mg/kg LOD, and the sum of other PAAs without specific limits may not exceed 0.01 mg/kg.' },
+      { question: 'What is the safest spatula for nonstick pans if I replace black nylon?', answer: 'Choose unfinished single-piece hardwood (maple, beech, olive wood) or verified platinum-cured food-grade silicone rated to ≥ 230°C (BfR Rec. XV / LFGB or FDA 21 CFR § 177.2600).' },
+    ],
+    relatedComparisons: ['nylon-slotted-turner-vs-stainless-steel-turner', 'solid-hardwood-utensils-vs-black-nylon-utensils-paa', 'nylon-vs-platinum-silicone-cooking-utensils', 'wooden-spoon-vs-silicone-spatula'],
+    relatedItems: ['/tools/kitchen-plastic-leaching-checker/', '/tools/product-recalls-scanner/'],
+    technicalSpecs: compareSpecs['304-stainless-wood-vs-black-nylon-pa66-spatula'],
+  },
+  {
+    slug: 'tempered-glass-porcelain-vs-melamine-serving-tray',
+    category: 'container-material',
+    item1: 'Tempered Glass & Lead-Free Vitrified Porcelain Trays',
+    item2: 'Melamine / Thermoset Resin Serving Trays',
+    winner: 'item1',
+    verdict: 'Tempered glass and certified lead-free vitrified porcelain win clearly for hot, acidic, and daily serving safety. EU RASFF Alert #2026.7582 (Aug 27, 2026, Italy; origin Türkiye) flagged 15 mg/dm² overall migration—50% above the 10 mg/dm² legal cap in Reg. (EU) No 10/2011 Art. 12. Inert glass and vitrified porcelain deliver near-zero organic extractables across boiling soups, citrus dressings, dishwashers, and microwaves.',
+    table: [
+      { aspect: 'Overall Migration (OML) Risk', item1Value: 'Near-zero organic extractables (inert silicate glass/glaze)', item2Value: 'EU RASFF #2026.7582: 15 mg/dm² vs. 10 mg/dm² cap' },
+      { aspect: 'Microwave Safety', item1Value: 'Safe (verify no metallic trim / thermal-shock care)', item2Value: 'UNSAFE — never microwave melamine or resin trays' },
+      { aspect: 'Hot Acidic Food Contact', item1Value: 'Stable with tomato sauce, curry, vinegar & citrus', item2Value: 'Heat + acid accelerates hydrolysis, chalking & leaching' },
+      { aspect: 'Reg. (EU) No 10/2011 Testing', item1Value: 'Heavy metals governed by Dir. 84/500/EEC / FDA 7117.07', item2Value: 'Art. 12 OML ≤ 10 mg/dm²; 3 consecutive extractions' },
+      { aspect: 'Drop & Breakage Resistance', item1Value: 'Breakable if dropped on stone/tile flooring', item2Value: 'Shatter-resistant for cool outdoor patio serving' },
+      { aspect: 'Aging / Replacement Signals', item1Value: 'Replace immediately if chipped or cracked', item2Value: 'Discard if dull, chalky, crazed, stained, or odorous' },
+    ],
+    item1Pros: [
+      'Virtually zero organic oligomer, plasticizer, or colorant migration into piping-hot or acidic foods',
+      'Microwave-, hot-soup-, and high-temp dishwasher-safe for effortless household sanitation',
+      'Smooth non-porous vitrified glaze resists staining, spice odors, and surface bacterial retention',
+    ],
+    item2Pros: [
+      'Lightweight and shatter-resistant for cool solid snacks, breads, or dry outdoor picnic trays',
+      'Lower drop-injury risk around pool decks when strictly excluded from microwave and hot-acid duty',
+    ],
+    useCases: [
+      'Hot soups, acidic curries, citrus dressings, microwave reheating, and kids’ everyday plates: tempered glass, lead-free vitrified porcelain, or 18/8 (304) stainless steel.',
+      'Cool or warm solid foods outdoors (no liquids/heating): certified, undamaged melamine resin trays within manufacturer temperature caps.',
+      'Immediate replacement rule: retire any plastic or melamine tray that feels chalky, absorbs smells/stains, or shows hairline crazing cracks.',
+    ],
+    safetyNotes: [
+      'EU RASFF Notification #2026.7582 (Aug 27, 2026, Italy; origin Türkiye): excessive overall migration of 15 mg/dm² against the 10 mg/dm² legal cap enforced under Reg. (EU) No 10/2011 Article 12.',
+      'Unlike Specific Migration Limits (SMLs targeting single toxins such as 2.5 mg/kg melamine or 15 mg/kg formaldehyde), OML measures ALL non-volatile substances—oligomers, fillers, colorants, plasticizers, and degradation fragments.',
+      'Under Annex III & V of Reg. (EU) No 10/2011, repeat-use plastic tableware must pass worst-case food-simulant tests (e.g., 2 h @ 70°C or 100°C) across three consecutive extractions, with the 3rd extraction staying ≤ 10 mg/dm².',
+      'When choosing porcelain or decorated glass, confirm lead- and cadmium-free food-contact glaze certifications (EU Directive 84/500/EEC; FDA CPG 7117.07).',
+    ],
+    faqs: [
+      { question: 'What is the difference between Overall Migration (10 mg/dm²) and Specific Migration Limits?', answer: 'Overall Migration Limit (OML, 10 mg/dm²) weighs ALL non-volatile substances leaching into food simulants to verify material inertness, whereas SMLs cap individual chemicals like melamine (2.5 mg/kg) or formaldehyde (15 mg/kg).' },
+      { question: 'Why was the tray in EU RASFF Alert #2026.7582 non-compliant?', answer: 'The Turkish-origin food-contact tray/plate notified by Italy on Aug 27, 2026 released 15 mg/dm² in migration testing—exceeding the EU legal OML cap of 10 mg/dm² by 50%.' },
+      { question: 'Is it ever safe to microwave a melamine serving tray?', answer: 'No. Never place melamine or thermoset resin trays in a microwave—localized superheating drives hydrolysis, surface crazing, and rapid chemical migration.' },
+    ],
+    relatedComparisons: ['porcelain-vs-melamine-dinnerware', 'tempered-opal-glass-vs-melamine-kids-dinnerware', 'bamboo-melamine-composite-bowl-vs-304-stainless-kids-bowl', 'borosilicate-glass-vs-glazed-ceramic-baking-dish'],
+    relatedItems: ['/tools/melamine-tableware-formaldehyde-modeler/', '/tools/product-recalls-scanner/'],
+    technicalSpecs: compareSpecs['tempered-glass-porcelain-vs-melamine-serving-tray'],
+  },
+];
+
+const esComparisons = [
+  {
+    slug: 'lp-hg-uvc-254nm-vs-pulsed-xenon-food-safety',
+    category: 'appliance-safety',
+    item1: 'UV-C de Mercurio de Baja Presión (253,7 nm, § 179.39)',
+    item2: 'Luz Pulsada de Xenón de Banda Ancha (200–1.100 nm, § 179.41)',
+    winner: 'depends',
+    verdict: 'Ambas tecnologías germicidas responden a normativas distintas de la FDA y destacan en aplicaciones diferentes. Las lámparas LP Hg (90% a 253,7 nm) son el estándar regulado para desinfección continua de zumos turbulentos (Re ≥ 2.200 bajo 21 CFR § 179.39). El xenón pulsado sin mercurio (200–1.100 nm) brilla en descontaminación superficial rápida bajo 21 CFR § 179.41 (pulso ≤ 2 ms, dosis acumulada ≤ 12,0 J/cm²).',
+    table: [
+      { aspect: 'Normativa FDA', item1Value: '21 CFR § 179.39 (UV continuo en alimentos)', item2Value: '21 CFR § 179.41 (luz pulsada superficial)' },
+      { aspect: 'Espectro de emisión', item1Value: 'Banda estrecha: 90% a 253,7 nm', item2Value: 'Banda ancha: 200–1.100 nm (UV-C a IR)' },
+      { aspect: 'Límite de flujo / dosis', item1Value: 'Flujo turbulento Re ≥ 2.200; 5-log (Part 120)', item2Value: 'Pulso ≤ 2 ms; acumulado ≤ 12,0 J/cm²' },
+      { aspect: 'Mercurio y rotura', item1Value: 'Contiene Hg elemental (exige funda cuarzo/FEP)', item2Value: 'Sin mercurio (gas xenón inerte)' },
+      { aspect: 'Fotorreactivación', item1Value: 'Dímeros CPD reparables por luz azul (phr)', item2Value: 'También daña proteínas; guardar a oscuras' },
+      { aspect: 'Límite de agua potable', item1Value: 'NSF/ANSI 55 Clase A (40 mJ/cm²) = solo agua clara', item2Value: 'No es certificación NSF/ANSI 55 de agua' },
+    ],
+    item1Pros: [
+      'Alineación legal directa con FDA 21 CFR § 179.39 para zumos en flujo turbulento (Re ≥ 2.200)',
+      'Alta eficiencia eléctrica concentrada en el pico germicida del ADN (253,7 nm)',
+      'Sensores en línea 3-A 74-07 y reactores continuos de bajo calor consolidados',
+    ],
+    item2Pros: [
+      'Sin mercurio elemental: elimina riesgo de contaminación por Hg en líneas sensibles al vidrio',
+      'Altísima irradiancia instantánea para superficies de envases, tapas y alimentos',
+      'El espectro 200–1.100 nm añade daño proteico y de membrana junto a dímeros de ADN',
+    ],
+    useCases: [
+      'Zumos ácidos continuos, mosto clarificado y jarabes: LP Hg 253,7 nm con Re ≥ 2.200 y validación 5-log (Part 120).',
+      'Envases, tapas, cortezas y superficies alimentarias: xenón pulsado limitado a ≤ 2 ms y ≤ 12,0 J/cm² (§ 179.41).',
+      'Solo agua potable clara: equipos certificados NSF/ANSI 55 Clase A (40 mJ/cm²), nunca para zumos opacos ni leche.',
+    ],
+    safetyNotes: [
+      'Separe siempre FDA 21 CFR § 179.39 (LP Hg 253,7 nm en líquidos) de § 179.41 (xenón pulsado ≤ 2 ms / ≤ 12,0 J/cm² en superficies); los modelos teóricos no sustituyen la biodosimetría Part 120.',
+      'Evite la reparación por fotoliasa (phr) en E. coli y Salmonella transfiriendo el líquido a tanques fríos y opacos.',
+      'Use envolventes con enclavamiento, sensores 3-A 74-07 y racores 3-A 63-04 (nota: 3-A 54-02 cubre solo válvulas de diafragma, nunca reactores UV).',
+      'Controle la radiación < 200 nm en lámparas de xenón para evitar acumulación imprevista de ozono en planta.',
+    ],
+    faqs: [
+      { question: '¿NSF/ANSI 55 Clase A (40 mJ/cm²) sirve para sidra o leche?', answer: 'No. NSF/ANSI 55 Clase A cubre únicamente agua potable clara. Los zumos requieren validación 5-log FDA 21 CFR § 179.39 / Part 120 y la leche Grado "A" se rige por la FDA PMO.' },
+      { question: '¿Cuál es el límite legal de FDA 21 CFR § 179.41 para luz pulsada?', answer: 'Las lámparas de xenón pulsado (200–1.100 nm) deben limitar el pulso a ≤ 2 ms y la fluencia acumulada total a ≤ 12,0 J/cm².' },
+      { question: '¿Por qué 3-A 54-02 no certifica reactores UV-C?', answer: 'La norma 3-A 54-02 trata exclusivamente de válvulas de diafragma. Los reactores UV-C emplean 3-A 74-07 (sensores), 3-A 63-04 (accesorios sanitarios) y EHEDG Doc. 8.' },
+    ],
+    relatedComparisons: ['thin-film-uvc-reactor-vs-htst-thermal-pasteurization', 'suprasil-311-quartz-vs-fep-shatterproof-uvc-sleeve', 'gaseous-ozone-vs-aqueous-ozone-uv-c-sanitation', 'cold-plasma-vs-uv-c-thermal-sanitation'],
+    relatedItems: ['/tools/commercial-continuous-puvc-disinfection-modeler/', '/tools/commercial-cold-plasma-decontamination-modeler/'],
+    technicalSpecs: compareSpecs['lp-hg-uvc-254nm-vs-pulsed-xenon-food-safety'],
+  },
+  {
+    slug: 'thin-film-uvc-reactor-vs-htst-thermal-pasteurization',
+    category: 'cooking-method',
+    item1: 'Reactor UV-C de Película Fina / Vórtice de Dean',
+    item2: 'Pasteurización Térmica HTST (72 °C / 15 s en Leche)',
+    winner: 'depends',
+    verdict: 'La elección depende de la absorbancia óptica (α₂₅₄), los sólidos suspendidos y el marco regulatorio. Los reactores UV-C de película fina (0,8 mm) o bobina helicoidal de vórtice de Dean (3,2 mm) apenas elevan la temperatura (+0,81 °C piloto), preservando aromas en zumos validados. En cambio, la leche opaca rica en riboflavina (α₂₅₄ = 42,0 cm⁻¹, d₉₀ = 0,24 mm) exige pasteurización HTST (72 °C / 15 s bajo la FDA PMO).',
+    table: [
+      { aspect: 'Física de penetración', item1Value: 'Beer-Lambert d₉₀ = 10 / α₂₅₄ mm (0,35 mm sidra, 0,24 mm suero)', item2Value: 'El calor atraviesa uniformemente líquidos opacos' },
+      { aspect: 'Aumento de temperatura', item1Value: 'No térmico (~+0,81 °C piloto a 900 W, 3,0 L/min)', item2Value: '72 °C (161 °F) durante 15 s (leche PMO)' },
+      { aspect: 'Marco regulatorio FDA', item1Value: '21 CFR § 179.39 (Re ≥ 2.200) + Part 120 5-log', item2Value: 'FDA PMO (leche Grado "A") y Part 120' },
+      { aspect: 'Sabor y nutrientes', item1Value: 'Conserva polifenoles, ácidos frescos y aromas volátiles', item2Value: 'Leves notas cocidas y ligera pérdida de vitamina C' },
+      { aspect: 'Riesgo de incrustaciones', item1Value: 'Alto: sarro mineral/proteína bloquea > 68% UV-C', item2Value: 'Depósitos en placas controlados con CIP alcalino/ácido' },
+      { aspect: 'Fotorreactivación', item1Value: 'Exige almacenamiento frío y oscuro (freno a phr)', item2Value: 'Cero fotorreactivación (desnaturalización irreversible)' },
+    ],
+    item1Pros: [
+      'Proceso casi isotérmico (~+0,81 °C) que preserva notas frescas en sidra, mosto y kombucha',
+      'Ranuras anulares de 0,8 mm y vórtices de Dean (3,2 mm) renuevan las capas junto al cuarzo',
+      'Menor demanda de vapor y agua helada frente a intercambiadores de calor de placas',
+    ],
+    item2Pros: [
+      'Eliminación uniforme de patógenos sin importar la opacidad α₂₅₄ o partículas',
+      'Método legal estándar para leche Grado "A" bajo la FDA PMO',
+      'Sin riesgo de reparación enzimática del ADN bajo iluminación posterior',
+    ],
+    useCases: [
+      'Sidra turbia (α₂₅₄ = 28,5 cm⁻¹), mosto clarificado (8,2 cm⁻¹), kombucha (16,5 cm⁻¹) y jarabes (3,4 cm⁻¹): UV-C validado con Re ≥ 2.200 y biodosimetría.',
+      'Leche fluida Grado "A", crema y permeado lácteo (α₂₅₄ = 42,0 cm⁻¹): pasteurización térmica HTST (72 °C / 15 s, FDA PMO).',
+      'Purés con pulpa gruesa (> 1 mm): tratamiento térmico tubular para evitar zonas sombreadas.',
+    ],
+    safetyNotes: [
+      'Bajo la ley de Beer-Lambert decimal I(x) = I₀ · 10^(−α₂₅₄ · x), el 90% de los fotones se absorbe a d₉₀ = 10 / α₂₅₄ mm (0,35 mm sidra; 0,24 mm suero).',
+      'La incrustación de fosfato cálcico y proteínas baja la transmitancia a ≤ 31% (> 68% bloqueado); mantenga limpiadores automáticos, sensores 3-A 74-07 y lavados CIP ácidos.',
+      'Los cálculos teóricos (p. ej., 75,5 mJ/cm² / 8,50 Log10) nunca sustituyen un ensayo de reto microbiológico bajo 21 CFR Part 120.',
+      'En EE. UU., la luz UV-C no sustituye de forma general al HTST en leche Grado "A" bajo la FDA PMO.',
+    ],
+    faqs: [
+      { question: '¿Por qué es clave d₉₀ = 10 / α₂₅₄ mm al dimensionar un reactor UV-C?', answer: 'Indica la profundidad donde desaparece el 90% de los fotones de 254 nm. En sidra turbia (28,5 cm⁻¹) es solo 0,35 mm, demostrando que las tuberías anchas subdosifican.' },
+      { question: '¿Puede la UV-C sustituir al HTST en leche Grado "A"?', answer: 'No. La FDA PMO regula la leche Grado "A" y no admite UV-C como sustituto genérico de la pasteurización HTST (72 °C / 15 s).' },
+      { question: '¿La sidra tratada con UV-C requiere frío y oscuridad?', answer: 'Sí. E. coli O157:H7 y Salmonella poseen fotoliasa (phr) activada por luz azul; el envasado opaco refrigerado impide la reactivación.' },
+    ],
+    relatedComparisons: ['lp-hg-uvc-254nm-vs-pulsed-xenon-food-safety', 'suprasil-311-quartz-vs-fep-shatterproof-uvc-sleeve', 'pressure-canner-vs-boiling-water-bath-canning', 'cold-plasma-vs-uv-c-thermal-sanitation'],
+    relatedItems: ['/tools/commercial-continuous-puvc-disinfection-modeler/', '/tools/commercial-retort-autoclave-botulinum-modeler/'],
+    technicalSpecs: compareSpecs['thin-film-uvc-reactor-vs-htst-thermal-pasteurization'],
+  },
+  {
+    slug: 'suprasil-311-quartz-vs-fep-shatterproof-uvc-sleeve',
+    category: 'container-material',
+    item1: 'Funda de Sílice Fundida Sintética Suprasil 311 (T₂₅₄ = 92,5%)',
+    item2: 'Funda Inastillable de Fluoropolímero FEP (T₂₅₄ = 78,5%)',
+    winner: 'depends',
+    verdict: 'La funda óptica ideal equilibra transmitancia UV-C y contención HACCP frente a rotura de vidrio. La sílice Suprasil 311 ofrece T₂₅₄ = 92,5%, más de 12.000 h con < 3% de solarización y resistencia al choque térmico de 1.050 °C. El encapsulado FEP baja T₂₅₄ a 78,5% (límite 205 °C), pero contiene fragmentos de cuarzo ante golpes de ariete en auditorías BRCGS/SQF sin vidrio.',
+    table: [
+      { aspect: 'Transmitancia a 254 nm (T₂₅₄)', item1Value: '92,5% (frente a ~84% cuarzo natural Tipo 214)', item2Value: '78,5% (~15% menos flujo relativo vs. Suprasil)' },
+      { aspect: 'Índice de refracción', item1Value: '1,505 (sílice sintética ultra pura, OH < 1 ppm)', item2Value: '1,34 (camisa termorretráctil FEP)' },
+      { aspect: 'Resistencia térmica', item1Value: 'Choque térmico de 1.050 °C', item2Value: 'Límite continuo del polímero: 205 °C' },
+      { aspect: 'Resistencia a solarización', item1Value: '> 12.000 h (< 3% pérdida; Tipo 214 cae 8–12% a 4k h)', item2Value: 'Buena: FEP no amarillea y resiste químicos CIP' },
+      { aspect: 'Contención HACCP sin vidrio', item1Value: 'Frágil: requiere protección contra golpes de ariete', item2Value: 'Inastillable: retiene esquirlas (PCC sin vidrio)' },
+      { aspect: 'Cumplimiento normativo', item1Value: 'FDA 21 CFR § 177 / 3-A 74-07 y 63-04', item2Value: 'FDA 21 CFR § 177.1550 (fluoropolímero)' },
+    ],
+    item1Pros: [
+      'Máxima transmitancia a 254 nm (92,5%), reduciendo potencia eléctrica y tiempo de residencia',
+      'Ultra bajo OH (< 1 ppm) con > 12.000 h de servicio y mínima pérdida por solarización (< 3%)',
+      'Tolera choques térmicos de hasta 1.050 °C en limpiezas CIP exigentes',
+    ],
+    item2Pros: [
+      'Contiene fragmentos de cuarzo si un golpe de ariete fractura la camisa interna',
+      'Facilita auditorías BRCGS/SQF de zonas libres de vidrio y puntos críticos HACCP',
+      'Cumple FDA 21 CFR § 177.1550 y resiste ácidos y desinfectantes de limpieza CIP',
+    ],
+    useCases: [
+      'Zumos de alta absorbancia buscando máxima fluencia por vatio: Suprasil 311 con amortiguadores de presión y tamices posteriores.',
+      'Plantas de bebidas con PCC BRCGS/SQF libre de vidrio: fundas FEP compensando ~18% de potencia extra.',
+      'Ciclos CIP o vapor con picos > 205 °C: únicamente Suprasil 311 desnudo.',
+    ],
+    safetyNotes: [
+      'Una funda severamente incrustada (sarro mineral/proteína, T₂₅₄ ≤ 31%) bloquea > 68% de los fotones y provoca subdosificación crítica con cualquier material.',
+      'Al cambiar de Suprasil 311 (92,5%) a FEP (78,5%), el flujo UV-C cae ~15,1%; recalibre caudal o potencia.',
+      'El cuarzo natural Tipo 214 (~84%) pierde 8–12% de transmisión tras ~4.000 h y exige recalibración más frecuente del sensor 3-A 74-07.',
+      'Nunca opere lámparas en seco con funda FEP; superar 205 °C puede ampollar o delaminar el recubrimiento.',
+    ],
+    faqs: [
+      { question: '¿Cuánta luz UV-C se pierde al pasar de Suprasil 311 a FEP?', answer: 'La transmitancia a 254 nm baja de 92,5% a unos 78,5% (~15,1% de reducción relativa), exigiendo revalidar caudal o lámparas.' },
+      { question: '¿Por qué usar FEP si reduce la eficiencia óptica?', answer: 'Porque retiene las esquirlas de cuarzo si ocurre una rotura por golpe de ariete, cumpliendo los PCC sin vidrio de BRCGS y SQF.' },
+      { question: '¿Qué ocurre si se acumula sarro lácteo en una funda Suprasil 311?', answer: 'La transmitancia cae a ≤ 31% (> 68% bloqueado), protegiendo microbios y generando incumplimiento hasta completar limpieza CIP ácida.' },
+    ],
+    relatedComparisons: ['lp-hg-uvc-254nm-vs-pulsed-xenon-food-safety', 'thin-film-uvc-reactor-vs-htst-thermal-pasteurization', 'ptfe-316l-stainless-vs-neoprene-ozone-conveyor-belt', 'pet-ldpe-laminate-vs-thin-ldpe-plasma-barrier'],
+    relatedItems: ['/tools/commercial-continuous-puvc-disinfection-modeler/', '/tools/commercial-cookware-nsf-inspector/'],
+    technicalSpecs: compareSpecs['suprasil-311-quartz-vs-fep-shatterproof-uvc-sleeve'],
+  },
+  {
+    slug: '304-stainless-wood-vs-black-nylon-pa66-spatula',
+    category: 'container-material',
+    item1: 'Espátulas de Acero Inoxidable 304 (18/8) y Madera Maciza',
+    item2: 'Espátula de Servicio de Nailon Negro (PA66)',
+    winner: 'item1',
+    verdict: 'El acero inoxidable 304 (18/8) y la madera maciza de una sola pieza superan claramente al nailon negro (PA66). La alerta EU RASFF #2026.9386 (21 oct 2026, Bélgica FASFC) detectó migración de 4,4′-diaminodifenilmetano (MDA) —una amina aromática primaria (PAA) sospechosa de carcinogenicidad— en una espátula de nailon, confirmando retiradas recurrentes en la UE.',
+    table: [
+      { aspect: 'Riesgo de migración PAA / MDA', item1Value: 'Cero aminas aromáticas primarias (sin poliamida)', item2Value: 'Riesgo recurrente RASFF (p. ej., #2026.9386 MDA)' },
+      { aspect: 'Límite legal Reg. (UE) 2020/1245', item1Value: 'Exento de ensayos PAA plásticos (inerte)', item2Value: 'LOD 0,002 mg/kg (Anexo XVII); ≤ 0,01 mg/kg suma' },
+      { aspect: 'Resistencia en sartén caliente', item1Value: 'Acero 304: > 500 °C | Madera: salteado seguro', item2Value: 'Se degrada/funde contra bordes a ~250 °C' },
+      { aspect: 'Cuidado de antiadherentes', item1Value: 'Madera segura; acero 304 solo para metal/hierro', item2Value: 'Solo mientras siga intacto y sin derretirse' },
+      { aspect: 'Lavavajillas e higiene', item1Value: 'Acero 304 apto | Madera: lavado manual y aceite', item2Value: 'El calor repetido acelera envejecimiento y olor' },
+      { aspect: 'Señal de sustitución', item1Value: 'Acero dura décadas; renovar madera agrietada', item2Value: 'Deseche si hay bordes fundidos, escamas u olor químico' },
+    ],
+    item1Pros: [
+      'Elimina por completo la migración de MDA y otras PAA en sopas calientes, salsas ácidas y aceites',
+      'El acero inoxidable 304 (18/8) resiste hierro fundido, lavavajillas y décadas de calor intenso',
+      'La madera maciza (arce, haya, olivo) protege antiadherentes sin liberar partículas plásticas',
+    ],
+    item2Pros: [
+      'Precio inicial bajo y peso ligero para servir alimentos fríos',
+      'No raya PTFE si se mantiene lejos del calor (superado por silicona platino certificada)',
+    ],
+    useCases: [
+      'Sellado a alta temperatura en hierro fundido o acero: espátulas y cucharones de acero inoxidable 304.',
+      'Sartenes antiadherentes: madera maciza sin barniz o silicona platino certificada BfR XV / FDA 21 CFR § 177.2600 (≥ 230 °C).',
+      'Auditoría doméstica: deseche espátulas de nailon negro sin marca con puntas fundidas, escamas o mal olor al calentarse.',
+    ],
+    safetyNotes: [
+      'EU RASFF #2026.9386 (21 oct 2026; validada 30 oct 2026 por FASFC Bélgica; origen China): migración de MDA en espátula de nailon (seguimiento, no grave), con retirada del mercado en Bélgica y recuperación al consumidor en Eslovenia (rastreo en IE, IT, AT y PL).',
+      'Reg. (UE) 2020/1245 (15ª enmienda a 10/2011): las PAA listadas en REACH Anexo XVII Entrada 43 Apéndice 8 no deben detectarse (LOD 0,002 mg/kg); otras PAA ≤ 0,01 mg/kg total.',
+      'Reg. (UE) 284/2011 exige declaraciones de conformidad y muestreo fronterizo para utensilios de poliamida y melamina de China y Hong Kong.',
+      'Nunca apoye nailon en el borde de una sartén a 250 °C ni lo deje en salsa ácida hirviendo.',
+    ],
+    faqs: [
+      { question: '¿Qué detectó la alerta EU RASFF #2026.9386?', answer: 'El 21 de octubre de 2026 (validada el 30), Bélgica notificó migración de MDA (4,4′-diaminodifenilmetano) en una espátula de nailon procedente de China, activando retirada en Bélgica y recall al consumidor en Eslovenia.' },
+      { question: '¿Qué límite legal rige para MDA en utensilios de nailon en la UE?', answer: 'Bajo el Reg. (UE) 2020/1245, las PAA restringidas (como MDA) no deben detectarse con un LOD de 0,002 mg/kg, y las demás PAA no pueden superar 0,01 mg/kg en suma.' },
+      { question: '¿Qué espátula es más segura para sartenes antiadherentes?', answer: 'Madera maciza de una pieza (arce, haya, olivo) o silicona platino certificada ≥ 230 °C (BfR Rec. XV / LFGB o FDA 21 CFR § 177.2600).' },
+    ],
+    relatedComparisons: ['nylon-slotted-turner-vs-stainless-steel-turner', 'solid-hardwood-utensils-vs-black-nylon-utensils-paa', 'nylon-vs-platinum-silicone-cooking-utensils', 'wooden-spoon-vs-silicone-spatula'],
+    relatedItems: ['/tools/kitchen-plastic-leaching-checker/', '/tools/product-recalls-scanner/'],
+    technicalSpecs: compareSpecs['304-stainless-wood-vs-black-nylon-pa66-spatula'],
+  },
+  {
+    slug: 'tempered-glass-porcelain-vs-melamine-serving-tray',
+    category: 'container-material',
+    item1: 'Bandejas de Vidrio Templado y Porcelana Vitrificada sin Plomo',
+    item2: 'Bandejas de Servicio de Melamina / Resina',
+    winner: 'item1',
+    verdict: 'El vidrio templado y la porcelana vitrificada sin plomo ofrecen una ventaja decisiva para alimentos calientes y ácidos. La alerta EU RASFF #2026.7582 (27 ago 2026, Italia; origen Turquía) registró una migración global de 15 mg/dm² —50% por encima del límite legal de 10 mg/dm² (Reg. (UE) 10/2011 Art. 12). El vidrio y la porcelana presentan una migración orgánica prácticamente nula.',
+    table: [
+      { aspect: 'Riesgo de migración global (OML)', item1Value: 'Extraíbles orgánicos casi nulos (silicato inerte)', item2Value: 'RASFF #2026.7582: 15 mg/dm² vs. límite 10 mg/dm²' },
+      { aspect: 'Uso en microondas', item1Value: 'Apto (sin borde metálico y cuidado térmico)', item2Value: 'NO APTO: nunca meta melamina en el microondas' },
+      { aspect: 'Alimentos calientes y ácidos', item1Value: 'Estable con tomate, curry, vinagre y cítricos', item2Value: 'Calor y acidez aceleran hidrólisis y deterioro' },
+      { aspect: 'Ensayo Reg. (UE) 10/2011', item1Value: 'Metales bajo Dir. 84/500/EEC / FDA 7117.07', item2Value: 'Art. 12 OML ≤ 10 mg/dm²; 3 extracciones seguidas' },
+      { aspect: 'Resistencia a caídas', item1Value: 'Frágil si cae sobre baldosa o piedra', item2Value: 'Resistente a golpes para sólidos fríos exteriores' },
+      { aspect: 'Señales de descarte', item1Value: 'Deseche inmediatamente si se astilla o agrieta', item2Value: 'Deseche si está calcárea, manchada, con olor o fisuras' },
+    ],
+    item1Pros: [
+      'Migración prácticamente nula de oligómeros, plastificantes o colorantes en sopas y salsas ácidas',
+      'Apto para microondas, comidas calientes y ciclos higiénicos de lavavajillas',
+      'Esmalte vitrificado no poroso que no retiene olores ni manchas',
+    ],
+    item2Pros: [
+      'Ligero e irrompible para servir sólidos fríos o secos al aire libre',
+      'Menor riesgo de rotura junto a piscinas si nunca se calienta ni usa en microondas',
+    ],
+    useCases: [
+      'Sopas calientes, curris ácidos, aliños cítricos, microondas y platos infantiles: vidrio templado, porcelana sin plomo o acero 304.',
+      'Alimentos sólidos fríos o templados en exteriores: bandejas de melamina íntegras y certificadas.',
+      'Sustitución inmediata: retire cualquier bandeja de resina con aspecto tizoso, grietas finas o retención de olores.',
+    ],
+    safetyNotes: [
+      'EU RASFF #2026.7582 (27 ago 2026, Italia; origen Turquía): migración global excesiva de 15 mg/dm² frente al límite de 10 mg/dm² del Art. 12 del Reg. (UE) 10/2011.',
+      'A diferencia de los límites específicos (SML: melamina 2,5 mg/kg, formaldehído 15 mg/kg), el OML pesa TODAS las sustancias no volátiles liberadas.',
+      'Según Anexos III y V del Reg. (UE) 10/2011, el menaje reutilizable debe superar 3 extracciones consecutivas (p. ej., 2 h a 70 °C o 100 °C), manteniéndose la 3ª en ≤ 10 mg/dm².',
+      'En porcelana decorada, verifique certificación sin plomo ni cadmio (Dir. 84/500/EEC; FDA CPG 7117.07).',
+    ],
+    faqs: [
+      { question: '¿En qué se diferencia la migración global (10 mg/dm²) de un SML?', answer: 'El OML (10 mg/dm²) mide la suma total de extraíbles no volátiles para evaluar la inercia del material, mientras que un SML limita una sustancia concreta (melamina 2,5 mg/kg o formaldehído 15 mg/kg).' },
+      { question: '¿Por qué falló la bandeja de la alerta EU RASFF #2026.7582?', answer: 'La bandeja de origen turco notificada por Italia el 27 ago 2026 alcanzó 15 mg/dm², superando en un 50% el límite legal de 10 mg/dm².' },
+      { question: '¿Es seguro calentar melamina en el microondas?', answer: 'No. Nunca use microondas con melamina ni resinas termoestables: el sobrecalentamiento localizado acelera hidrólisis, grietas y migración química.' },
+    ],
+    relatedComparisons: ['porcelain-vs-melamine-dinnerware', 'tempered-opal-glass-vs-melamine-kids-dinnerware', 'bamboo-melamine-composite-bowl-vs-304-stainless-kids-bowl', 'borosilicate-glass-vs-glazed-ceramic-baking-dish'],
+    relatedItems: ['/tools/melamine-tableware-formaldehyde-modeler/', '/tools/product-recalls-scanner/'],
+    technicalSpecs: compareSpecs['tempered-glass-porcelain-vs-melamine-serving-tray'],
+  },
+];
+
+const ptComparisons = [
+  {
+    slug: 'lp-hg-uvc-254nm-vs-pulsed-xenon-food-safety',
+    category: 'appliance-safety',
+    item1: 'UV-C de Mercúrio de Baixa Pressão (253,7 nm, § 179.39)',
+    item2: 'Luz Pulsada de Xenônio de Banda Larga (200–1.100 nm, § 179.41)',
+    winner: 'depends',
+    verdict: 'As duas tecnologias germicidas atendem a normas distintas da FDA e servem a propósitos complementares. Lâmpadas LP Hg (90% em 253,7 nm) são o padrão regulado para desinfecção contínua de sucos em fluxo turbulento (Re ≥ 2.200 sob 21 CFR § 179.39). O xenônio pulsado sem mercúrio (200–1.100 nm) destaca-se em descontaminação superficial rápida sob 21 CFR § 179.41 (pulso ≤ 2 ms, dose acumulada ≤ 12,0 J/cm²).',
+    table: [
+      { aspect: 'Regulamento FDA', item1Value: '21 CFR § 179.39 (UV contínuo em alimentos)', item2Value: '21 CFR § 179.41 (luz pulsada superficial)' },
+      { aspect: 'Espectro emitido', item1Value: 'Banda estreita: 90% em 253,7 nm', item2Value: 'Banda larga: 200–1.100 nm (UV-C a IV)' },
+      { aspect: 'Limite de fluxo / dose', item1Value: 'Fluxo turbulento Re ≥ 2.200; 5-log (Part 120)', item2Value: 'Pulso ≤ 2 ms; acumulado ≤ 12,0 J/cm²' },
+      { aspect: 'Mercúrio e quebra', item1Value: 'Contém Hg elementar (exige luva quartzo/FEP)', item2Value: 'Livre de mercúrio (gás xenônio inerte)' },
+      { aspect: 'Fotorreativação', item1Value: 'Dímeros CPD reparáveis por luz azul (phr)', item2Value: 'Também danifica proteínas; manter no escuro' },
+      { aspect: 'Fronteira água potável', item1Value: 'NSF/ANSI 55 Classe A (40 mJ/cm²) = só água clara', item2Value: 'Não é classe NSF/ANSI 55 de água potável' },
+    ],
+    item1Pros: [
+      'Aderência legal direta à FDA 21 CFR § 179.39 para sucos turbulentos (Re ≥ 2.200)',
+      'Alta eficiência elétrica focada no pico germicida do DNA (253,7 nm)',
+      'Sensores 3-A 74-07 e reatores contínuos de baixo calor consolidados',
+    ],
+    item2Pros: [
+      'Zero mercúrio elementar, evitando contaminação por Hg em linhas sensíveis a vidro',
+      'Altíssima irradiância instantânea para superfícies de embalagens e tampas',
+      'Faixa de 200–1.100 nm causa danos proteicos e de membrana além dos dímeros de DNA',
+    ],
+    useCases: [
+      'Sucos ácidos contínuos, mosto clarificado e xaropes: LP Hg 253,7 nm com Re ≥ 2.200 e biodosimetria 5-log (Part 120).',
+      'Filmes de embalagem, tampas, crostas e superfícies: xenônio pulsado limitado a ≤ 2 ms e ≤ 12,0 J/cm² (§ 179.41).',
+      'Somente água potável limpa: unidades NSF/ANSI 55 Classe A (40 mJ/cm²) — nunca para sucos opacos ou leite.',
+    ],
+    safetyNotes: [
+      'Separe sempre FDA 21 CFR § 179.39 (LP Hg 253,7 nm em líquidos) de § 179.41 (xenônio pulsado ≤ 2 ms / ≤ 12,0 J/cm² em superfícies); modelos teóricos nunca substituem biodosimetria Part 120.',
+      'Bloqueie o reparo por fotoliase (phr) em E. coli e Salmonella armazenando imediatamente em tanques frios e opacos.',
+      'Use gabinetes intertravados, sensores 3-A 74-07 e conexões 3-A 63-04 (nota: 3-A 54-02 cobre apenas válvulas de diafragma, nunca reatores UV).',
+      'Monitore emissões < 200 nm no xenônio para evitar geração acidental de ozônio no ambiente de operação.',
+    ],
+    faqs: [
+      { question: 'NSF/ANSI 55 Classe A (40 mJ/cm²) certifica reatores para cidra ou leite?', answer: 'Não. NSF/ANSI 55 Classe A cobre apenas água potável clara. Sucos exigem validação 5-log FDA 21 CFR § 179.39 / Part 120 e leite Grau "A" segue a FDA PMO.' },
+      { question: 'Qual o limite legal da FDA 21 CFR § 179.41 para luz pulsada?', answer: 'Sistemas de xenônio pulsado (200–1.100 nm) devem limitar cada pulso a ≤ 2 ms e a fluência acumulada total a ≤ 12,0 J/cm².' },
+      { question: 'Por que a norma 3-A 54-02 não se aplica a reatores UV-C?', answer: 'A 3-A 54-02 trata exclusivamente de válvulas tipo diafragma. Reatores UV-C adotam 3-A 74-07 (sensores), 3-A 63-04 (conexões sanitárias) e EHEDG Doc. 8.' },
+    ],
+    relatedComparisons: ['thin-film-uvc-reactor-vs-htst-thermal-pasteurization', 'suprasil-311-quartz-vs-fep-shatterproof-uvc-sleeve', 'gaseous-ozone-vs-aqueous-ozone-uv-c-sanitation', 'cold-plasma-vs-uv-c-thermal-sanitation'],
+    relatedItems: ['/tools/commercial-continuous-puvc-disinfection-modeler/', '/tools/commercial-cold-plasma-decontamination-modeler/'],
+    technicalSpecs: compareSpecs['lp-hg-uvc-254nm-vs-pulsed-xenon-food-safety'],
+  },
+  {
+    slug: 'thin-film-uvc-reactor-vs-htst-thermal-pasteurization',
+    category: 'cooking-method',
+    item1: 'Reator UV-C de Filme Fino / Vórtice de Dean',
+    item2: 'Pasteurização Térmica HTST (72 °C / 15 s para Leite)',
+    winner: 'depends',
+    verdict: 'A escolha depende da absorbância óptica (α₂₅₄), partículas e exigência regulatória. Reatores UV-C de filme fino (0,8 mm) ou vórtice de Dean (3,2 mm) geram mínimo aquecimento (+0,81 °C piloto), preservando aromas frescos em sucos validados. Já o leite opaco rico em riboflavina (α₂₅₄ = 42,0 cm⁻¹, d₉₀ = 0,24 mm) segue sob pasteurização térmica HTST (72 °C / 15 s, FDA PMO).',
+    table: [
+      { aspect: 'Física de penetração', item1Value: 'Beer-Lambert d₉₀ = 10 / α₂₅₄ mm (0,35 mm cidra, 0,24 mm soro)', item2Value: 'Calor penetra uniformemente líquidos opacos' },
+      { aspect: 'Elevação térmica típica', item1Value: 'Não térmico (~+0,81 °C piloto a 900 W, 3,0 L/min)', item2Value: '72 °C (161 °F) por 15 s (leite PMO)' },
+      { aspect: 'Via regulatória FDA', item1Value: '21 CFR § 179.39 (Re ≥ 2.200) + Part 120 5-log', item2Value: 'FDA PMO (leite Grau "A") e Part 120' },
+      { aspect: 'Sabor e nutrientes', item1Value: 'Preserva polifenóis, ácidos e compostos aromáticos', item2Value: 'Notas leves de cozimento e perda parcial de vit. C' },
+      { aspect: 'Sensibilidade à incrustação', item1Value: 'Alta: pedra-do-leite/proteína bloqueia > 68% UV-C', item2Value: 'Controlada por CIP alcalino/ácido em placas' },
+      { aspect: 'Fotorreativação', item1Value: 'Exige estocagem fria e escura (contra phr)', item2Value: 'Zero fotorreativação (desnaturação irreversível)' },
+    ],
+    item1Pros: [
+      'Aquecimento mínimo (~+0,81 °C), mantendo frescor em cidra, mosto de uva e kombucha',
+      'Fendas de 0,8 mm e vórtices de Dean (3,2 mm) renovam o fluido junto ao quartzo',
+      'Menor gasto de vapor e água gelada comparado a trocadores de placas',
+    ],
+    item2Pros: [
+      'Inativação uniforme independentemente da absorbância α₂₅₄ ou sólidos em suspensão',
+      'Padrão legal consolidado para leite Grau "A" na FDA PMO',
+      'Elimina totalmente o risco de reparo do DNA sob luz visível',
+    ],
+    useCases: [
+      'Cidra turva (28,5 cm⁻¹), mosto clarificado (8,2 cm⁻¹), kombucha (16,5 cm⁻¹) e xaropes (3,4 cm⁻¹): UV-C com Re ≥ 2.200 e biodosimetria.',
+      'Leite fluido Grau "A", creme e permeado lácteo (42,0 cm⁻¹): pasteurização térmica HTST (72 °C / 15 s, FDA PMO).',
+      'Purês com polpa (> 1 mm): tratamento térmico tubular evita áreas sombreadas.',
+    ],
+    safetyNotes: [
+      'Pela lei de Beer-Lambert decimal I(x) = I₀ · 10^(−α₂₅₄ · x), 90% dos fótons são absorvidos em d₉₀ = 10 / α₂₅₄ mm (0,35 mm cidra; 0,24 mm permeado).',
+      'Incrustações de fosfato de cálcio e proteínas reduzem a transmitância para ≤ 31% (> 68% bloqueado); use raspadores automáticos, sensores 3-A 74-07 e CIP ácido.',
+      'Cálculos teóricos (ex.: 75,5 mJ/cm² / 8,50 Log10) jamais substituem desafio microbiológico sob 21 CFR Part 120.',
+      'Nos EUA, UV-C não substitui genericamente o HTST em leite Grau "A" regido pela FDA PMO.',
+    ],
+    faqs: [
+      { question: 'Por que d₉₀ = 10 / α₂₅₄ mm importa tanto no projeto de reatores UV-C?', answer: 'Mostra a profundidade onde 90% da luz de 254 nm se extingue. Na cidra turva (28,5 cm⁻¹) são apenas 0,35 mm, exigindo filme fino ou vórtices de Dean.' },
+      { question: 'UV-C pode substituir HTST em leite Grau "A"?', answer: 'Não. A FDA PMO rege leite Grau "A" e não autoriza substituição ampla do HTST (72 °C / 15 s) por UV-C.' },
+      { question: 'Suco tratado por UV-C ainda precisa ficar no escuro e refrigerado?', answer: 'Sim. E. coli O157:H7 e Salmonella possuem fotoliase (phr) ativada por luz azul; refrigeração opaca impede o reparo.' },
+    ],
+    relatedComparisons: ['lp-hg-uvc-254nm-vs-pulsed-xenon-food-safety', 'suprasil-311-quartz-vs-fep-shatterproof-uvc-sleeve', 'pressure-canner-vs-boiling-water-bath-canning', 'cold-plasma-vs-uv-c-thermal-sanitation'],
+    relatedItems: ['/tools/commercial-continuous-puvc-disinfection-modeler/', '/tools/commercial-retort-autoclave-botulinum-modeler/'],
+    technicalSpecs: compareSpecs['thin-film-uvc-reactor-vs-htst-thermal-pasteurization'],
+  },
+  {
+    slug: 'suprasil-311-quartz-vs-fep-shatterproof-uvc-sleeve',
+    category: 'container-material',
+    item1: 'Luva de Sílica Fundida Sintética Suprasil 311 (T₂₅₄ = 92,5%)',
+    item2: 'Luva Antiestilhaçamento de Fluoropolímero FEP (T₂₅₄ = 78,5%)',
+    winner: 'depends',
+    verdict: 'A escolha balanceia eficiência óptica e proteção HACCP contra quebra de vidro. A sílica Suprasil 311 alcança T₂₅₄ = 92,5%, > 12.000 h com < 3% de solarização e choque térmico de 1.050 °C. A camisa FEP cai para 78,5% (limite 205 °C), porém retém cacos de quartzo em auditorias BRCGS/SQF livres de vidro.',
+    table: [
+      { aspect: 'Transmitância a 254 nm (T₂₅₄)', item1Value: '92,5% (vs. ~84% quartzo natural Tipo 214)', item2Value: '78,5% (~15% queda relativa vs. Suprasil)' },
+      { aspect: 'Índice de refração', item1Value: '1,505 (sílica sintética pura, OH < 1 ppm)', item2Value: '1,34 (revestimento termorretrátil FEP)' },
+      { aspect: 'Limite térmico', item1Value: 'Choque térmico de 1.050 °C', item2Value: 'Máximo contínuo do polímero: 205 °C' },
+      { aspect: 'Durabilidade à solarização', item1Value: '> 12.000 h (< 3% perda; Tipo 214 perde 8–12% em 4k h)', item2Value: 'Boa: FEP não amarela e resiste ao CIP' },
+      { aspect: 'Contenção HACCP de vidro', item1Value: 'Frágil: exige proteção contra golpe de aríete', item2Value: 'Antiestilhaçamento: contém cacos (PCC sem vidro)' },
+      { aspect: 'Enquadramento sanitário', item1Value: 'FDA 21 CFR § 177 / 3-A 74-07 e 63-04', item2Value: 'FDA 21 CFR § 177.1550 (fluoropolímero)' },
+    ],
+    item1Pros: [
+      'Transmitância máxima (92,5% em 254 nm) reduz potência elétrica e tempo de residência',
+      'Baixíssimo OH (< 1 ppm) entrega > 12.000 h com < 3% de escurecimento por solarização',
+      'Resiste a choques térmicos de 1.050 °C em ciclos CIP exigentes',
+    ],
+    item2Pros: [
+      'Contém fragmentos de quartzo caso golpe de aríete quebre o tubo interno',
+      'Atende auditorias BRCGS/SQF de áreas livres de vidro e PCCs HACCP',
+      'Atende FDA 21 CFR § 177.1550 e resiste bem a ácidos de limpeza CIP',
+    ],
+    useCases: [
+      'Sucos opacos buscando máxima fluência por watt: Suprasil 311 com filtros posteriores e alívio de pressão.',
+      'Fábricas auditadas por BRCGS/SQF sem vidro: luvas FEP com ~18% de folga de potência.',
+      'Loops CIP ou vapor com picos > 205 °C: somente Suprasil 311 sem FEP.',
+    ],
+    safetyNotes: [
+      'Camisas incrustadas (pedra-do-leite/proteína, T₂₅₄ ≤ 31%) bloqueiam > 68% da UV-C e comprometem HACCP independentemente do material.',
+      'Trocar Suprasil 311 (92,5%) por FEP (78,5%) reduz o fluxo UV-C em ~15,1%; ajuste vazão ou potência.',
+      'Quartzo natural Tipo 214 (~84%) perde 8–12% após ~4.000 h e requer recalibração mais frequente do sensor 3-A 74-07.',
+      'Jamais ligue lâmpadas a seco dentro de camisa FEP; acima de 205 °C o polímero pode bolhar ou delaminar.',
+    ],
+    faqs: [
+      { question: 'Quanta UV-C se perde ao trocar Suprasil 311 por FEP?', answer: 'A transmitância em 254 nm cai de 92,5% para ~78,5% (~15,1% de redução relativa), exigindo revalidar vazão ou lâmpadas.' },
+      { question: 'Por que usar FEP se ele absorve mais UV-C?', answer: 'Porque contém cacos de quartzo em caso de quebra, cumprindo exigências BRCGS/SQF de PCC sem vidro.' },
+      { question: 'O que acontece quando o sarro lácteo cobre uma luva Suprasil 311?', answer: 'A transmitância despenca para ≤ 31% (> 68% bloqueado), exigindo CIP ácido e raspagem para restaurar a dose.' },
+    ],
+    relatedComparisons: ['lp-hg-uvc-254nm-vs-pulsed-xenon-food-safety', 'thin-film-uvc-reactor-vs-htst-thermal-pasteurization', 'ptfe-316l-stainless-vs-neoprene-ozone-conveyor-belt', 'pet-ldpe-laminate-vs-thin-ldpe-plasma-barrier'],
+    relatedItems: ['/tools/commercial-continuous-puvc-disinfection-modeler/', '/tools/commercial-cookware-nsf-inspector/'],
+    technicalSpecs: compareSpecs['suprasil-311-quartz-vs-fep-shatterproof-uvc-sleeve'],
+  },
+  {
+    slug: '304-stainless-wood-vs-black-nylon-pa66-spatula',
+    category: 'container-material',
+    item1: 'Espátulas de Aço Inox 304 (18/8) e Madeira Maciça',
+    item2: 'Espátula de Servir de Nylon Preto (PA66)',
+    winner: 'item1',
+    verdict: 'O aço inoxidável 304 (18/8) e a madeira maciça de peça única vencem com folga o nylon preto (PA66). O alerta EU RASFF #2026.9386 (21 out 2026, Bélgica FASFC) apontou migração de 4,4′-diaminodifenilmetano (MDA) — amina aromática primária (PAA) suspeita de carcinogenicidade — em espátula de nylon, reforçando retiradas recorrentes na Europa.',
+    table: [
+      { aspect: 'Risco de migração PAA / MDA', item1Value: 'Zero aminas aromáticas primárias (sem poliamida)', item2Value: 'Risco recorrente RASFF (ex.: #2026.9386 MDA)' },
+      { aspect: 'Limite Reg. (UE) 2020/1245', item1Value: 'Isento de testes PAA plásticos (inerte)', item2Value: 'LOD 0,002 mg/kg (Anexo XVII); ≤ 0,01 mg/kg soma' },
+      { aspect: 'Calor de borda e óleo', item1Value: 'Inox 304: > 500 °C | Madeira: refogados seguros', item2Value: 'Degrada/derrete contra bordas a ~250 °C' },
+      { aspect: 'Proteção antiaderente', item1Value: 'Madeira segura; inox 304 só em metal/ferro', item2Value: 'Seguro só enquanto íntegro e sem derreter' },
+      { aspect: 'Lava-louças e higiene', item1Value: 'Inox 304 próprio | Madeira: lavar à mão e hidratar', item2Value: 'Calor repetido acelera desgaste e odor' },
+      { aspect: 'Sinal de troca', item1Value: 'Inox dura décadas; trocar madeira rachada', item2Value: 'Descarte se houver derretimento, lascas ou cheiro forte' },
+    ],
+    item1Pros: [
+      'Elimina completamente a migração de MDA e PAAs em sopas quentes, molhos ácidos e óleos',
+      'Aço inox 304 (18/8) suporta ferro fundido, lava-louças e décadas de uso intenso',
+      'Madeira maciça (bordo, faia, oliveira) protege antiaderentes sem soltar microplásticos',
+    ],
+    item2Pros: [
+      'Baixo custo inicial e leveza para servir alimentos frios',
+      'Não risca PTFE se mantido longe do calor alto (superado por silicone platino certificado)',
+    ],
+    useCases: [
+      'Selar em ferro fundido ou inox: espátulas e conchas de aço inox 304.',
+      'Panelas antiaderentes: madeira maciça sem verniz ou silicone platino BfR XV / FDA 21 CFR § 177.2600 (≥ 230 °C).',
+      'Revisão da cozinha: descarte espátulas de nylon preto sem marca com bordas derretidas, lascas ou cheiro químico.',
+    ],
+    safetyNotes: [
+      'EU RASFF #2026.9386 (21 out 2026; validada 30 out 2026 pela FASFC Bélgica; origem China): migração de MDA em espátula de nylon (não grave / acompanhamento), retirada na Bélgica e recall ao consumidor na Eslovênia (rastreio em IE, IT, AT e PL).',
+      'Reg. (UE) 2020/1245 (15ª emenda ao 10/2011): PAAs listadas no Anexo XVII Entrada 43 Apêndice 8 devem ser indetectáveis (LOD 0,002 mg/kg); demais PAAs ≤ 0,01 mg/kg total.',
+      'Reg. (UE) 284/2011 exige documentação de conformidade e inspeção de fronteira para poliamida e melamina da China e Hong Kong.',
+      'Nunca apoie nylon na borda de frigideira a 250 °C nem deixe imerso em molho ácido fervente.',
+    ],
+    faqs: [
+      { question: 'O que motivou o alerta EU RASFF #2026.9386?', answer: 'Em 21 out 2026 (validado dia 30), a Bélgica notificou migração de MDA (4,4′-diaminodifenilmetano) de espátula de nylon da China, gerando retirada na Bélgica e recall na Eslovênia.' },
+      { question: 'Qual é o limite legal europeu para MDA em utensílios de nylon?', answer: 'Pelo Reg. (UE) 2020/1245, PAAs restritas (como MDA) não podem ser detectadas (LOD 0,002 mg/kg), e as demais somam no máximo 0,01 mg/kg.' },
+      { question: 'Qual é a melhor espátula para panela antiaderente?', answer: 'Madeira maciça de peça única (bordo, faia, oliveira) ou silicone platino certificado ≥ 230 °C (BfR Rec. XV / LFGB ou FDA 21 CFR § 177.2600).' },
+    ],
+    relatedComparisons: ['nylon-slotted-turner-vs-stainless-steel-turner', 'solid-hardwood-utensils-vs-black-nylon-utensils-paa', 'nylon-vs-platinum-silicone-cooking-utensils', 'wooden-spoon-vs-silicone-spatula'],
+    relatedItems: ['/tools/kitchen-plastic-leaching-checker/', '/tools/product-recalls-scanner/'],
+    technicalSpecs: compareSpecs['304-stainless-wood-vs-black-nylon-pa66-spatula'],
+  },
+  {
+    slug: 'tempered-glass-porcelain-vs-melamine-serving-tray',
+    category: 'container-material',
+    item1: 'Bandejas de Vidro Temperado e Porcelana Vitrificada sem Chumbo',
+    item2: 'Bandejas de Servir de Melamina / Resina',
+    winner: 'item1',
+    verdict: 'Vidro temperado e porcelana vitrificada sem chumbo vencem claramente para alimentos quentes e ácidos. O alerta EU RASFF #2026.7582 (27 ago 2026, Itália; origem Turquia) encontrou 15 mg/dm² de migração global — 50% acima do limite de 10 mg/dm² (Reg. (UE) 10/2011 Art. 12). Vidro e porcelana oferecem migração orgânica praticamente zero.',
+    table: [
+      { aspect: 'Risco de migração global (OML)', item1Value: 'Extraíveis orgânicos quase nulos (silicato inerte)', item2Value: 'RASFF #2026.7582: 15 mg/dm² vs. teto 10 mg/dm²' },
+      { aspect: 'Micro-ondas', item1Value: 'Seguro (sem friso metálico e cuidado térmico)', item2Value: 'INSEGURO: nunca leve melamina ao micro-ondas' },
+      { aspect: 'Alimentos quentes e ácidos', item1Value: 'Estável com tomate, curry, vinagre e cítricos', item2Value: 'Calor + ácido aceleram hidrólise e migração' },
+      { aspect: 'Teste Reg. (UE) 10/2011', item1Value: 'Metais via Dir. 84/500/EEC / FDA 7117.07', item2Value: 'Art. 12 OML ≤ 10 mg/dm²; 3 extrações seguidas' },
+      { aspect: 'Resistência a quedas', item1Value: 'Quebra se cair em piso duro', item2Value: 'Resistente a impactos para alimentos frios externos' },
+      { aspect: 'Sinais de descarte', item1Value: 'Troque se lascar ou trincar', item2Value: 'Descarte se estiver opaca, calcária, manchada ou com odor' },
+    ],
+    item1Pros: [
+      'Migração quase nula de oligômeros, plastificantes ou corantes em comidas quentes e ácidas',
+      'Próprio para micro-ondas, sopas quentes e lavagens sanitizantes em lava-louças',
+      'Esmalte vitrificado não poroso resiste a manchas e odores',
+    ],
+    item2Pros: [
+      'Leve e resistente a quedas para servir alimentos sólidos frios ao ar livre',
+      'Menor risco perto de piscinas quando mantida longe de calor e micro-ondas',
+    ],
+    useCases: [
+      'Sopas quentes, curries ácidos, molhos cítricos, micro-ondas e pratos infantis: vidro temperado, porcelana sem chumbo ou inox 304.',
+      'Alimentos sólidos frios ou mornos ao ar livre: bandejas de melamina íntegras.',
+      'Troca imediata: aposente bandejas de resina com aspecto esbranquiçado, microfissuras ou odor persistente.',
+    ],
+    safetyNotes: [
+      'EU RASFF #2026.7582 (27 ago 2026, Itália; origem Turquia): migração global excessiva de 15 mg/dm² contra o limite legal de 10 mg/dm² (Reg. (UE) 10/2011 Art. 12).',
+      'Diferente dos limites específicos (SML: melamina 2,5 mg/kg, formaldeído 15 mg/kg), o OML pesa TODAS as substâncias não voláteis extraídas.',
+      'Pelos Anexos III e V do Reg. (UE) 10/2011, itens reutilizáveis passam por 3 extrações consecutivas (ex.: 2 h a 70 °C ou 100 °C), com a 3ª ≤ 10 mg/dm².',
+      'Para porcelanas decoradas, confirme certificação sem chumbo e cádmio (Dir. 84/500/EEC; FDA CPG 7117.07).',
+    ],
+    faqs: [
+      { question: 'Qual a diferença entre Migração Global (10 mg/dm²) e SML?', answer: 'O OML (10 mg/dm²) mede o total de extraíveis não voláteis para testar inércia, enquanto o SML limita compostos isolados como melamina (2,5 mg/kg) ou formaldeído (15 mg/kg).' },
+      { question: 'Por que a bandeja do alerta EU RASFF #2026.7582 foi barrada?', answer: 'Notificada pela Itália em 27 ago 2026 (origem Turquia), liberou 15 mg/dm² — 50% acima do teto legal europeu de 10 mg/dm².' },
+      { question: 'É seguro colocar bandeja de melamina no micro-ondas?', answer: 'Não. Nunca aqueça melamina ou resinas termoestáveis no micro-ondas: o superaquecimento localizado provoca microtrincas e migração química.' },
+    ],
+    relatedComparisons: ['porcelain-vs-melamine-dinnerware', 'tempered-opal-glass-vs-melamine-kids-dinnerware', 'bamboo-melamine-composite-bowl-vs-304-stainless-kids-bowl', 'borosilicate-glass-vs-glazed-ceramic-baking-dish'],
+    relatedItems: ['/tools/melamine-tableware-formaldehyde-modeler/', '/tools/product-recalls-scanner/'],
+    technicalSpecs: compareSpecs['tempered-glass-porcelain-vs-melamine-serving-tray'],
+  },
+];
+
+const zhComparisons = [
+  {
+    slug: 'lp-hg-uvc-254nm-vs-pulsed-xenon-food-safety',
+    category: 'appliance-safety',
+    item1: '低压汞灯 UV-C（253.7 nm，FDA § 179.39）',
+    item2: '宽光谱脉冲氙灯（200–1,100 nm，FDA § 179.41）',
+    winner: 'depends',
+    verdict: '两种杀菌光源对应不同的美国 FDA 法规条款与场景。90% 能量集中于 253.7 nm 的低压汞灯（LP Hg）是连续湍流果汁杀菌的合规主力（21 CFR § 179.39，Re ≥ 2,200）。无汞宽光谱脉冲氙灯（200–1,100 nm）则专用于包装与食品表面快速减菌（21 CFR § 179.41，脉宽 ≤ 2 ms，累计剂量 ≤ 12.0 J/cm²）。',
+    table: [
+      { aspect: 'FDA 法规条款', item1Value: '21 CFR § 179.39（连续食品 UV 处理）', item2Value: '21 CFR § 179.41（脉冲光表面控制）' },
+      { aspect: '发射光谱', item1Value: '窄谱：90% 能量位于 253.7 nm', item2Value: '宽谱闪光：200–1,100 nm（UV-C 至红外）' },
+      { aspect: '流量 / 剂量上限', item1Value: '果汁须湍流 Re ≥ 2,200；5-log（Part 120）', item2Value: '单脉冲 ≤ 2 ms；累计 ≤ 12.0 J/cm²' },
+      { aspect: '汞风险与破损防护', item1Value: '含元素汞（须石英/FEP 套管防护）', item2Value: '无汞（惰性氙气填充）' },
+      { aspect: '光复活修复风险', item1Value: 'CPD 二聚体可被蓝光光解酶（phr）修复', item2Value: '兼损蛋白/膜；仍建议避光冷藏' },
+      { aspect: '饮用水标准边界', item1Value: 'NSF/ANSI 55 A 级（40 mJ/cm²）仅限清澈饮用水', item2Value: '不属于 NSF/ANSI 55 饮用水认证' },
+    ],
+    item1Pros: [
+      '直接契合 FDA 21 CFR § 179.39 湍流薄膜果汁杀菌规定（Re ≥ 2,200）',
+      '电能高度集中于 DNA 嘧啶二聚体吸收峰（253.7 nm）',
+      '在线 3-A 74-07 强度探头校准体系成熟，温升极低',
+    ],
+    item2Pros: [
+      '彻底无汞，避免玻璃敏感产线出现重金属污染风险',
+      '瞬时峰值辐照度极高，适合高速包装膜、瓶盖和表面杀菌',
+      '200–1,100 nm 宽谱可同步损伤蛋白质与细胞膜',
+    ],
+    useCases: [
+      '连续酸性果汁、澄清葡萄汁与糖浆：符合 § 179.39（Re ≥ 2,200）并完成 Part 120 5-log 生物剂量验证的低压汞灯薄膜/迪恩涡反应器。',
+      '高速包材膜、瓶盖与烘焙表面：受限于 ≤ 2 ms 与 ≤ 12.0 J/cm²（§ 179.41）的脉冲氙灯系统。',
+      '仅限清澈饮用水：NSF/ANSI 55 A 级（40 mJ/cm²）设备绝不能用于浑浊果汁或乳制品。',
+    ],
+    safetyNotes: [
+      '务必区分 FDA 21 CFR § 179.39（LP Hg 253.7 nm 流体）与 § 179.41（脉冲氙灯 ≤ 2 ms / ≤ 12.0 J/cm² 表面）；理论模型不能替代 Part 120 挑战试验。',
+      '大肠杆菌与沙门氏菌具备 phr 光解酶，处理后应立即转入避光冷藏罐防止光复活。',
+      '配套 3-A 74-07 传感器与 3-A 63-04 卫生接头（注意：3-A 54-02 仅针对隔膜阀，而非 UV 反应器）。',
+      '脉冲氙灯须监测 200 nm 以下真空紫外波段，防止操作区意外产生臭氧。',
+    ],
+    faqs: [
+      { question: 'NSF/ANSI 55 A 级（40 mJ/cm²）可用于苹果汁或牛奶吗？', answer: '不可以。NSF/ANSI 55 A 级仅适用于清澈饮用水。浑浊果汁须满足 FDA 21 CFR § 179.39 / Part 120 的 5-log 验证，A 级牛奶须遵循 FDA PMO。' },
+      { question: 'FDA 21 CFR § 179.41 对脉冲氙灯的法定上限是多少？', answer: '宽光谱脉冲氙灯（200–1,100 nm）单次脉宽须 ≤ 2 ms，总累计辐照量须 ≤ 12.0 J/cm²。' },
+      { question: '为什么 3-A 54-02 不能用来认证 UV-C 反应器？', answer: '3-A 54-02 仅涵盖隔膜阀。UV-C 流体反应器应引用 3-A 74-07（在线探头）、3-A 63-04（卫生管件）及 EHEDG Doc. 8。' },
+    ],
+    relatedComparisons: ['thin-film-uvc-reactor-vs-htst-thermal-pasteurization', 'suprasil-311-quartz-vs-fep-shatterproof-uvc-sleeve', 'gaseous-ozone-vs-aqueous-ozone-uv-c-sanitation', 'cold-plasma-vs-uv-c-thermal-sanitation'],
+    relatedItems: ['/tools/commercial-continuous-puvc-disinfection-modeler/', '/tools/commercial-cold-plasma-decontamination-modeler/'],
+    technicalSpecs: compareSpecs['lp-hg-uvc-254nm-vs-pulsed-xenon-food-safety'],
+  },
+  {
+    slug: 'thin-film-uvc-reactor-vs-htst-thermal-pasteurization',
+    category: 'cooking-method',
+    item1: '薄膜环隙 / 迪恩涡 UV-C 反应器',
+    item2: 'HTST 高温短时巴氏杀菌（牛奶 72 °C / 15 s）',
+    winner: 'depends',
+    verdict: '选择取决于光学吸收系数（α₂₅₄）、颗粒大小与法规类别。薄膜环隙（0.8 mm）与螺旋迪恩涡（3.2 mm）UV-C 仅带来轻微温升（中试 +0.81 °C），能最大程度保留果汁风味。而高吸收、富含核黄素的乳品（α₂₅₄ = 42.0 cm⁻¹，d₉₀ = 0.24 mm）及 A 级液态奶仍须采用 HTST 热杀菌（72 °C / 15 s，FDA PMO）。',
+    table: [
+      { aspect: '穿透物理机制', item1Value: '比尔-朗伯 d₉₀ = 10 / α₂₅₄ mm（苹果汁 0.35 mm、乳清 0.24 mm）', item2Value: '热量可均匀穿透不透明与含颗粒液体' },
+      { aspect: '典型温升', item1Value: '非热处理（900 W、3.0 L/min 中试约 +0.81 °C）', item2Value: '72 °C（161 °F）保持 15 秒（PMO 牛奶标准）' },
+      { aspect: 'FDA 法规路径', item1Value: '21 CFR § 179.39（Re ≥ 2,200）+ Part 120 5-log', item2Value: 'FDA PMO（A 级奶）与 Part 120 果汁标准' },
+      { aspect: '风味与营养', item1Value: '保留多酚、有机酸与新鲜挥发性香气', item2Value: '轻微熟煮味及少量维生素 C 损失' },
+      { aspect: '结垢敏感性', item1Value: '高：钙磷乳石/蛋白垢可遮挡 > 68% UV-C', item2Value: '板片结垢通过定期碱/酸 CIP 控制' },
+      { aspect: '光复活风险', item1Value: '须避光冷藏抑制 phr 酶修复', item2Value: '零光复活（热变性不可逆）' },
+    ],
+    item1Pros: [
+      '接近常温（中试约 +0.81 °C），保留鲜榨苹果汁、葡萄汁与康普茶原味',
+      '0.8 mm 薄膜与 3.2 mm 迪恩涡盘管不断把流体翻滚至石英辐射面',
+      '蒸汽与冰水能耗显著低于传统板式热交换器',
+    ],
+    item2Pros: [
+      '无视 α₂₅₄ 浊度或悬浮颗粒，实现整体均匀杀菌',
+      'FDA PMO 明确认可的 A 级液态乳合法杀菌工艺',
+      '无后续蓝光暴露导致的 DNA 修复隐患',
+    ],
+    useCases: [
+      '浑浊苹果汁（28.5 cm⁻¹）、澄清葡萄汁（8.2 cm⁻¹）、康普茶（16.5 cm⁻¹）及糖浆（3.4 cm⁻¹）：满足 Re ≥ 2,200 与挑战验证的 UV-C。',
+      'A 级液态奶、奶油与乳清渗透液（42.0 cm⁻¹）：HTST 热杀菌（72 °C / 15 s，FDA PMO）。',
+      '含 > 1 mm 果肉颗粒的果泥：采用管式热杀菌避免阴影逃逸。',
+    ],
+    safetyNotes: [
+      '按十进制比尔-朗伯定律 I(x) = I₀ · 10^(−α₂₅₄ · x)，90% 光子在 d₉₀ = 10 / α₂₅₄ mm 处耗尽（浑浊苹果汁 0.35 mm；乳清 0.24 mm）。',
+      '钙磷乳石与变性蛋白会使透光率跌至 ≤ 31%（遮挡 > 68%），必须配自动刮擦器、3-A 74-07 在线探头及酸洗 CIP。',
+      '理论计算（如 75.5 mJ/cm² / 8.50 Log10）不能替代 21 CFR Part 120 生物剂量挑战验证。',
+      'UV-C 不能笼统替代 FDA PMO 规定的 A 级牛奶 HTST 热杀菌。',
+    ],
+    faqs: [
+      { question: '为何 d₉₀ = 10 / α₂₅₄ mm 对果汁 UV-C 设计至关重要？', answer: '它定义 90% 的 254 nm 光子被吸收的深度。浑浊苹果汁（28.5 cm⁻¹）仅 0.35 mm，证明粗管道必定杀菌不足。' },
+      { question: 'UV-C 能全面替代 A 级牛奶的 HTST 杀菌吗？', answer: '不能。美国 A 级乳品受 FDA PMO 监管，UV-C 并非 HTST（72 °C / 15 s）的通用替代工艺。' },
+      { question: 'UV-C 处理后的苹果汁还需要避光冷藏吗？', answer: '需要。大肠杆菌与沙门氏菌可借蓝光激活 phr 光解酶修复 DNA，必须立即避光冷存。' },
+    ],
+    relatedComparisons: ['lp-hg-uvc-254nm-vs-pulsed-xenon-food-safety', 'suprasil-311-quartz-vs-fep-shatterproof-uvc-sleeve', 'pressure-canner-vs-boiling-water-bath-canning', 'cold-plasma-vs-uv-c-thermal-sanitation'],
+    relatedItems: ['/tools/commercial-continuous-puvc-disinfection-modeler/', '/tools/commercial-retort-autoclave-botulinum-modeler/'],
+    technicalSpecs: compareSpecs['thin-film-uvc-reactor-vs-htst-thermal-pasteurization'],
+  },
+  {
+    slug: 'suprasil-311-quartz-vs-fep-shatterproof-uvc-sleeve',
+    category: 'container-material',
+    item1: 'Suprasil 311 合成熔融石英套管（T₂₅₄ = 92.5%）',
+    item2: 'FEP 氟聚合物防碎安全套管（T₂₅₄ = 78.5%）',
+    winner: 'depends',
+    verdict: '套管选型需在最高透光率与 HACCP 防碎玻璃管控间权衡。裸装 Suprasil 311 合成石英透光率达 92.5%，> 12,000 小时仅衰减 < 3%，耐受 1,050 °C 热冲击。FEP 热缩防碎套管透光率降至 78.5%（上限 205 °C），却能在水锤碎管时锁住碎片，满足 BRCGS/SQF 无玻璃审核。',
+    table: [
+      { aspect: '254 nm 透光率（T₂₅₄）', item1Value: '92.5%（对比天然 214 型石英约 84%）', item2Value: '78.5%（相对 Suprasil 衰减约 15%）' },
+      { aspect: '折射率', item1Value: '1.505（OH < 1 ppm 高纯合成石英）', item2Value: '1.34（FEP 外层热缩保护膜）' },
+      { aspect: '耐热上限 / 冲击', item1Value: '1,050 °C 耐热冲击', item2Value: '聚合物连续耐温上限 205 °C' },
+      { aspect: '抗日晒老化寿命', item1Value: '> 12,000 h（< 3% 衰减；214 型 4k h 降 8–12%）', item2Value: '良好：不黄变，耐受 CIP 清洗剂' },
+      { aspect: 'HACCP 防碎管控', item1Value: '脆性玻璃体：须防压力水锤', item2Value: '防碎锁渣（满足无玻璃 CCP 要求）' },
+      { aspect: '食品接触法规', item1Value: 'FDA 21 CFR § 177 / 3-A 74-07 与 63-04', item2Value: 'FDA 21 CFR § 177.1550 氟碳聚合物' },
+    ],
+    item1Pros: [
+      '极高 254 nm 透光率（92.5%），降低灯管功耗与停留时间要求',
+      '超低羟基（OH < 1 ppm），运行 > 12,000 小时衰减 < 3%',
+      '耐受 1,050 °C 热冲击，无惧高温 CIP 清洗',
+    ],
+    item2Pros: [
+      '若水锤导致石英管破裂，FEP 热缩膜可兜住全部玻璃碎片',
+      '助力食品工厂通过 BRCGS/SQF 无玻璃区域与 HACCP CCP 审核',
+      '符合 FDA 21 CFR § 177.1550，耐酸碱 CIP 腐蚀且不易挂垢',
+    ],
+    useCases: [
+      '追求最高单瓦杀菌效率的高吸收果汁：Suprasil 311 搭配泄压阀及后置过滤筛。',
+      '实行 BRCGS/SQF 无玻璃 CCP 政策的即饮工厂：FEP 防碎套管并预留约 18% 灯管功率余量。',
+      '峰值 > 205 °C 的高温蒸汽 CIP 管路：仅限裸装 Suprasil 311。',
+    ],
+    safetyNotes: [
+      '严重结垢套管（乳石/蛋白膜，T₂₅₄ ≤ 31%）会阻挡 > 68% 的杀菌光子，无论材质为何都属重大 HACCP 失控。',
+      '从 Suprasil 311（92.5%）改用 FEP（78.5%）会令 UV-C 通量下降约 15.1%，须重新核验流量或功率。',
+      '天然 214 型石英（约 84%）在 4,000 小时后衰减 8–12%，须更频繁校准 3-A 74-07 探头。',
+      '严禁 FEP 套管干烧；超过 205 °C 会导致外膜起泡或脱层。',
+    ],
+    faqs: [
+      { question: '从 Suprasil 311 换到 FEP 防碎套管会损失多少 UV-C？', answer: '254 nm 透光率从 92.5% 降至约 78.5%，相对损失约 15.1%，需同步调整流量或灯管功率。' },
+      { question: '既然透光率更低，为何仍要选择 FEP 套管？', answer: '一旦水锤震碎石英管，FEP 热缩膜可锁住锋利碎片防止混入食品，符合 BRCGS/SQF 无玻璃审核。' },
+      { question: 'Suprasil 311 表面结了乳石会怎样？', answer: '透光率会跌破 31%（遮蔽 > 68% 光子），必须执行酸洗 CIP 并恢复刮擦机构。' },
+    ],
+    relatedComparisons: ['lp-hg-uvc-254nm-vs-pulsed-xenon-food-safety', 'thin-film-uvc-reactor-vs-htst-thermal-pasteurization', 'ptfe-316l-stainless-vs-neoprene-ozone-conveyor-belt', 'pet-ldpe-laminate-vs-thin-ldpe-plasma-barrier'],
+    relatedItems: ['/tools/commercial-continuous-puvc-disinfection-modeler/', '/tools/commercial-cookware-nsf-inspector/'],
+    technicalSpecs: compareSpecs['suprasil-311-quartz-vs-fep-shatterproof-uvc-sleeve'],
+  },
+  {
+    slug: '304-stainless-wood-vs-black-nylon-pa66-spatula',
+    category: 'container-material',
+    item1: '304（18/8）不锈钢与整块实木锅铲',
+    item2: '黑色尼龙（PA66）盛菜铲',
+    winner: 'item1',
+    verdict: '从食品接触安全看，304（18/8）不锈钢与整块无漆实木锅铲全面胜过黑色尼龙（PA66）。欧盟 RASFF #2026.9386（2026-10-21 比利时 FASFC；中国原产）检出尼龙铲迁移出疑似致癌伯芳香胺 4,4′-二氨基二苯甲烷（MDA），凸显同类塑料厨具的高频违规风险。',
+    table: [
+      { aspect: 'PAA / MDA 迁移风险', item1Value: '零伯芳香胺（无聚酰胺单体及深色染料）', item2Value: '欧盟 RASFF 屡次警示（如 #2026.9386 MDA）' },
+      { aspect: '法规 (EU) 2020/1245 限值', item1Value: '豁免塑料 PAA 检测（惰性金属/原木）', item2Value: '检出限 0.002 mg/kg（附录8）；其他总量 ≤ 0.01 mg/kg' },
+      { aspect: '锅沿与热油耐受', item1Value: '304 钢 > 500 °C | 实木常规煎炒安全', item2Value: '贴近 ~250 °C 锅沿与热酸油易软化溶出' },
+      { aspect: '不粘锅兼容性', item1Value: '实木护涂层；304 钢仅限金属/铸铁锅', item2Value: '仅限低温完好无熔损状态' },
+      { aspect: '洗碗机与清洁', item1Value: '304 钢可机洗 | 实木须手洗并定期上油', item2Value: '反复高温机洗会加速老化和串味' },
+      { aspect: '报废判断标准', item1Value: '钢铲可用数十年；实木开裂即换', item2Value: '一旦卷边融化、掉屑或有刺鼻气味立即丢弃' },
+    ],
+    item1Pros: [
+      '彻底杜绝 MDA 及其他伯芳香胺（PAA）渗入热汤、酸酱与煎炸油',
+      '304（18/8）不锈钢耐高温、耐洗碗机且可使用数十年',
+      '整块枫木、榉木或橄榄木保护不粘涂层且不脱落黑色塑料碎屑',
+    ],
+    item2Pros: [
+      '购入成本低且轻量，适合盛取凉菜',
+      '在远离高温时不会刮伤 PTFE（但已被认证铂金硅胶取代）',
+    ],
+    useCases: [
+      '铸铁锅、碳钢锅与不锈钢锅高温煎炒：选用 304（18/8）不锈钢铲与汤勺。',
+      'PTFE 或陶瓷不粘锅：选用无漆整块实木或 ≥ 230 °C 认证铂金硅胶（BfR XV / FDA 21 CFR § 177.2600）。',
+      '家庭排查：立即淘汰无品牌且边缘融化、发毛或受热发臭的黑色尼龙厨具。',
+    ],
+    safetyNotes: [
+      'EU RASFF #2026.9386（2026-10-21，比利时 FASFC 于 10-30 确认；中国原产）：尼龙铲 MDA 迁移（非严重/跟进通知），比利时下架、斯洛文尼亚向消费者召回，涉及 IE/IT/AT/PL 溯源。',
+      '依据法规 (EU) 2020/1245（对 10/2011 第 15 次修订），REACH 附录 XVII 第 43 条附录 8 列明 PAA 须在 0.002 mg/kg LOD 下不得检出，其余未单列 PAA 总量 ≤ 0.01 mg/kg。',
+      '法规 (EU) 284/2011 针对来自中国及香港的聚酰胺与密胺厨具实施强制合规声明与口岸抽检。',
+      '切勿将尼龙铲搁在 250 °C 锅沿或长期浸泡于沸腾酸性番茄酱中。',
+    ],
+    faqs: [
+      { question: 'EU RASFF #2026.9386 尼龙铲通报具体发生了什么？', answer: '2026 年 10 月 21 日（10 月 30 日确认），比利时 FASFC 通报一款中国产尼龙盛菜铲迁移出 MDA，促使比利时撤架、斯洛文尼亚召回。' },
+      { question: '欧盟对尼龙厨具中 MDA 和其他 PAA 的限值是多少？', answer: '依据 (EU) 2020/1245，MDA 等受控 PAA 在 0.002 mg/kg 检出限下须未检出，其他未单列 PAA 总量不得超过 0.01 mg/kg。' },
+      { question: '淘汰黑色尼龙铲后，不粘锅应换什么铲子？', answer: '优先选整块无漆实木（枫木/榉木/橄榄木）或耐温 ≥ 230 °C 的认证铂金固化硅胶（BfR XV / LFGB 或 FDA 21 CFR § 177.2600）。' },
+    ],
+    relatedComparisons: ['nylon-slotted-turner-vs-stainless-steel-turner', 'solid-hardwood-utensils-vs-black-nylon-utensils-paa', 'nylon-vs-platinum-silicone-cooking-utensils', 'wooden-spoon-vs-silicone-spatula'],
+    relatedItems: ['/tools/kitchen-plastic-leaching-checker/', '/tools/product-recalls-scanner/'],
+    technicalSpecs: compareSpecs['304-stainless-wood-vs-black-nylon-pa66-spatula'],
+  },
+  {
+    slug: 'tempered-glass-porcelain-vs-melamine-serving-tray',
+    category: 'container-material',
+    item1: '钢化玻璃与无铅玻化瓷托盘',
+    item2: '密胺 / 树脂塑料托盘',
+    winner: 'item1',
+    verdict: '盛放热食、酸性菜肴与日常加热时，钢化玻璃与认证无铅玻化瓷明显更安全。欧盟 RASFF #2026.7582（2026-08-27，意大利通报；土耳其原产）检出总迁移量 15 mg/dm²，超出 (EU) 10/2011 第 12 条法定上限（10 mg/dm²）达 50%。惰性玻璃与瓷器几乎无有机析出。',
+    table: [
+      { aspect: '总迁移量（OML）风险', item1Value: '有机析出物近乎为零（惰性硅酸盐）', item2Value: 'RASFF #2026.7582：15 mg/dm²（上限 10 mg/dm²）' },
+      { aspect: '微波炉适用性', item1Value: '安全（无金属描边、防热冲击）', item2Value: '严禁使用：绝不可将密胺/树脂放入微波炉' },
+      { aspect: '热酸性食物接触', item1Value: '耐受番茄汁、咖喱、醋与柑橘类', item2Value: '高温与酸会加速水解、起粉和迁移' },
+      { aspect: '(EU) 10/2011 检测规则', item1Value: '重金属依 84/500/EEC / FDA 7117.07', item2Value: '第 12 条 OML ≤ 10 mg/dm²；连续 3 次萃取' },
+      { aspect: '耐摔性能', item1Value: '跌落硬地会碎裂', item2Value: '抗摔，仅适合作户外冷食干盘' },
+      { aspect: '淘汰信号', item1Value: '缺口或裂纹立即弃用', item2Value: '发白起粉、染色串味或出现细纹即淘汰' },
+    ],
+    item1Pros: [
+      '热汤与酸辣菜肴中几乎零低聚物、增塑剂或色素迁出',
+      '支持微波炉复热与洗碗机高温消毒，卫生省心',
+      '致密玻化釉面不吸油、不留香料色味',
+    ],
+    item2Pros: [
+      '轻便耐摔，适合户外盛放常温/冷固形点心',
+      '在远离加热和微波炉时降低泳池边碎裂伤害',
+    ],
+    useCases: [
+      '热汤、酸性咖喱、柑橘酱料、微波复热及儿童餐盘：钢化玻璃、无铅玻化瓷或 304 不锈钢。',
+      '户外常温干燥点心：完好无损且带合规标识的密胺盘。',
+      '立刻更换：表面摸起来发涩起粉、串味变色或产生冰裂纹的树脂托盘。',
+    ],
+    safetyNotes: [
+      'EU RASFF #2026.7582（2026-08-27，意大利；土耳其原产）：总迁移量达 15 mg/dm²，超过 (EU) 10/2011 第 12 条法定上限 10 mg/dm²。',
+      '不同于单一物质特定迁移限值（SML，如密胺 2.5 mg/kg、甲醛 15 mg/kg），OML 称量全部非挥发性析出物总和。',
+      '据 (EU) 10/2011 附录 III/V，重复使用塑料餐具须通过最严酷模拟液条件（如 70 °C/100 °C 2 小时）连续 3 次萃取，第 3 次仍须 ≤ 10 mg/dm²。',
+      '选购彩釉瓷器请确认无铅镉合规（欧盟 84/500/EEC；FDA CPG 7117.07）。',
+    ],
+    faqs: [
+      { question: '总迁移量（10 mg/dm²）与特定迁移限值（SML）有何区别？', answer: 'OML 衡量模拟液中全部非挥发性析出总量以验证材料惰性，而 SML 针对单一物质（如密胺 2.5 mg/kg、甲醛 15 mg/kg）。' },
+      { question: 'EU RASFF #2026.7582 中的托盘为何不合格？', answer: '意大利于 2026 年 8 月 27 日通报该土耳其产托盘总迁移量为 15 mg/dm²，超出欧盟法定上限 10 mg/dm² 达 50%。' },
+      { question: '密胺托盘可以放进微波炉吗？', answer: '绝对不可以。局部过热会引发树脂水解、表面细裂及化学物质快速迁出。' },
+    ],
+    relatedComparisons: ['porcelain-vs-melamine-dinnerware', 'tempered-opal-glass-vs-melamine-kids-dinnerware', 'bamboo-melamine-composite-bowl-vs-304-stainless-kids-bowl', 'borosilicate-glass-vs-glazed-ceramic-baking-dish'],
+    relatedItems: ['/tools/melamine-tableware-formaldehyde-modeler/', '/tools/product-recalls-scanner/'],
+    technicalSpecs: compareSpecs['tempered-glass-porcelain-vs-melamine-serving-tray'],
+  },
+];
+
+const jaComparisons = [
+  {
+    slug: 'lp-hg-uvc-254nm-vs-pulsed-xenon-food-safety',
+    category: 'appliance-safety',
+    item1: '低圧水銀 UV-C ランプ（253.7 nm、FDA § 179.39）',
+    item2: '広帯域パルス・キセノン光（200–1,100 nm、FDA § 179.41）',
+    winner: 'depends',
+    verdict: '両技術は異なる FDA 規則の下で明確に使い分けられます。出力の 90% を 253.7 nm に集中する低圧水銀（LP Hg）ランプは、連続乱流果汁殺菌の標準です（21 CFR § 179.39、Re ≥ 2,200）。水銀フリーのパルス・キセノン（200–1,100 nm）は包装材や食品表面の高速除菌に適します（21 CFR § 179.41、パルス幅 ≤ 2 ms、累積 ≤ 12.0 J/cm²）。',
+    table: [
+      { aspect: 'FDA 適用規則', item1Value: '21 CFR § 179.39（連続食品 UV 処理）', item2Value: '21 CFR § 179.41（パルス光表面制御）' },
+      { aspect: '発光スペクトル', item1Value: '狭帯域：90% が 253.7 nm', item2Value: '広帯域閃光：200–1,100 nm（UV-C～IR）' },
+      { aspect: '流量 / 線量上限', item1Value: '果汁は乱流 Re ≥ 2,200；5-log（Part 120）', item2Value: 'パルス ≤ 2 ms；累積 ≤ 12.0 J/cm²' },
+      { aspect: '水銀・破損対策', item1Value: '金属水銀を含む（石英/FEP 保護必須）', item2Value: '水銀フリー（不活性キセノンガス）' },
+      { aspect: '光回復リスク', item1Value: 'CPD 二量体が青色光回復酵素（phr）で修復可', item2Value: '蛋白・膜損傷を併発；遮光冷蔵を推奨' },
+      { aspect: '飲料水規格の境界', item1Value: 'NSF/ANSI 55 Class A（40 mJ/cm²）は清澄飲料水専用', item2Value: 'NSF/ANSI 55 飲料水区分には該当せず' },
+    ],
+    item1Pros: [
+      '乱流薄膜果汁処理（Re ≥ 2,200）で FDA 21 CFR § 179.39 に直接適合',
+      'DNA ピリミジン二量体吸収ピーク（253.7 nm）へ高い電力効率で集中',
+      '3-A 74-07 インラインセンサ校正と低発熱連続リアクタの実績が豊富',
+    ],
+    item2Pros: [
+      '水銀ゼロのためガラス管理が厳しいラインでも水銀汚染リスクを排除',
+      '極めて高い瞬間ピーク照度でキャップ・フィルム・食品表面を高速殺菌',
+      '200–1,100 nm 広帯域光で蛋白質や細胞膜にも多面的損傷を付与',
+    ],
+    useCases: [
+      '酸性果汁・清澄マスト・シロップ：§ 179.39（Re ≥ 2,200）と Part 120 5-log 実証を備えた LP Hg 薄膜/ディーン渦リアクタ。',
+      '高速包材フィルム・蓋・食品表面：§ 179.41 の ≤ 2 ms / ≤ 12.0 J/cm² 範囲でパルス・キセノンを使用。',
+      '清澄飲料水専用：NSF/ANSI 55 Class A（40 mJ/cm²）は濁り果汁や牛乳へ転用不可。',
+    ],
+    safetyNotes: [
+      'FDA 21 CFR § 179.39（LP Hg 253.7 nm 流体）と § 179.41（パルス・キセノン ≤ 2 ms / ≤ 12.0 J/cm² 表面）を厳格に区別し、計算値ではなく Part 120 バイオドシメトリ実証を行ってください。',
+      '大腸菌・サルモネラ菌の phr 光回復を防ぐため、処理液は直ちに遮光冷蔵タンクへ送液します。',
+      '3-A 74-07 センサおよび 3-A 63-04 衛生継手を採用してください（注：3-A 54-02 はダイヤフラム弁専用で UV リアクタ規格ではありません）。',
+      'キセノン閃光の 200 nm 未満成分による作業空間での予期せぬオゾン生成を監視してください。',
+    ],
+    faqs: [
+      { question: 'NSF/ANSI 55 Class A（40 mJ/cm²）はリンゴ果汁や牛乳にも使えますか？', answer: 'いいえ。清澄飲料水専用です。濁り果汁は FDA 21 CFR § 179.39 / Part 120 の 5-log 実証、Grade "A" 牛乳は FDA PMO が適用されます。' },
+      { question: 'FDA 21 CFR § 179.41 のパルス光の上限は？', answer: 'パルス・キセノン（200–1,100 nm）はパルス幅 ≤ 2 ms、累積処理量 ≤ 12.0 J/cm² が上限です。' },
+      { question: '3-A 54-02 は UV-C リアクタの認証規格ですか？', answer: 'いいえ。3-A 54-02 はダイヤフラム弁のみの規格です。UV-C リアクタは 3-A 74-07（センサ）、3-A 63-04（継手）、EHEDG Doc. 8 を参照します。' },
+    ],
+    relatedComparisons: ['thin-film-uvc-reactor-vs-htst-thermal-pasteurization', 'suprasil-311-quartz-vs-fep-shatterproof-uvc-sleeve', 'gaseous-ozone-vs-aqueous-ozone-uv-c-sanitation', 'cold-plasma-vs-uv-c-thermal-sanitation'],
+    relatedItems: ['/tools/commercial-continuous-puvc-disinfection-modeler/', '/tools/commercial-cold-plasma-decontamination-modeler/'],
+    technicalSpecs: compareSpecs['lp-hg-uvc-254nm-vs-pulsed-xenon-food-safety'],
+  },
+  {
+    slug: 'thin-film-uvc-reactor-vs-htst-thermal-pasteurization',
+    category: 'cooking-method',
+    item1: '薄膜環状 / ディーン渦 UV-C リアクタ',
+    item2: 'HTST 加熱殺菌（牛乳 72 °C / 15 秒基準）',
+    winner: 'depends',
+    verdict: '吸光係数（α₂₅₄）、固形物、法規制で選択します。薄膜環状（0.8 mm）やディーン渦（3.2 mm）UV-C は温度上昇が極めて小さく（試作 +0.81 °C）、実証済み果汁の風味を保ちます。一方、リボフラビンに富む乳系流体（α₂₅₄ = 42.0 cm⁻¹、d₉₀ = 0.24 mm）や Grade "A" 牛乳は FDA PMO に基づく HTST（72 °C / 15 秒）が基準です。',
+    table: [
+      { aspect: '透過・加熱物理', item1Value: 'Beer-Lambert d₉₀ = 10 / α₂₅₄ mm（果汁 0.35 mm、乳清 0.24 mm）', item2Value: '熱伝導・対流で不透明液も均一加熱' },
+      { aspect: '代表的な温度上昇', item1Value: '非熱（900 W・3.0 L/min 試作で約 +0.81 °C）', item2Value: '72 °C（161 °F）15 秒保持（PMO 牛乳基準）' },
+      { aspect: 'FDA 規制区分', item1Value: '21 CFR § 179.39（Re ≥ 2,200）+ Part 120 5-log', item2Value: 'FDA PMO（Grade "A" 牛乳）および Part 120' },
+      { aspect: '風味・栄養保持', item1Value: 'ポリフェノール・酸味・揮発性香気を保持', item2Value: 'わずかな加熱臭とビタミン C 損失あり' },
+      { aspect: 'ファウリング影響', item1Value: '高：乳石/蛋白付着で UV-C を > 68% 遮断', item2Value: 'プレート焦げ付きを定期 CIP 洗浄で管理' },
+      { aspect: '光回復リスク', item1Value: 'phr 修復を防ぐため遮光冷蔵が必須', item2Value: 'ゼロ（不可逆的な熱変性）' },
+    ],
+    item1Pros: [
+      'ほぼ常温処理（試作約 +0.81 °C）で生搾り果汁やコンブチャのフレッシュ香気を維持',
+      '0.8 mm 環状隙間と 3.2 mm ディーン渦が液層を石英面へ循環',
+      'プレート式熱交換器より蒸気・冷却水エネルギーを大幅に低減',
+    ],
+    item2Pros: [
+      'α₂₅₄ や濁度・粒子に左右されず均一な病原菌不活化を実現',
+      'FDA PMO が認める Grade "A" 飲用乳の標準殺菌工程',
+      '後工程の照明による DNA 光回復リスクが皆無',
+    ],
+    useCases: [
+      '濁りリンゴ果汁（28.5 cm⁻¹）、清澄マスト（8.2 cm⁻¹）、コンブチャ（16.5 cm⁻¹）、液糖（3.4 cm⁻¹）：Re ≥ 2,200 と実証付きの UV-C。',
+      'Grade "A" 牛乳・クリーム・乳清透過液（42.0 cm⁻¹）：HTST 加熱殺菌（72 °C / 15 秒、FDA PMO）。',
+      '1 mm 超の果肉を含むピューレ：管式加熱殺菌で遮蔽リスクを回避。',
+    ],
+    safetyNotes: [
+      '常用対数 Beer-Lambert 式 I(x) = I₀ · 10^(−α₂₅₄ · x) より、90% 吸収深さは d₉₀ = 10 / α₂₅₄ mm（果汁 0.35 mm、乳清 0.24 mm）。',
+      'リン酸カルシウム乳石・蛋白膜は透過率を ≤ 31%（> 68% 遮蔽）まで落とします。自動ワイパー、3-A 74-07 センサ、酸 CIP が不可欠です。',
+      '理論計算（例：75.5 mJ/cm² / 8.50 Log10）だけで 21 CFR Part 120 のチャレンジ試験は代替できません。',
+      'UV-C は FDA PMO における Grade "A" 牛乳の HTST を一律代替できません。',
+    ],
+    faqs: [
+      { question: '果汁 UV-C 設計で d₉₀ = 10 / α₂₅₄ mm が重要な理由は？', answer: '254 nm 光の 90% が消える深さを示すためです。濁りリンゴ果汁（28.5 cm⁻¹）ではわずか 0.35 mm であり、太い配管では殺菌不足になります。' },
+      { question: 'UV-C は Grade "A" 牛乳の HTST を代替できますか？', answer: 'いいえ。FDA PMO 対象乳製品では HTST（72 °C / 15 秒）の一律代替とは認められていません。' },
+      { question: 'UV-C 処理後のリンゴ果汁にも遮光冷蔵が必要ですか？', answer: 'はい。大腸菌 O157:H7 やサルモネラ菌は青色光で phr 酵素が働くため、直ちに遮光冷蔵保管します。' },
+    ],
+    relatedComparisons: ['lp-hg-uvc-254nm-vs-pulsed-xenon-food-safety', 'suprasil-311-quartz-vs-fep-shatterproof-uvc-sleeve', 'pressure-canner-vs-boiling-water-bath-canning', 'cold-plasma-vs-uv-c-thermal-sanitation'],
+    relatedItems: ['/tools/commercial-continuous-puvc-disinfection-modeler/', '/tools/commercial-retort-autoclave-botulinum-modeler/'],
+    technicalSpecs: compareSpecs['thin-film-uvc-reactor-vs-htst-thermal-pasteurization'],
+  },
+  {
+    slug: 'suprasil-311-quartz-vs-fep-shatterproof-uvc-sleeve',
+    category: 'container-material',
+    item1: '合成石英 Suprasil 311 スリーブ（T₂₅₄ = 92.5%）',
+    item2: 'FEP フッ素樹脂飛散防止スリーブ（T₂₅₄ = 78.5%）',
+    winner: 'depends',
+    verdict: '選定は光学効率とガラス飛散防止 HACCP 対策のトレードオフです。Suprasil 311 裸石英は T₂₅₄ = 92.5%、12,000 時間超で劣化 < 3%、耐熱衝撃 1,050 °C を誇ります。FEP 被覆スリーブは 78.5%（上限 205 °C）へ低下するものの、ウォーターハンマー時の破片を封じ込め BRCGS/SQF ガラスフリー監査に対応します。',
+    table: [
+      { aspect: '254 nm 透過率（T₂₅₄）', item1Value: '92.5%（天然 Type 214 約 84% 対比）', item2Value: '78.5%（Suprasil 比で約 15% 相対低下）' },
+      { aspect: '屈折率', item1Value: '1.505（OH < 1 ppm 超高純度合成石英）', item2Value: '1.34（FEP 熱収縮保護ジャケット）' },
+      { aspect: '耐熱限界 / 衝撃', item1Value: '耐熱衝撃 1,050 °C', item2Value: '連続耐熱上限 205 °C' },
+      { aspect: 'ソラリゼーション耐性', item1Value: '> 12,000 時間（< 3% 低下；214 型 4k h で 8–12%）', item2Value: '良好：黄変せず CIP 薬剤に耐性' },
+      { aspect: 'ガラス飛散防止 HACCP', item1Value: '脆弱な石英：水撃対策が必須', item2Value: '破片封じ込め（ガラスフリー CCP）' },
+      { aspect: '食品接触適合', item1Value: 'FDA 21 CFR § 177 / 3-A 74-07・63-04', item2Value: 'FDA 21 CFR § 177.1550 フッ素ポリマー' },
+    ],
+    item1Pros: [
+      '254 nm 透過率 92.5% で消費電力と必要滞留時間を最小化',
+      '超低 OH（< 1 ppm）で 12,000 時間以上 < 3% の透過率低下を維持',
+      '1,050 °C の熱衝撃耐性で高温 CIP にも余裕対応',
+    ],
+    item2Pros: [
+      '水撃や外力で石英が割れても熱収縮 FEP がガラス片を封じ込め',
+      'BRCGS/SQF のガラスフリー製造エリアや HACCP CCP 監査に有効',
+      'FDA 21 CFR § 177.1550 適合で酸 CIP にも強い耐薬品性',
+    ],
+    useCases: [
+      '高吸光果汁で 1 W あたりの殺菌効率を最大化するライン：Suprasil 311＋水撃防止・下流ストレーナ。',
+      'BRCGS/SQF ガラスフリー規定の飲料工場：FEP スリーブ（約 18% の出力余裕を確保）。',
+      'ピーク > 205 °C の高温蒸気 CIP ライン：裸装 Suprasil 311 専用。',
+    ],
+    safetyNotes: [
+      '乳石・蛋白スケール付着スリーブ（T₂₅₄ ≤ 31%）は材質を問わず > 68% の光を遮り重大な HACCP 逸脱となります。',
+      'Suprasil 311（92.5%）から FEP（78.5%）への変更は約 15.1% 光束が下がるため、流量かランプ出力を再検証してください。',
+      '天然 Type 214 石英（約 84%）は約 4,000 時間で 8–12% 低下し、3-A 74-07 センサの再校正頻度が増えます。',
+      'FEP 被覆のまま空焚きしないでください。205 °C 超過で膨れや剥離を起こします。',
+    ],
+    faqs: [
+      { question: 'Suprasil 311 から FEP スリーブに変えると UV-C はどのくらい減りますか？', answer: '254 nm 透過率が 92.5% から約 78.5% へ約 15.1% 相対低下するため、流量またはランプ出力の再設定が必要です。' },
+      { question: '透過率が下がるのに FEP を選ぶ理由は？', answer: '破損時に石英破片を封じ込めて食品混入を防ぎ、BRCGS/SQF ガラスフリー CCP に適合できるからです。' },
+      { question: 'Suprasil 311 に乳石が付着するとどうなりますか？', answer: '透過率が ≤ 31%（> 68% 遮断）まで低下し殺菌不足を招くため、酸 CIP とワイパー復旧が必要です。' },
+    ],
+    relatedComparisons: ['lp-hg-uvc-254nm-vs-pulsed-xenon-food-safety', 'thin-film-uvc-reactor-vs-htst-thermal-pasteurization', 'ptfe-316l-stainless-vs-neoprene-ozone-conveyor-belt', 'pet-ldpe-laminate-vs-thin-ldpe-plasma-barrier'],
+    relatedItems: ['/tools/commercial-continuous-puvc-disinfection-modeler/', '/tools/commercial-cookware-nsf-inspector/'],
+    technicalSpecs: compareSpecs['suprasil-311-quartz-vs-fep-shatterproof-uvc-sleeve'],
+  },
+  {
+    slug: '304-stainless-wood-vs-black-nylon-pa66-spatula',
+    category: 'container-material',
+    item1: '304（18/8）ステンレス・無垢木製ターナー',
+    item2: '黒色ナイロン（PA66）サービングヘラ',
+    winner: 'item1',
+    verdict: '食品接触安全性の面で 304（18/8）ステンレスと一体削り出し無垢材が黒色ナイロン（PA66）を圧倒します。EU RASFF #2026.9386（2026-10-21 ベルギー FASFC・中国製）ではナイロンヘラから発がん懸念の第一級芳香族アミン MDA が検出し、再発傾向を裏付けています。',
+    table: [
+      { aspect: 'PAA / MDA 溶出リスク', item1Value: 'ゼロ（ポリアミドモノマー・黒色染料なし）', item2Value: 'EU RASFF で反復報告（例：#2026.9386 MDA）' },
+      { aspect: '規則 (EU) 2020/1245 基準', item1Value: 'プラスチック PAA 対象外（不活性）', item2Value: 'LOD 0.002 mg/kg（付録8）；他合計 ≤ 0.01 mg/kg' },
+      { aspect: '鍋縁・高温油への耐性', item1Value: '304 鋼 > 500 °C | 無垢材は通常の炒め物可', item2Value: '約 250 °C の鍋縁や熱い酸性油で劣化・溶融' },
+      { aspect: 'フッ素加工への相性', item1Value: '木製は安全；304 鋼は金属・鉄鍋向け', item2Value: '未溶融・無傷時のみ傷つけにくい' },
+      { aspect: '食洗機・衛生性', item1Value: '304 鋼は食洗機可 | 木製は手洗い＋オイル', item2Value: '高温洗浄の反復で劣化・臭い残りが進行' },
+      { aspect: '廃棄目安', item1Value: '鋼は数十年使用可；木は割れで交換', item2Value: '溶け・剥がれ・加熱時の異臭があれば即廃棄' },
+    ],
+    item1Pros: [
+      '熱いスープ・酸性ソース・揚げ油への MDA および PAA 溶出を完全に排除',
+      '304（18/8）ステンレスは鋳鉄・食洗機・数十年使用に耐える高信頼性',
+      '無垢材（メープル・ブナ・オリーブ）は黒プラ片を出さずノンスティック鍋を保護',
+    ],
+    item2Pros: [
+      '安価で軽量なため冷菜の取り分けには扱いやすい',
+      '低温・無傷であれば PTFE を傷つけにくい（認証プラチナシリコンが上位互換）',
+    ],
+    useCases: [
+      '鋳鉄・鉄・ステンレス鍋の強火調理：304（18/8）ステンレス製ターナー・お玉。',
+      'PTFE/セラミック鍋：無塗装一体無垢材、または ≥ 230 °C 認証プラチナシリコン（BfR XV / FDA 21 CFR § 177.2600）。',
+      'キッチン点検：無名メーカーで先端が溶けた・毛羽立った・異臭のする黒ナイロンヘラは即交換。',
+    ],
+    safetyNotes: [
+      'EU RASFF #2026.9386（2026-10-21、ベルギー FASFC 10-30 確認、中国原産）：ナイロンヘラの MDA 移行（非深刻/フォローアップ）。ベルギーで市場回収、スロベニアで消費者リコール、IE/IT/AT/PL で追跡。',
+      '規則 (EU) 2020/1245（10/2011 第 15 次改正）：REACH 付属書 XVII 第 43 項付録 8 の PAA は LOD 0.002 mg/kg で不検出、その他 PAA は合計 ≤ 0.01 mg/kg。',
+      '規則 (EU) 284/2011 により中国・香港製ポリアミド／メラミン調理器具には適合宣言と国境検査が義務付けられています。',
+      '250 °C の鍋縁へ置いたままにしたり沸騰する酸性ソースへ浸し続けないでください。',
+    ],
+    faqs: [
+      { question: 'EU RASFF #2026.9386 ナイロンヘラ通知の内容は？', answer: '2026年10月21日（30日確認）、ベルギー FASFC が中国製ナイロンヘラからの MDA 移行を通知し、ベルギーで撤去・スロベニアで消費者リコールを実施しました。' },
+      { question: 'EU での MDA など PAA の法規制上限は？', answer: '規則 (EU) 2020/1245 により、指定 PAA（MDA 等）は LOD 0.002 mg/kg で不検出、その他 PAA 合計は 0.01 mg/kg 以下です。' },
+      { question: '黒ナイロンを置き換えるならノンスティック鍋には何が最適？', answer: '無塗装の一体無垢材（メープル・ブナ・オリーブ）か、≥ 230 °C 認証プラチナ硬化シリコン（BfR XV / LFGB または FDA 21 CFR § 177.2600）です。' },
+    ],
+    relatedComparisons: ['nylon-slotted-turner-vs-stainless-steel-turner', 'solid-hardwood-utensils-vs-black-nylon-utensils-paa', 'nylon-vs-platinum-silicone-cooking-utensils', 'wooden-spoon-vs-silicone-spatula'],
+    relatedItems: ['/tools/kitchen-plastic-leaching-checker/', '/tools/product-recalls-scanner/'],
+    technicalSpecs: compareSpecs['304-stainless-wood-vs-black-nylon-pa66-spatula'],
+  },
+  {
+    slug: 'tempered-glass-porcelain-vs-melamine-serving-tray',
+    category: 'container-material',
+    item1: '強化ガラス・無鉛ビトリファイド磁器トレー',
+    item2: 'メラミン・樹脂製サービングトレー',
+    winner: 'item1',
+    verdict: '熱い料理や酸性食品の日常使いでは強化ガラス・無鉛磁器が明確に安全です。EU RASFF #2026.7582（2026-08-27 イタリア・トルコ原産）は総移行量 15 mg/dm² を記録し、規則 (EU) 10/2011 第 12 条上限（10 mg/dm²）を 50% 超過しました。ガラス・磁器は有機溶出がほぼゼロです。',
+    table: [
+      { aspect: '総移行量（OML）リスク', item1Value: '有機溶出物はほぼゼロ（不活性ケイ酸塩）', item2Value: 'RASFF #2026.7582：15 mg/dm²（上限 10 mg/dm²）' },
+      { aspect: '電子レンジ適性', item1Value: '安全（金彩なし・急冷熱衝撃に注意）', item2Value: '使用禁止：メラミンは絶対に加熱不可' },
+      { aspect: '熱い酸性食品への接触', item1Value: 'トマト・カレー・酢・柑橘にも安定', item2Value: '熱と酸で加水分解・白濁・移行が加速' },
+      { aspect: '規則 (EU) 10/2011 試験', item1Value: '重金属は Dir. 84/500/EEC / FDA 7117.07', item2Value: '第 12 条 OML ≤ 10 mg/dm²；3 回連続抽出' },
+      { aspect: '耐衝撃・割れやすさ', item1Value: '硬い床への落下で破損あり', item2Value: '割れにくく屋外冷菜トレー向け' },
+      { aspect: '交換・廃棄サイン', item1Value: '欠け・ヒビが入ったら即交換', item2Value: '粉っぽい・色移り・臭い・細かな貫入で廃棄' },
+    ],
+    item1Pros: [
+      '熱いスープや酸の強いカレーでもオリゴマー・可塑剤・色素の溶出がほぼゼロ',
+      '電子レンジ温め直し・高温食洗機消毒に対応し衛生的',
+      '無孔質のガラス質釉薬で臭いやシミが付きにくい',
+    ],
+    item2Pros: [
+      '軽量で割れにくく、屋外での冷たい固形食品の盛り付けに便利',
+      '加熱や電子レンジを避ければプールサイド等での破損ケガを抑制',
+    ],
+    useCases: [
+      '熱スープ、酸味カレー、柑橘ドレッシング、電子レンジ温め、子ども用食器：強化ガラス、無鉛磁器、304 ステンレス。',
+      '屋外の常温・冷たい乾物/パン：無傷で規格適合のメラミントレー限定。',
+      '即交換の目安：白く粉を吹いた、臭い・着色が残る、細かなヒビがある樹脂トレー。',
+    ],
+    safetyNotes: [
+      'EU RASFF #2026.7582（2026-08-27 イタリア・トルコ原産）：総移行量 15 mg/dm² が規則 (EU) 10/2011 第 12 条の法定上限 10 mg/dm² を超過。',
+      '単一物質の SML（メラミン 2.5 mg/kg、ホルムアルデヒド 15 mg/kg）と異なり、OML はすべての不揮発性溶出物の総量を測定します。',
+      '(EU) 10/2011 付属書 III/V により反復使用品は過酷条件（例：70 °C/100 °C・2 h）で 3 回連続抽出し、3 回目が ≤ 10 mg/dm² であることが求められます。',
+      '絵付け磁器は無鉛・無カドミウム適合（Dir. 84/500/EEC、FDA CPG 7117.07）を確認してください。',
+    ],
+    faqs: [
+      { question: '総移行量（10 mg/dm²）と特定移行限度（SML）の違いは？', answer: 'OML は模擬液へ溶出する全不揮発成分の総量を測って不活性度を検証し、SML はメラミン（2.5 mg/kg）やホルムアルデヒド（15 mg/kg）など個別物質を規制します。' },
+      { question: 'EU RASFF #2026.7582 のトレーが不適合となった理由は？', answer: '2026年8月27日にイタリアが通知したトルコ産トレーが 15 mg/dm² を示し、EU 上限 10 mg/dm² を 50% 超過したためです。' },
+      { question: 'メラミン製トレーを電子レンジで使えますか？', answer: 'いいえ。局所過熱により加水分解・表面劣化・化学物質移行が一気に進むため絶対に使用しないでください。' },
+    ],
+    relatedComparisons: ['porcelain-vs-melamine-dinnerware', 'tempered-opal-glass-vs-melamine-kids-dinnerware', 'bamboo-melamine-composite-bowl-vs-304-stainless-kids-bowl', 'borosilicate-glass-vs-glazed-ceramic-baking-dish'],
+    relatedItems: ['/tools/melamine-tableware-formaldehyde-modeler/', '/tools/product-recalls-scanner/'],
+    technicalSpecs: compareSpecs['tempered-glass-porcelain-vs-melamine-serving-tray'],
+  },
+];
+
+function upsertBatch(fileRel, additions) {
+  const filePath = path.resolve(__dirname, '..', fileRel);
+  const data = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  const filtered = data.filter((item) => !wave145Slugs.includes(item.slug));
+  const updated = [...filtered, ...additions];
+  fs.writeFileSync(filePath, JSON.stringify(updated, null, 2) + '\n', 'utf8');
+  console.log(`Updated ${fileRel}: ${data.length} -> ${updated.length}`);
+}
+
+function updateCompareSpecsCjs() {
+  const specPath = path.resolve(__dirname, '../src/data/specs/compare.cjs');
+  const existing = require(specPath);
+  const merged = { ...existing, ...compareSpecs };
+  const out = `module.exports = ${JSON.stringify(merged, null, 2)};\n`;
+  fs.writeFileSync(specPath, out, 'utf8');
+  console.log(`Updated src/data/specs/compare.cjs: ${Object.keys(existing).length} -> ${Object.keys(merged).length}`);
+}
+
+if (require.main === module) {
+  upsertBatch('src/data/comparisons.json', enComparisons);
+  upsertBatch('src/data/comparisons.es.json', esComparisons);
+  upsertBatch('src/data/comparisons.pt.json', ptComparisons);
+  upsertBatch('src/data/comparisons.zh-cn.json', zhComparisons);
+  upsertBatch('src/data/comparisons.ja.json', jaComparisons);
+  updateCompareSpecsCjs();
+}
+
+module.exports = {
+  wave145Slugs,
+  compareSpecs,
+};
