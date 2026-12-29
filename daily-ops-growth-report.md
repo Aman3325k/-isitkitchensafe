@@ -3,7 +3,7 @@
 **Run Date:** 2026-12-29 (UTC / IST)  
 **Engine Cadence:** Single-Task Focus (WIP=1) & Zero-Defect Protocol  
 **Completed Task:** **Wave 145 (`TOOL-CONSUMER-172`)** — **High-Intent UV-C, Nylon PAA & Overall Migration Comparisons** (`373 -> 378` / 5 languages = **`1,890` localized comparisons**, `+25` pages -> **`13,532` pages**)  
-**Production Release Commit:** `PENDING_RELEASE_COMMIT`
+**Production Release Commit:** `cc31ebe`
 
 ---
 
