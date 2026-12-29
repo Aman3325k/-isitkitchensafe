@@ -3,7 +3,7 @@
 **Run Date:** 2026-12-29 (UTC / IST)  
 **Engine Cadence:** Single-Task Focus (WIP=1) & Zero-Defect Protocol  
 **Completed Task:** **Wave 147 (`TOOL-CONSUMER-174`)** — **High-Intent PAW, EU 2026/2412 Infant Plastics & PAA/Cadmium Comparisons** (`378 -> 383` / 5 languages = **`1,915` localized comparisons**, `+25` pages -> **`13,572` pages**)  
-**Production Release Commit:** *(pending commit)*
+**Production Release Commit:** `0ffdb9a`
 
 ---
 
