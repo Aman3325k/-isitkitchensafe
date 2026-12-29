@@ -6046,5 +6046,85 @@ module.exports = {
       "parameter": "Hot & Acidic Serving Tray Selection Rule",
       "guideline": "Use tempered glass, certified lead-free vitrified porcelain, or 18/8 (304) stainless steel for hot soups, acidic curries, citrus dressings, kids’ daily meals, and microwave reheating. Restrict melamine/resin trays strictly to cool or warm solid foods—never microwave them—and discard chalky, stained, odorous, or crazed pieces immediately."
     }
+  },
+  "plasma-activated-water-vs-aqueous-ozone-paa-produce-wash": {
+    "materialThermal": {
+      "property": "Plasma-Activated Water (PAW RONS) vs. Aqueous Ozone (O₃) & Peroxyacetic Acid (PAA)",
+      "threshold": "PAW ONOOH: pKₐ ≈ 6.8, k ≈ 1.25 s⁻¹, t½ ≈ 0.55 s @ 25°C | PAA produce wash: ≤ 80 ppm (21 CFR § 173.315)",
+      "details": "Air-plasma discharge produces acidified water containing H₂O₂, NO₂⁻, NO₃⁻, O₃(aq), and transient peroxynitrous acid (ONOOH), which decays via first-order kinetics (k ≈ 1.25 s⁻¹, half-life ≈ 0.55 s at 25°C). Pilot produce washes typically show 1.0–3.5 log reductions without adding sodium hypochlorite, whereas aqueous ozone (1.5–4.5 log) decomposes to O₂ and PAA (2.5–4.8 log) resists organic load better."
+    },
+    "safetyStandard": {
+      "organization": "U.S. FDA / USDA FSIS / NOP / European Commission",
+      "standard": "FDA 21 CFR § 173.368 (O₃), § 173.315 (PAA ≤ 80 ppm produce), FSIS Directive 7120.1, NOP 7 CFR Part 205 & Reg. (EU) 2015/2283",
+      "citation": "Generic PAW does NOT hold blanket FDA, USDA FSIS Directive 7120.1, USDA NOP organic, or EU Novel Food (Reg. 2015/2283) clearance—commercial deployment requires case-by-case GRAS/FCN and certifier review. In contrast, aqueous/gaseous ozone is cleared under 21 CFR § 173.368 & FSIS 7120.1, and PAA is capped at ≤ 80 ppm for fruit/vegetable wash water under 21 CFR § 173.315 (higher poultry/meat levels rely on separate FCNs)."
+    },
+    "applianceSpecs": {
+      "parameter": "Produce Wash Antimicrobial Selection Rule",
+      "guideline": "Deploy aqueous ozone (§ 173.368) or PAA (≤ 80 ppm § 173.315 for produce) for regulated commercial lines requiring immediate compliance. Restrict PAW systems to pilot validation, R&D trials, or facilities holding documented case-by-case FDA FCN/GRAS, FSIS 7120.1, or NOP organic certifier approvals plus residual NO₂⁻/NO₃⁻ monitoring."
+    }
+  },
+  "venturi-cavitation-vs-bubbling-column-paw-reactor": {
+    "materialThermal": {
+      "property": "Sanitary AISI 316L Venturi Hydrodynamic Cavitation vs. Conventional Bubbling Sparger Column",
+      "threshold": "Venturi (20–50 µm bubbles): ~85–95% Henry’s law transfer | Bubbling column (mm bubbles): < 18–25% transfer",
+      "details": "Forcing feed water through a dual-throat AISI 316L venturi constriction (e.g., 4.2 mm throat, 4:1 area ratio) drops static pressure below vapor pressure and shears air-plasma gas into 20–50 µm micro-bubbles, vastly accelerating gas-liquid absorption of short-lived O₃ (H = 0.013 mol/L·bar) and •NO (H = 0.0019 mol/L·bar). Millimeter-scale bubbles from spargers rise and escape before reactive species dissolve."
+    },
+    "safetyStandard": {
+      "organization": "OSHA / NIOSH / 3-A Sanitary Standards",
+      "standard": "OSHA O₃ 0.10 ppm 8-hr TWA (NIOSH 0.10 ppm C / 5 ppm IDLH), OSHA NO₂ 5 ppm C (NIOSH 1.0 ppm STEL), 3-A 63-04 / 74-07",
+      "citation": "Poor gas-liquid transfer in open bubbling columns increases fugitive ozone and NO₂ off-gas load. Both architectures require enclosed headspace extraction through heated MnO₂/CuO (Carulite 200) catalytic destructors (99.98% efficiency) and ambient gas sensors interlocked to high-voltage relays to stay below OSHA and NIOSH limits."
+    },
+    "applianceSpecs": {
+      "parameter": "PAW Mass-Transfer & Off-Gas Safety Rule",
+      "guideline": "Specify sanitary AISI 316L venturi cavitation ejectors (with < 50 ppm Cl⁻ feed monitoring to prevent chloride pitting below pH 2.5) paired with heated Carulite 200 catalytic scrubbers and HV safety interlocks. Avoid open bubbling sparger columns in occupied food-processing rooms due to < 25% transfer efficiency and higher off-gas emissions."
+    }
+  },
+  "in-situ-plasma-nitrite-vs-synthetic-e250-celery-curing": {
+    "materialThermal": {
+      "property": "In-Situ Plasma-Generated Nitrite (PAW) vs. Synthetic Sodium Nitrite (E250) & Cultured Celery Powder",
+      "threshold": "PAW curing brine: 120–250 mg/L NO₂⁻ | USDA FSIS 9 CFR § 424.21: 156 ppm cooked sausage / 120 ppm pumped bacon",
+      "details": "Air-plasma discharge fixes atmospheric N₂ and O₂ directly into water as dissolved nitrite (NO₂⁻) and nitrate (NO₃⁻), reacting with meat myoglobin to form cured pink nitrosylmyoglobin (MbFe²⁺-NO). While avoiding synthetic E250 salt packets or vegetable-note celery powder, PAW curing supplies functional nitrite ions—making it synthetic-additive-free, NOT truly nitrite-free."
+    },
+    "safetyStandard": {
+      "organization": "USDA FSIS / U.S. FDA / EFSA",
+      "standard": "USDA FSIS 9 CFR § 424.21 ingoing nitrite limits, C. botulinum validation, nitrosamine review & labeling rules",
+      "citation": "Because functional nitrite ions govern both antimicrobial inhibition of Clostridium botulinum spores and N-nitrosamine formation risk, PAW-cured meats remain subject to full 9 CFR § 424.21 ingoing/residual ceilings (156 ppm sausage / 120 ppm pumped bacon) and require explicit FDA/FSIS petition approval plus honest consumer labeling."
+    },
+    "applianceSpecs": {
+      "parameter": "Alternative Meat-Curing Compliance Rule",
+      "guideline": "Use validated E250 or standardized cultured celery powder with strict lot-tested NO₂⁻/NO₃⁻ assays and ascorbate/erythorbate cure accelerators for commercial production. Treat in-situ PAW curing strictly as an emerging synthetic-additive-free pathway requiring FDA/FSIS authorization, C. botulinum challenge proof, and zero misleading \"nitrite-free\" claims."
+    }
+  },
+  "borosilicate-glass-304-stainless-vs-filled-polymers-infant-formula": {
+    "materialThermal": {
+      "property": "ISO 3585 Type 3.3 Borosilicate Glass & 304 Stainless Steel vs. Reg. (EU) 2026/2412 Filled Polymers & Polyamides",
+      "threshold": "Glass/304: zero oligomer/nano-filler migration | EU 2026/2412: FCM 1087 & 1090 BANNED for infant formula",
+      "details": "Commission Regulation (EU) 2026/2412 (adopted Oct 28, published Oct 29, in force Nov 18, 2026) added four industrial substances to Annex I of Reg. (EU) No 10/2011: FCM 1086 (PEEK carbon fibres ≤ 40% w/w, non-nano > 100 nm), FCM 1087 (uncoated nano-CaCO₃, banned for infant formula + Note 32 acidic OML risk), FCM 1088 (PLA esters ≤ 15% w/w, SML 0.05 mg/kg, ≤ 40°C/10 d + Note 33), and FCM 1090 (NMDA/MODA polyamides, banned for infant formula & human milk, oligomers < 1,000 Da ≤ 5 mg/kg)."
+    },
+    "safetyStandard": {
+      "organization": "European Commission / EFSA / U.S. FDA",
+      "standard": "Commission Regulation (EU) 2026/2412, Reg. (EU) No 10/2011 Annex I (Notes 32 & 33), Reg. (EU) 2026/2376 (recycled plastics)",
+      "citation": "While EU 2026/2412 strictly governs industrial virgin plastics alongside EU 2026/2376 recycled-plastic traceability (Type P / Type C DoCs), retail labels rarely print FCM numbers. Nano-filler, acidic OML (10 mg/dm²), and polyamide oligomer restrictions explicitly highlight why regulators separate infant formula and human milk from specialty filled polymers."
+    },
+    "applianceSpecs": {
+      "parameter": "Infant Formula & Hot Liquid Vessel Rule",
+      "guideline": "Mix and warm hot infant formula, expressed human milk, and acidic purees in ISO 3585 Type 3.3 borosilicate glass or 18/8 (304) stainless steel paired with medical-grade platinum-cured silicone nipples. Avoid unverified specialty filled plastics, starch-blended PLA cups with hot liquids (> 40°C), and scratched plastic bottles."
+    }
+  },
+  "304-stainless-hardwood-vs-dark-nylon-pa66-ladle-rasff-2026-8150": {
+    "materialThermal": {
+      "property": "18/8 (304) Stainless Steel & Solid Hardwood Ladle vs. Dark Nylon (PA66) Ladle (RASFF #2026.8150)",
+      "threshold": "304 Steel: > 500°C, 0 PAA | Hardwood: 0 PAA | Nylon PAA limit: LOD 0.002 mg/kg (EU 2020/1245)",
+      "details": "On September 15, 2026, Malta submitted EU RASFF Alert #2026.8150 (via Italy, China origin) flagging migration of primary aromatic amines (PAAs) from a kitchen ladle that had already reached EU markets. Incomplete polyamide curing, dark azo dyes, and recycled scrap feedstock drive PAA release into boiling broths and acidic tomato soups—unlike inert 304 steel and solid hardwood. (By contrast, border rejections like RASFF #2026.10341 on Nov 20, 2026, Croatia, stop cadmium-contaminated Chinese fresh truffles at entry.)"
+    },
+    "safetyStandard": {
+      "organization": "European Commission / Malta & Croatia Food Safety Authorities",
+      "standard": "EU RASFF Alert #2026.8150, Reg. (EU) 2020/1245 (0.002 mg/kg LOD / ≤ 0.01 mg/kg sum), Reg. (EU) No 284/2011 & RASFF #2026.10341",
+      "citation": "Reg. (EU) 2020/1245 prohibits detectable release (LOD 0.002 mg/kg) of REACH Annex XVII Entry 43 Appendix 8 PAAs and caps all other PAAs at ≤ 0.01 mg/kg sum. Commission Regulation (EU) No 284/2011 mandates consignment Declarations of Compliance and lab migration certificates for Chinese/Hong Kong polyamide and melamine kitchenware entering the EU."
+    },
+    "applianceSpecs": {
+      "parameter": "Hot Soup Ladle & Heavy-Metal Vigilance Rule",
+      "guideline": "Use 18/8 (304) stainless steel ladles for boiling stockpots, stainless, and cast iron, and single-piece unfinished hardwood (or verified BfR Rec. XV / FDA 21 CFR § 177.2600 platinum silicone) for nonstick pans. Discard softened, flaking, or odorous dark nylon ladles immediately, and diversify fungal/truffle sourcing to reduce cumulative soil cadmium exposure."
+    }
   }
 };
