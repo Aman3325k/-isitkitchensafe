@@ -44,6 +44,12 @@ const curatedTools: Array<{
   date: string;
 }> = [
   {
+    path: '/tools/commercial-continuous-cold-hydrodynamic-cavitation-modeler/',
+    title: 'Commercial Continuous Cold Hydrodynamic Cavitation (CHC) Modeler',
+    description: 'Empirical screening model of cold hydrodynamic cavitation (CHC): σ = (P_back−P_v)/ΔP, collapse pressure, ΔT (~0.025 °C/bar floor), OSHA 1910.95 noise, 3-A 04-05/04-06 (Ra ≤ 0.8 µm) & FDA PMO boundaries.',
+    date: '2026-12-29'
+  },
+  {
     path: '/tools/commercial-continuous-cold-atmospheric-plasma-activated-water-modeler/',
     title: 'Commercial Continuous Cold Atmospheric Plasma-Activated Water (PAW) Hydrodynamic Reactor Modeler',
     description: 'Illustrative screening model of continuous PAW generation, venturi cavitation mass transfer, ONOOH kinetics (pKa ≈ 6.8, t½ ≈ 0.55 s), synthetic-additive-free in-situ nitrite curing & OSHA/NIOSH O3/NO2 limits.',
