@@ -1,5 +1,21 @@
 # IsItKitchenSafe Autonomous Growth & Ops Engine — Daily Report
 
+> **AdSense Review Freeze Active (`adsense_review_freeze: true` as of 2026-12-29):** Automated hourly B2B and new-page expansion is paused for 2–4 weeks after the AdSense remediation deploy so Google can recrawl the refocused consumer site. *(Note: external cron/schedule must also be disabled manually until AdSense approves.)*
+
+## AdSense Recovery Remediation Summary (2026-12-29)
+- **Prior technical commit (`5a6461c`):** Shortened `Content-Security-Policy` in `public/_headers` to `1,623` value chars (`1,650` full line, live in production), enforced EU/GPC default-denied Google Consent Mode v2 in `src/layouts/Layout.astro`, updated `/privacy/` date & CMP wording, and added 5 `/privacy-policy` 301 redirects.
+- **Fake personas & virtual mailbox removed (22 files in `src/`):** Replaced invented names (`Marcus Vance`, `Dr. Elena Rostova`, `Arthur Pendelton`) and virtual mailbox (`548 Market St`) with honest functional editorial review desks and online-first publication wording (`0` remaining hits verified in `dist/`).
+- **Consumer-first de-indexing (`consumer-tools-allowlist.json`: `118 → 92`):** Removed 26 `commercial-*` B2B tools (`130` URLs) from sitemap/indexation (`noindex, follow`), stripped B2B hero cards & FAQs across EN/`[lang]` Tools Hubs, RSS (`97 → 71`), `public/llms.txt`, and `README.md`.
+- **Duplicate & B2B comparison consolidation:** Added 30 redirects (`6 × 5` langs, `1,432 → 1,462` Edge middleware rules; `1,980 / 2,000` static `_redirects` lines), excluded those 6 near-duplicate item slugs + the 2 industrial Wave 149 cavitation-reactor comparisons from `sitemap-0.xml`, and emitted `noindex, follow` in `Layout.astro`.
+- **Hub compacting & i18n depth expansion:**
+  - `dist/tools/index.html`: `22,686 → 8,430` words (SSR filter counts aligned to `83` home-kitchen tools + collapsed archive of `118` non-indexed commercial links).
+  - `dist/blog/index.html`: `13,854 → 5,308` words; mirrored compact cards past index `24` in `src/pages/[lang]/blog/index.astro`.
+  - Expanded 4 thin Wave 146/148 guides via `scripts/expand-wave146-148-i18n-guides.cjs` (`es`: `823–897` words, `pt`: `745–816` words, `zh-cn`: `1,978–2,204` chars, `ja`: `2,333–2,482` chars).
+  - Updated stale `10,900+` page counts to `13,500+` across all 5 `/methodology/` pages.
+- **Verified QA Gates:** `npm run build` (`13,612` pages, `2m 51s`, `0` errors), `check-broken-links.js` (`1,655,826` hrefs, `0` dead links, `100%` slug parity), `test:i18n -- --all --allow-legacy-2-faqs` (`204,322` checks, `0` errors, `764` legacy warnings), `dist/sitemap-0.xml` (`11,799` URLs, `0` leaked `commercial-*` or dup/B2B compare URLs, `OPTIMAL`), `ops:indexnow -- --dry-run` (`11,895` URLs, `12` batches, exit `0`), `ops:quick` PASS.
+
+---
+
 **Run Date:** 2026-12-29 (UTC / IST)  
 **Engine Cadence:** Single-Task Focus (WIP=1) & Zero-Defect Protocol  
 **Completed Task:** **Wave 149 (`TOOL-CONSUMER-176`)** — **High-Intent CHC, EU 2026/2695 MOAH & EFSA `e10368` Comparisons** (`383 -> 388` / 5 languages = **`1,940` localized comparisons**, `+25` pages -> **`13,612` pages**)  

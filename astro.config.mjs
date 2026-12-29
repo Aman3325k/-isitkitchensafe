@@ -109,6 +109,21 @@ export default defineConfig({
           const cleanPath = pathname.replace(/\/+$/, '');
           if (cleanPath && redirectSourceSet.has(cleanPath)) return false;
 
+          // Exclude consolidated near-duplicate singular/plural/-bottle item pages
+          // and Wave 149 industrial cavitation reactor comparisons (consumer focus for AdSense)
+          const dupItemSet = new Set([
+            'dishwasher/mason-jar',
+            'dishwasher/copper-mugs',
+            'dishwasher/paper-plate',
+            'microwave/grapes',
+            'oven/paper-plate',
+            'dishwasher/owala-freesip',
+            'compare/cold-hydrodynamic-cavitation-vs-htst-hph-pasteurization',
+            'compare/rotor-stator-spr-vs-multi-orifice-venturi-cavitation-reactor',
+          ]);
+          const strippedLocale = cleanPath.replace(/^\/(?:es|pt|zh-cn|ja)(?=\/)/, '').replace(/^\//, '');
+          if (dupItemSet.has(strippedLocale)) return false;
+
           // Exclude noindexed what-happens scenarios for en, es, pt (ja/zh are exempt)
           const match = pathname.match(/^(?:\/(?:es|pt))?\/what-happens\/([^/]+)\/?$/);
           if (match && whatHappensNoindexSet.has(match[1])) {

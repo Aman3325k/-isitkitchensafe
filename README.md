@@ -4,7 +4,7 @@ A static kitchen safety reference platform and interactive consumer tool suite a
 
 ## Overview
 
-IsItKitchenSafe delivers **13587+ static pages** across **11 verticals** and **5 languages** (**EN, ES, PT, ZH-CN, JA**), pairing fast appliance-safety verdicts with **210 interactive tools** (**1,050 localized tool pages**, including **118 Google-indexed Everyday Consumer Kitchen Safety Tools**), **224 evergreen guides × 5 languages = 1,120 localized articles**, **383 comparisons × 5 languages = 1,915 localized pages**, **1,307 item pages per language (6,535 localized reference pages)**, **WCAG 2.1 AA accessibility**, and transparent E-E-A-T verification standards.
+IsItKitchenSafe delivers **13612+ static pages** across **11 verticals** and **5 languages** (**EN, ES, PT, ZH-CN, JA**), pairing fast appliance-safety verdicts with **210 interactive tools** (**1,050 localized tool pages**, including **92 Google-indexed Everyday Consumer Kitchen Safety Tools**), **224 evergreen guides × 5 languages = 1,120 localized articles**, **388 comparisons × 5 languages = 1,940 localized pages**, **1,307 item pages per language (6,535 localized reference pages)**, **WCAG 2.1 AA accessibility**, and transparent E-E-A-T verification standards.
 
 ## Tech Stack
 - **Framework**: Astro.js (MPA static generation)
@@ -14,34 +14,8 @@ IsItKitchenSafe delivers **13587+ static pages** across **11 verticals** and **5
 
 ## Consumer Growth, E-E-A-T & Retention Architecture
 
-### Everyday Consumer Kitchen Safety Tools (118 Google-Indexed Tools)
-All 210 interactive tools are split cleanly between everyday consumer utilities and specialized commercial/lab simulators (**118 Home Kitchen Safety** + **92 Commercial & Industrial Engineering Lab** = **1,050 localized tool pages** across 5 languages). **118 high-utility consumer tools** are explicitly allowlisted for search indexing in [`src/data/consumer-tools-allowlist.json`](src/data/consumer-tools-allowlist.json) across all 5 languages, including:
-- **Commercial Continuous Cold Hydrodynamic Cavitation (CHC) Modeler** (`commercial-continuous-cold-hydrodynamic-cavitation-modeler`)
-- **Commercial Continuous Cold Atmospheric Plasma-Activated Water (PAW) Hydrodynamic Reactor Modeler** (`commercial-continuous-cold-atmospheric-plasma-activated-water-modeler`)
-- **Commercial Continuous Pulsed UV-C Fluid Disinfection & Pyrimidine Dimer Modeler** (`commercial-continuous-puvc-disinfection-modeler`)
-- **Commercial Continuous Cold Gaseous Ozone (O₃) Conveyor Spore Sterilization & Off-Gas Modeler** (`commercial-continuous-cold-gaseous-ozone-modeler`)
-- **Commercial Retort Autoclave F0 Sterilization & Can Seam Stress Modeler** (`commercial-retort-autoclave-botulinum-modeler`)
-- **Commercial Continuous Cold-Plasma (CP) In-Package Decontamination & RNS Modeler** (`commercial-cold-plasma-decontamination-modeler`)
-- **Commercial Conveyor Toaster Nichrome Filament Cr(VI) & Acrylamide Surface Modeler** (`commercial-conveyor-toaster-modeler`)
-- **Commercial Pressure Steamer Door Gasket Hydrolytic Rupture & Scald Jet Modeler** (`commercial-pressure-steamer-gasket-modeler`)
-- **Commercial Continuous Conveyor Smoker PAH & Wood Pellet Creosote Modeler** (`commercial-conveyor-smoker-pah-modeler`)
-- **Commercial Rotisserie Gas Burner Radiant Heat Flare & Fat Creosote Deposition Modeler** (`commercial-rotisserie-creosote-modeler`)
-- **Commercial Conveyor Broiler Catalytic Converter Thermal Choke & Grease Aerosol Autoignition Modeler** (`commercial-conveyor-broiler-catalytic-modeler`)
-- **Commercial Ventless Kitchen Hood ESP, Ozone & Grease Vapor Modeler** (`commercial-ventless-hood-esp-modeler`)
-- **Commercial Conveyor Pizza Oven Thermal Plume & Carbon Monoxide Dispersion Modeler** (`commercial-conveyor-pizza-oven-modeler`)
-- **Commercial Charbroiler Radiant Heat Flare-Up & Polycyclic Aromatic Hydrocarbon (PAH) Emission Modeler** (`commercial-charbroiler-pah-modeler`)
-- **Commercial Conveyor Dishwasher Acidic Descaler Chemical Vapor & Cavitation Modeler** (`commercial-dishwasher-acidic-descaler-modeler`)
-- **Commercial Dishwasher Rinse Aid Surfactant & Gut Barrier Disruption Modeler** (`commercial-dishwasher-rinse-aid-modeler`)
-- **Commercial Cookware NSF/ANSI Certification & Sanitation Lifecycle Inspector** (`commercial-cookware-nsf-inspector`)
-- **Commercial Steam-Jacketed Kettle Overpressure, SRV & Vacuum Implosion Modeler** (`commercial-steam-jacket-kettle-modeler`)
-- **Commercial Tilting Braising Pan Hydraulic Seal & Thermal Shock Warp Modeler** (`commercial-tilting-braising-pan-modeler`)
-- **Commercial Combi Oven Boiler Descaling Acid Aerosol & Steam Inversion Modeler** (`commercial-combi-oven-descaling-modeler`)
-- **Commercial Heated Food Holding Cabinet Relative Humidity & Bacterial Enterotoxin Desiccation Modeler** (`commercial-heated-holding-cabinet-modeler`)
-- **Commercial Steam Table & Chafing Dish Spore Outgrowth Modeler** (`commercial-steam-table-spore-modeler`)
-- **Commercial Blast Chiller Evaporator Coil Psychrotrophic Spore & Airflow Defrost Modeler** (`commercial-blast-chiller-spore-modeler`)
-- **Commercial Soft-Serve Ice Cream Machine Heat-Treatment Cycle & Listeria Persistence Modeler** (`commercial-soft-serve-listeria-modeler`)
-- **Commercial & Countertop Ice Machine Biofilm, Mold & Legionella Modeler** (`commercial-ice-machine-biofilm-modeler`)
-- **Commercial Immersion Circulator Water Bath Biofilm & Thermal Stratification Modeler** (`commercial-immersion-circulator-modeler`)
+### Everyday Consumer Kitchen Safety Tools (92 Google-Indexed Tools)
+All 210 interactive tools are split cleanly between everyday consumer utilities and specialized commercial/lab simulators (**92 Home Kitchen Safety** + **118 Non-Indexed Commercial & Industrial Lab Archive** = **1,050 localized tool pages** across 5 languages). **92 high-utility consumer tools** are explicitly allowlisted for search indexing in [`src/data/consumer-tools-allowlist.json`](src/data/consumer-tools-allowlist.json) across all 5 languages, including:
 - **Toaster & Convection Oven Nichrome Element Hexavalent Chromium & Acrylamide Risk Simulator** (`toaster-element-acrylamide-safety-simulator`)
 - **Sous Vide High-Temperature Pouch Seam Delamination & Microplastic Modeler** (`sous-vide-pouch-delamination-modeler`)
 - **Wooden Spoon Micro-Crack Bacterial Biofilm & Moisture Modeler** (`wooden-utensil-biofilm-modeler`)
@@ -92,7 +66,7 @@ All 210 interactive tools are split cleanly between everyday consumer utilities 
 
 ### Content & Comparison Verticals
 - **224 Evergreen Multilingual Blog Guides** (**224 evergreen guides × 5 languages = 1,120 localized articles**) with **100% 5-language slug parity** across EN, ES, PT, ZH-CN, and JA.
-- **383 High-Intent Brand & Material Comparisons** (`/compare/`, **383 comparisons × 5 languages = 1,915 localized pages**), covering popular cookware, drinkware, and kitchen material matchups across 5 languages.
+- **388 High-Intent Brand & Material Comparisons** (`/compare/`, **388 comparisons × 5 languages = 1,940 localized pages**), covering popular cookware, drinkware, and kitchen material matchups across 5 languages.
 - **Original SVG Visual Safety Diagrams** embedded across all **7 appliance hubs** (Dishwasher, Microwave, Freezer, Oven, Dryer, Air Fryer, Refrigerator).
 
 ### E-E-A-T, Discovery, Accessibility & Retention Features
@@ -159,9 +133,9 @@ npm run ops:engine
 ```
 
 ## Scale & Metrics
-- **13,587+ Static Pages** across 11 verticals and 5 languages (EN, ES, PT, ZH-CN, JA)
-- **210 Interactive Tools** across 5 languages (**1,050 Localized Tool Pages**; 100% 5-language parity: **118 Home Kitchen Safety** + **92 Commercial Engineering**), including **118 Google-indexed Consumer Utilities** (`src/data/consumer-tools-allowlist.json`)
-- **224 Evergreen Guides × 5 Languages = 1,120 Articles** with 100% slug parity + **383 Comparisons × 5 Languages = 1,915 Pages**
+- **13,612+ Static Pages** across 11 verticals and 5 languages (EN, ES, PT, ZH-CN, JA)
+- **210 Interactive Tools** across 5 languages (**1,050 Localized Tool Pages**; 100% 5-language parity: **92 Home Kitchen Safety** + **118 Non-Indexed Commercial Archive**), including **92 Google-indexed Consumer Utilities** (`src/data/consumer-tools-allowlist.json`)
+- **224 Evergreen Guides × 5 Languages = 1,120 Articles** with 100% slug parity + **388 Comparisons × 5 Languages = 1,940 Pages**
 - **1,307 Items per Language (6,535 Localized Reference Pages)** with 100% slug parity including modern kitchenware (Le Creuset, Yeti Rambler, HexClad, Caraway, Owala FreeSip, Ninja Creami, Always Pan, Stasher, Instant Pot)
 - **WCAG 2.1 AA Accessibility** (`:focus-visible`, `prefers-reduced-motion`, ARIA landmarks) + **Live Instant Search** across `/tools/`, `/blog/`, `/how-long/`, `/refreeze/`, `/compare/`, `/material/`, and `/what-happens/`
 - **1,600,000+ Audited Links / 0 Broken Links** (100% internal href resolution verified)
