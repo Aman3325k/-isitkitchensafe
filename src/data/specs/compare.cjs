@@ -6126,5 +6126,85 @@ module.exports = {
       "parameter": "Hot Soup Ladle & Heavy-Metal Vigilance Rule",
       "guideline": "Use 18/8 (304) stainless steel ladles for boiling stockpots, stainless, and cast iron, and single-piece unfinished hardwood (or verified BfR Rec. XV / FDA 21 CFR § 177.2600 platinum silicone) for nonstick pans. Discard softened, flaking, or odorous dark nylon ladles immediately, and diversify fungal/truffle sourcing to reduce cumulative soil cadmium exposure."
     }
+  },
+  "cold-hydrodynamic-cavitation-vs-htst-hph-pasteurization": {
+    "materialThermal": {
+      "property": "Cold Hydrodynamic Cavitation (CHC) vs. High-Pressure Homogenization (HPH) & HTST Thermal Pasteurization",
+      "threshold": "HTST milk: ≥ 72°C (161°F) / 15 s (21 CFR § 1240.61) | CHC isenthalpic floor: ΔT ≈ 0.025 °C/bar",
+      "details": "Pure isenthalpic throttling across a CHC constriction raises water-like food streams by only ~0.025 °C/bar (~0.36°C at 14.5 bar ΔP; ~+2.76°C total in a 5,000 L/h rotary skid with η = 58% pump loss and 12 kW rotor shear), preserving heat-labile whey proteins and citrus volatiles. High-pressure homogenizers (150–300+ MPa) impart far higher mechanical shear heating (~2.2–2.5°C per 100 bar), whereas continuous HTST reliably delivers legal microbial lethality via a holding tube and Flow Diversion Device (FDD)."
+    },
+    "safetyStandard": {
+      "organization": "U.S. FDA / NCIMS / 3-A Sanitary Standards / EHEDG",
+      "standard": "FDA 21 CFR § 1240.61, Grade \"A\" PMO (HTST 72°C / 15 s; +3°C if ≥ 10% fat or sweetened), 21 CFR Part 120 (5-log juice), 3-A 04-05/04-06 (Ra ≤ 0.8 µm)",
+      "citation": "Standalone ambient CHC does NOT hold blanket FDA Grade \"A\" PMO equivalence for milk pasteurization and does not substitute for a 21 CFR Part 120 plant-specific 5-log juice challenge study. Commercial dairies deploy CHC or HPH for inline nano-homogenization/pre-treatment upstream of legally validated HTST pasteurizers equipped with timing pumps and Flow Diversion Devices."
+    },
+    "applianceSpecs": {
+      "parameter": "Dairy & Juice Validation Rule",
+      "guideline": "Use validated HTST pasteurization (≥ 72°C / 15 s; ≥ 75°C / 15 s when fat ≥ 10% or sweetened) under 21 CFR § 1240.61 & the Grade \"A\" PMO for milk safety. Use 3-A 04-05/04-06 (Ra ≤ 0.8 µm baseline) CHC for gentle inline homogenization or R&D intensification—always backed by challenge studies before claiming pathogen lethality."
+    }
+  },
+  "rotor-stator-spr-vs-multi-orifice-venturi-cavitation-reactor": {
+    "materialThermal": {
+      "property": "Rotary Rotor-Stator Cavitation Reactor (SPR, 3,600 RPM) vs. Multi-Orifice Venturi Plate Block (Tungsten Carbide)",
+      "threshold": "SPR: σ = 0.24, 2,400 bar, 12 kW shear (+2.76°C @ 5,000 L/h) | Venturi: σ = 0.10, 3,200 bar, 0 kW rotor shear (+1.74°C @ η=58%)",
+      "details": "A 3,600 RPM rotary SPR (18 bar inlet, 14.5 bar ref ΔP, 62.8 m/s tip speed, 10,000 L/h max) generates vortex cavitation clouds inside the fluid core at 18.5 µmol/L •OH flux and 185,000 s⁻¹ shear—ideal for high-viscosity or high-throughput streams, though 12 kW shaft work lifts ΔT from a 0.36°C ideal floor to ~2.76°C. A static 12-orifice tungsten-carbide venturi plate (45 bar inlet, 41 bar ref ΔP, 6,000 L/h max) delivers zero moving-part shear, 3,200 bar collapse, 26.0 µmol/L •OH flux, and 1.01°C ideal / 1.74°C pump-loss ΔT, but requires stricter solids filtration and σ ≥ 0.08 control to avoid choked erosion."
+    },
+    "safetyStandard": {
+      "organization": "3-A Sanitary Standards / EHEDG / OSHA / ASTM",
+      "standard": "3-A 04-05/04-06 (Ra ≤ 0.8 µm / 32 µin baseline), EHEDG Doc 8 & 17, ASME B31.3, OSHA 29 CFR § 1910.95 (85 dBA AL / 90 dBA PEL), ASTM G32",
+      "citation": "Operating either geometry below σ = 0.08 induces vapor choking, deep ASTM G32 wall pitting (> 200 µm), metallic particulate shedding, biofilm-trapping crevices, and acoustic spikes up to ~98 dBA—triggering mandatory OSHA 29 CFR § 1910.95 hearing conservation controls. Electropolishing to Ra ≤ 0.4 µm is an optional upgrade above the 3-A 0.8 µm floor."
+    },
+    "applianceSpecs": {
+      "parameter": "Cavitation Hardware Selection Rule",
+      "guideline": "Select rotary SPR reactors for high-solids dairy emulsions, tomato purees, and 6,000–10,000 L/h continuous skids needing lower inlet pressure (18–25 bar). Select static tungsten-carbide venturi plates for low-viscosity juices needing zero rotating shaft seals and peak collapse intensity (3,200 bar), with PID backpressure valves holding σ = 0.10–0.30."
+    }
+  },
+  "borosilicate-glass-304-stainless-vs-recycled-paperboard-moah": {
+    "materialThermal": {
+      "property": "Type 3.3 Borosilicate Glass & 304 Stainless Steel vs. Printed Recycled Paperboard Dry-Food Cartons",
+      "threshold": "Glass/304: 0 mg/kg MOAH/MOSH migration | Reg. (EU) 2026/2695: binding C10–C50 MOAH MLs 0.50–10.0 mg/kg (Jan 1, 2027)",
+      "details": "Recycled paperboard made from printed newsprint and magazines contains volatile C10–C24 mineral oil hydrocarbons (MOSH and aromatic MOAH) that diffuse through gas phase across thin paper inner bags into dry pasta, rice, flour, oats, and cocoa. Non-porous Type 3.3 borosilicate glass and 18/8 (304) stainless steel canisters create a 100% impermeable, lipophilic-free barrier."
+    },
+    "safetyStandard": {
+      "organization": "European Commission / EFSA",
+      "standard": "Commission Regulation (EU) 2026/2695 (amending Reg. 2023/915 Annex I Sec. 5.5), Reg. (EU) 2026/2696 (sampling), Rec. (EU) 2026/2698 (2026–2029)",
+      "citation": "Adopted Dec 8 and published Dec 9, 2026, Reg. (EU) 2026/2695 introduces the EU’s first legally binding maximum levels for total MOAH (C10–C50), generally 0.50–10.0 mg/kg from January 1, 2027 (with phased step-downs through 2028–2030). EFSA identifies MOAH fractions containing ≥ 3 aromatic rings as potentially genotoxic and carcinogenic."
+    },
+    "applianceSpecs": {
+      "parameter": "Pantry Dry-Staple Decanting Rule",
+      "guideline": "Decant bulk rice, pasta, flour, cereal, cocoa, and dry herbs out of printed recycled cardboard boxes into airtight borosilicate glass jars or 304 stainless steel canisters immediately after purchase. Keep secondary cartons outside long-term warm pantry storage to halt vapor-phase C10–C24 migration."
+    }
+  },
+  "functional-barrier-lined-carton-vs-unlined-recycled-food-box-moah": {
+    "materialThermal": {
+      "property": "Functional-Barrier-Lined Food Carton (PET/EVOH/Alu/Aqueous Barrier) vs. Unlined Recycled Takeout & Bakery Box",
+      "threshold": "PET/Alu barrier: blocks > 95%–99% vapor migration | Unlined recycled board: elevated C10–C50 MOAH/MOSH partition into warm fats",
+      "details": "Lipophilic mineral oil hydrocarbons dissolve rapidly into warm cheese, cooking oil, pastries, and fried snacks sitting directly on unlined recycled fiberboard. Continuous functional barriers—such as food-contact PET, EVOH, aluminum foil, or certified PFAS-free high-barrier aqueous dispersion coatings—physically block both direct contact transfer and vapor-phase diffusion from outer recycled inks."
+    },
+    "safetyStandard": {
+      "organization": "European Commission / EFSA",
+      "standard": "Reg. (EU) 2026/2695 (MOAH C10–C50, Jan 1, 2027), Implementing Reg. (EU) 2026/2696 (Reg. 333/2007 sampling), Rec. (EU) 2026/2698",
+      "citation": "While Reg. (EU) 2026/2695 caps total MOAH in food (0.50–10.0 mg/kg, regardless of origin) and Rec. (EU) 2026/2698 establishes 2026–2029 indicative monitoring triggers for MOSH and broader foods, single-use paper/board barriers must also stay free of intentionally added PFAS under PPWR Reg. (EU) 2025/40 (effective Aug 12, 2026)."
+    },
+    "applianceSpecs": {
+      "parameter": "Takeout & Bakery Carton Safety Rule",
+      "guideline": "For fatty, warm, or extended-storage foods, choose cartons verified with PFAS-free functional inner barriers or virgin food-grade inner liners. At home, transfer hot takeout out of unlined recycled boxes onto porcelain plates or glass containers promptly—never reheat food inside takeout cardboard."
+    }
+  },
+  "borosilicate-glass-304-stainless-vs-bpa-free-substitute-plastics-e10368": {
+    "materialThermal": {
+      "property": "ISO 3585 Type 3.3 Borosilicate Glass & 304 (18/8) Stainless Steel vs. \"BPA-Free\" Substitute Plastics & Bisphenol Analogues",
+      "threshold": "Glass/304: 0 bisphenol/NIAS migration | EFSA e10368: full multi-endpoint toxicology required even < 0.05 mg/kg",
+      "details": "Labels reading \"BPA-free\" only confirm the absence of Bisphenol A—not structurally related substitutes such as BPS, BPF, BPAF, or BADGE derivatives, which share endocrine, immune, and metabolic pathways. Borosilicate glass (thermal shock ΔT ~150°C–160°C) and passivated 304 (18/8) stainless steel eliminate organic monomer leaching and NIAS uncertainty across boiling water, acidic tomato sauces, and dishwasher heat."
+    },
+    "safetyStandard": {
+      "organization": "EFSA / European Commission",
+      "standard": "EFSA Journal 2026;24(10):e10368 (Oct 16, 2026; DOI: 10.2903/j.efsa.2026.10368) & Commission Regulation (EU) 2024/3190",
+      "citation": "Adopted Sep 16 and published Oct 16, 2026, EFSA e10368 operationally backs the EU BPA ban (Reg. 2024/3190). Even when food migration is below 0.05 mg/kg, applicants must now submit toxicokinetics, immunotoxicity, developmental and reproductive toxicity (DART / EOGRT), and metabolic data alongside genotoxicity—extending to non-CLP-classified bisphenol analogues to stop regrettable substitution."
+    },
+    "applianceSpecs": {
+      "parameter": "Zero-Bisphenol Kitchen Upgrade Rule",
+      "guideline": "Do not rely on generic \"BPA-free\" claims when microwaving, boiling, or storing hot acidic or fatty foods. Standardize infant feeding, hot meal prep, and acidic sauces on Type 3.3 borosilicate glass, lead-free vitrified porcelain, or 304 (18/8) stainless steel—and inspect packaging for verified bisphenol-free polyester/acrylic liners in canned goods."
+    }
   }
 };
