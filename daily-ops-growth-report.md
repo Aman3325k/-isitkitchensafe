@@ -2,7 +2,7 @@
 
 > **AdSense Review Freeze Active (`adsense_review_freeze: true` as of 2026-12-29):** Automated hourly B2B and new-page expansion is paused for 2–4 weeks after the AdSense remediation deploy so Google can recrawl the refocused consumer site. *(Note: external cron/schedule must also be disabled manually until AdSense approves.)*
 
-## Freeze-Compliant SRE & AdSense Parity Run (`ADSENSE-FIX-002`, 2026-12-31)
+## Freeze-Compliant SRE & AdSense Parity Run (`ADSENSE-FIX-002`, 2026-12-31, commit `f38ab90`)
 - **Freeze Honored:** `Wave 150` (`TOOL-CONSUMER-177`) new-page expansion (`224 -> 227` guides) remains **paused** (`adsense_review_freeze: true`, Day 2 of 14–28 recrawl window). Zero new pages or URLs created; `dist/sitemap-0.xml` unchanged at **`11,799` URLs** (`0` `commercial-*` URLs).
 - **Single Scoped WIP=1 Fix — Localized `/tools/` Hub Compaction & Consumer FAQ Parity ([`src/pages/[lang]/tools/index.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/[lang]/tools/index.astro)):**
   - Live audit discovered commit `a5f8387` compacted EN `/tools/` (`284 KB`, `9,209` words, `6` consumer FAQs, collapsed archive) **but left all 4 localized `/tools/` hubs (`es`, `pt`, `zh-cn`, `ja`) uncompacted**, rendering `109–118` full-size industrial B2B `<article>` cards in `#tools-directory-grid` and `17–21` industrial B2B FAQs inside `FAQPage` JSON-LD.
