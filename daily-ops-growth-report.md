@@ -2,7 +2,41 @@
 
 > **AdSense Review Freeze Active (`adsense_review_freeze: true` as of 2026-12-29):** Automated hourly B2B and new-page expansion is paused for 2–4 weeks after the AdSense remediation deploy so Google can recrawl the refocused consumer site. *(Note: external cron/schedule must also be disabled manually until AdSense approves.)*
 
-## AdSense Recovery Remediation Summary (2026-12-29)
+## Freeze-Compliant SRE & AdSense Parity Run (`ADSENSE-FIX-002`, 2026-12-31)
+- **Freeze Honored:** `Wave 150` (`TOOL-CONSUMER-177`) new-page expansion (`224 -> 227` guides) remains **paused** (`adsense_review_freeze: true`, Day 2 of 14–28 recrawl window). Zero new pages or URLs created; `dist/sitemap-0.xml` unchanged at **`11,799` URLs** (`0` `commercial-*` URLs).
+- **Single Scoped WIP=1 Fix — Localized `/tools/` Hub Compaction & Consumer FAQ Parity ([`src/pages/[lang]/tools/index.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/[lang]/tools/index.astro)):**
+  - Live audit discovered commit `a5f8387` compacted EN `/tools/` (`284 KB`, `9,209` words, `6` consumer FAQs, collapsed archive) **but left all 4 localized `/tools/` hubs (`es`, `pt`, `zh-cn`, `ja`) uncompacted**, rendering `109–118` full-size industrial B2B `<article>` cards in `#tools-directory-grid` and `17–21` industrial B2B FAQs inside `FAQPage` JSON-LD.
+  - Moved all **118** `commercial-*` B2B cards into a localized collapsed `<details id="commercial-lab-archive">` (`ARCHIVE_UI` covering `es`/`pt`/`zh-cn`/`ja`, preserving native `c.toolXXXTitle` labels with EN fallbacks so all 4 locales carry `118/118` links).
+  - Replaced the 3-button (`all: 204 / home: 86 / commercial: 118`) filter bar with EN's 2-control pattern (`All Home Tools` + anchor link to `#commercial-lab-archive`), aligned initial SSR count to `110` rendered consumer cards.
+  - Replaced `17–21` industrial B2B FAQs (`SCW-DME`, `scCO2-FAP`, `MA-HPH`, etc.) per locale with **6 consumer FAQs** matching EN (`Symbol Decoder`, `Free / Local Privacy`, `Scratched Nonstick Pan`, `Leftovers / Power Outage`, `Cleaner Mixing`, `Non-Indexed Archive Rationale`), removing all industrial jargon from `FAQPage` JSON-LD (and fixing the stray Simplified Chinese `完结` → `完結` typo in `ja`).
+  - **Before → After Rendered Hub Footprint (`dist/`):**
+    - `/tools/` (EN baseline): `284,469 B` / `9,209` words / `83` grid cards / `118` archived / `6` FAQs
+    - `/es/tools/`: `495,693 → 297,100 B` (**`-40.1%`**) / `19,143 → 10,307` words (**`-46.2%`**) / `118 → 0` B2B grid cards / `118` archived / `23 → 6` FAQs
+    - `/pt/tools/`: `468,744 → 296,089 B` (**`-36.8%`**) / `16,795 → 10,206` words (**`-39.2%`**) / `109 → 0` B2B grid cards / `118` archived / `23 → 6` FAQs
+    - `/zh-cn/tools/`: `416,247 → 260,404 B` (**`-37.4%`**) / `7,162 → 3,222` words (**`-55.0%`**) / `114 → 0` B2B grid cards / `118` archived / `19 → 6` FAQs
+    - `/ja/tools/`: `425,410 → 264,300 B` (**`-37.9%`**) / `6,733 → 2,918` words (**`-56.7%`**) / `114 → 0` B2B grid cards / `118` archived / `23 → 6` FAQs
+- **Verified Zero-Defect QA Gates:**
+  - `npm run build`: **`13,612` pages built in `3m 1s`, `0` errors** (`1,980 / 2,000` `_redirects` lines, `1,462` Edge entries).
+  - `check-broken-links.js`: **`1,655,847` hrefs audited, `0` dead links, `100%` slug parity** (`1,907` items/lang).
+  - `test:i18n -- --all --allow-legacy-2-faqs`: **`204,322` checks, `0` errors, `764` legacy warnings**.
+  - `ops:sitemaps`: **`11,799` URLs (`8,041.5 KB`), `0` `commercial-*` URLs, status `OPTIMAL`**.
+  - `ops:quick`: `210/210` tools (`1,050/1,050` pages), `HEALTHY_GOLD_MASTER`.
+- **Track 1 Live Health & SRE Audit (2026-12-31T16:07Z):**
+  - `https://isitkitchensafe.com`: **HTTP 200 OK**, TTFB **`0.59s–0.63s`**, total `1.23s`, **SSL Valid** (`CN=isitkitchensafe.com`, issuer `WE1 / Google Trust Services`, expires `2027-02-11`, **`42 days` remaining**), `Server: cloudflare`, `cf-cache-status: DYNAMIC`, `CF-RAY: a72a893b6f252a48-MRS`.
+  - **Security Headers Verified:** `HSTS` (`max-age=31536000; includeSubDomains; preload`), `CSP` (`1,623` chars), `Permissions-Policy`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Content-Type-Options: nosniff`.
+  - **Live AdSense Remediation Checks:** `sitemap-0.xml` = `11,799` (`0` `commercial-*` tools, `0` Wave 149 B2B compares, `0` missing trailing slashes); `0` fake persona/virtual address hits across `/about/`, `/es/about/`, `/pt/about/`, `/zh-cn/about/`, `/ja/about/`, `/contact/`, `/es/contact/`, `/llms.txt`; Consent Mode v2 default-denied + GPC check + AdSense script live; `commercial-chc` & Wave 149 B2B compare return `noindex, follow`; all 6 duplicate item slugs + `/privacy-policy/` + `/es/privacy-policy/` return **301**; `/ads.txt` (`pub-4684750905975456`) 200 OK; `/rss.xml` = `295` items.
+  - **Production Dependency Audit (`npm audit --omit=dev --json`):** `info: 0`, `low: 0`, `moderate: 5`, `high: 10` *(**+1 vs. Dec 29 baseline of 9**)*, `critical: 1`, `total: 16` across `406` prod dependencies (`astro` direct moderate; transitive highs include `vite` critical, `undici`, `zod`, `sharp`, `source-map-js`, `devalue`, `domutils`, `fast-uri`, `http-cache-semantics`, `js-yaml`). Zero packages changed during freeze.
+  - **Cloudflare Managed `robots.txt` Notice (manual dashboard action):** Cloudflare's Managed Content block prepends `Disallow: /` for `Google-Extended`, `GPTBot`, `ClaudeBot`, `anthropic-ai`, and `Applebot-Extended`, conflicting with the repo's trailing `Allow: /` rules. Review Cloudflare AI Crawl Control settings manually if AI crawler indexing is desired.
+- **Track 2 Regulatory Monitoring (2026-12-29 to 2026-12-31, monitored only — no new pages during freeze):**
+  - **CPSC (effective Dec 31, 2026):** Mandatory stop-sale / import-ban / public notice order targeting 11 brands of portable immersion water heaters (*GYPNS, HAIYEATBNB, Haster, HeavenBird, Laboomkey, Lakkzoom, LOYCEGUO, Melvyfiore, NJ FOREVER, ODAUSI, YIBEICO*) for severe fire/burn hazards.
+  - **FDA:** No new cookware/kitchenware recalls initiated Dec 29–31; ongoing warnings on imported lead-leaching aluminum/brass/Hindalium cookware remain active. Late-Dec food recalls noted (*Point Reyes Farmstead Cheese Co.* Dec 30 Listeria, *Novacab / Suspiros Cakes* Dec 28/29 expanded Listeria, *The Jorgy Group* Dec 30 undeclared sesame/egg).
+  - **EU RASFF (Dec 2026):** Dinner plate interior lead migration alert and France brazier/elevated grill alert (iron, manganese, arsenic, China origin), plus ongoing melamine/nylon PAA/formaldehyde checks.
+- **Follow-Up Freeze-Safe Backlog (single-task WIP=1 candidates while freeze holds):**
+  1. Add native `SPOTLIGHT_HUB_UI.pt` Portuguese dictionary in `src/pages/[lang]/tools/index.astro` (currently falls back to Spanish `SPOTLIGHT_HUB_UI.es`) and deduplicate the `21` overlapping consumer cards (`110 → 89` unique cards).
+  2. Triage `npm audit --omit=dev` (16 total; inspect safe minor patch upgrades without breaking Astro 7 during freeze).
+  3. Resume `Wave 150` (`TOOL-CONSUMER-177`) **only after** `adsense_review_freeze` is lifted following the AdSense decision.
+
+## AdSense Recovery Remediation Summary (2026-12-29, commit `a5f8387`)
 - **Prior technical commit (`5a6461c`):** Shortened `Content-Security-Policy` in `public/_headers` to `1,623` value chars (`1,650` full line, live in production), enforced EU/GPC default-denied Google Consent Mode v2 in `src/layouts/Layout.astro`, updated `/privacy/` date & CMP wording, and added 5 `/privacy-policy` 301 redirects.
 - **Fake personas & virtual mailbox removed (22 files in `src/`):** Replaced invented names (`Marcus Vance`, `Dr. Elena Rostova`, `Arthur Pendelton`) and virtual mailbox (`548 Market St`) with honest functional editorial review desks and online-first publication wording (`0` remaining hits verified in `dist/`).
 - **Consumer-first de-indexing (`consumer-tools-allowlist.json`: `118 → 92`):** Removed 26 `commercial-*` B2B tools (`130` URLs) from sitemap/indexation (`noindex, follow`), stripped B2B hero cards & FAQs across EN/`[lang]` Tools Hubs, RSS (`97 → 71`), `public/llms.txt`, and `README.md`.
