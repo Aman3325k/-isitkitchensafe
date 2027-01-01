@@ -21,6 +21,11 @@ import washingEs from '../../../data/washing-machine.es.json';
 import washingPt from '../../../data/washing-machine.pt.json';
 import washingZh from '../../../data/washing-machine.zh-cn.json';
 import washingJa from '../../../data/washing-machine.ja.json';
+import blogEs from '../../../data/blog.es.json';
+import blogPt from '../../../data/blog.pt.json';
+import blogZh from '../../../data/blog.zh-cn.json';
+import blogJa from '../../../data/blog.ja.json';
+import toolTitlesI18n from '../../../data/tool-titles-i18n.json';
 import { getDirectoryUrl, useTranslatedPath } from '../../../i18n/utils';
 import type { SupportedLanguage } from '../../../i18n/ui';
 
@@ -208,25 +213,84 @@ const applianceNamesMap: Record<string, Record<string, string>> = {
   'washing-machine': { es: 'Lavadora', pt: 'Máquina de Lavar', 'zh-cn': '洗衣机', ja: '洗濯機' }
 };
 
-function formatItemLinkText(url: string) {
-  const parts = url.split('/').filter(Boolean);
-  const cleanParts = parts.filter(p => p !== 'es' && p !== 'pt' && p !== 'zh-cn' && p !== 'ja');
-  if (cleanParts.length < 2) {
-    return isEs ? "Guía de Seguridad en Cocina" : isPt ? "Guia de Segurança na Cozinha" : isZh ? "厨房安全指南" : "キッチン安全ガイド";
-  }
-  const app = cleanParts[0];
-  const localizedApp = (applianceNamesMap[app] as any)?.[lang] || (app.charAt(0).toUpperCase() + app.slice(1));
-  const itm = cleanParts[1].split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-  if (isEs) return `Guía de ${itm} en ${localizedApp}`;
-  if (isPt) return `Guia de ${itm} em ${localizedApp}`;
-  if (isZh) return `${localizedApp}${itm}安全指南`;
-  return `${localizedApp}での${itm}安全ガイド`;
-}
-
 const activeItems = isEs ? itemsEs : isPt ? itemsPt : isZh ? itemsZh : itemsJa;
 const activeHowLong = isEs ? howLongEs : isPt ? howLongPt : isZh ? howLongZh : howLongJa;
 const activeRefreeze = isEs ? refreezeEs : isPt ? refreezePt : isZh ? refreezeZh : refreezeJa;
 const activeWashing = isEs ? washingEs : isPt ? washingPt : isZh ? washingZh : washingJa;
+const activeBlogs = isEs ? blogEs : isPt ? blogPt : isZh ? blogZh : blogJa;
+const localizedToolTitles = toolTitlesI18n as Record<string, Record<string, string>>;
+
+function formatItemLinkEntry(url: string): { name: string; kind: 'item' | 'blog' | 'tool' } {
+  const parts = url.split('/').filter(Boolean);
+  const cleanParts = parts.filter(p => p !== 'es' && p !== 'pt' && p !== 'zh-cn' && p !== 'ja');
+  if (cleanParts.length < 2) {
+    return {
+      name: isEs ? "Guía de Seguridad en Cocina" : isPt ? "Guia de Segurança na Cozinha" : isZh ? "厨房安全指南" : "キッチン安全ガイド",
+      kind: 'item'
+    };
+  }
+  const section = cleanParts[0];
+  const targetSlug = cleanParts[1];
+
+  if (section === 'tools') {
+    const localizedTitle = localizedToolTitles[targetSlug]?.[lang];
+    if (localizedTitle) return { name: localizedTitle, kind: 'tool' };
+    return {
+      name: isEs ? "Herramienta Interactiva de Seguridad" : isPt ? "Ferramenta Interativa de Segurança" : isZh ? "互动厨房安全工具" : "インタラクティブ安全ツール",
+      kind: 'tool'
+    };
+  }
+
+  if (section === 'blog') {
+    const blogMatch = activeBlogs.find(b => b.slug === targetSlug);
+    if (blogMatch) return { name: blogMatch.title, kind: 'blog' };
+    return {
+      name: isEs ? "Guía de Seguridad en Cocina" : isPt ? "Guia de Segurança na Cozinha" : isZh ? "厨房安全指南" : "キッチン安全ガイド",
+      kind: 'blog'
+    };
+  }
+
+  if (section === 'how-long') {
+    const hlMatch = activeHowLong.find(h => h.slug === targetSlug);
+    if (hlMatch) {
+      return {
+        name: isEs ? `¿Cuánto Dura ${hlMatch.item}?` : isPt ? `Quanto Tempo Dura ${hlMatch.item}?` : isZh ? `${hlMatch.item}能保存多久？` : `${hlMatch.item}の保存期間は？`,
+        kind: 'item'
+      };
+    }
+  }
+
+  if (section === 'refreeze') {
+    const rfMatch = activeRefreeze.find(r => r.slug === targetSlug);
+    if (rfMatch) {
+      return {
+        name: isEs ? `¿Se Puede Recongelar ${rfMatch.item}?` : isPt ? `Pode Recongelar ${rfMatch.item}?` : isZh ? `${rfMatch.item}可以二次冷冻吗？` : `${rfMatch.item}は再冷凍できる？`,
+        kind: 'item'
+      };
+    }
+  }
+
+  if (section === 'washing-machine') {
+    const wMatch = activeWashing.find(w => w.slug === targetSlug);
+    if (wMatch) {
+      const appLabel = applianceNamesMap['washing-machine'][lang];
+      if (isEs) return { name: `Guía de ${wMatch.item} en ${appLabel}`, kind: 'item' };
+      if (isPt) return { name: `Guia de ${wMatch.item} em ${appLabel}`, kind: 'item' };
+      if (isZh) return { name: `${appLabel}${wMatch.item}安全指南`, kind: 'item' };
+      return { name: `${appLabel}での${wMatch.item}安全ガイド`, kind: 'item' };
+    }
+  }
+
+  const itemMatch = activeItems.find(i => i.appliance === section && i.slug === targetSlug);
+  const localizedApp = (applianceNamesMap[section] as any)?.[lang] || (section.charAt(0).toUpperCase() + section.slice(1));
+  const itm = itemMatch
+    ? itemMatch.item
+    : targetSlug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  if (isEs) return { name: `Guía de ${itm} en ${localizedApp}`, kind: 'item' };
+  if (isPt) return { name: `Guia de ${itm} em ${localizedApp}`, kind: 'item' };
+  if (isZh) return { name: `${localizedApp}${itm}安全指南`, kind: 'item' };
+  return { name: `${localizedApp}での${itm}安全ガイド`, kind: 'item' };
+}
 
 function normalizeName(name: string) {
   return name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
@@ -251,9 +315,9 @@ function resolveItemPageUrl(itemName: string) {
 
 const item1Url = resolveItemPageUrl(item1);
 const item2Url = resolveItemPageUrl(item2);
-const individualGuides: { name: string; url: string }[] = [];
-if (item1Url) individualGuides.push({ name: item1, url: item1Url });
-if (item2Url) individualGuides.push({ name: item2, url: item2Url });
+const individualGuides: { name: string; url: string; kind: 'item' | 'blog' | 'tool' }[] = [];
+if (item1Url) individualGuides.push({ name: item1, url: item1Url, kind: 'item' });
+if (item2Url) individualGuides.push({ name: item2, url: item2Url, kind: 'item' });
 
 if (relatedItems) {
   relatedItems.forEach(url => {
@@ -262,7 +326,8 @@ if (relatedItems) {
       cleanUrl = `/${lang}${cleanUrl.startsWith('/') ? '' : '/'}${cleanUrl}`;
     }
     if (!individualGuides.some(g => g.url === cleanUrl)) {
-      individualGuides.push({ name: formatItemLinkText(cleanUrl), url: cleanUrl });
+      const entry = formatItemLinkEntry(cleanUrl);
+      individualGuides.push({ name: entry.name, url: cleanUrl, kind: entry.kind });
     }
   });
 }
@@ -2344,10 +2409,14 @@ const ogImage = `/api/og.svg?${ogParams.toString()}`;
             {individualGuides.map(g => (
               <a 
                 href={g.url}
-                class="flex items-center justify-between p-4 border border-hairline rounded-lg hover:border-border-strong hover:bg-surface-soft/40 transition-all text-decoration-none text-ink font-medium text-[13.5px] shadow-xs"
+                class="flex items-center justify-between gap-3 p-4 border border-hairline rounded-lg hover:border-border-strong hover:bg-surface-soft/40 transition-all text-decoration-none text-ink font-medium text-[13.5px] shadow-xs"
               >
                 <span>{g.name}</span>
-                <span class="text-link text-xs">{isEs ? "Leer Guía →" : isPt ? "Ler Guia →" : isZh ? "查看指南 →" : "ガイドを読む →"}</span>
+                <span class="text-link text-xs shrink-0 whitespace-nowrap">
+                  {g.kind === 'tool'
+                    ? (isEs ? "Abrir Herramienta →" : isPt ? "Abrir Ferramenta →" : isZh ? "打开工具 →" : "ツールを開く →")
+                    : (isEs ? "Leer Guía →" : isPt ? "Ler Guia →" : isZh ? "查看指南 →" : "ガイドを読む →")}
+                </span>
               </a>
             ))}
           </div>

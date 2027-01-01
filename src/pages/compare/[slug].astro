@@ -7,6 +7,8 @@ import itemsData from '../../data/items.json';
 import howLongData from '../../data/how-long.json';
 import refreezeData from '../../data/refreeze.json';
 import washingData from '../../data/washing-machine.json';
+import blogData from '../../data/blog.json';
+import toolTitlesI18n from '../../data/tool-titles-i18n.json';
 import { normalizeItemName } from '../../utils/linkingHelper.js';
 import { getDirectoryUrl, useTranslatedPath } from '../../i18n/utils';
 
@@ -95,13 +97,48 @@ if (relatedComparisonObjects.length < 4) {
 }
 relatedComparisonObjects = relatedComparisonObjects.slice(0, 4);
 
+const localizedToolTitles = toolTitlesI18n as Record<string, Record<string, string>>;
+
 // Format related item paths nicely
-function formatItemLinkText(url: string) {
+function formatItemLinkEntry(url: string): { name: string; kind: 'item' | 'blog' | 'tool' } {
   const parts = url.split('/').filter(Boolean);
-  if (parts.length < 2) return "Kitchen Safety Guide";
-  const app = parts[0] === 'airfryer' ? 'Air Fryer' : parts[0].charAt(0).toUpperCase() + parts[0].slice(1);
-  const itm = parts[1].split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-  return `${itm} in the ${app} Guide`;
+  if (parts.length < 2) return { name: "Kitchen Safety Guide", kind: 'item' };
+  const section = parts[0];
+  const targetSlug = parts[1];
+
+  if (section === 'tools') {
+    const title = localizedToolTitles[targetSlug]?.en;
+    if (title) return { name: title, kind: 'tool' };
+    return { name: "Interactive Kitchen Safety Tool", kind: 'tool' };
+  }
+
+  if (section === 'blog') {
+    const blogMatch = blogData.find(b => b.slug === targetSlug);
+    if (blogMatch) return { name: blogMatch.title, kind: 'blog' };
+    return { name: "Kitchen Safety Guide", kind: 'blog' };
+  }
+
+  if (section === 'how-long') {
+    const hlMatch = howLongData.find(h => h.slug === targetSlug);
+    if (hlMatch) return { name: `How Long Does ${hlMatch.item} Last?`, kind: 'item' };
+  }
+
+  if (section === 'refreeze') {
+    const rfMatch = refreezeData.find(r => r.slug === targetSlug);
+    if (rfMatch) return { name: `Can You Refreeze ${rfMatch.item}?`, kind: 'item' };
+  }
+
+  if (section === 'washing-machine') {
+    const wMatch = washingData.find(w => w.slug === targetSlug);
+    if (wMatch) return { name: `${wMatch.item} in the Washing Machine Guide`, kind: 'item' };
+  }
+
+  const itemMatch = itemsData.find(i => i.appliance === section && i.slug === targetSlug);
+  const app = section === 'airfryer' ? 'Air Fryer' : section.charAt(0).toUpperCase() + section.slice(1);
+  const itm = itemMatch
+    ? itemMatch.item
+    : targetSlug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  return { name: `${itm} in the ${app} Guide`, kind: 'item' };
 }
 
 // Resolve item1 and item2 URLs dynamically to guarantee they are linked
@@ -124,15 +161,16 @@ function resolveItemPageUrl(itemName: string) {
 
 const item1Url = resolveItemPageUrl(item1);
 const item2Url = resolveItemPageUrl(item2);
-const individualGuides: { name: string; url: string }[] = [];
-if (item1Url) individualGuides.push({ name: item1, url: item1Url });
-if (item2Url) individualGuides.push({ name: item2, url: item2Url });
+const individualGuides: { name: string; url: string; kind: 'item' | 'blog' | 'tool' }[] = [];
+if (item1Url) individualGuides.push({ name: item1, url: item1Url, kind: 'item' });
+if (item2Url) individualGuides.push({ name: item2, url: item2Url, kind: 'item' });
 
 if (relatedItems) {
   relatedItems.forEach(url => {
     const cleanUrl = url.endsWith('/') ? url : `${url}/`;
     if (!individualGuides.some(g => g.url === cleanUrl)) {
-      individualGuides.push({ name: formatItemLinkText(url), url: cleanUrl });
+      const entry = formatItemLinkEntry(url);
+      individualGuides.push({ name: entry.name, url: cleanUrl, kind: entry.kind });
     }
   });
 }
@@ -1627,10 +1665,10 @@ const ogImage = `/api/og.svg?${ogParams.toString()}`;
             {individualGuides.map(g => (
               <a 
                 href={g.url}
-                class="flex items-center justify-between p-4 border border-hairline rounded-lg hover:border-border-strong hover:bg-surface-soft/40 transition-all text-decoration-none text-ink font-medium text-[13.5px] shadow-xs"
+                class="flex items-center justify-between gap-3 p-4 border border-hairline rounded-lg hover:border-border-strong hover:bg-surface-soft/40 transition-all text-decoration-none text-ink font-medium text-[13.5px] shadow-xs"
               >
-                <span>{g.name.includes('Guide') ? g.name : `${g.name} Safety Guide`}</span>
-                <span class="text-link text-xs">Read Guide →</span>
+                <span>{g.kind === 'item' && !g.name.includes('Guide') ? `${g.name} Safety Guide` : g.name}</span>
+                <span class="text-link text-xs shrink-0 whitespace-nowrap">{g.kind === 'tool' ? 'Open Tool →' : 'Read Guide →'}</span>
               </a>
             ))}
           </div>
