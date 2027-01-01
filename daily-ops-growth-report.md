@@ -2,6 +2,41 @@
 
 > **AdSense Review Freeze Active (`adsense_review_freeze: true` as of 2026-12-29):** Automated hourly B2B and new-page expansion is paused for 2–4 weeks after the AdSense remediation deploy so Google can recrawl the refocused consumer site. *(Note: external cron/schedule must also be disabled manually until AdSense approves.)*
 
+## Freeze-Compliant JA Data JSON & Archive Tool SC Leak Remediation (`ADSENSE-FIX-006`, 2027-01-01, commit `7528b32`)
+- **Freeze Honored:** `Wave 150` (`TOOL-CONSUMER-177`) new-page expansion (`224 -> 227` guides) remains **paused** (`adsense_review_freeze: true`, Day 3 of 14–28 recrawl window). Zero new pages or URLs created; `dist/sitemap-0.xml` unchanged at **`11,799` URLs** (`0` `/tools/commercial-*` URLs).
+- **Single Scoped WIP=1 Fix — Clean 58 Simplified Chinese Leaks & CN Terms Across 7 Files (0 new pages):**
+  - **[`src/data/items.ja.json`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/data/items.ja.json) (`45` exact surgical replacements):**
+    - Translated **11 full-Simplified-Chinese `shortAnswer` paragraphs** to natural Japanese (`carrot`, `lemon`, `whole-wheat-bread`, `sourdough-bread`, `croissant`, `bagel`, `pita-bread`, `tortilla`, `pizza-dough`, `cookie-dough`, `chocolate-chip-cookies`) and fixed the `乾杯（空焼き）` typo in `whole-wheat-bread`.
+    - Replaced **14 Chinese `item` titles** (`bamboo-cutting-board`, `popcorn-kernels`, `flour`, `soda-can`, `dry-pasta`, `parchment-paper-unweighted`, `bamboo-skewers`, `toothpicks`, `aluminum-foil-loose`, plus `烤箱` → `オーブン` on `paper-plate`, `plastic-container`, `styrofoam-cup`, `ziploc-bag`, `tupperware`).
+    - Replaced **19 single-kanji / CN-word leaks** (`密闭`→`密閉`, `风味`→`風味`, `膨张`→`膨張`, `フラン类`→`フラン類`, `遊离`→`遊離` ×6, `微波炉`→`電子レンジ` ×2, `热変性`→`熱変性`, `彻底的`→`徹底的`, `吹き飞んだ`→`吹き飛んだ`, `绝对に使用不可`→`絶対に使用不可` ×2 on `tupperware`/`stanley-cup-tumbler`, `防水圧胶`→`防水圧着`).
+  - **[`src/data/comparisons.ja.json`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/data/comparisons.ja.json) (`6` fixes):** `揮发性`→`揮発性` (`platinum-cured-vs-peroxide-cured-silicone`), `複合锅`→`複合鍋` (`copper-core-vs-tri-ply-stainless-steel`), `短时间`→`短時間` (`stainless-steel-vs-plastic-sous-vide-container`), `過渡的热応答性`→`過渡的熱応答性` (`cast-iron-vs-carbon-steel-wok`), `空の锅`→`空の鍋` (`enameled-vs-raw-cast-iron-dutch-oven`), `不銹鋼`→`ステンレス鋼` (`aluminum-vs-stainless-steel-pressure-cooker`).
+  - **[`src/data/blog.ja.json`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/data/blog.ja.json) (`3` fixes):** `予热`→`予熱` (`air-fryer-preheating-empty-teflon-fume-hazards`), `遊离銅`→`遊離銅` (`copper-cookware-tin-lining-verdigris-poisoning-safety`), `不锈钢`→`ステンレス` (`cold-brew-coffee-maker-biofilm-mold-toxicity-safety`).
+  - **4 Archive `commercial-*` Tool Pages (`src/pages/[lang]/tools/`, `ja` blocks; companion components verified 0 hits):**
+    - [`commercial-continuous-ash-dd-defatting-modeler.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/[lang]/tools/commercial-continuous-ash-dd-defatting-modeler.astro#L150): `重量转鼓` → `重量回転ドラム`
+    - [`commercial-continuous-dual-frequency-ultrasonic-modeler.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/[lang]/tools/commercial-continuous-dual-frequency-ultrasonic-modeler.astro#L133): `EPS 水凝胶` → `EPS ハイドロゲル`
+    - [`commercial-continuous-edbm-acid-recovery-modeler.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/[lang]/tools/commercial-continuous-edbm-acid-recovery-modeler.astro#L138): `遊离有機酸` → `遊離有機酸`
+    - [`commercial-hpcd-sterilization-modeler.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/[lang]/tools/commercial-hpcd-sterilization-modeler.astro#L138): `解离して` → `解離して`
+- **Verified Zero-Defect QA Gates:**
+  - `npm run build`: **`13,612` pages built in `2m 32s`, `0` errors** (`1,980 / 2,000` `_redirects` lines, `1,462` Edge entries).
+  - `check-broken-links.js`: **`1,655,784` hrefs audited, `0` dead links, `100%` slug parity** (`1,907` items/lang).
+  - `test:i18n -- --all --allow-legacy-2-faqs`: **`204,322` checks, `0` errors, `764` legacy warnings**.
+  - `ops:sitemaps`: **`11,799` URLs (`8,041.5 KB`), `0` `/tools/commercial-*` URLs, status `OPTIMAL`**.
+  - `ops:quick`: JS `561.8 KB` (`23.8 KB` max, `OPTIMAL`), CSS `357.1 KB` (`342.2 KB` max, pre-existing `EXCEEDED`), `OPTIMAL_EDGE_CEILING`, PASS.
+  - **Source & Dist JA Verification:** **`0` remaining SC-only chars** in `items.ja.json`, `comparisons.ja.json`, `blog.ja.json`, and all 4 archive `.astro` files + companion components (only valid Japanese `乾杯` in `champagne-flutes` and `lead-free-crystal-vs-lead-crystal-glassware`); **`179/179` post-build assertions pass** (`dist/ja/` HTML checks + `2/2` non-rendered legacy array `technicalSpecs` verified in `comparisons.ja.json`).
+- **Track 1 Live Health & SRE Audit (2027-01-01T11:07Z):**
+  - `https://isitkitchensafe.com`: **HTTP 200 OK**, GET TTFB **`1,145 ms`**, **SSL Valid** (`CN=isitkitchensafe.com`, issuer `CN=WE1, O=Google Trust Services, C=US`, valid `2026-12-14` to `2027-02-11`, **`41 days` remaining**), `Server: cloudflare`, `CF-Cache-Status: DYNAMIC`, `CF-Ray: a7310f1f4c6813d3-MRS`.
+  - **Security Headers Verified:** `HSTS` (`max-age=31536000; includeSubDomains; preload`), `CSP` (incl. `frame-ancestors`, `base-uri 'self'`, `form-action 'self'`), `Permissions-Policy`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Content-Type-Options: nosniff` *(`X-Frame-Options` intentionally omitted in favor of CSP `frame-ancestors`)*.
+  - **Production Dependency Audit (`npm audit --omit=dev`):** `moderate: 5`, `high: 10`, `critical: 1`, `total: 16` *(unchanged; zero packages modified during freeze)*.
+- **Track 2 Regulatory Monitoring (2027-01-01, monitored only — 0 new pages during freeze):**
+  - **PFAS State Bans (effective today, Jan 1, 2027):** **Rhode Island** and **New Mexico** statewide sales bans on cookware containing intentionally added PFAS take effect (joining MN, CO, ME; RI has no PTFE exemption while NM permits labeled solid fluoropolymer coatings).
+  - **FDA / CPSC / EU RASFF:** Ongoing FDA imported aluminum/brass/*Hindalium* cookware lead-leaching advisories/voluntary recalls remain active; EU RASFF continues serious alerts/border rejections on heavy metals (iron/manganese/arsenic in brazier grills), rusty cutlery, nylon PAAs, and bisphenol/formaldehyde migration.
+- **Side-Catch Noted (Out of WIP=1 Scope — Queued for Freeze-Safe Remediation):**
+  - Localized comparison pages (`src/pages/[lang]/compare/[slug].astro`) emit raw English human-formatted slug labels inside related links (e.g., `ToolsでのKitchen Plastic Leaching Checker安全ガイド`, `BlogでのPressure Cooker Silicone Gasket Odor Leaching Remediation安全ガイド`), and 2 legacy comparison entries (`platinum-cured-vs-peroxide-cured-silicone`, `cast-iron-vs-carbon-steel-wok`) store `technicalSpecs` as arrays rather than the rendered object schema.
+- **Updated Freeze-Safe Backlog (single-task WIP=1 candidates while freeze holds):**
+  1. Localize the English slug-formatted related-link labels (`Toolsでの...安全ガイド`, `Blogでの...安全ガイド`) in `src/pages/[lang]/compare/[slug].astro` (and inspect `es`/`pt`/`zh-cn` parity; 0 new pages).
+  2. Triage `npm audit --omit=dev` (16 total; evaluate `astro 7.2.10 → 7.5.8` and transitive patch upgrades in a dedicated run with full regression audit).
+  3. Resume `Wave 150` (`TOOL-CONSUMER-177`) **only after** `adsense_review_freeze` is lifted following the AdSense decision.
+
 ## Freeze-Compliant Cross-Locale JA Kanji Leak & Bilingual Label Cleanup (`ADSENSE-FIX-005`, 2027-01-01, commit `621cfd7`)
 - **Freeze Honored:** `Wave 150` (`TOOL-CONSUMER-177`) new-page expansion (`224 -> 227` guides) remains **paused** (`adsense_review_freeze: true`, Day 3 of 14–28 recrawl window). Zero new pages or URLs created; `dist/sitemap-0.xml` unchanged at **`11,799` URLs** (`0` `/tools/commercial-*` URLs; `115` total URLs match `/commercial-`, consisting of `90` `/blog/commercial-*` guides and `25` `/compare/commercial-*` comparisons).
 - **Single Scoped WIP=1 Fix — Remove 23 Simplified Chinese Kanji Leaks & Hardcoded Bilingual Labels Across 12 Files (0 new pages):**
