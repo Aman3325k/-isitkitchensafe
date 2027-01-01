@@ -2,6 +2,36 @@
 
 > **AdSense Review Freeze Active (`adsense_review_freeze: true` as of 2026-12-29):** Automated hourly B2B and new-page expansion is paused for 2–4 weeks after the AdSense remediation deploy so Google can recrawl the refocused consumer site. *(Note: external cron/schedule must also be disabled manually until AdSense approves.)*
 
+## Freeze-Compliant Blank Compare Table & Use-Case Restoration Across 5 Locales (`ADSENSE-FIX-008`, 2027-01-01, commit `9826c25`)
+- **Freeze Honored:** `Wave 150` (`TOOL-CONSUMER-177`) new-page expansion (`224 -> 227` guides) remains **paused** (`adsense_review_freeze: true`, Day 3 of 14–28 recrawl window). Zero new pages or URLs created; `dist/sitemap-0.xml` unchanged at **`11,799` URLs** (`0` `/tools/commercial-*` URLs).
+- **Single Scoped WIP=1 Fix — Eliminate Blank Side-by-Side Tables (`550` pages / `2,750` rows) & Blank Best Use Cases Cards (`475` pages / `1,425` cards) Across All 5 Locales (0 new pages):**
+  - **Root Cause Found:** Auditing `comparisons*.json` uncovered two legacy schema mismatches silently rendering empty HTML in production:
+    1. **`110` comparisons × `5` locales (`550` pages, `550` rows/locale = `2,750` rows)** — including flagship pages such as `glass-vs-plastic-electric-kettle`, `platinum-cured-vs-peroxide-cured-silicone`, `air-fryer-basket-ceramic-vs-teflon`, `titanium-vs-stainless-steel-cookware`, and `melamine-vs-bamboo-fiber-dinnerware` — store rows as `{ feature, item1, item2, note }` instead of `{ aspect, item1Value, item2Value }`, producing empty `<td></td>` desktop cells and empty mobile card values.
+    2. **`95` comparisons × `5` locales (`475` pages, `285` items/locale = `1,425` cards)** store `useCases` as plain localized strings instead of `{ situation, recommendation }` objects, producing empty `<h3></h3>` and `<p></p>` cards.
+  - **[`src/pages/compare/[slug].astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/compare/[slug].astro) & [`src/pages/[lang]/compare/[slug].astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/[lang]/compare/[slug].astro):** Added `normalizedTable` (`aspect ?? feature`, `item1Value ?? item1`, `item2Value ?? item2`, plus optional subtle `note` line on both desktop and mobile headers) and `normalizedUseCases` (preserving object cards identically and rendering string entries with native localized headings: `Key Guideline`, `Pauta Clave`, `Orientação`, `关键建议`, `重要ポイント`).
+- **Verified Zero-Defect QA Gates:**
+  - `npm run build`: **`13,612` pages built in `2m 36s`, `0` errors** (`1,980 / 2,000` `_redirects` lines, `1,462` Edge entries).
+  - `check-broken-links.js`: **`1,655,784` hrefs audited, `0` broken links, `100%` slug parity** (`1,907` items/lang).
+  - `test:i18n -- --all --allow-legacy-2-faqs`: **`204,322` checks, `0` errors, `764` legacy warnings**.
+  - `ops:sitemaps`: **`11,799` URLs (`8,041.5 KB`), `0` `/tools/commercial-*` URLs, status `OPTIMAL`**.
+  - `ops:quick`: JS `561.8 KB` (`23.8 KB` max, `OPTIMAL`), CSS `357.1 KB` (`342.2 KB` max, pre-existing `EXCEEDED`), CWV `85%`, `210 / 210` tools (`1,050 / 1,050` pages), `845 / 1,050` (`80.5%`) schema compliance, `HEALTHY_GOLD_MASTER`.
+  - **Post-Build 5-Locale Dist Audit (`1,940 / 1,940` compare pages):** **`0` empty `<td>` cells**, **`0` empty mobile spans**, **`0` empty Best Use Cases `<h3>`/`<p>`**, **`2,750` engineering `note` spans rendered**, **`1,425` localized guideline cards rendered**, **`0` cross-locale label leaks**.
+- **Track 1 Live Health & SRE Audit (2027-01-01T13:07Z):**
+  - `https://isitkitchensafe.com`: **HTTP 200 OK**, GET TTFB/Total **`648 ms`**, **SSL Valid** (`CN=isitkitchensafe.com`, expires `2027-02-11T23:26:13+05:30`, **`41 days` remaining**), `Server: cloudflare`, `cf-cache-status: DYNAMIC`, `x-region-cache-status: HIT`, `CF-RAY: a731beec0f20203d-SIN`.
+  - **Security Headers Verified:** `HSTS` (`max-age=31536000; includeSubDomains; preload`), `CSP` (incl. `frame-ancestors`, `base-uri 'self'`, `form-action 'self'`), `Permissions-Policy`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Content-Type-Options: nosniff` *(`X-Frame-Options` omitted intentionally in favor of CSP `frame-ancestors`)*.
+  - **Production Dependency Audit (`npm audit --omit=dev --json`):** `info: 0`, `low: 0`, `moderate: 5`, `high: 10`, `critical: 1`, `total: 16` *(direct: `astro` moderate; transitive critical: `vite`; zero packages modified during freeze)*.
+- **Track 2 Regulatory Monitoring (2027-01-01, monitored only — 0 new pages during freeze):**
+  - **FDA / CPSC:** Ongoing FDA lead-leaching advisories/voluntary recalls remain active on imported uncoated aluminum, brass, and *Hindalium/Indalium* cookware (e.g., *IKM*); CPSC large-scale *Granitestone Diamond Pro Blue* handle-cap detachment recall remains active.
+  - **EU RASFF:** Verified recent Dec 2026 FCM notifications `#2026.10716` (Dec 2, 2026, China via France brazier stand & elevated grill — iron, manganese, arsenic) and `#2026.10791` (Dec 4, 2026, China via Poland interior dinner plates — lead migration).
+- **Side-Catches Noted (Out of WIP=1 Scope — Corrected Scope for Backlog):**
+  - `src/components/TechnicalSpecs.astro` silently ignores array-format `technicalSpecs` on **`110`** (not `2`) comparisons across all 5 locales (`105/110` already natively localized with `0` SC-only JA kanji leaks and `0` `pt === es` copies; only `5` remain English: `glass-vs-plastic-electric-kettle`, `enamel-cast-iron-vs-raw-cast-iron`, `air-fryer-basket-ceramic-vs-teflon`, `titanium-vs-stainless-steel-cookware`, `melamine-vs-bamboo-fiber-dinnerware`). Note: `[lang]/compare/[slug].astro` intentionally does not render object-format `technicalSpecs` because those remain English.
+  - Spanish blog title typo in `src/data/blog.es.json` (`cloudy-dishwasher-glasses-hard-water-vs-etching-guide`): `Turbíos` → `Turbios`.
+- **Updated Freeze-Safe Backlog (single-task WIP=1 candidates while freeze holds):**
+  1. Render array-format `technicalSpecs` in `src/components/TechnicalSpecs.astro` across the 110 EN compare pages (and optionally localize the 5 remaining English array entries to safely render on `[lang]/compare/` without leaking English object specs).
+  2. Fix `Turbíos` → `Turbios` in `src/data/blog.es.json` (0 new pages).
+  3. Triage `npm audit --omit=dev` (16 total; evaluate `astro` and `vite`/transitive patches in a dedicated regression-tested run).
+  4. Resume `Wave 150` (`TOOL-CONSUMER-177`) **only after** `adsense_review_freeze` is lifted following the AdSense decision.
+
 ## Freeze-Compliant Compare Related-Link Localization Across 5 Locales (`ADSENSE-FIX-007`, 2027-01-01, commit `c3096d3`)
 - **Freeze Honored:** `Wave 150` (`TOOL-CONSUMER-177`) new-page expansion (`224 -> 227` guides) remains **paused** (`adsense_review_freeze: true`, Day 3 of 14–28 recrawl window). Zero new pages or URLs created; `dist/sitemap-0.xml` unchanged at **`11,799` URLs** (`0` `/tools/commercial-*` URLs).
 - **Single Scoped WIP=1 Fix — Eliminate Raw English Slug Labels in Compare Related-Item Cards Across All 5 Locales (`1,940` pages, `5,696` cards; 0 new pages):**
