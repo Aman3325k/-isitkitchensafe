@@ -2,6 +2,39 @@
 
 > **AdSense Review Freeze Active (`adsense_review_freeze: true` as of 2026-12-29):** Automated hourly B2B and new-page expansion is paused for 2–4 weeks after the AdSense remediation deploy so Google can recrawl the refocused consumer site. *(Note: external cron/schedule must also be disabled manually until AdSense approves.)*
 
+## Freeze-Compliant 5-Locale `/tools/` Hub 92/210 Parity Run (`ADSENSE-FIX-004`, 2027-01-01, commit `20be0ef`)
+- **Freeze Honored:** `Wave 150` (`TOOL-CONSUMER-177`) new-page expansion (`224 -> 227` guides) remains **paused** (`adsense_review_freeze: true`, Day 3 of 14–28 recrawl window). Zero new pages or URLs created; `dist/sitemap-0.xml` unchanged at **`11,799` URLs** (`0` `commercial-*` URLs).
+- **Single Scoped WIP=1 Fix — Complete 92/210 Consumer Tool Hub Parity Across All 5 Locales ([`src/pages/tools/index.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/tools/index.astro), [`src/pages/[lang]/tools/index.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/[lang]/tools/index.astro)):**
+  - Full catalog audit against `src/data/consumer-tools-allowlist.json` (`92` indexed consumer tools + `118` archived `commercial-*` = **`210` total tools**) found EN `/tools/` missing **9** allowlisted consumer cards (`83 → 92`), `es/pt/zh-cn/ja` hubs missing **3** allowlisted consumer cards (`89 → 92`), and **all 5 hubs** displaying stale **`204`** directory links despite FAQs already stating `92`.
+  - **EN Hub (`src/pages/tools/index.astro`):** Added all 9 missing allowlisted consumer `<article>` cards (`coffee-tea-brew-safety-checker`, `outdoor-grill-bbq-safety-checker`, `dishwasher-rinse-aid-scale-troubleshooter`, `kitchen-plastic-leaching-checker`, `plastic-water-kettle-microplastic-simulator`, `dishwasher-melamine-leaching-simulator`, `electric-kettle-descaling-leaching-simulator`, `air-fryer-liner-fire-hazard-simulator`, `microwave-steam-splash-simulator`) and aligned `204 → 210` and `83 → 92` SSR counters.
+  - **Localized Hubs (`src/pages/[lang]/tools/index.astro`):** Added the 3 missing allowlisted consumer cards (`coffee-tea-brew-safety-checker`, `outdoor-grill-bbq-safety-checker`, `dishwasher-rinse-aid-scale-troubleshooter`) across `es`, `pt`, `zh-cn`, and `ja` (`+12` cards; using proper Japanese `一酸化炭素` instead of the `碳` typo found in `outdoor-grill-bbq-safety-checker.astro`) and aligned `browseAllLink` (`204 → 210`) plus SSR counters (`89 → 92`).
+  - **Before → After Rendered Hub Footprint (`dist/`, UTF-16 chars, 0 duplicate cards, 6 FAQs each):**
+    - `/tools/` (EN): `284,469 → 298,282` chars | `83 → 92` grid cards | `118` archived | `210` total unique links
+    - `/es/tools/`: `277,572 → 282,126` chars | `89 → 92` grid cards | `118` archived | `210` total unique links
+    - `/pt/tools/`: `275,476 → 279,993` chars | `89 → 92` grid cards | `118` archived | `210` total unique links
+    - `/zh-cn/tools/`: `242,008 → 245,758` chars | `89 → 92` grid cards | `118` archived | `210` total unique links
+    - `/ja/tools/`: `245,434 → 249,214` chars | `89 → 92` grid cards | `118` archived | `210` total unique links
+- **Verified Zero-Defect QA Gates:**
+  - `npm run build`: **`13,612` pages built in `2m 24s`, `0` errors** (`1,980 / 2,000` `_redirects` lines, `1,462` Edge entries).
+  - `check-broken-links.js`: **`1,655,784` hrefs audited (exact `+21` card delta vs. `1,655,763`), `0` dead links, `100%` slug parity** (`1,907` items/lang).
+  - `test:i18n -- --all --allow-legacy-2-faqs`: **`204,322` checks, `0` errors, `764` legacy warnings**.
+  - `ops:sitemaps`: **`11,799` URLs (`8,041.5 KB`), `0` `commercial-*` URLs, status `OPTIMAL`**.
+  - `ops:quick`: JS `561.8 KB` (`23.8 KB` max, `OPTIMAL`), CSS `357.1 KB` (`342.2 KB` max, pre-existing `EXCEEDED`), `HEALTHY_GOLD_MASTER`.
+  - **Dist 5-Locale Hub Parity Assertions:** **`21/21 PASS`** (`92` unique consumer cards, `118` archived links, `210` total links, SSR `92` counters, `210` browse-all links, `0` stale `204`/`83`/`89`, `0` JA typos/mojibake, `6` FAQs per hub, `sitemap-0.xml` = `11,799`).
+- **Track 1 Live Health & SRE Audit (2027-01-01T09:07Z):**
+  - `https://isitkitchensafe.com`: **HTTP 200 OK**, HEAD TTFB **`752 ms`**, **SSL Valid** (`CN=isitkitchensafe.com`, issuer `CN=WE1, O=Google Trust Services, C=US`, expires `2027-02-11T23:26:13+05:30`, **`41 days` remaining**), `Server: cloudflare`, `cf-cache-status: DYNAMIC`, `CF-RAY: a7305f53ac35f678-MRS`.
+  - **Security Headers Verified:** `HSTS` (`max-age=31536000; includeSubDomains; preload`), `CSP` (incl. `frame-ancestors`, `base-uri 'self'`, `form-action 'self'`), `Permissions-Policy`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Content-Type-Options: nosniff`.
+  - **Production Dependency Audit (`npm audit --omit=dev --json`):** `info: 0`, `low: 0`, `moderate: 5`, `high: 10`, `critical: 1`, `total: 16` *(unchanged; direct `astro` is `7.2.10` vs. `latest` `7.5.8`; zero packages modified during freeze)*.
+- **Track 2 Regulatory Monitoring (2027-01-01, monitored only — 0 new pages during freeze):**
+  - **FDA:** Rolling import alerts/recalls remain active on certain imported aluminum, brass, and *Hindalium/Indalium* cookware leaching lead (*Rashko Baba Co., IKM, Sonex, Kraftwares, Silver Horse, Chef/Shata Traders, Tiger White, JK Vallabhdas*).
+  - **EU PPWR / BPA / EFSA:** Post-August 2026 PPWR (`Reg. (EU) 2025/40`) PFAS packaging limits (`25 ppb` / `250 ppb` / `50 ppm`) and `Reg. (EU) 2024/3190` BPA ban + EFSA `e10368` substitute bisphenols guidance remain in active enforcement across RASFF border controls.
+- **Side-Catch Noted (Out of WIP=1 Scope):**
+  - `src/pages/[lang]/tools/outdoor-grill-bbq-safety-checker.astro` contains 1 occurrence of Simplified Chinese `一酸化碳` in the `ja` meta description (should be `一酸化炭素`). Queued as a freeze-safe i18n hygiene check.
+- **Updated Freeze-Safe Backlog (single-task WIP=1 candidates while freeze holds):**
+  1. Fix `一酸化碳` → `一酸化炭素` in `src/pages/[lang]/tools/outdoor-grill-bbq-safety-checker.astro` and run a targeted scan for cross-locale Simplified Chinese kanji leaks across `ja` consumer tool pages (0 new pages).
+  2. Triage `npm audit --omit=dev` (16 total; evaluate `astro 7.2.10 → 7.5.8` and transitive patch upgrades in a dedicated run with full regression audit).
+  3. Resume `Wave 150` (`TOOL-CONSUMER-177`) **only after** `adsense_review_freeze` is lifted following the AdSense decision.
+
 ## Freeze-Compliant i18n Integrity & Card Deduplication Run (`ADSENSE-FIX-003`, 2027-01-01, commit `5db07c7`)
 - **Freeze Honored:** `Wave 150` (`TOOL-CONSUMER-177`) new-page expansion (`224 -> 227` guides) remains **paused** (`adsense_review_freeze: true`, Day 3 of 14–28 recrawl window). Zero new pages or URLs created; `dist/sitemap-0.xml` unchanged at **`11,799` URLs** (`0` `commercial-*` URLs).
 - **Single Scoped WIP=1 Fix — Native `SPOTLIGHT_HUB_UI` Restoration (`es`/`pt`), `zh-cn`/`ja` Leak Removal & 21-Card Deduplication ([`src/pages/[lang]/tools/index.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/[lang]/tools/index.astro)):**
