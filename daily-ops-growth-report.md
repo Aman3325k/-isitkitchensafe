@@ -2,6 +2,40 @@
 
 > **AdSense Review Freeze Active (`adsense_review_freeze: true` as of 2026-12-29):** Automated hourly B2B and new-page expansion is paused for 2–4 weeks after the AdSense remediation deploy so Google can recrawl the refocused consumer site. *(Note: external cron/schedule must also be disabled manually until AdSense approves.)*
 
+## Freeze-Compliant Compare Related-Link Localization Across 5 Locales (`ADSENSE-FIX-007`, 2027-01-01, commit `c3096d3`)
+- **Freeze Honored:** `Wave 150` (`TOOL-CONSUMER-177`) new-page expansion (`224 -> 227` guides) remains **paused** (`adsense_review_freeze: true`, Day 3 of 14–28 recrawl window). Zero new pages or URLs created; `dist/sitemap-0.xml` unchanged at **`11,799` URLs** (`0` `/tools/commercial-*` URLs).
+- **Single Scoped WIP=1 Fix — Eliminate Raw English Slug Labels in Compare Related-Item Cards Across All 5 Locales (`1,940` pages, `5,696` cards; 0 new pages):**
+  - **[`src/data/tool-titles-i18n.json`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/data/tool-titles-i18n.json) (new, `55,578 B`):** Deterministic 5-language (`en`/`es`/`pt`/`zh-cn`/`ja`) localized title map covering all **113** unique `/tools/` slugs referenced by `comparisons*.json` (`565` verified entries: `0` issues, `0` HTML entities, `0` cross-locale/CJK leaks, `0` `es === pt` or `=== en` untranslated copies; `slow-cooker-safety-simulator` sourced from `<title>` fallback).
+  - **[`src/pages/[lang]/compare/[slug].astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/[lang]/compare/[slug].astro):** Replaced slug-title-casing in `formatItemLinkText` with `formatItemLinkEntry` resolving `/tools/` from `tool-titles-i18n.json`, `/blog/` from `blog.{es,pt,zh-cn,ja}.json`, and `/<appliance>/` (plus `how-long`, `refreeze`, `washing-machine`) from native data JSONs. Replaced `"Leer Guía →"` / `"ガイドを読む →"` on tool cards with localized `"Abrir Herramienta →"` / `"Abrir Ferramenta →"` / `"打开工具 →"` / `"ツールを開く →"` (`gap-3 shrink-0 whitespace-nowrap`).
+  - **[`src/pages/compare/[slug].astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/compare/[slug].astro):** Applied the symmetric fix for EN (`blog.json`, `items.json`, `tool-titles-i18n.json`), removing `"in the Tools Guide"` / `"in the Blog Guide"` raw slug labels (previously affecting `300/388` pages per locale) and emitting `"Open Tool →"` on tool cards without appending `"Safety Guide"` to tools/blogs.
+  - **Before → After Example (`304-316l-stainless-vs-decorative-metal-food-contact` → `/tools/stainless-steel-heavy-metal-leaching-modeler/`):**
+    - `en`: `Stainless Steel Heavy Metal (Nickel & Chromium) Acidic Leaching Modeler` (`Open Tool →`)
+    - `es`: `Modelo de Lixiviación Ácida de Níquel y Cromo en Utensilios de Acero Inoxidable` (`Abrir Herramienta →`)
+    - `pt`: `Modelo de Lixiviação Ácida de Níquel e Cromo em Panelas de Aço Inoxidável` (`Abrir Ferramenta →`)
+    - `zh-cn`: `不锈钢锅具重金属（镍与铬）酸性溶出动力学模拟模型` (`打开工具 →`)
+    - `ja`: `ステンレス調理器具 重金属（ニッケル＆クロム）酸溶出モデル` (`ツールを開く →`)
+- **Verified Zero-Defect QA Gates:**
+  - `npm run build`: **`13,612` pages built in `2m 36s`, `0` errors** (`1,980 / 2,000` `_redirects` lines, `1,462` Edge entries).
+  - `check-broken-links.js`: **`1,655,784` hrefs audited, `0` dead links, `100%` slug parity** (`1,907` items/lang).
+  - `test:i18n -- --all --allow-legacy-2-faqs`: **`204,322` checks, `0` errors, `764` legacy warnings**.
+  - `ops:sitemaps`: **`11,799` URLs (`8,041.5 KB`), `0` `/tools/commercial-*` URLs, status `OPTIMAL`**.
+  - `ops:quick`: JS `561.8 KB` (`23.8 KB` max, `OPTIMAL`), CSS `357.1 KB` (`342.2 KB` max, pre-existing `EXCEEDED`), CWV `85 / 100`, `OPTIMAL_EDGE_CEILING`, PASS.
+  - **Post-Build 5-Locale Dist Audit:** **`1,940 / 1,940`** compare HTML pages and **`5,696`** cards verified (`4,157` tool, `78` blog, `1,461` item) — **`0` remaining raw slug patterns**, **`0` bad tool CTAs**, **`0` bad guide CTAs**, **`0` truly raw English CJK item labels** (`42` regex hits confirmed as parenthetical English subtitles inside native `items.zh-cn.json` titles).
+- **Track 1 Live Health & SRE Audit (2027-01-01T12:07Z):**
+  - `https://isitkitchensafe.com`: **HTTP 200 OK**, HEAD TTFB **`702 ms`**, **SSL Valid** (`CN=isitkitchensafe.com`, issuer `CN=WE1, O=Google Trust Services, C=US`, valid `2026-12-14` to `2027-02-11`, **`41 days` remaining**), `Server: cloudflare`, `CF-Cache-Status: DYNAMIC`, `CF-RAY: a73166f4df58fe07-SIN`.
+  - **Security Headers Verified:** `HSTS` (`max-age=31536000; includeSubDomains; preload`), `CSP` (incl. `frame-ancestors`, `base-uri 'self'`, `form-action 'self'`), `Permissions-Policy`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Content-Type-Options: nosniff` *(`X-Frame-Options` intentionally omitted in favor of CSP `frame-ancestors`)*.
+  - **Production Dependency Audit (`npm audit --omit=dev --json`):** `info: 0`, `low: 0`, `moderate: 5`, `high: 10`, `critical: 1`, `total: 16` *(unchanged; zero packages modified during freeze)*.
+- **Track 2 Regulatory Monitoring (2027-01-01, monitored only — 0 new pages during freeze):**
+  - **FDA / CPSC:** Ongoing FDA imported uncoated aluminum, brass, and *Hindalium/Indalium* cookware lead-leaching advisories/voluntary recalls remain active; state-level PFAS cookware bans (incl. RI & NM taking effect Jan 1, 2027) continue shifting cookware market toward ceramic/stainless/cast-iron alternatives.
+  - **EU RASFF:** Active FCM alerts/surveillance include `#2026.10716` (Dec 2, 2026, China via France brazier stand & elevated grill — iron, manganese, arsenic, serious risk), `#2026.10313` (Nov 19, 2026, France own-check polyester food-binding twine — BPA, serious risk), and ongoing nylon utensil PAA (`4,4'-methylenedianiline`) migration alerts.
+- **Side-Catch Noted (Out of WIP=1 Scope — Queued for Freeze-Safe Remediation):**
+  - Spanish blog title typo in `src/data/blog.es.json` (`cloudy-dishwasher-glasses-hard-water-vs-etching-guide`): `Turbíos` → `Turbios`.
+  - 2 legacy comparison entries (`platinum-cured-vs-peroxide-cured-silicone`, `cast-iron-vs-carbon-steel-wok`) still store `technicalSpecs` as arrays rather than the rendered object schema (noted in `ADSENSE-FIX-006`).
+- **Updated Freeze-Safe Backlog (single-task WIP=1 candidates while freeze holds):**
+  1. Fix `Turbíos` → `Turbios` in `src/data/blog.es.json` and normalize the 2 legacy `technicalSpecs` array entries in `comparisons*.json` (0 new pages).
+  2. Triage `npm audit --omit=dev` (16 total; evaluate `astro 7.2.10 → 7.5.8` and transitive patch upgrades in a dedicated run with full regression audit).
+  3. Resume `Wave 150` (`TOOL-CONSUMER-177`) **only after** `adsense_review_freeze` is lifted following the AdSense decision.
+
 ## Freeze-Compliant JA Data JSON & Archive Tool SC Leak Remediation (`ADSENSE-FIX-006`, 2027-01-01, commit `7528b32`)
 - **Freeze Honored:** `Wave 150` (`TOOL-CONSUMER-177`) new-page expansion (`224 -> 227` guides) remains **paused** (`adsense_review_freeze: true`, Day 3 of 14–28 recrawl window). Zero new pages or URLs created; `dist/sitemap-0.xml` unchanged at **`11,799` URLs** (`0` `/tools/commercial-*` URLs).
 - **Single Scoped WIP=1 Fix — Clean 58 Simplified Chinese Leaks & CN Terms Across 7 Files (0 new pages):**
