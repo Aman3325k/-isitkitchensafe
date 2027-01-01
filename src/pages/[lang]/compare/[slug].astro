@@ -78,6 +78,31 @@ const {
   relatedItems
 } = comparison;
 
+const normalizedTable = (table || []).map((row: any) => ({
+  aspect: row?.aspect ?? row?.feature ?? '',
+  item1Value: row?.item1Value ?? row?.item1 ?? '',
+  item2Value: row?.item2Value ?? row?.item2 ?? '',
+  note: typeof row?.note === 'string' ? row.note.trim() : ''
+}));
+
+const useCaseGuidelineLabel = isEs
+  ? 'Pauta Clave'
+  : isPt
+    ? 'Orientação'
+    : isZh
+      ? '关键建议'
+      : '重要ポイント';
+
+const normalizedUseCases = (useCases || []).map((uc: any, idx: number) =>
+  typeof uc === 'string'
+    ? { heading: `${useCaseGuidelineLabel} ${idx + 1}`, body: uc.trim(), isString: true }
+    : {
+        heading: uc?.situation || uc?.scenario || '',
+        body: `${uc?.recommendation || ''}${uc?.reason ? ` — ${uc.reason}` : ''}`,
+        isString: false
+      }
+);
+
 // Human-readable category names
 const categoryNames: Record<string, string> = ({
   es: {
@@ -2217,9 +2242,12 @@ const ogImage = `/api/og.svg?${ogParams.toString()}`;
               </tr>
             </thead>
             <tbody class="divide-y divide-hairline">
-              {table.map((row, idx) => (
+              {normalizedTable.map((row, idx) => (
                 <tr class={idx % 2 === 0 ? 'bg-canvas' : 'bg-surface-soft/30'}>
-                  <td class="p-4 font-medium text-ink text-[13px]">{row.aspect}</td>
+                  <td class="p-4 font-medium text-ink text-[13px]">
+                    <span>{row.aspect}</span>
+                    {row.note && <span class="block text-[11.5px] font-normal text-muted mt-1 leading-snug">{row.note}</span>}
+                  </td>
                   
                   <td class={`p-4 text-[13px] text-center ${winner === 'item1' ? 'bg-success-bg border-l-2 border-success-border font-medium text-success' : 'bg-surface-soft text-muted'}`}>
                     {row.item1Value}
@@ -2236,10 +2264,11 @@ const ogImage = `/api/og.svg?${ogParams.toString()}`;
 
         <!-- Mobile Table Stacking -->
         <div class="block md:hidden flex flex-col gap-4">
-          {table.map((row) => (
+          {normalizedTable.map((row) => (
             <div class="border border-hairline rounded-lg overflow-hidden">
               <div class="bg-surface-soft px-4 py-2 text-ink font-bold text-[13px] border-b border-hairline">
-                {row.aspect}
+                <span>{row.aspect}</span>
+                {row.note && <span class="block text-[11.5px] font-normal text-muted mt-0.5 leading-snug">{row.note}</span>}
               </div>
               <div class="p-4 flex flex-col gap-3">
                 <div class={`p-3 rounded-md ${winner === 'item1' ? 'bg-success-bg border-l-4 border-success-border' : 'bg-surface-soft'}`}>
@@ -2300,10 +2329,10 @@ const ogImage = `/api/og.svg?${ogParams.toString()}`;
           {isEs ? "Mejores Casos de Uso" : isPt ? "Melhores Casos de Uso" : isZh ? "最佳推荐使用场景" : "最適な使用シーン・活用例"}
         </h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {useCases.map(uc => (
+          {normalizedUseCases.map(uc => (
             <div class="p-5 border border-hairline rounded-lg bg-canvas shadow-xs">
-              <h3 class="text-title-sm font-bold text-ink mb-2 line-clamp-1">{(uc as any).situation || (uc as any).scenario}</h3>
-              <p class="text-body-md text-muted text-[13px] leading-relaxed">{uc.recommendation}{(uc as any).reason ? ` — ${(uc as any).reason}` : ''}</p>
+              <h3 class="text-title-sm font-bold text-ink mb-2 line-clamp-1">{uc.heading}</h3>
+              <p class={`text-body-md text-[13px] leading-relaxed ${uc.isString ? 'text-body' : 'text-muted'}`}>{uc.body}</p>
             </div>
           ))}
         </div>
