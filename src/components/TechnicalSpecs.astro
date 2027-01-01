@@ -1,29 +1,105 @@
 ---
-interface Props {
-  specs?: {
-    materialThermal?: {
-      property?: string;
-      threshold: string;
-      details: string;
-    };
-    safetyStandard?: {
-      organization?: string;
-      standard: string;
-      citation: string;
-    };
-    applianceSpecs?: {
-      parameter: string;
-      guideline: string;
-    };
+interface SpecObject {
+  materialThermal?: {
+    property?: string;
+    threshold: string;
+    details: string;
   };
-  lang?: string;
+  safetyStandard?: {
+    organization?: string;
+    standard: string;
+    citation: string;
+  };
+  applianceSpecs?: {
+    parameter: string;
+    guideline: string;
+  };
 }
 
-const { specs } = Astro.props;
-const hasSpecs = specs && (specs.materialThermal || specs.safetyStandard || specs.applianceSpecs);
+interface SpecRow {
+  spec: string;
+  item1Value: string;
+  item2Value: string;
+  advantage?: string;
+}
+
+interface Props {
+  specs?: SpecObject | SpecRow[];
+  lang?: string;
+  item1?: string;
+  item2?: string;
+}
+
+const { specs, lang = 'en', item1, item2 } = Astro.props;
+const isArraySpecs =
+  Array.isArray(specs) &&
+  specs.length > 0 &&
+  specs.every((r) => r && typeof r === 'object' && 'spec' in r);
+const specRows: SpecRow[] = isArraySpecs ? (specs as SpecRow[]) : [];
+const objSpecs = !Array.isArray(specs) ? specs : undefined;
+const hasObjectSpecs = Boolean(
+  objSpecs && (objSpecs.materialThermal || objSpecs.safetyStandard || objSpecs.applianceSpecs)
+);
+
+const arrayLabelsMap: Record<
+  string,
+  {
+    heading: string;
+    badge: string;
+    paramCol: string;
+    opt1Fallback: string;
+    opt2Fallback: string;
+    advantageCol: string;
+  }
+> = {
+  en: {
+    heading: 'Technical & Safety Reference Specs',
+    badge: 'Verified Reference',
+    paramCol: 'Parameter',
+    opt1Fallback: 'Option 1',
+    opt2Fallback: 'Option 2',
+    advantageCol: 'Safety Takeaway',
+  },
+  es: {
+    heading: 'Especificaciones Técnicas y de Seguridad',
+    badge: 'Referencia Verificada',
+    paramCol: 'Parámetro',
+    opt1Fallback: 'Opción 1',
+    opt2Fallback: 'Opción 2',
+    advantageCol: 'Ventaja Clave',
+  },
+  pt: {
+    heading: 'Especificações Técnicas e de Segurança',
+    badge: 'Referência Verificada',
+    paramCol: 'Parâmetro',
+    opt1Fallback: 'Opção 1',
+    opt2Fallback: 'Opção 2',
+    advantageCol: 'Vantagem-Chave',
+  },
+  'zh-cn': {
+    heading: '技术参数与安全参考规格',
+    badge: '已验证参考数据',
+    paramCol: '技术参数',
+    opt1Fallback: '选项 1',
+    opt2Fallback: '选项 2',
+    advantageCol: '安全优势',
+  },
+  ja: {
+    heading: '技術仕様・安全性リファレンス',
+    badge: '検証済み基準値',
+    paramCol: '仕様項目',
+    opt1Fallback: '項目 1',
+    opt2Fallback: '項目 2',
+    advantageCol: '安全上の優位点',
+  },
+};
+
+const labels = arrayLabelsMap[lang] || arrayLabelsMap.en;
+const col1Label = item1 || labels.opt1Fallback;
+const col2Label = item2 || labels.opt2Fallback;
 ---
 
-{hasSpecs && (
+{hasObjectSpecs && objSpecs && (
   <section class="bg-surface-soft border border-hairline rounded-md p-6 mb-12 shadow-xs" id="technical-specs">
     <div class="flex items-center justify-between mb-4 pb-3 border-b border-hairline">
       <h2 class="text-title-sm text-ink font-semibold flex items-center gap-2">
@@ -35,53 +111,113 @@ const hasSpecs = specs && (specs.materialThermal || specs.safetyStandard || spec
     </div>
     
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-      {specs.materialThermal && (
+      {objSpecs.materialThermal && (
         <div class="bg-canvas border border-hairline/80 rounded p-4 flex flex-col justify-between">
           <div>
             <span class="text-[11px] font-medium text-muted uppercase tracking-wider block mb-1">
-              {specs.materialThermal.property || "Thermal / Material Limit"}
+              {objSpecs.materialThermal.property || "Thermal / Material Limit"}
             </span>
             <strong class="text-ink text-[14px] font-semibold block mb-1">
-              {specs.materialThermal.threshold}
+              {objSpecs.materialThermal.threshold}
             </strong>
           </div>
           <p class="text-[12px] text-body leading-relaxed mt-2">
-            {specs.materialThermal.details}
+            {objSpecs.materialThermal.details}
           </p>
         </div>
       )}
 
-      {specs.safetyStandard && (
+      {objSpecs.safetyStandard && (
         <div class="bg-canvas border border-hairline/80 rounded p-4 flex flex-col justify-between">
           <div>
             <span class="text-[11px] font-medium text-muted uppercase tracking-wider block mb-1">
-              {specs.safetyStandard.organization ? `${specs.safetyStandard.organization} Guideline` : "Official Safety Standard"}
+              {objSpecs.safetyStandard.organization ? `${objSpecs.safetyStandard.organization} Guideline` : "Official Safety Standard"}
             </span>
             <strong class="text-ink text-[14px] font-semibold block mb-1">
-              {specs.safetyStandard.standard}
+              {objSpecs.safetyStandard.standard}
             </strong>
           </div>
           <p class="text-[12px] text-body leading-relaxed mt-2">
-            {specs.safetyStandard.citation}
+            {objSpecs.safetyStandard.citation}
           </p>
         </div>
       )}
 
-      {specs.applianceSpecs && (
+      {objSpecs.applianceSpecs && (
         <div class="bg-canvas border border-hairline/80 rounded p-4 flex flex-col justify-between">
           <div>
             <span class="text-[11px] font-medium text-muted uppercase tracking-wider block mb-1">
               Appliance Operating Range
             </span>
             <strong class="text-ink text-[14px] font-semibold block mb-1">
-              {specs.applianceSpecs.parameter}
+              {objSpecs.applianceSpecs.parameter}
             </strong>
           </div>
           <p class="text-[12px] text-body leading-relaxed mt-2">
-            {specs.applianceSpecs.guideline}
+            {objSpecs.applianceSpecs.guideline}
           </p>
         </div>
       )}
+    </div>
+  </section>
+)}
+
+{isArraySpecs && (
+  <section class="bg-surface-soft border border-hairline rounded-md p-6 mb-12 shadow-xs" id="technical-specs">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-hairline">
+      <h2 class="text-title-sm text-ink font-semibold flex items-center gap-2">
+        <span class="text-signature-coral" aria-hidden="true">🔬</span> {labels.heading}
+      </h2>
+      <span class="text-[11px] font-mono text-muted uppercase tracking-wider bg-canvas px-2 py-0.5 rounded border border-hairline">
+        {labels.badge}
+      </span>
+    </div>
+
+    <div class="hidden md:block overflow-hidden bg-canvas border border-hairline/80 rounded">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-surface-soft/70 border-b border-hairline">
+            <th class="w-[22%] p-3 font-display font-medium text-ink text-[12px] align-top">{labels.paramCol}</th>
+            <th class="w-[26%] p-3 font-display font-medium text-ink text-[12px] align-top leading-snug">{col1Label}</th>
+            <th class="w-[26%] p-3 font-display font-medium text-ink text-[12px] align-top leading-snug">{col2Label}</th>
+            <th class="w-[26%] p-3 font-display font-medium text-ink text-[12px] align-top">{labels.advantageCol}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-hairline/80">
+          {specRows.map((row, idx) => (
+            <tr class={idx % 2 === 0 ? 'bg-canvas' : 'bg-surface-soft/25'}>
+              <td class="p-3 text-[12.5px] font-semibold text-ink align-top leading-snug">{row.spec}</td>
+              <td class="p-3 text-[12.5px] text-body align-top leading-relaxed">{row.item1Value}</td>
+              <td class="p-3 text-[12.5px] text-body align-top leading-relaxed">{row.item2Value}</td>
+              <td class="p-3 text-[12.5px] text-success font-medium align-top leading-relaxed">{row.advantage || ''}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="flex flex-col gap-3 md:hidden">
+      {specRows.map((row) => (
+        <div class="bg-canvas border border-hairline/80 rounded p-4 flex flex-col gap-2.5">
+          <strong class="text-ink text-[13px] font-semibold leading-snug border-b border-hairline/60 pb-2">
+            {row.spec}
+          </strong>
+          <div>
+            <span class="text-[11px] font-medium text-muted block mb-0.5 leading-snug">{col1Label}</span>
+            <p class="text-[12.5px] text-body leading-relaxed">{row.item1Value}</p>
+          </div>
+          <div>
+            <span class="text-[11px] font-medium text-muted block mb-0.5 leading-snug">{col2Label}</span>
+            <p class="text-[12.5px] text-body leading-relaxed">{row.item2Value}</p>
+          </div>
+          {row.advantage && (
+            <div class="bg-success-bg/60 border border-success/20 rounded px-3 py-2">
+              <span class="text-[10.5px] font-semibold text-muted uppercase tracking-wider block mb-0.5">{labels.advantageCol}</span>
+              <p class="text-[12px] text-success font-medium leading-snug">{row.advantage}</p>
+            </div>
+          )}
+        </div>
+      ))}
     </div>
   </section>
 )}
