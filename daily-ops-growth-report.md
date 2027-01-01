@@ -2,6 +2,47 @@
 
 > **AdSense Review Freeze Active (`adsense_review_freeze: true` as of 2026-12-29):** Automated hourly B2B and new-page expansion is paused for 2–4 weeks after the AdSense remediation deploy so Google can recrawl the refocused consumer site. *(Note: external cron/schedule must also be disabled manually until AdSense approves.)*
 
+## Freeze-Compliant Cross-Locale JA Kanji Leak & Bilingual Label Cleanup (`ADSENSE-FIX-005`, 2027-01-01, commit `621cfd7`)
+- **Freeze Honored:** `Wave 150` (`TOOL-CONSUMER-177`) new-page expansion (`224 -> 227` guides) remains **paused** (`adsense_review_freeze: true`, Day 3 of 14–28 recrawl window). Zero new pages or URLs created; `dist/sitemap-0.xml` unchanged at **`11,799` URLs** (`0` `/tools/commercial-*` URLs; `115` total URLs match `/commercial-`, consisting of `90` `/blog/commercial-*` guides and `25` `/compare/commercial-*` comparisons).
+- **Single Scoped WIP=1 Fix — Remove 23 Simplified Chinese Kanji Leaks & Hardcoded Bilingual Labels Across 12 Files (0 new pages):**
+  - **Consumer Tool Pages (`src/pages/[lang]/tools/`):**
+    - [`outdoor-grill-bbq-safety-checker.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/[lang]/tools/outdoor-grill-bbq-safety-checker.astro#L73): `一酸化碳中毒対策` → `一酸化炭素中毒対策`
+    - [`oven-self-cleaning-pyrolysis-simulator.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/[lang]/tools/oven-self-cleaning-pyrolysis-simulator.astro#L179): `一酸化碳（CO）` → `一酸化炭素（CO）`
+    - [`copper-cookware-toxicity-modeler.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/[lang]/tools/copper-cookware-toxicity-modeler.astro#L131): `二价銅イオン` → `二価銅イオン`
+  - **Localized Tools Hub ([`src/pages/[lang]/tools/index.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/[lang]/tools/index.astro), 11 fixes in `ja`):** `比誘电率` → `比誘電率` (`tool175Desc`), `毛细管` → `毛細管` (`tool170OutLabel`), `電离積` → `電離積` (`tool158OutLabel`), `密闭袋` → `密閉袋` (`tool15Desc`), `解离` → `解離` (`tool42Desc`), `鋳铁` → `鋳鉄` (`tool45Desc`), `剥离` → `剥離` (`tool60Desc`), `熱疲劳` → `熱疲労` (`tool84Desc`), `昇华` → `昇華` (`tool89Desc`), `発热` → `発熱` (`tool98ScopeLabel`), `一氧化碳` → `一酸化炭素` (`tool95Title`).
+  - **Shared Components & Tool Data JSONs (7 files):**
+    - [`SiliconeSpatulaOligomerModeler.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/components/SiliconeSpatulaOligomerModeler.astro#L311): `安全基準合规性` → `安全基準適合性`
+    - [`SlowCookerSafetySimulator.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/components/SlowCookerSafetySimulator.astro#L1043): `完全に解冻され` → `完全に解凍され`
+    - [`HomePageTemplate.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/components/HomePageTemplate.astro#L281): `明確な指针` → `明確な指針`
+    - [`CommercialContinuousScco2MhbModeler.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/components/CommercialContinuousScco2MhbModeler.astro#L265): `毛细管` → `毛細管`
+    - [`CommercialRotaryRackOvenModeler.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/components/CommercialRotaryRackOvenModeler.astro#L381): `一酸化碳素` → `一酸化炭素`
+    - [`air-fryer-liner-fire-hazard-data.json`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/data/air-fryer-liner-fire-hazard-data.json#L21): `（電熱线）` → `（電熱線）`
+    - [`slow-cooker-food-safety-data.json`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/data/slow-cooker-food-safety-data.json#L473): `完全解冻してから` → `完全解凍してから`
+    - [`ViralTrendDebunker.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/components/ViralTrendDebunker.astro#L316): Replaced bilingual hardcoded labels `'Electrodoméstico / 家电'` and `'Nivel de Riesgo / 危险等级'` with native 5-language labels across `en`/`es`/`pt`/`zh-cn`/`ja`.
+- **Verified Zero-Defect QA Gates:**
+  - `npm run build`: **`13,612` pages built in `2m 32s`, `0` errors** (`1,980 / 2,000` `_redirects` lines, `1,462` Edge entries).
+  - `check-broken-links.js`: **`1,655,784` hrefs audited, `0` dead links, `100%` slug parity** (`1,907` items/lang).
+  - `test:i18n -- --all --allow-legacy-2-faqs`: **`204,322` checks, `0` errors, `764` legacy warnings**.
+  - `ops:sitemaps`: **`11,799` URLs (`8,041.5 KB`), `0` `/tools/commercial-*` URLs, status `OPTIMAL`**.
+  - `ops:quick`: JS `561.8 KB` (`23.8 KB` max, `OPTIMAL`), CSS `357.1 KB` (`342.2 KB` max, pre-existing `EXCEEDED`), CWV `85`, `HEALTHY_GOLD_MASTER`.
+  - **Post-Build Dist Leak & Label Assertions:** **`112/112` content/label checks pass** (`94/94` `dist/ja/` pages clean incl. JSON-LD: `/ja/`, `/ja/tools/`, and all `92` consumer tools; `12/12` positive fix assertions; `5/5` `viral-trend-debunker` locales; `sitemap-0.xml` = `11,799`; `0` `/tools/commercial-*` URLs; note: initial inline assertion matched `/blog/commercial-*` + `/compare/commercial-*` = `115`, confirmed `0` `/tools/commercial-*`).
+- **Track 1 Live Health & SRE Audit (2027-01-01T10:07Z):**
+  - `https://isitkitchensafe.com`: **HTTP 200 OK**, GET TTFB **`1,685 ms`** (cold), **SSL Valid** (`CN=isitkitchensafe.com`, issuer `CN=WE1, O=Google Trust Services, C=US`, valid `2026-12-14` to `2027-02-11`, **`41 days` remaining**), `Server: cloudflare`, `CF-Cache-Status: DYNAMIC`, `CF-RAY: a730b73d984087c5-SIN`.
+  - **Security Headers Verified:** `HSTS` (`max-age=31536000; includeSubDomains; preload`), `CSP` (incl. `frame-ancestors`, `base-uri 'self'`, `form-action 'self'`), `Permissions-Policy`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Content-Type-Options: nosniff` *(`X-Frame-Options` intentionally omitted per `public/_headers` in favor of CSP `frame-ancestors`)*.
+  - **Production Dependency Audit (`npm audit --omit=dev`):** `moderate: 5`, `high: 10`, `critical: 1`, `total: 16` *(unchanged; zero packages modified during freeze)*.
+- **Track 2 Regulatory Monitoring (2027-01-01, monitored only — 0 new pages during freeze):**
+  - **FDA / CPSC:** Ongoing lead-leaching advisories/recalls remain active on imported aluminum, brass, and *Hindalium/Indalium* cookware; state-level PFAS cookware bans (MN, CO, ME) continue shifting market toward ceramic/uncoated cookware.
+  - **EU RASFF:** Continued border rejections/market alerts on melamine/bamboo-composite formaldehyde migration (`Reg. (EU) 284/2011`), nylon utensil PAA migration (`Reg. (EU) 10/2011` / `2020/1245`), and ceramic/glassware cadmium & lead migration.
+- **Side-Catches Noted (Out of WIP=1 Scope — Queued for Freeze-Safe Remediation):**
+  - `src/data/items.ja.json`: **`280`** Simplified Chinese kanji chars (`冻:57, 个:14, 时:13, 热:12, 层:8, 间:8, 团:8, 离:7, 须:7, 无:7, ...`).
+  - `src/data/comparisons.ja.json`: **`6`** chars (`锅:2, 发:1, 时:1, 间:1, 热:1`).
+  - `src/data/blog.ja.json`: **`4`** chars (`热:1, 离:1, 锈:1, 钢:1`).
+  - 4 non-indexed `commercial-*` archive tool pages (`commercial-continuous-ash-dd-defatting-modeler`, `commercial-continuous-dual-frequency-ultrasonic-modeler`, `commercial-continuous-edbm-acid-recovery-modeler`, `commercial-hpcd-sterilization-modeler`).
+- **Updated Freeze-Safe Backlog (single-task WIP=1 candidates while freeze holds):**
+  1. Clean Simplified Chinese kanji leaks in `src/data/items.ja.json` (`280` chars), `src/data/comparisons.ja.json` (`6` chars), `src/data/blog.ja.json` (`4` chars), and the 4 archive `commercial-*` `.astro` files (0 new pages).
+  2. Triage `npm audit --omit=dev` (16 total; evaluate `astro 7.2.10 → 7.5.8` and transitive patch upgrades in a dedicated run with full regression audit).
+  3. Resume `Wave 150` (`TOOL-CONSUMER-177`) **only after** `adsense_review_freeze` is lifted following the AdSense decision.
+
 ## Freeze-Compliant 5-Locale `/tools/` Hub 92/210 Parity Run (`ADSENSE-FIX-004`, 2027-01-01, commit `20be0ef`)
 - **Freeze Honored:** `Wave 150` (`TOOL-CONSUMER-177`) new-page expansion (`224 -> 227` guides) remains **paused** (`adsense_review_freeze: true`, Day 3 of 14–28 recrawl window). Zero new pages or URLs created; `dist/sitemap-0.xml` unchanged at **`11,799` URLs** (`0` `commercial-*` URLs).
 - **Single Scoped WIP=1 Fix — Complete 92/210 Consumer Tool Hub Parity Across All 5 Locales ([`src/pages/tools/index.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/tools/index.astro), [`src/pages/[lang]/tools/index.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/[lang]/tools/index.astro)):**
