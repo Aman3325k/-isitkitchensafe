@@ -2,6 +2,40 @@
 
 > **AdSense Review Freeze Active (`adsense_review_freeze: true` as of 2026-12-29):** Automated hourly B2B and new-page expansion is paused for 2–4 weeks after the AdSense remediation deploy so Google can recrawl the refocused consumer site. *(Note: external cron/schedule must also be disabled manually until AdSense approves.)*
 
+## Freeze-Compliant i18n Integrity & Card Deduplication Run (`ADSENSE-FIX-003`, 2027-01-01, commit `5db07c7`)
+- **Freeze Honored:** `Wave 150` (`TOOL-CONSUMER-177`) new-page expansion (`224 -> 227` guides) remains **paused** (`adsense_review_freeze: true`, Day 3 of 14–28 recrawl window). Zero new pages or URLs created; `dist/sitemap-0.xml` unchanged at **`11,799` URLs** (`0` `commercial-*` URLs).
+- **Single Scoped WIP=1 Fix — Native `SPOTLIGHT_HUB_UI` Restoration (`es`/`pt`), `zh-cn`/`ja` Leak Removal & 21-Card Deduplication ([`src/pages/[lang]/tools/index.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/[lang]/tools/index.astro)):**
+  - Root-cause audit traced a historical splice defect in commit `64bb148` that dropped the `pt:` key from `SPOTLIGHT_HUB_UI`, spliced Portuguese `essentialTools` (8) and `newDirectoryCards` (26 + 27) into `es:`, and caused `/pt/tools/` to fall back to Spanish headers + `heroTools` while `/es/tools/` rendered Portuguese essential/directory cards.
+  - Restored native **Spanish** `SPOTLIGHT_HUB_UI.es` (`12` heroTools, `8` essentialTools from `64bb148^`, `26` base newDirectoryCards from `64bb148^` + `6` extra consumer cards cleanly in Spanish).
+  - Restored native **Portuguese** `SPOTLIGHT_HUB_UI.pt` (eliminating fallback to `es`: Portuguese header/metadata from `64bb148^`, `12` heroTools using verified PT `ToolsHubContent` copy + `kitchen-symbol-decoder`, `8` PT essentialTools, `26` base PT newDirectoryCards + `6` extra PT consumer cards; fixed mixed ES/PT copy on `kitchen-plastic-leaching-checker`).
+  - Fixed a **Portuguese cross-locale leak** on `electric-kettle-descaling-leaching-simulator` found inside both `zh-cn` and `ja` `newDirectoryCards` (replaced with native Simplified Chinese and Japanese matching each tool page's H1/description).
+  - Deduplicated **21 overlapping consumer cards** per locale (`110 → 89` unique cards in `#tools-directory-grid`, **`-84` duplicate cards/hrefs** across 4 locales; zero unique tools lost; all `118` archived `commercial-*` links preserved in `<details id="commercial-lab-archive">`) and aligned SSR filter/match counters to **`89`**.
+  - **Before → After Rendered Hub Footprint (`dist/`, UTF-16 chars matching prior report):**
+    - `/es/tools/`: `297,100 → 277,572` chars (`279,831` UTF-8 B, **`-6.6%`**) | `110 → 89` cards (`0` dups) | `118` archived | `6` FAQs
+    - `/pt/tools/`: `296,089 → 275,476` chars (`278,305` UTF-8 B, **`-7.0%`**) | `110 → 89` cards (`0` dups) | `118` archived | `6` FAQs
+    - `/zh-cn/tools/`: `260,404 → 242,008` chars (`280,309` UTF-8 B, **`-7.1%`**) | `110 → 89` cards (`0` dups) | `118` archived | `6` FAQs
+    - `/ja/tools/`: `264,300 → 245,434` chars (`292,951` UTF-8 B, **`-7.1%`**) | `110 → 89` cards (`0` dups) | `118` archived | `6` FAQs
+- **Verified Zero-Defect QA Gates:**
+  - `npm run build`: **`13,612` pages built in `2m 21s`, `0` errors** (`1,980 / 2,000` `_redirects` lines, `1,462` Edge entries).
+  - `check-broken-links.js`: **`1,655,763` hrefs audited (exact `-84` duplicate card delta vs. `1,655,847`), `0` dead links, `100%` slug parity** (`1,907` items/lang).
+  - `test:i18n -- --all --allow-legacy-2-faqs`: **`204,322` checks, `0` errors, `764` legacy warnings**.
+  - `ops:sitemaps`: **`11,799` URLs (`8,041.5 KB`), `0` `commercial-*` URLs, status `OPTIMAL`**.
+  - `ops:quick`: `210/210` tools (`1,050/1,050` pages), `845/1,050` (`80.5%`) SEO compliant, JS `561.8 KB` (`OPTIMAL`), CSS `357.1 KB` (`EXCEEDED`, pre-existing), `HEALTHY_GOLD_MASTER`.
+  - **Dist Leak & Parity Assertions:** `11/11 PASS` (`0` PT/ES leaks across all 4 locales, `0` mojibake in `zh-cn`/`ja`, `0` remaining `110` SSR counters).
+- **Track 1 Live Health & SRE Audit (2027-01-01T08:07Z):**
+  - `https://isitkitchensafe.com`: **HTTP 200 OK**, cold GET TTFB **`1,326 ms`**, **SSL Valid** (`CN=isitkitchensafe.com`, issuer `CN=WE1, O=Google Trust Services, C=US`, valid `2026-12-14` to `2027-02-11`, **`41 days` remaining**), `Server: cloudflare`, `CF-Cache-Status: DYNAMIC`, `CF-Ray: a73007748d876039-SIN`.
+  - Live HEAD smoke checks (`200 DYNAMIC`): `/es/tools/`, `/pt/tools/`, `/zh-cn/tools/`, `/ja/tools/`, `/ads.txt`.
+  - **Security Headers Verified:** `HSTS` (`max-age=31536000; includeSubDomains; preload`), `CSP` (incl. `frame-ancestors`), `Permissions-Policy`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Content-Type-Options: nosniff` *(XFO intentionally omitted in favor of CSP `frame-ancestors` per `public/_headers`)*.
+  - **Production Dependency Audit (`npm audit --omit=dev --json`):** `info: 0`, `low: 0`, `moderate: 5`, `high: 10`, `critical: 1`, `total: 16` *(unchanged vs. Dec 31; zero packages modified during freeze)*.
+  - **Cloudflare Managed `robots.txt` Notice (unchanged, manual dashboard action):** Managed Content block still prepends `Disallow: /` for `Google-Extended`, `GPTBot`, `ClaudeBot`, `anthropic-ai`, `Applebot-Extended`.
+- **Track 2 Regulatory Monitoring (2026-12-31 to 2027-01-01, monitored only — 0 new pages during freeze):**
+  - No new widespread FDA or CPSC cookware/kitchenware recalls announced during the Dec 2026–Jan 2027 window; FDA imported lead-leaching aluminum/brass/Hindalium cookware warnings remain active.
+  - EU RASFF continues heightened scrutiny under `Reg. (EU) 2026/2376` (recycled plastics traceability, Nov 2026) and `Reg. (EU) 2026/2412` (Union List additions) for PAAs, heavy metals, and bisphenols.
+- **Updated Freeze-Safe Backlog (single-task WIP=1 candidates while freeze holds):**
+  1. Triage `npm audit --omit=dev` (16 total; evaluate safe non-breaking patch upgrades while preserving Astro 7 stability).
+  2. Audit the 6 extra non-EN hub tools missing from EN `src/pages/tools/index.astro` (`kitchen-plastic-leaching-checker`, `plastic-water-kettle-microplastic-simulator`, `dishwasher-melamine-leaching-simulator`, `electric-kettle-descaling-leaching-simulator`, `air-fryer-liner-fire-hazard-simulator`, `microwave-steam-splash-simulator`) and verify `browseAllLink` count (`204` vs. `207`) across all 5 hubs.
+  3. Resume `Wave 150` (`TOOL-CONSUMER-177`) **only after** `adsense_review_freeze` is lifted following the AdSense decision.
+
 ## Freeze-Compliant SRE & AdSense Parity Run (`ADSENSE-FIX-002`, 2026-12-31, commit `f38ab90`)
 - **Freeze Honored:** `Wave 150` (`TOOL-CONSUMER-177`) new-page expansion (`224 -> 227` guides) remains **paused** (`adsense_review_freeze: true`, Day 2 of 14–28 recrawl window). Zero new pages or URLs created; `dist/sitemap-0.xml` unchanged at **`11,799` URLs** (`0` `commercial-*` URLs).
 - **Single Scoped WIP=1 Fix — Localized `/tools/` Hub Compaction & Consumer FAQ Parity ([`src/pages/[lang]/tools/index.astro`](file:///E:/Desktop/isitkitchensafe.com/safecheck/src/pages/[lang]/tools/index.astro)):**
